@@ -31,3 +31,8 @@ dev_dependencies:
 
 
 
+
+
+dependency_overrides:
+  zikzak_inappwebview_platform_interface:
+    path: ../zikzak_inappwebview_platform_interface
