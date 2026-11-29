@@ -441,6 +441,16 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
           );
         }
         break;
+      case 'onNotificationTap':
+        if (params.webviewParams?.onNotificationTap != null) {
+          final tap = NotificationTap.fromMap(
+            (call.arguments as Map?)?.cast<String, dynamic>(),
+          );
+          if (tap != null) {
+            params.webviewParams!.onNotificationTap!(controller, tap);
+          }
+        }
+        break;
       case 'onContentSizeChanged':
         if (params.webviewParams?.onContentSizeChanged != null) {
           final old = call.arguments['oldContentSize'] as Map? ?? {};

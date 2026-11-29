@@ -157,6 +157,11 @@ class InAppWebView extends StatefulWidget implements Disposable {
     onScrollChanged,
     void Function(
       InAppWebViewController controller,
+      NotificationTap notificationTap,
+    )?
+    onNotificationTap,
+    void Function(
+      InAppWebViewController controller,
       WebUri? url,
       bool? isReload,
     )?
@@ -366,6 +371,10 @@ class InAppWebView extends StatefulWidget implements Disposable {
             : null,
         onScrollChanged: onScrollChanged != null
             ? (controller, x, y) => onScrollChanged.call(controller, x, y)
+            : null,
+        onNotificationTap: onNotificationTap != null
+            ? (controller, notificationTap) =>
+                  onNotificationTap.call(controller, notificationTap)
             : null,
         onDownloadStartRequest: onDownloadStartRequest != null
             ? (controller, downloadStartRequest) =>
