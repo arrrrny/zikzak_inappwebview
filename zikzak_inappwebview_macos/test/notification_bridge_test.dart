@@ -120,12 +120,15 @@ void main() {
       expect(source, contains('NotificationBridge'));
     });
 
-    test('NOTIFICATIONS is granted through the permission-request flow', () {
-      // The media-capture delegate only fires for camera/mic. Web
-      // notifications are requested through a separate path; the bridge must
-      // report the NOTIFICATIONS resource so the Dart onPermissionRequest flow
-      // can grant it.
-      expect(source, contains('notifications'));
+    test('routes notifications through the dedicated NotificationBridge path', () {
+      // macOS does NOT grant web notifications through the media-capture
+      // onPermissionRequest flow (that delegate only fires for camera/mic).
+      // Notifications are handled by the dedicated NotificationBridge script
+      // message, which creates a per-origin bridge. Assert on that actual
+      // wiring so this test can fail if the path is removed — not on a bare
+      // `notifications` substring that the shim identifier already satisfies.
+      expect(source, contains('notificationBridge(forOrigin'));
+      expect(source, contains('handlerName == "NotificationBridge"'));
     });
   });
 }

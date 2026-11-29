@@ -2845,13 +2845,20 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                         (try? JSONSerialization.data(withJSONObject: result))
                         ?? Data("{}".utf8)
                     let json = String(data: jsonData, encoding: .utf8) ?? "{}"
-                    self.evaluateJavaScript(
-                        """
-                            if(window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)] != null) {
-                                window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)].resolve(\(json));
-                                delete window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)];
-                            }
-                        """, completionHandler: nil)
+                    // The getNotificationSettings / center.add / requestAuthorization
+                    // completions arrive on a background queue, but
+                    // evaluateJavaScript is a main-thread WKWebView API — dispatch
+                    // the resolve onto the main queue (the PasskeyBridge path is
+                    // already main-thread by way of its ASAuthorization callbacks).
+                    DispatchQueue.main.async {
+                        self.evaluateJavaScript(
+                            """
+                                if(window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)] != null) {
+                                    window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)].resolve(\(json));
+                                    delete window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)];
+                                }
+                            """, completionHandler: nil)
+                    }
                 }
                 return
             }
