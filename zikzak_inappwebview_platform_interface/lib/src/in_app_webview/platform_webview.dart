@@ -186,6 +186,21 @@ class PlatformWebViewCreationParams<T> {
   ///{@endtemplate}
   final void Function(T controller, int x, int y)? onScrollChanged;
 
+  ///{@template zikzak_inappwebview_platform_interface.PlatformWebViewCreationParams.onNotificationTap}
+  ///Event fired when the user taps a native web notification that was
+  ///delivered from this WebView (issue #478).
+  ///
+  ///[notificationTap] carries the originating [NotificationTap.origin], the
+  ///web notification [NotificationTap.tag], the page-supplied
+  ///[NotificationTap.data] payload, and the clicked [NotificationTap.actionId]
+  ///— everything a host needs to route the tap back to the originating tab.
+  ///
+  ///**Officially Supported Platforms/Implementations**:
+  ///- MacOS
+  ///{@endtemplate}
+  final void Function(T controller, NotificationTap notificationTap)?
+  onNotificationTap;
+
   ///{@template zikzak_inappwebview_platform_interface.PlatformWebViewCreationParams.onDownloadStartRequest}
   ///Event fired when `WebView` recognizes a downloadable file.
   ///To download the file, you can use the [flutter_downloader](https://pub.dev/packages/flutter_downloader) plugin.
@@ -1118,6 +1133,7 @@ class PlatformWebViewCreationParams<T> {
     this.shouldOverrideUrlLoading,
     this.onLoadResource,
     this.onScrollChanged,
+    this.onNotificationTap,
     this.onDownloadStartRequest,
     this.onLoadResourceWithCustomScheme,
     this.onCreateWindow,

@@ -33,6 +33,7 @@ class PlatformHeadlessInAppWebViewCreationParams
     super.shouldOverrideUrlLoading,
     super.onLoadResource,
     super.onScrollChanged,
+    super.onNotificationTap,
     super.onDownloadStartRequest,
     super.onLoadResourceWithCustomScheme,
     super.onCreateWindow,

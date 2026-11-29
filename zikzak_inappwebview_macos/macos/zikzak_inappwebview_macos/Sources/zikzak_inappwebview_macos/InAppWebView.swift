@@ -160,6 +160,13 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
     /// in-page mediation (zuraffa_browser#278).
     var passkeyBridge: PasskeyBridge?
 
+    /// Issue #478: native Web Notifications bridge, keyed by the originating
+    /// origin. The injected NotificationsJS shim forwards
+    /// `Notification.requestPermission()` / `new Notification(...)` here over
+    /// the `callHandler` channel; this delivers through
+    /// `UNUserNotificationCenter` and routes taps back via `onNotificationTap`.
+    var notificationBridges: [String: NotificationBridge] = [:]
+
     /// Issue #384 B2: the arming decision from the creation-time settings
     /// (passkeyBridgeEnabled, explicit webAuthenticationSupport NONE). The
     /// shim injection in prepareAndAddUserScripts gates on the same flag.
@@ -515,6 +522,15 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                 forMainFrameOnly: false)
             addPluginUserScript(passkeysScript)
         }
+
+        // Issue #478: Web Notifications shim. Injected in every frame at
+        // document start, right after the JS bridge it calls through, so a
+        // page's `Notification.requestPermission()` / `new Notification(...)`
+        // reach the native NotificationBridge (UNUserNotificationCenter).
+        let notificationsScript = WKUserScript(
+            source: NOTIFICATIONS_JS_SOURCE, injectionTime: .atDocumentStart,
+            forMainFrameOnly: false)
+        addPluginUserScript(notificationsScript)
 
         let printScript = WKUserScript(
             source: PRINT_JS_SOURCE, injectionTime: .atDocumentStart, forMainFrameOnly: true)
@@ -1967,6 +1983,18 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
         configuration.userContentController.addUserScript(userScript)
     }
 
+    /// Issue #478: returns the per-origin NotificationBridge, creating it on
+    /// first use. The bridge is the `UNUserNotificationCenterDelegate` and
+    /// routes taps back to Dart via `onNotificationTap`.
+    private func notificationBridge(forOrigin origin: String) -> NotificationBridge {
+        if let bridge = notificationBridges[origin] {
+            return bridge
+        }
+        let bridge = NotificationBridge(webView: self, origin: origin)
+        notificationBridges[origin] = bridge
+        return bridge
+    }
+
     /// Remove a single user script at `index` matching `script`. WKUserContentController
     /// has no single-script removal, so we rebuild the whole list.
     private func removeUserOnlyScript(at index: Int, matching script: UserScript) {
@@ -2793,6 +2821,43 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                                 printJob?.dispose()
                             }
                         }
+                    }
+                }
+                return
+            }
+            if handlerName == "NotificationBridge" {
+                // Issue #478: Web Notifications are delivered natively
+                // (UNUserNotificationCenter), never round-tripped to Dart for
+                // delivery. The shim's requestPermission/show calls resolve
+                // here; taps arrive separately as onNotificationTap.
+                let _callHandlerID = body["_callHandlerID"] as? Int64 ?? 0
+                let args = body["args"] as? String ?? "[]"
+                let origin =
+                    "\(message.frameInfo.securityOrigin.protocol)://"
+                    + "\(message.frameInfo.securityOrigin.host)"
+                    + (message.frameInfo.securityOrigin.port != 0
+                        ? ":" + String(message.frameInfo.securityOrigin.port)
+                        : "")
+                let bridge = notificationBridge(forOrigin: origin)
+                bridge.handleCall(argsJson: args) { [weak self] result in
+                    guard let self = self else { return }
+                    let jsonData =
+                        (try? JSONSerialization.data(withJSONObject: result))
+                        ?? Data("{}".utf8)
+                    let json = String(data: jsonData, encoding: .utf8) ?? "{}"
+                    // The getNotificationSettings / center.add / requestAuthorization
+                    // completions arrive on a background queue, but
+                    // evaluateJavaScript is a main-thread WKWebView API — dispatch
+                    // the resolve onto the main queue (the PasskeyBridge path is
+                    // already main-thread by way of its ASAuthorization callbacks).
+                    DispatchQueue.main.async {
+                        self.evaluateJavaScript(
+                            """
+                                if(window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)] != null) {
+                                    window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)].resolve(\(json));
+                                    delete window.\(JAVASCRIPT_BRIDGE_NAME)[\(_callHandlerID)];
+                                }
+                            """, completionHandler: nil)
                     }
                 }
                 return
