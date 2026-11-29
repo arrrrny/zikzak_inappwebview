@@ -1,3 +1,7 @@
+## 6.7.0
+
+- Version-aligned with the 6.7.0 lockstep release of the `zikzak_inappwebview` monorepo. No code changes since 0.5.0; the version now matches the rest of the published packages.
+
 ## 0.5.0
 
 Renamed from `webview_windows` and published under the `zikzak_*` namespace by the `zikzak_inappwebview` project. The
