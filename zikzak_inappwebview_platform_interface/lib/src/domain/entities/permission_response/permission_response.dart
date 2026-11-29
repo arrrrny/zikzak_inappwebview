@@ -88,8 +88,12 @@ PermissionResourceType? _resourceTypeFromNative(Object? value) {
         return PermissionResourceType.MIDI_SYSEX;
       case 'android.webkit.resource.PROTECTED_MEDIA_ID':
         return PermissionResourceType.PROTECTED_MEDIA_ID;
+      case 'android.webkit.resource.NOTIFICATIONS':
+        return PermissionResourceType.NOTIFICATIONS;
       case 'deviceOrientationAndMotion':
         return PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION;
+      case 'notifications':
+        return PermissionResourceType.NOTIFICATIONS;
       default:
         return null;
     }
@@ -109,6 +113,8 @@ Object? _resourceTypeToNative(PermissionResourceType type) {
           return 'android.webkit.resource.MIDI_SYSEX';
         case PermissionResourceType.PROTECTED_MEDIA_ID:
           return 'android.webkit.resource.PROTECTED_MEDIA_ID';
+        case PermissionResourceType.NOTIFICATIONS:
+          return 'android.webkit.resource.NOTIFICATIONS';
         case PermissionResourceType.CAMERA_AND_MICROPHONE:
         case PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION:
           return null;
@@ -124,6 +130,8 @@ Object? _resourceTypeToNative(PermissionResourceType type) {
           return 2;
         case PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION:
           return 'deviceOrientationAndMotion';
+        case PermissionResourceType.NOTIFICATIONS:
+          return 'notifications';
         case PermissionResourceType.MIDI_SYSEX:
         case PermissionResourceType.PROTECTED_MEDIA_ID:
           return null;

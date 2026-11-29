@@ -194,6 +194,8 @@ export '../domain/entities/pdf_configuration/pdf_configuration.dart'
     show PDFConfiguration, PDFConfigurationSerialization;
 export '../domain/entities/permission_request/permission_request.dart'
     show PermissionRequest, PermissionRequestSerialization;
+export '../domain/entities/notification_tap/notification_tap.dart'
+    show NotificationTap;
 export '../domain/entities/enums/permission_resource_type.dart'
     show PermissionResourceType;
 export '../domain/entities/permission_response/permission_response.dart'
