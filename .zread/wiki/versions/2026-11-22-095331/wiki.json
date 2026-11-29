@@ -1,0 +1,291 @@
+{
+  "id": "2026-11-22-095331",
+  "generated_at": "2026-11-22T06:53:31.233897Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-what-this-repository-is-and-why-it-matters",
+      "title": "What This Repository Is — and Why It Matters",
+      "file": "1-what-this-repository-is-and-why-it-matters.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start-your-first-inappwebview-on-any-platform",
+      "title": "Quick Start: Your First InAppWebView on Any Platform",
+      "file": "2-quick-start-your-first-inappwebview-on-any-platform.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-monorepo-layout-ten-packages-one-federated-plugin",
+      "title": "Monorepo Layout: Ten Packages, One Federated Plugin",
+      "file": "3-monorepo-layout-ten-packages-one-federated-plugin.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-platform-requirements-and-sdk-floor-android-ios-macos-windows-linux-web",
+      "title": "Platform Requirements and SDK Floor (Android, iOS, macOS, Windows, Linux, Web)",
+      "file": "4-platform-requirements-and-sdk-floor-android-ios-macos-windows-linux-web.md",
+      "section": "Get Started",
+      "group": "Environment and Toolchain Setup",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-bootstrapping-a-local-dev-checkout-with-dependency_overrides",
+      "title": "Bootstrapping a Local Dev Checkout with dependency_overrides",
+      "file": "5-bootstrapping-a-local-dev-checkout-with-dependency_overrides.md",
+      "section": "Get Started",
+      "group": "Environment and Toolchain Setup",
+      "level": "Beginner"
+    },
+    {
+      "slug": "6-running-the-example-app-across-desktop-and-mobile-targets",
+      "title": "Running the Example App Across Desktop and Mobile Targets",
+      "file": "6-running-the-example-app-across-desktop-and-mobile-targets.md",
+      "section": "Get Started",
+      "group": "Environment and Toolchain Setup",
+      "level": "Beginner"
+    },
+    {
+      "slug": "7-migrating-from-flutter_inappwebview-import-swap-and-the-bridge-global-rename",
+      "title": "Migrating from flutter_inappwebview: Import Swap and the Bridge Global Rename",
+      "file": "7-migrating-from-flutter_inappwebview-import-swap-and-the-bridge-global-rename.md",
+      "section": "Get Started",
+      "group": "Migrating from Upstream",
+      "level": "Beginner"
+    },
+    {
+      "slug": "8-consuming-the-value-add-tier-without-zuraffa-non-zuraffa-consumer-paths",
+      "title": "Consuming the Value-Add Tier Without Zuraffa (Non-Zuraffa Consumer Paths)",
+      "file": "8-consuming-the-value-add-tier-without-zuraffa-non-zuraffa-consumer-paths.md",
+      "section": "Get Started",
+      "group": "Migrating from Upstream",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-contributing-a-change-pr-flow-conventions-and-what-review-looks-like",
+      "title": "Contributing a Change: PR Flow, Conventions, and What Review Looks Like",
+      "file": "9-contributing-a-change-pr-flow-conventions-and-what-review-looks-like.md",
+      "section": "Get Started",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "10-federated-plugin-wiring-default_package-pluginclass-and-dartpluginclass",
+      "title": "Federated Plugin Wiring: default_package, pluginClass, and dartPluginClass",
+      "file": "10-federated-plugin-wiring-default_package-pluginclass-and-dartpluginclass.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Boundaries",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "11-the-platform-interface-as-the-seam-facades-method-channels-and-platform-registration",
+      "title": "The Platform Interface as the Seam: Facades, Method Channels, and Platform Registration",
+      "file": "11-the-platform-interface-as-the-seam-facades-method-channels-and-platform-registration.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Boundaries",
+      "level": "Advanced"
+    },
+    {
+      "slug": "12-two-tier-split-core-plugin-vs-module-intelligence-layer",
+      "title": "Two-Tier Split: Core Plugin vs. Module Intelligence Layer",
+      "file": "12-two-tier-split-core-plugin-vs-module-intelligence-layer.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Boundaries",
+      "level": "Advanced"
+    },
+    {
+      "slug": "13-entity-and-model-layer-zorphy-code-generation-and-the-build_runner-pipeline",
+      "title": "Entity and Model Layer: Zorphy Code Generation and the build_runner Pipeline",
+      "file": "13-entity-and-model-layer-zorphy-code-generation-and-the-build_runner-pipeline.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Boundaries",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-package-dependency-graph-and-local-version-management",
+      "title": "Package Dependency Graph and Local Version Management",
+      "file": "14-package-dependency-graph-and-local-version-management.md",
+      "section": "Deep Dive",
+      "group": "Architecture and Boundaries",
+      "level": "Beginner"
+    },
+    {
+      "slug": "15-inappwebviewcontroller-and-the-domain-facade-split-navigation-javascript-cookies-settings",
+      "title": "InAppWebViewController and the Domain Facade Split (Navigation, JavaScript, Cookies, Settings)",
+      "file": "15-inappwebviewcontroller-and-the-domain-facade-split-navigation-javascript-cookies-settings.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "16-inappwebview-widget-creation-params-callbacks-and-settings",
+      "title": "InAppWebView Widget: Creation Params, Callbacks, and Settings",
+      "file": "16-inappwebview-widget-creation-params-callbacks-and-settings.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Beginner"
+    },
+    {
+      "slug": "17-headless-webview-lifecycle-registry-caps-and-eviction-policy",
+      "title": "Headless WebView Lifecycle, Registry Caps, and Eviction Policy",
+      "file": "17-headless-webview-lifecycle-registry-caps-and-eviction-policy.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "18-in-app-browser-chrome-custom-tabs-and-render-wait-coordination",
+      "title": "In-App Browser, Chrome Custom Tabs, and Render-Wait Coordination",
+      "file": "18-in-app-browser-chrome-custom-tabs-and-render-wait-coordination.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "19-javascript-bridge-callhandler-round-trip-user-scripts-and-web-message-channels",
+      "title": "JavaScript Bridge: callHandler Round-Trip, User Scripts, and Web Message Channels",
+      "file": "19-javascript-bridge-callhandler-round-trip-user-scripts-and-web-message-channels.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "20-cookie-storage-proxy-tracing-and-service-worker-managers",
+      "title": "Cookie, Storage, Proxy, Tracing, and Service Worker Managers",
+      "file": "20-cookie-storage-proxy-tracing-and-service-worker-managers.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "21-content-blockers-disposable-lifecycle-and-navigation-guards",
+      "title": "Content Blockers, Disposable Lifecycle, and Navigation Guards",
+      "file": "21-content-blockers-disposable-lifecycle-and-navigation-guards.md",
+      "section": "Deep Dive",
+      "group": "Core API Surface",
+      "level": "Advanced"
+    },
+    {
+      "slug": "22-apple-platforms-in-swift-wkwebview-divergence-between-ios-and-macos",
+      "title": "Apple Platforms in Swift: WKWebView Divergence Between iOS and macOS",
+      "file": "22-apple-platforms-in-swift-wkwebview-divergence-between-ios-and-macos.md",
+      "section": "Deep Dive",
+      "group": "Native Platform Implementations",
+      "level": "Advanced"
+    },
+    {
+      "slug": "23-android-implementation-androidx-webkit-proguard-and-edge-to-edge-insets",
+      "title": "Android Implementation: androidx.webkit, ProGuard, and Edge-to-Edge Insets",
+      "file": "23-android-implementation-androidx-webkit-proguard-and-edge-to-edge-insets.md",
+      "section": "Deep Dive",
+      "group": "Native Platform Implementations",
+      "level": "Advanced"
+    },
+    {
+      "slug": "24-linux-over-wpe-webkit-native-c-layer-and-headless-wpeplatform-backend",
+      "title": "Linux over WPE WebKit: Native C++ Layer and Headless WPEPlatform Backend",
+      "file": "24-linux-over-wpe-webkit-native-c-layer-and-headless-wpeplatform-backend.md",
+      "section": "Deep Dive",
+      "group": "Native Platform Implementations",
+      "level": "Advanced"
+    },
+    {
+      "slug": "25-windows-via-the-zikzak_webview_windows-fork-webview2-and-the-devtools-protocol",
+      "title": "Windows via the zikzak_webview_windows Fork: WebView2 and the DevTools Protocol",
+      "file": "25-windows-via-the-zikzak_webview_windows-fork-webview2-and-the-devtools-protocol.md",
+      "section": "Deep Dive",
+      "group": "Native Platform Implementations",
+      "level": "Advanced"
+    },
+    {
+      "slug": "26-web-implementation-and-deliberate-capability-stubs",
+      "title": "Web Implementation and Deliberate Capability Stubs",
+      "file": "26-web-implementation-and-deliberate-capability-stubs.md",
+      "section": "Deep Dive",
+      "group": "Native Platform Implementations",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "27-network-capture-interception-and-secret-redaction",
+      "title": "Network Capture, Interception, and Secret Redaction",
+      "file": "27-network-capture-interception-and-secret-redaction.md",
+      "section": "Deep Dive",
+      "group": "Intelligence and Automation Features",
+      "level": "Advanced"
+    },
+    {
+      "slug": "28-navigation-tracking-and-session-recipe-record-replay",
+      "title": "Navigation Tracking and Session Recipe Record/Replay",
+      "file": "28-navigation-tracking-and-session-recipe-record-replay.md",
+      "section": "Deep Dive",
+      "group": "Intelligence and Automation Features",
+      "level": "Advanced"
+    },
+    {
+      "slug": "29-dialogue-dismisser-rule-engine",
+      "title": "Dialogue Dismisser Rule Engine",
+      "file": "29-dialogue-dismisser-rule-engine.md",
+      "section": "Deep Dive",
+      "group": "Intelligence and Automation Features",
+      "level": "Advanced"
+    },
+    {
+      "slug": "30-webview-pool-vcr-cassettes-and-agent-tool-surfaces-in-the-module-package",
+      "title": "WebView Pool, VCR Cassettes, and Agent Tool Surfaces in the Module Package",
+      "file": "30-webview-pool-vcr-cassettes-and-agent-tool-surfaces-in-the-module-package.md",
+      "section": "Deep Dive",
+      "group": "Intelligence and Automation Features",
+      "level": "Advanced"
+    },
+    {
+      "slug": "31-portable-sessions-and-the-webauthn-passkey-bridge",
+      "title": "Portable Sessions and the WebAuthn/Passkey Bridge",
+      "file": "31-portable-sessions-and-the-webauthn-passkey-bridge.md",
+      "section": "Deep Dive",
+      "group": "Intelligence and Automation Features",
+      "level": "Advanced"
+    },
+    {
+      "slug": "32-testing-strategy-behavioral-tests-hand-written-fakes-and-concurrency-caps",
+      "title": "Testing Strategy: Behavioral Tests, Hand-Written Fakes, and Concurrency Caps",
+      "file": "32-testing-strategy-behavioral-tests-hand-written-fakes-and-concurrency-caps.md",
+      "section": "Deep Dive",
+      "group": "Quality, Delivery, and Project Practices",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "33-local-ci-grep-gate-and-gym-exercises",
+      "title": "Local CI, Grep Gate, and GYM Exercises",
+      "file": "33-local-ci-grep-gate-and-gym-exercises.md",
+      "section": "Deep Dive",
+      "group": "Quality, Delivery, and Project Practices",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "34-release-pipeline-version-constants-publish-ordering-and-the-windows-fork-exception",
+      "title": "Release Pipeline: Version Constants, Publish Ordering, and the Windows Fork Exception",
+      "file": "34-release-pipeline-version-constants-publish-ordering-and-the-windows-fork-exception.md",
+      "section": "Deep Dive",
+      "group": "Quality, Delivery, and Project Practices",
+      "level": "Advanced"
+    },
+    {
+      "slug": "35-spec-kit-workflow-specs-plans-tasks-tdd-logs-and-bug-folders",
+      "title": "Spec-Kit Workflow: Specs, Plans, Tasks, TDD Logs, and Bug Folders",
+      "file": "35-spec-kit-workflow-specs-plans-tasks-tdd-logs-and-bug-folders.md",
+      "section": "Deep Dive",
+      "group": "Quality, Delivery, and Project Practices",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "36-project-memory-insights-upstream-issue-triage-and-migration-logs",
+      "title": "Project Memory: Insights, Upstream Issue Triage, and Migration Logs",
+      "file": "36-project-memory-insights-upstream-issue-triage-and-migration-logs.md",
+      "section": "Deep Dive",
+      "group": "Quality, Delivery, and Project Practices",
+      "level": "Beginner"
+    }
+  ]
+}

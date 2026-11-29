@@ -1,3 +1,20 @@
+## 6.7.0 - 2026-11-29
+
+
+### Features
+
+- [macOS] Web Notifications are now wired end to end: a page's `Notification.requestPermission()` resolves through a native permission bridge, notifications are delivered to the macOS notification center, and a user's click on a notification is delivered back to the page as a tap event (#478). The platform interface gains the matching `platformWebNotification` surface (`requestPermission`, delivery, and tap callbacks) with `UnimplementedError` defaults on every other platform.
+- [iOS/Android/macOS] The headless live-instance cap is now configurable from Dart instead of being a compile-time native constant (#474). A new process-wide `HeadlessInAppWebView.maxLiveWebViews` getter/setter lets a consumer raise or lower the cap at runtime (values below `1` are rejected, and the cap cannot be changed while a headless view is live); `HeadlessWebViewRegistryConfig.platformDefaults()` and the module-tier `WebViewPoolConfig.platformDefaults()` read the configured cap. iOS/Android recycle the least-recently-used live instance when a create reaches the cap; macOS keeps its full-cap refusal behavior.
+
+### Bug Fixes
+
+- [macOS] Find-in-page is hardened against virtualized and shadow content (#472, #475): the DOM walker descends shadow DOM and same-origin iframes (#1155, #473); an active find query is rescanned after scrolling and when highlights disappear; zero-match navigations and DOM-walk failures now post their counts instead of silently dropping the result mid-walk; and pending find rescans are cancelled when the query is cleared.
+- [Android] Cookie and browser code uses only supported APIs (#469): legacy incognito cookie deletion is removed, cookie operations use the API-24-supported surface throughout, and browser `Bundle` collections are read with checked types.
+- [Android] Browser activities guard nullable menu list reads, so a missing menu list no longer throws (#470).
+
+### Dependencies
+
+- Took the dependency upgrades the 6.6.0 release left behind (#468).
 ## 6.6.0 - 2026-11-25
 
 
