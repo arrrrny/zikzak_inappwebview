@@ -38,7 +38,20 @@ let NOTIFICATIONS_JS_SOURCE = """
     var NativeNotification = window.Notification;
     function WebNotification(title, options) {
         options = options || {};
-        bridgeCall({ method: 'show', title: String(title == null ? '' : title), options: options });
+        // Populate the standard instance surface so pages that read
+        // `n.title` / `n.body` / `n.tag` / `n.data` or assign `n.onclick`
+        // and call `n.close()` keep working.
+        this.title = String(title == null ? '' : title);
+        this.body = options.body != null ? String(options.body) : '';
+        this.tag = options.tag != null ? String(options.tag) : undefined;
+        this.data = options.data !== undefined ? options.data : null;
+        this.onclick = null;
+        this.onshow = null;
+        this.onerror = null;
+        this.close = function() {};
+        // Taps are delivered to the HOST via onNotificationTap, not to the
+        // page, so `onclick` is accepted but not fired from a native tap.
+        bridgeCall({ method: 'show', title: this.title, options: options });
     }
     WebNotification.permission = 'default';
     WebNotification.requestPermission = function() {

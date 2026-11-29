@@ -5,13 +5,14 @@
 //  Issue #478 — Web Notifications permission, delivery, and tap bridge.
 //
 //  A web page calls `Notification.requestPermission()` and then
-//  `new Notification(title, options)` (or a service worker's
-//  `registration.showNotification()`). WebKit's WKWebView does not surface
+//  `new Notification(title, options)`. WebKit's WKWebView does not surface
 //  those to the macOS notification centre on its own, so the injected
 //  NotificationsJS shim overrides the page's `Notification` constructor and
 //  `requestPermission`, forwards each call over the plugin's JS-handler
 //  channel, and this bridge delivers the notification through
-//  `UNUserNotificationCenter`.
+//  `UNUserNotificationCenter`. On the first `requestPermission` the bridge
+//  also requests OS authorization (`requestAuthorization`), so the page's
+//  permission reflects — and can trigger — the real macOS prompt.
 //
 //  Wire protocol (every call resolves with a JSON dictionary):
 //    {"method": "requestPermission"}            -> {"permission": "granted"|"denied"|"default"}
@@ -30,11 +31,11 @@ import Foundation
 import UserNotifications
 import WebKit
 
-public class NotificationBridge: NSObject, UNUserNotificationCenterDelegate {
+public class NotificationBridge: NSObject {
 
     private weak var webView: InAppWebView?
     private let center: UNUserNotificationCenter
-    private let origin: String
+    let origin: String
 
     /// The host channel method the tap callback is delivered on. Kept as a
     /// constant so the Dart side and the source-contract tests agree on one
@@ -46,8 +47,17 @@ public class NotificationBridge: NSObject, UNUserNotificationCenterDelegate {
         self.origin = origin
         self.center = UNUserNotificationCenter.current()
         super.init()
-        // Route notification taps (foreground and background) through us.
-        self.center.delegate = self
+        // `UNUserNotificationCenter.current()` is an app-wide singleton, so a
+        // per-origin bridge must NOT each own the delegate — only the last one
+        // set would be live. Register with the shared dispatcher, which routes
+        // each tap back to the bridge whose origin matches the notification's
+        // `userInfo` (see NotificationTapDispatcher).
+        NotificationTapDispatcher.shared.register(self)
+        self.center.delegate = NotificationTapDispatcher.shared
+    }
+
+    deinit {
+        NotificationTapDispatcher.shared.unregister(self)
     }
 
     // MARK: - Entry point
@@ -83,8 +93,32 @@ public class NotificationBridge: NSObject, UNUserNotificationCenterDelegate {
         completion: @escaping ([String: Any]) -> Void
     ) {
         center.getNotificationSettings { settings in
-            let permission = NotificationBridge.webPermission(for: settings.authorizationStatus)
-            completion(["permission": permission])
+            switch settings.authorizationStatus {
+            case .notDetermined:
+                // First use: actually trigger the OS authorization prompt, then
+                // report the resulting status. Without this the page's
+                // `Notification.requestPermission()` would resolve to "default"
+                // forever and `center.add(...)` would never deliver.
+                self.center.requestAuthorization(
+                    options: [.alert, .sound, .badge]
+                ) { granted, error in
+                    let status: UNAuthorizationStatus
+                    if error != nil {
+                        status = .denied
+                    } else {
+                        status = granted ? .authorized : .denied
+                    }
+                    completion([
+                        "permission": NotificationBridge.webPermission(
+                            for: status)
+                    ])
+                }
+            default:
+                completion([
+                    "permission": NotificationBridge.webPermission(
+                        for: settings.authorizationStatus)
+                ])
+            }
         }
     }
 
@@ -154,30 +188,7 @@ public class NotificationBridge: NSObject, UNUserNotificationCenterDelegate {
 
     // MARK: - UNUserNotificationCenterDelegate (tap routing)
 
-    public func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse,
-        withCompletionHandler completionHandler: @escaping () -> Void
-    ) {
-        forwardTap(response: response)
-        completionHandler()
-    }
-
-    public func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification,
-        withCompletionHandler completionHandler:
-            @escaping (UNNotificationPresentationOptions) -> Void
-    ) {
-        // Show the notification even when the app is in the foreground.
-        if #available(macOS 11.0, *) {
-            completionHandler([.banner, .sound])
-        } else {
-            completionHandler([.alert, .sound])
-        }
-    }
-
-    private func forwardTap(response: UNNotificationResponse) {
+    func forwardTap(response: UNNotificationResponse) {
         let userInfo = response.notification.request.content.userInfo
         let tapOrigin =
             userInfo[NotificationBridge.originKey] as? String ?? origin
@@ -196,5 +207,79 @@ public class NotificationBridge: NSObject, UNUserNotificationCenterDelegate {
         ]
         webView?.channel?.invokeMethod(
             NotificationBridge.tapCallbackMethod, arguments: arguments)
+    }
+}
+
+/// A single shared `UNUserNotificationCenterDelegate`.
+///
+/// `UNUserNotificationCenter.current()` is an app-wide singleton with ONE
+/// delegate slot, so per-origin `NotificationBridge` instances cannot each own
+/// it — only the last one set would be live. This dispatcher holds every live
+/// bridge and routes each tap to the bridge whose `origin` matches the
+/// notification's `userInfo` origin, so foreground presentation (`willPresent`)
+/// and tap forwarding stay correct no matter how many origins are in play.
+public final class NotificationTapDispatcher: NSObject,
+    UNUserNotificationCenterDelegate {
+
+    public static let shared = NotificationTapDispatcher()
+
+    private var bridges: [NotificationBridge] = []
+    private let lock = NSLock()
+
+    private override init() {
+        super.init()
+    }
+
+    func register(_ bridge: NotificationBridge) {
+        lock.lock()
+        defer { lock.unlock() }
+        if !bridges.contains(where: { $0 === bridge }) {
+            bridges.append(bridge)
+        }
+    }
+
+    func unregister(_ bridge: NotificationBridge) {
+        lock.lock()
+        defer { lock.unlock() }
+        bridges.removeAll { $0 === bridge }
+    }
+
+    private func bridge(
+        for origin: String?
+    ) -> NotificationBridge? {
+        lock.lock()
+        defer { lock.unlock() }
+        if let origin = origin,
+            let match = bridges.first(where: { $0.origin == origin })
+        {
+            return match
+        }
+        // Fallback: the most recently registered bridge.
+        return bridges.last
+    }
+
+    public func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        let userInfo = response.notification.request.content.userInfo
+        let origin = userInfo[NotificationBridge.originKey] as? String
+        bridge(for: origin)?.forwardTap(response: response)
+        completionHandler()
+    }
+
+    public func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler:
+            @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        // Show the notification even when the app is in the foreground.
+        if #available(macOS 11.0, *) {
+            completionHandler([.banner, .sound])
+        } else {
+            completionHandler([.alert, .sound])
+        }
     }
 }
