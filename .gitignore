@@ -45,3 +45,6 @@ patches
 
 # SwiftPM IDE state (user-specific)
 **/.swiftpm/xcode/xcuserdata/
+
+# zread static-site render output (scripts/zread_pages.py -> GitHub Pages)
+/_site/
