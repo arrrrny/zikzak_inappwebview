@@ -1120,6 +1120,27 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                     }
                 }
 
+                // Issue #1218 (zuraffa_browser): on macOS 26.7+ WebKit renders
+                // an uninitialized WKPDFConfiguration.rect as the visible
+                // viewport bounds instead of the whole document, clipping
+                // every context-menu / capture-box PDF export to the
+                // on-screen region. An explicit non-zero, non-null rect
+                // still wins (the block above); the unset, zero, or null
+                // cases fall back to the full scrollable document bounds.
+                //
+                // Issue #481: `WKPDFConfiguration.rect` is declared
+                // `NS_REFINED_FOR_SWIFT`, so the Swift overlay re-declares it
+                // as `CGRect?`. `pdfConfiguration.rect.isNull` therefore does
+                // not typecheck — `CGRect.isNull` is a member of the wrapped
+                // `CGRect`, not of the optional. Reach it through the optional
+                // (`?.isNull == true`) and cover the genuinely-unset case with
+                // `== nil`.
+                if pdfConfiguration.rect == nil || pdfConfiguration.rect == .zero || pdfConfiguration.rect?.isNull == true {
+                    let docWidth = self.enclosingScrollView?.documentView?.bounds.width ?? self.bounds.width
+                    let docHeight = self.enclosingScrollView?.documentView?.bounds.height ?? self.bounds.height
+                    pdfConfiguration.rect = CGRect(x: 0, y: 0, width: docWidth, height: docHeight)
+                }
+
                 self.createPDF(configuration: pdfConfiguration) { res in
                     switch res {
                     case .success(let data):
