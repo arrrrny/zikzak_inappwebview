@@ -1,0 +1,59 @@
+name: Build docs site (Astro + Starlight)
+
+# Builds the Astro + Starlight docs site from the committed zread wiki sources.
+# This repo does NOT publish to its own Pages: the docs are served under the
+# shared zuraffa.com host at /zikzak_inappwebview/, owned by arrrrny/zuraffa.
+# That repo's `static.yml` checks this repo out, runs this same build, and
+# mounts the dist/ under the subpath. Here the job is a build GATE — a broken
+# sync or Starlight config fails the check before it can reach the live site.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - ".zread/wiki/**"
+      - "website/**"
+      - "scripts/sync_zread_docs.py"
+      - ".github/workflows/docs-build.yml"
+  pull_request:
+    branches: [master]
+    paths:
+      - ".zread/wiki/**"
+      - "website/**"
+      - "scripts/sync_zread_docs.py"
+  workflow_dispatch:
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Starlight site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: website
+        run: npm ci
+      - name: Build site (syncs zread wiki, then astro build)
+        working-directory: website
+        env:
+          # Pin repo-source citations to the triggering commit.
+          SITE_REF: ${{ github.sha }}
+        run: npm run build
+      - name: Assert the site is non-empty
+        working-directory: website
+        run: |
+          test -f dist/index.html
+          count=$(find dist -name index.html | wc -l)
+          echo "Built $count HTML pages"
+          test "$count" -ge 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: starlight-dist
+          path: website/dist
+          retention-days: 7

@@ -1,0 +1,20 @@
+{
+  "name": "zikzak-inappwebview-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro + Starlight docs site for zikzak_inappwebview, built from the zread wiki sources.",
+  "scripts": {
+    "sync": "python3 ../scripts/sync_zread_docs.py",
+    "build": "npm run sync && astro build",
+    "dev": "npm run sync && astro dev",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "5.16.4",
+    "@astrojs/starlight": "0.34.2"
+  },
+  "engines": {
+    "node": ">=18.19.1"
+  }
+}

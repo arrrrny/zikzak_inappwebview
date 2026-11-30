@@ -137,24 +137,35 @@ ls .zread/wiki/versions/$(cat .zread/wiki/current)/    # pages; wiki.json holds 
 zread generate --stdio                                  # (re)generate
 ```
 
-### GitHub Pages — the wiki is published as a static site
+### Docs site — Astro + Starlight, served at zuraffa.com/zikzak_inappwebview
 
-The committed wiki is rendered to a static site and deployed to GitHub Pages at
-**https://arrrrny.github.io/zikzak_inappwebview/** by `.github/workflows/zread-pages.yml`
-(on push to `master` touching `.zread/wiki/**`, or manual `workflow_dispatch`).
+The committed wiki is the source for a real docs site built with **Astro + Starlight**
+(in `website/`). It is served under the shared **https://zuraffa.com/zikzak_inappwebview/**
+host — NOT this repo's own Pages. `zuraffa.com` is a single custom domain owned by
+`arrrrny/zuraffa`, and every public package gets a path subpath there
+(`zuraffa.com/<package>/`); path-based, not subdomains.
 
-`zread` has no static-export command (`zread browse` is a live localhost server),
-so `scripts/zread_pages.py` renders `wiki.json` + the page markdown into HTML:
-cross-page links become `<slug>.html`, repo-source citations (`file#Lx-Ly`) become
-GitHub blob URLs pinned to the triggering commit. It needs the `markdown` pip
-package (CI installs it). Render locally with:
+`zread` has no static-export command (`zread browse` is a live localhost server), so
+`scripts/sync_zread_docs.py` bridges the gap: it copies the active wiki's Markdown into
+`website/src/content/docs/` with generated frontmatter, rewrites cross-page links to
+relative routes and repo-source citations (`file#Lx-Ly`) to GitHub blob URLs, and emits a
+grouped `sidebar.json` from `wiki.json`. Then `astro build` renders the site with
+`base: /zikzak_inappwebview/`. Per-package values are env vars (`SITE_BASE_URL`,
+`SITE_TITLE`, `SITE_REPO`, `SITE_REF`) so the config is fleet-reusable.
 
 ```bash
-pip install markdown
-OUT_DIR=_site REF=$(git rev-parse HEAD) python3 scripts/zread_pages.py
+cd website && npm ci
+npm run build      # syncs the zread wiki, then astro build -> website/dist
+npm run dev        # local preview
 ```
 
-After regenerating the wiki, commit `.zread/` — the Pages workflow redeploys automatically.
+`.github/workflows/docs-build.yml` is a **build gate** (push/PR touching `.zread/wiki/**`
+or `website/**`): it runs the build and fails on a broken sync/config. The actual publish
+is driven cross-repo by `arrrrny/zuraffa`'s `static.yml`, which builds this site into
+`website/static/zikzak_inappwebview/` and deploys zuraffa.com.
+
+After regenerating the wiki, commit `.zread/` — the build (and the zuraffa aggregator)
+re-runs automatically.
 
 ---
 
