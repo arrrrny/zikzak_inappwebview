@@ -11,10 +11,10 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "5.16.4",
-    "@astrojs/starlight": "0.34.2"
+    "astro": "7.4.13",
+    "@astrojs/starlight": "0.43.2"
   },
   "engines": {
-    "node": ">=18.19.1"
+    "node": ">=22.23.4"
   }
 }
