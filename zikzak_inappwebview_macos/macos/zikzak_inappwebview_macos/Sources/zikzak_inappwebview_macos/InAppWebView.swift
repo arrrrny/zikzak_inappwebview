@@ -1111,7 +1111,7 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                 // on-screen region. An explicit rect still wins (the block
                 // above); only the unset case falls back to the full
                 // scrollable document bounds.
-                if pdfConfiguration.rect == .zero || pdfConfiguration.rect.isNull {
+                if pdfConfiguration.rect == nil || pdfConfiguration.rect == .zero || pdfConfiguration.rect?.isNull == true {
                     let docWidth = self.enclosingScrollView?.documentView?.bounds.width ?? self.bounds.width
                     let docHeight = self.enclosingScrollView?.documentView?.bounds.height ?? self.bounds.height
                     pdfConfiguration.rect = CGRect(x: 0, y: 0, width: docWidth, height: docHeight)
