@@ -129,13 +129,32 @@ mcp__claude_context__search_code(query="what you're looking for", path="/Users/a
 
 ## 📚 Zread Wiki — Check Before Crawling Source
 
-The `zread` CLI is installed (`/usr/local/bin/zread`), but **this repo currently has no `.zread/` wiki** (checked 2026-08-31). If one is generated later, read it before crawling source files.
+The `zread` CLI is installed (`/usr/local/bin/zread`). A wiki **is committed** under `.zread/wiki/` (the `current` file names the active version). Read it before crawling source files.
 
 ```bash
 cat .zread/wiki/current 2>/dev/null && echo "Wiki exists" || echo "No wiki"
 ls .zread/wiki/versions/$(cat .zread/wiki/current)/    # pages; wiki.json holds the TOC
 zread generate --stdio                                  # (re)generate
 ```
+
+### GitHub Pages — the wiki is published as a static site
+
+The committed wiki is rendered to a static site and deployed to GitHub Pages at
+**https://arrrrny.github.io/zikzak_inappwebview/** by `.github/workflows/zread-pages.yml`
+(on push to `master` touching `.zread/wiki/**`, or manual `workflow_dispatch`).
+
+`zread` has no static-export command (`zread browse` is a live localhost server),
+so `scripts/zread_pages.py` renders `wiki.json` + the page markdown into HTML:
+cross-page links become `<slug>.html`, repo-source citations (`file#Lx-Ly`) become
+GitHub blob URLs pinned to the triggering commit. It needs the `markdown` pip
+package (CI installs it). Render locally with:
+
+```bash
+pip install markdown
+OUT_DIR=_site REF=$(git rev-parse HEAD) python3 scripts/zread_pages.py
+```
+
+After regenerating the wiki, commit `.zread/` — the Pages workflow redeploys automatically.
 
 ---
 
