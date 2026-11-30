@@ -1124,9 +1124,9 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                 // an uninitialized WKPDFConfiguration.rect as the visible
                 // viewport bounds instead of the whole document, clipping
                 // every context-menu / capture-box PDF export to the
-                // on-screen region. An explicit rect still wins (the block
-                // above); only the unset case falls back to the full
-                // scrollable document bounds.
+                // on-screen region. An explicit non-zero, non-null rect
+                // still wins (the block above); the unset, zero, or null
+                // cases fall back to the full scrollable document bounds.
                 //
                 // Issue #481: `WKPDFConfiguration.rect` is declared
                 // `NS_REFINED_FOR_SWIFT`, so the Swift overlay re-declares it
