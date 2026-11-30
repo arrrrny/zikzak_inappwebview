@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Generated from the zread wiki by scripts/sync_zread_docs.py — do not commit.
+# The source of truth is .zread/wiki/; CI regenerates these on every build.
+src/content/docs/
+src/content/sidebar.json
