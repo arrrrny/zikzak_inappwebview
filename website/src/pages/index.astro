@@ -1,0 +1,141 @@
+---
+// Landing page for the docs subpath. zread's wiki has no index page of its
+// own, so before this existed `astro.config.mjs` answered `/` with a
+// meta-refresh redirect to the first sidebar entry. A redirect is not a
+// landing page: no title of its own, `noindex`, and nothing to link to.
+//
+// Wrapped in <StarlightPage> so the landing page keeps the docs chrome
+// (sidebar, search, theme, header) and renders as a normal Starlight route.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { LinkCard, CardGrid, Aside } from "@astrojs/starlight/components";
+
+const base = import.meta.env.BASE_URL;
+const docs = `${base}1-overview-what-zikzak-inappwebview-is-and-why-it-matters/`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "ZikZak InAppWebView",
+    description:
+      "Inline, headless and in-app-browser WebView for Flutter — documentation.",
+    // The landing page is the section root: it should not be listed as a
+    // sidebar entry, and it must not render a "next/previous" pair.
+    sidebar: { hidden: true },
+    pagefind: false,
+    tableOfContents: false,
+  }}
+>
+  <p class="lead">
+    A Flutter plugin that puts a real, system WebView inside your app —
+    inline in the widget tree, invisible in the background, or inside a full
+    browser window with a toolbar. Android, iOS, Web, macOS, Windows and Linux
+    behind one API.
+  </p>
+
+  <CardGrid>
+    <LinkCard
+      title="Quick start"
+      description="Your first inline WebView, in one screen of code."
+      href={`${base}2-quick-start-your-first-inline-webview/`}
+    />
+    <LinkCard
+      title="Overview"
+      description="What the plugin is, the three embedding modes, and platform floors."
+      href={docs}
+    />
+    <LinkCard
+      title="Installation"
+      description="Per-platform requirements, minimum runtimes and package wiring."
+      href={`${base}3-installation-and-platform-requirements/`}
+    />
+    <LinkCard
+      title="Migrating from flutter_inappwebview"
+      description="API map and the behavior differences that bite."
+      href={`${base}4-migrating-from-flutter_inappwebview/`}
+    />
+  </CardGrid>
+
+  <h2>Three ways to embed the web</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mode</th>
+        <th>Entry point</th>
+        <th>Visible UI?</th>
+        <th>Typical use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Inline WebView</strong></td>
+        <td><code>InAppWebView</code> widget</td>
+        <td>Yes — a composited platform view</td>
+        <td>Embedded pages, checkout flows, hybrid screens</td>
+      </tr>
+      <tr>
+        <td><strong>Headless WebView</strong></td>
+        <td><code>HeadlessInAppWebView</code></td>
+        <td>No — renders off-screen</td>
+        <td>Scraping, pre-rendering, token acquisition</td>
+      </tr>
+      <tr>
+        <td><strong>In-app browser</strong></td>
+        <td><code>InAppBrowser</code> / <code>ChromeSafariBrowser</code></td>
+        <td>Yes — separate window with toolbar</td>
+        <td>OAuth flows, external links that stay in-app</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Platform coverage</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Native engine</th>
+        <th>Minimum runtime</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Android</td><td><code>androidx.webkit</code></td><td>API 24+ (Android 7.0)</td></tr>
+      <tr><td>iOS</td><td>WKWebView via Swift Package Manager</td><td>iOS 15.0+</td></tr>
+      <tr><td>macOS</td><td>WKWebView via Swift Package Manager</td><td>macOS 12.0+</td></tr>
+      <tr><td>Windows</td><td>WebView2 (zikzak fork)</td><td>Windows 10 + WebView2 Runtime</td></tr>
+      <tr><td>Linux</td><td>WPE WebKit</td><td>WPE WebKit 2.50+</td></tr>
+      <tr><td>Web</td><td>Browser DOM via <code>dart:js_interop</code></td><td>Any modern browser</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Flutter floor is <strong>3.50.0</strong> (Dart SDK <code>&gt;=3.13.0</code>)
+    across the published packages.
+  </p>
+
+  <Aside type="note">
+    This wiki is generated with <code>zread</code> from the repository itself
+    and rebuilt on every push that touches <code>.zread/wiki/</code>. Each page
+    cites the source files it describes, linked to the exact commit.
+  </Aside>
+
+  <p class="foot">
+    <a href={`${base}1-overview-what-zikzak-inappwebview-is-and-why-it-matters/`}>
+      Start with the overview →
+    </a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/arrrrny/zikzak_inappwebview">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://pub.dev/packages/zikzak_inappwebview">pub.dev</a>
+  </p>
+</StarlightPage>
+
+<style>
+  .lead {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+  .foot {
+    margin-top: 2rem;
+  }
+</style>
