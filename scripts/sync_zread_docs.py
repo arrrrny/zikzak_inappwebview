@@ -58,7 +58,8 @@ def rewrite(match: re.Match, slugs: set[str]) -> str:
         # verbatim, and the browser resolves it against the page directory
         # (<slug>/), nesting it one level too deep. Starlight serves every
         # page at <base><slug>/, so emit that form directly.
-        base = "/" + (os.environ.get("SITE_BASE_URL") or "/zikzak_inappwebview/").strip("/") + "/"
+        base = (os.environ.get("SITE_BASE_URL") or "/zikzak_inappwebview/").strip("/")
+        base = f"/{base}/" if base else "/"
         return f"]({base}{dest}/{sep}{frag})"
     blob = f"https://github.com/{REPO}/blob/{REF}/{dest}"
     return f"]({blob}{sep}{frag})"
@@ -127,6 +128,11 @@ def main() -> int:
 
     sidebar = build_sidebar(pages)
     (CONTENT_DIR / "sidebar.json").write_text(json.dumps(sidebar, indent=2))
+    # Slug manifest for the relative-link gate: it must cover every slug the
+    # wiki can produce, not just those that happen to start with a digit.
+    (CONTENT_DIR / "docs-slugs.json").write_text(
+        json.dumps({"pages": [{"slug": p["slug"]} for p in pages]}, indent=2)
+    )
 
     sys.stdout.write(
         f"Synced {len(pages)} pages (version {toc['id']}) -> {DOCS_DIR}\n"

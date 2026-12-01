@@ -9,3 +9,4 @@ dist/
 # The source of truth is .zread/wiki/; CI regenerates these on every build.
 src/content/docs/
 src/content/sidebar.json
+src/content/docs-slugs.json
