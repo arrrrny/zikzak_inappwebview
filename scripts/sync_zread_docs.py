@@ -14,7 +14,7 @@ Outputs (under website/src/content/):
   sidebar.json          -> grouped Starlight sidebar derived from section/group
 
 Link rewriting (so nothing breaks under a base path or off-host):
-  ](slug)               -> ](./<slug>)            cross-page navigation (relative)
+  ](slug)               -> ](/<base>/<slug>/)     cross-page navigation (root-relative)
   ](path/to/file#Lx-Ly) -> GitHub blob URL         repo-source citations
   http(s)/mailto/#...   -> left untouched
 
@@ -54,8 +54,12 @@ def rewrite(match: re.Match, slugs: set[str]) -> str:
     if SCHEME_RE.match(dest) or dest.startswith("//"):
         return match.group(0)
     if dest in slugs:
-        # Relative link to a sibling doc; Starlight resolves it under the base.
-        return f"](./{dest}{sep}{frag})"
+        # Root-relative under the Starlight base. A "./slug" href is emitted
+        # verbatim by Starlight, and the browser resolves it against the page
+        # directory URL ("<slug>/"), nesting it one level too deep -> 404.
+        # Every page is served at <base><slug>/, so emit that form directly.
+        base = "/" + (os.environ.get("SITE_BASE_URL") or "/zikzak_inappwebview/").strip("/") + "/"
+        return f"]({base}{dest}/{sep}{frag})"
     blob = f"https://github.com/{REPO}/blob/{REF}/{dest}"
     return f"]({blob}{sep}{frag})"
 
