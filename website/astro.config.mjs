@@ -20,28 +20,10 @@ const sidebarPath = fileURLToPath(
 );
 const sidebar = JSON.parse(readFileSync(sidebarPath, "utf8"));
 
-// First page link in the sidebar, for the bare-subpath redirect below.
-function firstLink(groups) {
-  for (const g of groups) {
-    for (const it of g.items || []) {
-      if (it.link) return it.link;
-      const nested = firstLink([it]);
-      if (nested) return nested;
-    }
-  }
-  return "/";
-}
-const FIRST = firstLink(sidebar);
-
 export default defineConfig({
   site: "https://zuraffa.com",
   base: BASE,
   outDir: "./dist",
-  // The docs live at the base root with no index page of their own, so send a
-  // bare visit to the subpath to the first page (the zread overview).
-  redirects: {
-    "/": `${BASE}${FIRST.replace(/^\//, "")}`,
-  },
   integrations: [
     starlight({
       title: TITLE,
