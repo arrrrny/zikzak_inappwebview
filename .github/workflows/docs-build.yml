@@ -54,6 +54,20 @@ jobs:
           count=$(find dist -name index.html | wc -l)
           echo "Built $count HTML pages"
           test "$count" -ge 2
+      - name: Assert in-body cross-page links resolve (no ./slug hrefs)
+        working-directory: website
+        run: |
+          # A "./slug" href is emitted verbatim by Starlight and the browser
+          # resolves it against the page's own "<slug>/" directory URL, nesting
+          # the target one level too deep (a 404). Every in-body cross-page link
+          # must be root-relative under the base instead (issue #485).
+          broken=$(grep -rl 'href="\./[0-9]' dist --include=index.html || true)
+          if [ -n "$broken" ]; then
+            echo "Broken relative in-body links (./slug) in:"
+            echo "$broken"
+            exit 1
+          fi
+          echo "No ./slug in-body hrefs — all cross-page links are root-relative"
       - uses: actions/upload-artifact@v4
         with:
           name: starlight-dist
