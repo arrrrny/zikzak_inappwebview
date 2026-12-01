@@ -31,11 +31,12 @@ void main() {
           'Swift sources dir not found relative to package root '
           '(cwd: ${Directory.current.path})',
     );
-    final inAppWebViewFile = File(
-      '${sourcesDir.path}/InAppWebView.swift',
+    final inAppWebViewFile = File('${sourcesDir.path}/InAppWebView.swift');
+    expect(
+      inAppWebViewFile.existsSync(),
+      isTrue,
+      reason: 'missing ${inAppWebViewFile.path}',
     );
-    expect(inAppWebViewFile.existsSync(), isTrue,
-        reason: 'missing ${inAppWebViewFile.path}');
     inAppWebViewSwift = stripSwiftNonCode(inAppWebViewFile.readAsStringSync());
   });
 
@@ -61,8 +62,17 @@ void main() {
           'the size check must be evaluated before the UTF-8 validity branch '
           'so a large valid-UTF-8 payload never reaches loadData',
     );
-    // The size branch's body must issue loadHTMLString.
-    final branch = body.substring(thresholdIdx);
+    // The size branch's body must issue loadHTMLString. Anchor the slice to
+    // the FIRST branch only — between the size guard and the next `} else` —
+    // so the trailing non-UTF-8 `else`'s own loadHTMLString cannot satisfy
+    // this assertion (a bare substring(thresholdIdx) spans both).
+    final branchEnd = body.indexOf('} else', thresholdIdx);
+    expect(
+      branchEnd,
+      greaterThan(thresholdIdx),
+      reason: 'the size branch must be followed by an else branch',
+    );
+    final branch = body.substring(thresholdIdx, branchEnd);
     expect(
       branch,
       contains('loadHTMLString'),
