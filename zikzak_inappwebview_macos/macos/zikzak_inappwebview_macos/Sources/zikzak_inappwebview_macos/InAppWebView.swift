@@ -151,6 +151,13 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
 
     private static var sslCertificatesMap: [String: SslCertificate] = [:]
     private static var credentialsProposed: [URLCredential] = []
+
+    /// Issue #480: payloads at or above this size are routed through
+    /// `loadHTMLString` instead of `load(_:mimeType:characterEncodingName:baseURL:)`
+    /// (loadData), which renders a blank page for large in-memory data
+    /// (~575 KB text/html, zuraffa_browser#1215).
+    private static let largeInitialDataThreshold = 256 * 1024
+
     var channelDelegate: WebViewChannelDelegate?
 
     /// Issue #358: native WebAuthn/passkey bridge. The injected PasskeysJS
@@ -720,15 +727,20 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
     ///headless paths share this body, so the two cannot drift).
     ///
     ///Reads the `data` / `mimeType` / `encoding` / `baseUrl` keys of the
-    ///`InAppWebViewInitialData` JSON. Falls back to `loadHTMLString` when the
-    ///payload is not valid UTF-8.
+    ///`InAppWebViewInitialData` JSON. Routes a large `text/html` payload
+    ///through `loadHTMLString` regardless of UTF-8 validity, because
+    ///`load(_:mimeType:characterEncodingName:baseURL:)` (loadData) renders a
+    ///blank page for large in-memory data (#480, zuraffa_browser#1215). Falls
+    ///back to `loadHTMLString` when the payload is not valid UTF-8.
     private func loadInitialData(_ initialData: [String: Any]) {
         let data = initialData["data"] as? String ?? ""
         let mimeType = initialData["mimeType"] as? String ?? "text/html"
         let encoding = initialData["encoding"] as? String ?? "utf-8"
         let baseURL = URL(string: initialData["baseUrl"] as? String ?? "about:blank")
             ?? URL(string: "about:blank")!
-        if let dataData = data.data(using: .utf8) {
+        if mimeType == "text/html", data.utf8.count >= Self.largeInitialDataThreshold {
+            self.loadHTMLString(data, baseURL: baseURL)
+        } else if let dataData = data.data(using: .utf8) {
             self.load(
                 dataData, mimeType: mimeType,
                 characterEncodingName: encoding, baseURL: baseURL)
