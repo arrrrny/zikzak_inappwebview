@@ -14,6 +14,8 @@ on:
       - ".zread/wiki/**"
       - "website/**"
       - "scripts/sync_zread_docs.py"
+      - "scripts/test_sync_zread_docs.py"
+      - "scripts/check_docs_relative_links.py"
       - ".github/workflows/docs-build.yml"
   pull_request:
     branches: [master]
@@ -21,6 +23,9 @@ on:
       - ".zread/wiki/**"
       - "website/**"
       - "scripts/sync_zread_docs.py"
+      - "scripts/test_sync_zread_docs.py"
+      - "scripts/check_docs_relative_links.py"
+      - ".github/workflows/docs-build.yml"
   workflow_dispatch:
 
 concurrency:
@@ -33,6 +38,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # From the repo root: `scripts.test_sync_zread_docs` is a module path, so
+      # it only imports from there, not from website/.
+      - name: Run sync_zread_docs regression tests
+        run: python3 -m unittest scripts.test_sync_zread_docs
       - uses: actions/setup-node@v4
         with:
           # Pinned to the node floor this PR introduces (astro 7.4.13 and its
@@ -54,20 +63,18 @@ jobs:
           count=$(find dist -name index.html | wc -l)
           echo "Built $count HTML pages"
           test "$count" -ge 2
-      - name: Assert in-body cross-page links resolve (no ./slug hrefs)
+      - name: Assert in-body cross-page links resolve (no relative slug hrefs)
         working-directory: website
         run: |
-          # A "./slug" href is emitted verbatim by Starlight and the browser
+          # A "./<slug>" href is emitted verbatim by Starlight and the browser
           # resolves it against the page's own "<slug>/" directory URL, nesting
           # the target one level too deep (a 404). Every in-body cross-page link
           # must be root-relative under the base instead (issue #485).
-          broken=$(grep -rl 'href="\./[0-9]' dist --include=index.html || true)
-          if [ -n "$broken" ]; then
-            echo "Broken relative in-body links (./slug) in:"
-            echo "$broken"
-            exit 1
-          fi
-          echo "No ./slug in-body hrefs — all cross-page links are root-relative"
+          # The slug set comes from the sync manifest, so the gate does not
+          # assume any slug shape (a digits-only pattern would miss a page
+          # renumbered to letters).
+          python3 ../scripts/check_docs_relative_links.py \
+            src/content/docs src/content/docs-slugs.json dist
       - uses: actions/upload-artifact@v4
         with:
           name: starlight-dist
