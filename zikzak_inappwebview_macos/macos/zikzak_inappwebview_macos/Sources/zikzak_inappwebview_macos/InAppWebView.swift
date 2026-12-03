@@ -645,11 +645,11 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             }
         }
 
-        self.addObserver(self, forKeyPath: "estimatedProgress", options: .new, context: nil)
-        self.addObserver(self, forKeyPath: "url", options: .new, context: nil)
-        self.addObserver(self, forKeyPath: "title", options: .new, context: nil)
+        self.addObserver(self, forKeyPath: #keyPath(WKWebView.estimatedProgress), options: .new, context: nil)
+        self.addObserver(self, forKeyPath: #keyPath(WKWebView.url), options: .new, context: nil)
+        self.addObserver(self, forKeyPath: #keyPath(WKWebView.title), options: .new, context: nil)
         // onZoomScaleChanged (#197): pageZoom is macOS 11+, floor is macOS 12.
-        self.addObserver(self, forKeyPath: "pageZoom", options: .new, context: nil)
+        self.addObserver(self, forKeyPath: #keyPath(WKWebView.pageZoom), options: .new, context: nil)
     }
 
     ///Binds the Flutter method channels for the platform view [viewId] to
@@ -888,10 +888,10 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                     forName: "onWebMessageListenerPostMessageReceived")
                 self.configuration.userContentController.removeScriptMessageHandler(
                     forName: "onScrollChangedReceived")
-                self.removeObserver(self, forKeyPath: "estimatedProgress")
-                self.removeObserver(self, forKeyPath: "url")
-                self.removeObserver(self, forKeyPath: "title")
-                self.removeObserver(self, forKeyPath: "pageZoom")
+                self.removeObserver(self, forKeyPath: #keyPath(WKWebView.estimatedProgress))
+                self.removeObserver(self, forKeyPath: #keyPath(WKWebView.url))
+                self.removeObserver(self, forKeyPath: #keyPath(WKWebView.title))
+                self.removeObserver(self, forKeyPath: #keyPath(WKWebView.pageZoom))
             }
             // Dispose any active WebMessage channels / listeners (#197).
             for (_, wmc) in webMessageChannels { wmc.dispose() }
@@ -927,22 +927,22 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
     ) {
         guard !isDisposed else { return }
 
-        if keyPath == "estimatedProgress" {
+        if keyPath == #keyPath(WKWebView.estimatedProgress) {
             let progress = Int(self.estimatedProgress * 100)
             channel?.invokeMethod("onProgressChanged", arguments: ["progress": progress])
-        } else if keyPath == "url" {
+        } else if keyPath == #keyPath(WKWebView.url) {
             var arguments: [String: Any] = ["isReload": false]
             if let url = self.url?.absoluteString {
                 arguments["url"] = url
             }
             channel?.invokeMethod("onUpdateVisitedHistory", arguments: arguments)
-        } else if keyPath == "title" {
+        } else if keyPath == #keyPath(WKWebView.title) {
             var arguments: [String: Any] = [:]
             if let title = self.title {
                 arguments["title"] = title
             }
             channel?.invokeMethod("onTitleChanged", arguments: arguments)
-        } else if keyPath == "pageZoom" {
+        } else if keyPath == #keyPath(WKWebView.pageZoom) {
             // onZoomScaleChanged (#197). pageZoom is macOS 11+; floor is 12.
             let newScale = Float(self.pageZoom)
             let oldScale = Float(self.lastPageZoom)
