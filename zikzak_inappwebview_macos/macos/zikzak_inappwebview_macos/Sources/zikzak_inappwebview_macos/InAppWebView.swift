@@ -652,6 +652,45 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
         self.addObserver(self, forKeyPath: #keyPath(WKWebView.pageZoom), options: .new, context: nil)
     }
 
+    /// Delivers file URLs dropped onto the platform view into the page (issue
+    /// #490). On macOS the Flutter platform-view container is the view in the
+    /// responder chain, not the WKWebView, so WebKit's own file-drop path never
+    /// runs and `event.dataTransfer.files` stays empty. The container reads the
+    /// dropped URLs and calls this; the files are fetched here (same-origin via
+    /// WebKit's own loader, so file:// and blob/file inputs work) and a real
+    /// `DataTransfer` is dispatched on the element under the cursor — the page's
+    /// own `dragover`/`drop` handlers then see `dataTransfer.files` populated.
+    func deliverDroppedFileURLs(_ urls: [URL], at point: CGPoint) {
+        guard !urls.isEmpty else { return }
+        let payload = urls.map { $0.absoluteString }.joined(separator: "\n")
+        let x = point.x, y = point.y
+        let script = """
+        (async () => {
+          try {
+            const raw = "\(payload)";
+            const urls = raw.split("\\n").filter(Boolean);
+            const files = [];
+            for (const u of urls) {
+              try {
+                const r = await fetch(u);
+                const b = await r.blob();
+                files.push(new File([b], decodeURIComponent((u.split("/").pop() || "dropped-file")), { type: b.type }));
+              } catch (e) {}
+            }
+            if (!files.length) { return; }
+            const dt = new DataTransfer();
+            for (const f of files) { dt.items.add(f); }
+            const el = document.elementFromPoint(\(x), \(y)) || document.body;
+            const opts = { bubbles: true, cancelable: true, dataTransfer: dt };
+            el.dispatchEvent(new DragEvent("dragenter", opts));
+            el.dispatchEvent(new DragEvent("dragover", opts));
+            el.dispatchEvent(new DragEvent("drop", opts));
+          } catch (e) {}
+        })();
+        """
+        self.evaluateJavaScript(script) { _, _ in }
+    }
+
     ///Binds the Flutter method channels for the platform view [viewId] to
     ///this webview. Used both by the main initializer and when a popup
     ///webview created by [createWebViewWith] is reparented into a new
