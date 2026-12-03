@@ -656,27 +656,44 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
     /// #490). On macOS the Flutter platform-view container is the view in the
     /// responder chain, not the WKWebView, so WebKit's own file-drop path never
     /// runs and `event.dataTransfer.files` stays empty. The container reads the
-    /// dropped URLs and calls this; the files are fetched here (same-origin via
-    /// WebKit's own loader, so file:// and blob/file inputs work) and a real
-    /// `DataTransfer` is dispatched on the element under the cursor — the page's
-    /// own `dragover`/`drop` handlers then see `dataTransfer.files` populated.
+    /// dropped URLs and calls this.
+    ///
+    /// A Finder drop produces `file://` URLs, and `fetch('file://…')` from a
+    /// page is rejected by WebKit's CORS/scheme rules, so the bytes are read
+    /// natively here (`NSData(contentsOf:)`) and handed to the page as base64.
+    /// The page builds a real `File` from the decoded bytes and dispatches a
+    /// `DataTransfer` on the element under the cursor, so the page's own
+    /// `dragover`/`drop` handlers see `dataTransfer.files` populated. The file
+    /// list crosses as a JSON array (`JSON.stringify` -> `JSON.parse`) rather
+    /// than a string-interpolated literal, so quotes, backslashes and newlines
+    /// in a path cannot break the generated script (a multi-file drop used to
+    /// embed a real newline inside a JS string literal, a syntax error that
+    /// silently dropped every file but the first).
     func deliverDroppedFileURLs(_ urls: [URL], at point: CGPoint) {
         guard !urls.isEmpty else { return }
-        let payload = urls.map { $0.absoluteString }.joined(separator: "\n")
+        var payloads: [[String: String]] = []
+        for url in urls {
+            guard url.isFileURL, let data = try? Data(contentsOf: url) else { continue }
+            payloads.append([
+                "name": url.lastPathComponent,
+                "type": url.pathExtension,
+                "base64": data.base64EncodedString(),
+            ])
+        }
+        guard !payloads.isEmpty else { return }
+        let json =
+            String(data: try! JSONSerialization.data(withJSONObject: payloads), encoding: .utf8)!
         let x = point.x, y = point.y
         let script = """
         (async () => {
           try {
-            const raw = "\(payload)";
-            const urls = raw.split("\\n").filter(Boolean);
-            const files = [];
-            for (const u of urls) {
-              try {
-                const r = await fetch(u);
-                const b = await r.blob();
-                files.push(new File([b], decodeURIComponent((u.split("/").pop() || "dropped-file")), { type: b.type }));
-              } catch (e) {}
-            }
+            const items = JSON.parse(\(json));
+            const files = items.map((it) => {
+              const bin = atob(it.base64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+              return new File([bytes], it.name, { type: it.type });
+            });
             if (!files.length) { return; }
             const dt = new DataTransfer();
             for (const f of files) { dt.items.add(f); }
@@ -685,10 +702,15 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             el.dispatchEvent(new DragEvent("dragenter", opts));
             el.dispatchEvent(new DragEvent("dragover", opts));
             el.dispatchEvent(new DragEvent("drop", opts));
-          } catch (e) {}
+          } catch (e) { console.warn("deliverDroppedFileURLs failed", e); }
         })();
         """
-        self.evaluateJavaScript(script) { _, _ in }
+        self.evaluateJavaScript(script) { _, error in
+            if let error = error {
+                Logger(subsystem: "wtf.zikzak.inappwebview", category: "InAppWebView")
+                    .error("deliverDroppedFileURLs evaluateJavaScript failed: \(error.localizedDescription, privacy: .public)")
+            }
+        }
     }
 
     ///Binds the Flutter method channels for the platform view [viewId] to
