@@ -13,7 +13,7 @@ public class InAppWebViewFactory: NSObject, FlutterPlatformViewFactory {
     }
 
     public func create(withViewIdentifier viewId: Int64, arguments args: Any?) -> NSView {
-        let container = NSView(frame: .zero)
+        let container = FileDropContainerView(frame: .zero)
         container.clipsToBounds = true
         container.autoresizesSubviews = true
         container.autoresizingMask = [.width, .height]
@@ -31,6 +31,8 @@ public class InAppWebViewFactory: NSObject, FlutterPlatformViewFactory {
             webView.frame = container.bounds
             webView.autoresizingMask = [.width, .height]
             container.addSubview(webView)
+            // Issue #490: route dropped files from this container to the page.
+            container.webView = webView
             return container
         }
 
