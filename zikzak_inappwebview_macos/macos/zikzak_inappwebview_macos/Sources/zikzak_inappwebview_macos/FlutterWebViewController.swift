@@ -20,7 +20,7 @@ public class FlutterWebViewController: NSObject {
     ) {
         super.init()
 
-        let container = NSView(frame: frame)
+        let container = FileDropContainerView(frame: frame)
         container.clipsToBounds = true
         container.autoresizesSubviews = true
         container.autoresizingMask = [.width, .height]
@@ -30,6 +30,8 @@ public class FlutterWebViewController: NSObject {
         webView.autoresizingMask = [.width, .height]
         webView.frame = container.bounds
         container.addSubview(webView)
+        // Issue #490: route dropped files from this container to the page.
+        container.webView = webView
         // Bug #331 (macOS parity, issue #337): this controller is the macOS
         // prepare()-equivalent setup path for on-screen platform views, so
         // re-assert the root clip here — the WKWebView is the native layer
