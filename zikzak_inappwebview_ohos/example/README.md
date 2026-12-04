@@ -8,7 +8,9 @@ flutter pub get
 ```
 
 Set the OHOS product's compatible/target SDK to API 23 or newer, declare Internet
-permission and configure device signing in DevEco Studio. Then run:
+permission and configure device signing in DevEco Studio. Enable OHOS hybrid
+composition and Impeller in `buildinfo.json5` as described in the
+[plugin README](../README.md#requirements). Then run:
 
 ```sh
 flutter test integration_test/arkweb_test.dart -d <ohos-device> --concurrency=2
