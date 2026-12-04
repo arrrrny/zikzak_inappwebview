@@ -23,3 +23,34 @@ ARRRRNY <ahmettok@gmail.com> <arrrrny@users.noreply.github.com>
 ARRRRNY <ahmettok@gmail.com> Ahmet TOK <ahmettok@gmail.com>
 ARRRRNY <ahmettok@gmail.com> Z User <z@container>
 ARRRRNY <ahmettok@gmail.com> <z@container>
+
+# ── zikzak-ai ───────────────────────────────────────────────────────────────
+# The second GitHub account (primary address ahmet@zingo.dev), which owns the
+# zuraffa-review-bot app. Its addresses are its own, never the maintainer's.
+zikzak-ai <ahmet@zingo.dev> <ahmet@zuzu.dev>
+zikzak-ai <ahmet@zingo.dev> <ahmet@zikzak.dev>
+
+# ── Fleet agents ────────────────────────────────────────────────────────────
+# Collapsed to one identity so shortlog shows a single agent line instead of
+# one entry per runner. The full-form lines handle addresses shared with
+# zikzak-ai (agent@zuzu.dev) and the review bot (noreply@zuzu.dev): only the
+# agent-named commits fold, the other account keeps its own credit.
+forklift-agent <agent@zuzu.dev> <forklift@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <verify@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <review@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <pool@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <pierre@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <vibe@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <kimi@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <zcode@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <agents@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <dev@zuzu.dev>
+forklift-agent <agent@zuzu.dev> <agent@forklift.local>
+forklift-agent <agent@zuzu.dev> <worker-sync@forklift.local>
+forklift-agent <agent@zuzu.dev> forklift-agent <agent@zuzu.dev>
+forklift-agent <agent@zuzu.dev> forklift-agent <forklift@zuzu.dev>
+forklift-agent <agent@zuzu.dev> mistral-vibe <agent@zuzu.dev>
+forklift-agent <agent@zuzu.dev> miki-cloud-agent <agent@zuzu.dev>
+forklift-agent <agent@zuzu.dev> zuraffa-agent <agent@zuzu.dev>
+forklift-agent <agent@zuzu.dev> zuraffa-fleet-agent <agent@zuzu.dev>
+forklift-agent <agent@zuzu.dev> mistral-vibe <noreply@zuzu.dev>
