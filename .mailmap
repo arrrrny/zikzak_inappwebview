@@ -1,0 +1,25 @@
+# .mailmap — canonical commit attribution.
+#
+# GitHub credits a commit to an account by EMAIL, never by the author name, so
+# every stray address in history is a mis-credit waiting to happen. The
+# canonical identity is `ARRRRNY <ahmettok@gmail.com>`.
+#
+# `git shortlog -sne`, `git log`, `git blame` and `git format-patch` honour this
+# file. It does NOT rewrite history: the raw address stays in the object
+# database and on GitHub, so this fixes attribution in tooling, not the raw
+# bytes. Removing an address from the archive itself requires a history rewrite.
+#
+# Third-party identities (Copilot, CodeRabbit, allcontributors, upstream
+# authors) are deliberately absent: they are their own accounts and are
+# correctly credited.
+
+# Maintainer
+ARRRRNY <ahmettok@gmail.com> <matthewmcarthy@gmail.com>
+ARRRRNY <ahmettok@gmail.com> Ahmet TOK <48218623+arrrrny@users.noreply.github.com>
+ARRRRNY <ahmettok@gmail.com> arrrrny <48218623+arrrrny@users.noreply.github.com>
+ARRRRNY <ahmettok@gmail.com> <48218623+arrrrny@users.noreply.github.com>
+ARRRRNY <ahmettok@gmail.com> arrrrny <arrrrny@users.noreply.github.com>
+ARRRRNY <ahmettok@gmail.com> <arrrrny@users.noreply.github.com>
+ARRRRNY <ahmettok@gmail.com> Ahmet TOK <ahmettok@gmail.com>
+ARRRRNY <ahmettok@gmail.com> Z User <z@container>
+ARRRRNY <ahmettok@gmail.com> <z@container>
