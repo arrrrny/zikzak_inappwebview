@@ -42,14 +42,6 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
     this._controller,
   ) : super.implementation(params);
 
-  /// The creation params this controller was built with.
-  ///
-  /// `webview_windows` exposes `url`, `title`, and load state as streams that
-  /// are hot from initialization, and several of them are single-subscription.
-  /// Re-reading them on demand is therefore unreliable, so the widget pushes
-  /// each value here once and the getters below serve the cached copy.
-  PlatformInAppWebViewControllerCreationParams get _params => params;
-
   String? _currentUrl;
   String? _currentTitle;
   int _progress = 0;
@@ -81,9 +73,13 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
   }
 
   /// Caches whether a load is in flight, and the progress that implies.
-  void cacheLoadingState({required bool isLoading}) {
-    _loadInFlight = isLoading;
-    _progress = isLoading ? 0 : 100;
+  ///
+  /// Completion is keyed on [LoadingState.navigationCompleted] rather than
+  /// "not loading": `none` is the idle state and must not read as a finished
+  /// load, so only a completed navigation reports 100.
+  void cacheLoadingState(LoadingState state) {
+    _loadInFlight = state == LoadingState.loading;
+    _progress = state == LoadingState.navigationCompleted ? 100 : 0;
   }
 
   /// Reads the document title from the live webview, caches it, and reports a
@@ -95,12 +91,14 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
   /// has no other title source, so this is the only path that reaches
   /// `onTitleChanged`.
   Future<void> refreshDocumentTitle() async {
-    final raw = await _controller.executeScript('document.title');
+    final raw = await _controller
+        .executeScript('document.title')
+        .catchError((Object _) => null);
     if (raw is! String || raw.isEmpty || raw == _currentTitle) {
       return;
     }
     _currentTitle = raw;
-    _params.webviewParams?.onTitleChanged?.call(this, raw);
+    params.webviewParams?.onTitleChanged?.call(this, raw);
   }
 
   @override

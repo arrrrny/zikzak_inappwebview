@@ -36,13 +36,19 @@ void main() {
         final controller = _buildController();
         addTearDown(controller.dispose);
 
-        controller.cacheLoadingState(isLoading: true);
+        controller.cacheLoadingState(LoadingState.loading);
         expect(controller.isLoadInFlight, true);
         expect(await controller.getProgress(), 0);
 
-        controller.cacheLoadingState(isLoading: false);
+        controller.cacheLoadingState(LoadingState.navigationCompleted);
         expect(controller.isLoadInFlight, false);
         expect(await controller.getProgress(), 100);
+
+        // `none` is the idle state, not a finished load: it must not report
+        // 100 the way "anything that is not loading" used to.
+        controller.cacheLoadingState(LoadingState.none);
+        expect(controller.isLoadInFlight, false);
+        expect(await controller.getProgress(), 0);
       },
     );
 
@@ -53,5 +59,22 @@ void main() {
       expect(controller.currentTitle, isNull);
       expect(await controller.getTitle(), isNull);
     });
+
+    test(
+      'refreshDocumentTitle() never leaks an async error when the webview '
+      'cannot serve the script',
+      () async {
+        final controller = _buildController();
+        addTearDown(controller.dispose);
+
+        // The backing [WebviewController] is uninitialized, so the title read
+        // fails. The caller fires this via `unawaited(...)`, so the guard must
+        // swallow the failure and leave the title unset rather than surfacing
+        // an unhandled async error on a normal lifecycle path.
+        await expectLater(controller.refreshDocumentTitle(), completes);
+        expect(controller.currentTitle, isNull);
+        expect(await controller.getTitle(), isNull);
+      },
+    );
   });
 }

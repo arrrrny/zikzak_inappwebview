@@ -251,7 +251,7 @@ class _InAppWebViewWindowsWidgetStateImpl
       });
       _loadingStateSubscription = _controller.loadingState.listen((state) {
         if (!mounted) return;
-        controller.cacheLoadingState(isLoading: state == LoadingState.loading);
+        controller.cacheLoadingState(state);
         if (state == LoadingState.navigationCompleted) {
           // `webview_windows`' title stream is single-subscription and already
           // owned by this widget, so the title is read once per completed load
