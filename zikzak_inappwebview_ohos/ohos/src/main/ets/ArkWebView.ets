@@ -142,7 +142,6 @@ export class ArkWebView extends PlatformView {
   private initialStarted = false;
   private navigationGeneration = 0;
   private attached = false;
-  private initialPageLoaded = false;
   private readyCompletions: Completion[] = [];
   private configurationCompletions: Completion[] = [];
   private binding: FlutterPluginBinding;
@@ -167,19 +166,13 @@ export class ArkWebView extends PlatformView {
 
   onAttached(): void {
     this.attached = true;
-  }
-  bindUIContext(context: UIContext): void { this.uiContext = context; }
-  onPageEnd(url: string): void {
-    // Controller attachment precedes ArkUI's initial src load. Releasing
-    // imperative loads earlier lets that declarative blank page overwrite them.
-    this.initialPageLoaded = true;
     for (const completion of this.readyCompletions) completion.resolve();
     this.readyCompletions = [];
-    this.emit('onLoadStop', {url: url});
   }
+  bindUIContext(context: UIContext): void { this.uiContext = context; }
   private ready(): Promise<void> {
     if (this.model.disposed) return Promise.reject(new Error('WebView was disposed'));
-    if (this.attached && this.initialPageLoaded) return Promise.resolve();
+    if (this.attached) return Promise.resolve();
     return new Promise<void>((resolve, reject) => { this.readyCompletions.push({resolve, reject}); });
   }
   configurationApplied(): void {
@@ -386,7 +379,9 @@ struct ArkWebComponent {
   build() {
     Column() {
       if (!this.model.disposed) {
-        Web({src: 'about:blank', controller: this.model.view.controller})
+        // The controller owns the first navigation. An empty declarative src
+        // cannot overwrite it or hold it until an unrelated page event.
+        Web({src: '', controller: this.model.view.controller, renderMode: RenderMode.SYNC_RENDER})
           .javaScriptAccess(this.model.settings.javaScriptEnabled ?? true)
           .domStorageAccess(true)
           .zoomAccess(this.model.settings.supportZoom ?? true)
@@ -412,7 +407,7 @@ struct ArkWebComponent {
             this.model.view.onAttached();
           })
           .onPageBegin((event) => this.model.view.emit('onLoadStart', {url: event?.url ?? ''}))
-          .onPageEnd((event) => this.model.view.onPageEnd(event?.url ?? ''))
+          .onPageEnd((event) => this.model.view.emit('onLoadStop', {url: event?.url ?? ''}))
           .onProgressChange((event) => this.model.view.emit('onProgressChanged', {progress: event?.newProgress ?? 0}))
           .onTitleReceive((event) => this.model.view.emit('onTitleChanged', {title: event?.title ?? ''}))
           .onRefreshAccessedHistory((event) => this.model.view.emit('onUpdateVisitedHistory', {url: event?.url ?? '', isReload: event?.isRefreshed ?? false}))

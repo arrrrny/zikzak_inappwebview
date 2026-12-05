@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/rendering.dart' show PlatformViewHitTestBehavior;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platform_interface.dart';
@@ -54,38 +55,60 @@ class OhosInAppWebViewWidget extends PlatformInAppWebViewWidget {
         'ArkWeb does not support adopting another WebView',
       );
     }
-    return OhosView(
+    const viewType = 'wtf.zikzak/arkweb';
+    return PlatformViewLink(
       key: params.key,
-      viewType: 'wtf.zikzak/arkweb',
-      layoutDirection: params.layoutDirection ?? Directionality.of(context),
-      gestureRecognizers: params.gestureRecognizers,
-      creationParamsCodec: const StandardMessageCodec(),
-      creationParams: jsonEncode({
-        'settings': params.initialSettings?.toJson() ?? {},
-        'scripts':
-            params.initialUserScripts
-                ?.map((script) => script.toJson())
-                .toList() ??
-            [],
-        'initialUrlRequest': params.initialUrlRequest?.toJson(),
-        'initialData': params.initialData?.toJson(),
-        'initialFile': params.initialFile,
-        'interceptNavigation': params.shouldOverrideUrlLoading != null,
-      }),
-      onPlatformViewCreated: (id) {
-        final controller = OhosInAppWebViewController(
-          PlatformInAppWebViewControllerCreationParams(
-            id: id,
-            webviewParams: params,
-          ),
-        );
-        _controller = controller;
-        params.onWebViewCreated?.call(
-          params.controllerFromPlatform?.call(controller) ?? controller,
-        );
-        unawaited(controller.startInitialLoad());
+      viewType: viewType,
+      surfaceFactory: (context, controller) => OhosViewSurface(
+        controller: controller as OhosViewController,
+        gestureRecognizers: params.gestureRecognizers ?? const {},
+        hitTestBehavior: PlatformViewHitTestBehavior.opaque,
+      ),
+      onCreatePlatformView: (view) {
+        // ArkWeb needs the native view surface. Texture composition can
+        // initialize its Chromium window at 1×1 and fail before attachment.
+        return PlatformViewsService.initExpensiveOhosView(
+            id: view.id,
+            viewType: viewType,
+            layoutDirection:
+                params.layoutDirection ?? Directionality.of(context),
+            creationParamsCodec: const StandardMessageCodec(),
+            creationParams: jsonEncode({
+              'settings': params.initialSettings?.toJson() ?? {},
+              'scripts':
+                  params.initialUserScripts
+                      ?.map((script) => script.toJson())
+                      .toList() ??
+                  [],
+              'initialUrlRequest': params.initialUrlRequest?.toJson(),
+              'initialData': params.initialData?.toJson(),
+              'initialFile': params.initialFile,
+              'interceptNavigation': params.shouldOverrideUrlLoading != null,
+            }),
+          )
+          ..addOnPlatformViewCreatedListener(view.onPlatformViewCreated)
+          ..addOnPlatformViewCreatedListener(_onPlatformViewCreated)
+          ..create();
       },
     );
+  }
+
+  void _onPlatformViewCreated(int id) {
+    final controller = OhosInAppWebViewController(
+      PlatformInAppWebViewControllerCreationParams(
+        id: id,
+        webviewParams: params,
+      ),
+    );
+    _controller = controller;
+    params.onWebViewCreated?.call(
+      params.controllerFromPlatform?.call(controller) ?? controller,
+    );
+    if (params.initialUrlRequest != null ||
+        params.initialData != null ||
+        params.initialFile != null) {
+      unawaited(controller.startInitialLoad());
+    }
   }
 
   @override
