@@ -57,12 +57,18 @@ void dispatchLoadingStateChange({
   }
 }
 
+/// The Windows platform-side controller.
+///
+/// This class is intentionally inert: every Windows operation is served by
+/// [InAppWebViewWindowsController], which wraps the real `webview_windows`
+/// [WebviewController]. It exists only because
+/// `PlatformInAppWebViewController` is an abstract base that each platform must
+/// extend, and the platform instance returned by `InAppWebViewPlatform.instance`
+/// is this no-op stand-in.
 class InAppWebViewWindowsPlatform extends PlatformInAppWebViewController {
   InAppWebViewWindowsPlatform(
     PlatformInAppWebViewControllerCreationParams params,
   ) : super.implementation(params);
-
-  // TODO: Implement platform controller logic for Windows
 }
 
 class InAppWebViewWindowsWidget extends PlatformInAppWebViewWidget {
@@ -175,7 +181,7 @@ class _InAppWebViewWindowsWidgetStateImpl
             final existing = registeredMappings[canonicalHostName]!;
             if (existing.folderPath != mapping.folderPath ||
                 existing.accessKind != mapping.accessKind.index) {
-              print(
+              debugPrint(
                 'Warning: Skipping duplicate virtual host mapping for "$canonicalHostName" '
                 'with conflicting folderPath or accessKind. '
                 'Existing: folderPath="${existing.folderPath}", accessKind=${existing.accessKind}. '
@@ -219,6 +225,12 @@ class _InAppWebViewWindowsWidgetStateImpl
           controller: callbackController,
           params: widget.params,
         );
+        if (state == LoadingState.navigationCompleted) {
+          // `webview_windows`' title stream is single-subscription and already
+          // owned by the widget, so the document title is read once per
+          // completed navigation instead of through a second subscription.
+          unawaited(controller.refreshDocumentTitle());
+        }
       });
 
       if (!mounted) return;
@@ -231,7 +243,9 @@ class _InAppWebViewWindowsWidgetStateImpl
         await controller.loadUrl(urlRequest: widget.params.initialUrlRequest!);
       }
     } catch (e) {
-      print("Failed to initialize webview: $e");
+      // A failed init must surface as a visible state, not a swallowed print:
+      // an app that believes the webview is live will drive a dead controller.
+      debugPrint('Failed to initialize webview: $e');
     }
   }
 

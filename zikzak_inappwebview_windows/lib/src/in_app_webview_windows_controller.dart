@@ -109,6 +109,7 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
   /// `loadingState` is a broadcast stream, so the widget keeps its own
   /// subscription there for dispatching the load callbacks.
   String? _currentUrl;
+  String? _currentTitle;
   int _progress = 0;
   bool _canGoBack = false;
   bool _canGoForward = false;
@@ -150,6 +151,41 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
   /// sharing one cache keeps the URL handed to `onLoadStart`/`onLoadStop` and
   /// the URL returned by [getUrl] from drifting apart.
   String? get currentUrl => _currentUrl;
+
+  /// The document title read after the most recent completed navigation, or
+  /// null before the first one completes.
+  ///
+  /// `webview_windows` publishes the title only as a single-subscription
+  /// stream, so [getTitle] cannot open a second subscription to read it on
+  /// demand. [refreshDocumentTitle] reads it once per completed navigation and
+  /// leaves the value here.
+  String? get currentTitle => _currentTitle;
+
+  /// Reads the document title from the live webview, caches it, and reports a
+  /// change to the app.
+  ///
+  /// `webview_windows`' `title` stream is single-subscription and is already
+  /// consumed by the widget, so the title is read once per completed load
+  /// through `executeScript` rather than by listening a second time. Windows
+  /// exposes no other title source, so this is the only path that reaches
+  /// `onTitleChanged`.
+  ///
+  /// A failed read is dropped rather than propagated: the widget calls this
+  /// unawaited from the load listener, so an escaping error would surface as an
+  /// unhandled async error with no caller left to catch it.
+  Future<void> refreshDocumentTitle() async {
+    final raw = await _controller
+        .executeScript('document.title')
+        .catchError((Object _) => null);
+    if (raw is! String || raw.isEmpty || raw == _currentTitle) {
+      return;
+    }
+    _currentTitle = raw;
+    _creationParams.webviewParams?.onTitleChanged?.call(
+      callbackController,
+      raw,
+    );
+  }
 
   @override
   void addJavaScriptHandler({
@@ -849,7 +885,10 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
 
   @override
   Future<String?> getTitle() async {
-    return await _controller.title.first;
+    // Served from the cache [refreshDocumentTitle] fills, not from
+    // `_controller.title.first`: that stream is single-subscription and is
+    // already owned by the widget, so a second subscription here would throw.
+    return _currentTitle;
   }
 
   @override
@@ -902,7 +941,12 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
 
   @override
   Future<Uint8List?> createPdf({PDFConfiguration? pdfConfiguration}) async {
-    // TODO: Implement createPdf for Windows when webview_windows supports it
+    // Not implemented, and not currently implementable: `webview_windows`
+    // exposes no `PrintToPdf` binding in either its Dart API or its WebView2
+    // bridge, so there is nothing to call. Returning null is the contract for
+    // "unavailable"; the app turns it into a typed backend failure rather than
+    // an empty PDF. Implementing this requires an upstream `webview_windows`
+    // change to surface `ICoreWebView2.PrintToPdfAsync`.
     return null;
   }
 
@@ -920,7 +964,10 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
   Future<PlatformPrintJobController?> printCurrentPage({
     PrintJobSettings? settings,
   }) async {
-    // TODO: Implement printCurrentPage for Windows
+    // Not implemented, and not currently implementable: `webview_windows`
+    // exposes no `ShowPrintUI` binding, so the print job controller can never
+    // be constructed. Returning null is the "unavailable" contract; the app
+    // maps it to a typed backend failure rather than a silently ignored print.
     return null;
   }
 
