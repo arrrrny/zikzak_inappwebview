@@ -1,6 +1,6 @@
 name: zikzak_inappwebview_windows
 description: The Windows implementation of zikzak_inappwebview.
-version: 6.7.0
+version: 6.7.1
 homepage: https://github.com/arrrrny/zikzak_inappwebview
 
 environment:
@@ -19,7 +19,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.9.0
-  zikzak_inappwebview_platform_interface: ^6.7.0
+  zikzak_inappwebview_platform_interface: ^6.7.1
   zikzak_webview_windows: ^6.7.1
   path: ^1.9.0
   path_provider: ^2.1.0
@@ -35,8 +35,3 @@ dev_dependencies:
 
 
 
-dependency_overrides:
-  zikzak_inappwebview_platform_interface:
-    path: ../zikzak_inappwebview_platform_interface
-  zikzak_webview_windows:
-    path: ../zikzak_webview_windows
