@@ -66,7 +66,7 @@ Add `zikzak_inappwebview` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  zikzak_inappwebview: ^6.7.0
+  zikzak_inappwebview: ^6.7.1
 ```
 
 ## Requirements

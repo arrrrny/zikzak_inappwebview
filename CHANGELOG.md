@@ -1,3 +1,17 @@
+## 6.7.1 - 2026-12-05
+
+### Features
+
+- [Windows] The document title callback is wired end to end (#500): `webview_windows` publishes the title only as a single-subscription stream, so the old `getTitle()` opened a second subscription, threw, and `onTitleChanged` was never reached. The platform now caches `currentTitle`, re-reads it after each completed navigation via `refreshDocumentTitle`, and reports it, so the browser pane has a title to show.
+- [macOS] Files dropped on the web view are delivered to the page (#490). The Flutter platform-view container is the responder-chain view for an embedded `WKWebView`, which bypasses WebKit's own file-drop path; a `FileDropContainerView` now forwards the dropped URLs as a real `DataTransfer` drop, so `dataTransfer.files` is populated for the page's `dragover`/`drop` handlers.
+
+### Bug Fixes
+
+- [All packages] The shared Flutter floor is back at 3.47.0 (#498), so OpenHarmony consumers (OH 3.47 ≈ upstream 3.50) resolve the federated chain again instead of being rejected by pub before a line compiles. A split floor is impossible, so the 3.50.0 iOS rendering-path minimum (#331) stays enforced by the `build-ios` CI pin and documented in the README. The `resolve-floor` job now also overrides the in-repo `zikzak_webview_windows`, so the gate proves this checkout's declared floor rather than a published artifact's.
+- [OHOS] ArkWeb is initialized and mounted before the first navigation (#499), removing an early-navigation race on HarmonyOS.
+- [macOS] KVO observers use `#keyPath(WKWebView.<prop>)` instead of string keys (#492), and a large `text`/`html` initial payload is routed through `loadHTMLString` (#480).
+- [Docs] In-body links are emitted root-relative under the Starlight base (#485, #487), and the docs site serves a real landing page at `/zikzak_inappwebview/` (#489).
+
 ## 6.7.0 - 2026-11-29
 
 ### Features
