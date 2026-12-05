@@ -214,6 +214,15 @@ jobs:
           # and pub rejected the graph ("zikzak_inappwebview_linux from path
           # depends on zikzak_inappwebview_platform_interface from hosted",
           # one package may not mix sources).
+          #
+          # `zikzak_webview_windows` is in this checkout too (published from
+          # `zikzak_webview_windows/`, the ninth package) and MUST be listed
+          # here: only the ROOT package's overrides apply to a resolution, so
+          # the `dependency_overrides:` entry in
+          # `zikzak_inappwebview_windows/pubspec.yaml` is ignored here and the
+          # probe silently resolved the published 6.7.0 — whose declared floor
+          # was still 3.50.0 while this tree declares 3.47.0 (#498), failing
+          # the job on a constraint the checkout no longer has.
           dependency_overrides:
             zikzak_inappwebview:
               path: ../zikzak_inappwebview
@@ -231,6 +240,8 @@ jobs:
               path: ../zikzak_inappwebview_windows
             zikzak_inappwebview_linux:
               path: ../zikzak_inappwebview_linux
+            zikzak_webview_windows:
+              path: ../zikzak_webview_windows
           YAML
       - name: flutter pub get
         working-directory: .consumer-probe
@@ -242,7 +253,7 @@ jobs:
         # build-macos), and a zuraffa resolution outside 7.x means the
         # nocterm/equatable-^2 graph is reachable again.
         run: |
-          for package in zikzak_inappwebview zikzak_inappwebview_platform_interface; do
+          for package in zikzak_inappwebview zikzak_inappwebview_platform_interface zikzak_webview_windows; do
             resolved="$(awk -v pkg="$package" '
               $0 ~ "^  " pkg ":" { found = 1; next }
               found && /source:/ { print $2; exit }
