@@ -157,10 +157,15 @@ bash scripts/prepare_for_publish.sh <version> <<< "" && \
 - `zikzak_inappwebview_windows` may show path dependency warnings for `zikzak_webview_windows` and `path` — these are external deps, not 6.x packages, and are expected.
 - **Timeout**: `publish.sh` needs at least 20 minutes (`timeout_ms: 1200000`). Pub.dev takes up to 10 minutes to propagate each newly published package before dependents can resolve it, and with 8 lockstep packages published sequentially (9 counting the fork), the total can be 20–30 minutes.
 - All scripts accept `-f` / `--force` flags to run non-interactively — the automated workflow uses this.
-- **`zikzak_inappwebview_ohos` cannot be published from an upstream Flutter SDK.** It is the one package
-  outside both `prepare_for_publish.sh` and `publish.sh`, and its Dart code calls APIs that only the OpenHarmony
-  Flutter fork provides (`PlatformViewsService.initExpensiveOhosView`, `OhosViewSurface`, `OhosViewController`). Pub
-  runs the analyzer before uploading and refuses on errors, so from upstream Flutter `dart pub publish` stops with
-  `3 issues found` / exit 65 — bump the version and its `platform_interface` caret, then publish it **from a host
-  carrying the OH toolchain** (`3.47.7+ohos-0.0.1-pre` era). Everything else in the lockstep can publish anywhere.
+- **`zikzak_inappwebview_ohos` publishes with `--skip-validation` from an upstream Flutter SDK.** It is the one
+  package outside both `prepare_for_publish.sh` and `publish.sh`, and its Dart code calls APIs that only the
+  OpenHarmony Flutter fork provides (`PlatformViewsService.initExpensiveOhosView`, `OhosViewSurface`,
+  `OhosViewController`). Pub analyzes before uploading and refuses on errors, so a plain `dart pub publish` stops
+  with `3 issues found` / exit 65 on upstream Flutter. Publish it with:
+  ```bash
+  (cd zikzak_inappwebview_ohos && flutter pub get && flutter pub publish --force --skip-validation)
+  ```
+  `--skip-validation` also skips *resolution*, so prove that separately first: `flutter pub get` in the package must
+  print `Got dependencies!` against the freshly published `zikzak_inappwebview_platform_interface ^X.Y.Z` (6.7.1
+  released this way, 2026-12-05). A host carrying the OH toolchain needs none of this — it can validate normally.
 - **No `any` constraints**: Before publishing, ALL `pubspec.yaml` files must have real version constraints. Search for `: any` and replace with caret bounds (e.g., `^X.Y.Z`). The publish-manager skill now validates this automatically in Step 4.
