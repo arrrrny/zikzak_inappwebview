@@ -62,7 +62,7 @@ dependencies:
 
 | Platform    | Minimum Version | Notes                                                                                     |
 | ----------- | --------------- | ----------------------------------------------------------------------------------------- |
-| **Flutter** | 3.50.0+         | First stable with the iOS platform-view rendering fix (#331); zuraffa 7.x `meta ^1.19.0` pin needs 3.47.0+ (#393) |
+| **Flutter** | 3.47.0+         | Shared floor — OpenHarmony Flutter lags upstream ~3 minors (OH 3.47 ≈ upstream 3.50), so the whole federated chain resolves on OH 3.47 (#498). **iOS rendering path requires 3.50.0+** — the platform-view rendering fix (#331) first shipped in 3.50.0; the iOS CI build pins 3.50.0. zuraffa 7.x `meta ^1.19.0` pin needs 3.47.0+ (#393) |
 | **Android** | API 24+         | Android 7.0+                                                                              |
 | **iOS**     | 15.0+           |                                                                                           |
 | **macOS**   | 12.0+           |                                                                                           |

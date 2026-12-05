@@ -54,12 +54,14 @@ jobs:
           pkg-config --atleast-version=2.50 wpe-webkit-2.0
           pkg-config --modversion wpe-webkit-2.0 wpe-platform-2.0 wpe-platform-headless-2.0
       - uses: actions/checkout@v4
-      - name: Bootstrap Flutter 3.50.0 for the native architecture
+      - name: Bootstrap Flutter 3.47.0 for the native architecture
         # The release archive has no Linux ARM64 entry. A source checkout also
         # owns its files as the container user, avoiding archive UID mismatches.
+        # 3.47.0 is the shared declared floor (#498); the Linux/WPE path has no
+        # iOS rendering concern, so it tracks the shared floor.
         run: |
           test -d "$RUNNER_TEMP"
-          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          git clone --depth 1 --branch 3.47.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/flutter/bin/flutter" --version
       - name: Point the Linux example at this checkout
@@ -158,26 +160,34 @@ jobs:
         working-directory: zikzak_inappwebview_web
         run: flutter test --platform chrome
 
-  # Resolution guard for the declared Flutter floor (#393): the floor in every
-  # pubspec.yaml is only honest if a minimal consumer actually resolves on it.
-  # Transitive constraints can exceed what the oldest supported Flutter pins —
-  # every zuraffa 7.x needs `meta ^1.19.0`, while Flutter pins `meta` exactly
-  # up to 3.44.x — and pub then reports a solver failure that blames this
-  # package and suggests downgrading to 5.x, instead of naming the real
+  # Resolution guard for the declared Flutter floor (#393, #498): the floor in
+  # every pubspec.yaml is only honest if a minimal consumer actually resolves
+  # on it. Transitive constraints can exceed what the oldest supported Flutter
+  # pins — every zuraffa 7.x needs `meta ^1.19.0`, while Flutter pins `meta`
+  # exactly up to 3.44.x — and pub then reports a solver failure that blames
+  # this package and suggests downgrading to 5.x, instead of naming the real
   # minimum. This job resolves the issue's exact repro — a minimal app whose
   # only deps are flutter, equatable ^3.0.0, and this checkout via path — on
   # the Flutter version the pubspecs declare. The pin below and the
   # `flutter:` floor must move together; the job name carries the version so
   # a stale pairing is visible on the checks list.
+  #
+  # The shared floor is 3.47.0 (#498): OpenHarmony Flutter lags upstream by
+  # ~3 minors, so OH 3.47 must resolve the whole federated chain. The iOS
+  # platform-view rendering fix (#331 / flutter/flutter#193363) needs 3.50.0;
+  # that minimum is enforced by the `build-ios` job's 3.50.0 pin and
+  # documented in README, not by the shared Pub floor (a split floor is
+  # impossible — the umbrella depends on the iOS package and pub resolves it
+  # regardless of target platform).
   resolve-floor:
-    name: "resolve: minimal consumer on Flutter 3.50.0 (declared floor)"
+    name: "resolve: minimal consumer on Flutter 3.47.0 (declared floor)"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.50.0
+          flutter-version: 3.47.0
       - name: Write the minimal consumer probe
         run: |
           mkdir -p .consumer-probe
@@ -185,9 +195,9 @@ jobs:
           name: consumer_probe
           publish_to: none
           environment:
-            # Flutter 3.50.0 ships Dart 3.14.0 (official releases JSON).
-            sdk: ">=3.14.0 <4.0.0"
-            flutter: ">=3.50.0"
+            # Flutter 3.47.0 ships Dart 3.13.0 (official releases JSON).
+            sdk: ">=3.13.0 <4.0.0"
+            flutter: ">=3.47.0"
           dependencies:
             flutter:
               sdk: flutter
@@ -204,6 +214,15 @@ jobs:
           # and pub rejected the graph ("zikzak_inappwebview_linux from path
           # depends on zikzak_inappwebview_platform_interface from hosted",
           # one package may not mix sources).
+          #
+          # `zikzak_webview_windows` is in this checkout too (published from
+          # `zikzak_webview_windows/`, the ninth package) and MUST be listed
+          # here: only the ROOT package's overrides apply to a resolution, so
+          # the `dependency_overrides:` entry in
+          # `zikzak_inappwebview_windows/pubspec.yaml` is ignored here and the
+          # probe silently resolved the published 6.7.0 — whose declared floor
+          # was still 3.50.0 while this tree declares 3.47.0 (#498), failing
+          # the job on a constraint the checkout no longer has.
           dependency_overrides:
             zikzak_inappwebview:
               path: ../zikzak_inappwebview
@@ -221,6 +240,8 @@ jobs:
               path: ../zikzak_inappwebview_windows
             zikzak_inappwebview_linux:
               path: ../zikzak_inappwebview_linux
+            zikzak_webview_windows:
+              path: ../zikzak_webview_windows
           YAML
       - name: flutter pub get
         working-directory: .consumer-probe
@@ -232,7 +253,7 @@ jobs:
         # build-macos), and a zuraffa resolution outside 7.x means the
         # nocterm/equatable-^2 graph is reachable again.
         run: |
-          for package in zikzak_inappwebview zikzak_inappwebview_platform_interface; do
+          for package in zikzak_inappwebview zikzak_inappwebview_platform_interface zikzak_webview_windows; do
             resolved="$(awk -v pkg="$package" '
               $0 ~ "^  " pkg ":" { found = 1; next }
               found && /source:/ { print $2; exit }
@@ -319,6 +340,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # 3.50.0 is the iOS rendering-path floor (#331 / flutter#193363):
+          # the first stable with the platform-view rendering fix. The shared
+          # Pub floor is 3.47.0 for OpenHarmony (#498); this pin keeps the iOS
+          # build — and only the iOS build — on the version the rendering path
+          # requires.
+          flutter-version: 3.50.0
       - name: Point the example at this checkout
         working-directory: zikzak_inappwebview/example
         run: |
