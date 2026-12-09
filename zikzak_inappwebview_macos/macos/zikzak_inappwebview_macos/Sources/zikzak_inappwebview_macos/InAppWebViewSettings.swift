@@ -231,6 +231,12 @@ public class InAppWebViewSettings: ISettings<InAppWebView> {
             if #available(macOS 13.3, *) {
                 realSettings["isSiteSpecificQuirksModeEnabled"] =
                     configuration.preferences.isSiteSpecificQuirksModeEnabled
+            }
+            // isElementFullscreenEnabled is macOS 12.3+, not 13.3: it must
+            // not share isSiteSpecificQuirksModeEnabled's gate, or 12.3-13.2
+            // echoes the requested value instead of the applied one (issue
+            // #502).
+            if #available(macOS 12.3, *) {
                 realSettings["isElementFullscreenEnabled"] =
                     configuration.preferences.isElementFullscreenEnabled
             }

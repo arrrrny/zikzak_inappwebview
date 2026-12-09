@@ -289,6 +289,27 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             let settingsMap =
                 (args["initialSettings"] as? [String: Any?])
                 ?? (args["settings"] as? [String: Any?])
+            // Element fullscreen (issue #502): WKWebView copies its
+            // configuration at init, so this preference can only be applied
+            // here, before super.init. The Dart-facing default is true;
+            // without this write WebKit's own default (false) silently
+            // disables the Fullscreen API in every macOS WKWebView. iOS
+            // applies the same flag at creation. Applied outside the settings
+            // unwrap: `initialSettings` is optional on the Dart widget and the
+            // platform view forwards null for it, yet the Dart-facing default
+            // still has to reach WKPreferences. `isElementFullscreenEnabled`
+            // is macOS 12.3+ (the package floor is 12.0).
+            if #available(macOS 12.3, *) {
+                var elementFullscreen = true
+                if let settingsMap = settingsMap,
+                   let requestedValue =
+                       settingsMap["isElementFullscreenEnabled"],
+                   let requested = requestedValue as? Bool {
+                    elementFullscreen = requested
+                }
+                configuration.preferences.isElementFullscreenEnabled =
+                    elementFullscreen
+            }
             if let settingsMap = settingsMap {
                 // Persistent, per-account data store keyed by a stable
                 // identifier (derived from `userDataDir` on the Dart side as a
@@ -1680,6 +1701,11 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             // macOS WKWebView has no `fullscreenState` / `inFullscreen`
             // property. Element-fullscreen is handled by the app via
             // custom JS; return false as a documented exception.
+            // onEnterFullscreen / onExitFullscreen share the exception
+            // (issue #502): the Dart docs name
+            // NSWindow.didEnterFullScreenNotification, but nothing in this
+            // package observes it or emits either callback, so attaching
+            // them can never run anything.
             result(false)
         case "pauseAllMediaPlayback":
             if #available(macOS 11.0, *) {
@@ -2204,6 +2230,26 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             // runtime change can neither re-arm nor disarm the shim.
             print(
                 "webAuthenticationSupport cannot be changed after the WebView has been created (WKWebViewConfiguration is immutable); ignoring the new value. In-page ceremonies ride the unconditional #358 bridge regardless; this setting is diagnostic-only on macOS."
+            )
+        }
+
+        // isElementFullscreenEnabled is creation-time only (issue #502): the
+        // underlying WKWebViewConfiguration is immutable after the WKWebView
+        // is created, so a runtime change is a no-op. Surface it instead of
+        // silently dropping it (the webAuthenticationSupport precedent).
+        // Compare against the APPLIED preference, never the last requested
+        // settings value: `settings` is nil until the first call and equals
+        // the last request afterwards, so it would miss both a runtime change
+        // after a null initial map and a repeated change after one warning.
+        // During creation the applied value already equals the request, so
+        // this does not fire there.
+        if #available(macOS 12.3, *),
+           newSettingsMap["isElementFullscreenEnabled"] != nil,
+           configuration.preferences.isElementFullscreenEnabled
+               != newSettings.isElementFullscreenEnabled
+        {
+            print(
+                "isElementFullscreenEnabled cannot be changed after the WebView has been created (WKWebViewConfiguration is immutable); ignoring the new value."
             )
         }
 
