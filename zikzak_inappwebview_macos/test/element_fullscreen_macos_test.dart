@@ -64,7 +64,7 @@ void main() {
     });
 
     test('AC1: the creation path applies the requested value to '
-        'WKPreferences inside the macOS 13.3 availability gate', () {
+        'WKPreferences inside the macOS 12.3 availability gate', () {
       final code = stripSwiftNonCode(initCode);
       expect(
         RegExp(r'configuration\.preferences\.isElementFullscreenEnabled\s*=')
@@ -76,10 +76,10 @@ void main() {
             'ever read the value back before this fix (issue #502).',
       );
 
-      // The write must live inside `#available(macOS 13.3, *)`: the
-      // preference does not exist on older macOS SDKs.
+      // The write must live inside `#available(macOS 12.3, *)`: the
+      // preference exists since macOS 12.3, while the package floor is 12.0.
       var gated = false;
-      final gate = RegExp(r'#available\(macOS 13\.3, \*\)');
+      final gate = RegExp(r'#available\(macOS 12\.3, \*\)');
       for (final match in gate.allMatches(code)) {
         if (blockBody(
           code,
@@ -93,9 +93,9 @@ void main() {
         gated,
         isTrue,
         reason:
-            'isElementFullscreenEnabled is a macOS 13.3+ WKPreferences '
-            'property; an unguarded write breaks the macOS 12/13.0-13.2 '
-            'build.',
+            'isElementFullscreenEnabled is a macOS 12.3+ WKPreferences '
+            'property; a 13.3 gate skips 12.3-13.2 and an unguarded write '
+            'breaks the macOS 12.0-12.2 build.',
       );
     });
 
@@ -127,6 +127,28 @@ void main() {
         reason:
             'The creation path must read the consumer-requested '
             'isElementFullscreenEnabled out of the settings map.',
+      );
+    });
+
+    test('AC3b: the default-true write is not nested in the settings-map '
+        'unwrap (initialSettings may be null)', () {
+      final code = stripSwiftNonCode(initCode);
+      final write = code.indexOf(
+        'configuration.preferences.isElementFullscreenEnabled',
+      );
+      // The data-store unwrap (with its brace), not the nested optional
+      // binding the fullscreen read itself uses.
+      final unwrap = code.indexOf('if let settingsMap = settingsMap {');
+      expect(write, greaterThanOrEqualTo(0));
+      expect(unwrap, greaterThanOrEqualTo(0));
+      expect(
+        write,
+        lessThan(unwrap),
+        reason:
+            '`initialSettings` is optional on the Dart widget and the '
+            'platform view forwards null for it; a write nested in `if let '
+            'settingsMap` is skipped then, leaving WebKit\'s false default '
+            'instead of the Dart-facing true.',
       );
     });
 
@@ -163,11 +185,37 @@ void main() {
             'isElementFullscreenEnabled values.',
       );
       expect(
-        RegExp(r'settings != nil').hasMatch(setSettingsBody),
+        stripSwiftNonCode(setSettingsBody).contains(
+          'configuration.preferences.isElementFullscreenEnabled',
+        ),
         isTrue,
         reason:
-            'The warning must not fire during creation, where setSettings is '
-            'called before any settings object exists.',
+            'The runtime guard must compare against the APPLIED preference, '
+            'not the last requested settings value: `settings` is nil until '
+            'the first call and equals the last request afterwards, so it '
+            'misses a change after a null initial map and a repeated one '
+            'after a warning.',
+      );
+      // Locate in the raw body (string-literal keys survive there), then
+      // strip just that segment: the earlier webAuthenticationSupport guard
+      // legitimately still uses `settings != nil`.
+      final guardStart = setSettingsBody.indexOf(
+        'newSettingsMap["isElementFullscreenEnabled"]',
+      );
+      final guardEnd = setSettingsBody.indexOf('if newSettingsMap["userAgent"]');
+      expect(guardStart, greaterThanOrEqualTo(0));
+      expect(guardEnd, greaterThan(guardStart));
+      final guard = stripSwiftNonCode(
+        setSettingsBody.substring(guardStart, guardEnd),
+      );
+      expect(
+        RegExp(r'settings != nil').hasMatch(guard),
+        isFalse,
+        reason:
+            'Comparing against the applied preference already stays silent '
+            'during creation (the creation write made them equal); a '
+            'settings != nil guard would make the warning dead after a null '
+            'initial map.',
       );
       final warning = RegExp(
         r'print\(\s*"[^"]*isElementFullscreenEnabled[^"]*"',

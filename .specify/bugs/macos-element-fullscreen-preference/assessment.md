@@ -57,10 +57,11 @@ because `WKWebViewConfiguration` is copied at `WKWebView` init. The read-back in
 
 ## Proposed Remediation
 
-**Preferred**: in `InAppWebView.init`, inside the existing creation-time
-`settingsMap` block and an `#available(macOS 13.3, *)` gate, assign
+**Preferred**: in `InAppWebView.init`, before `super.init` and an
+`#available(macOS 12.3, *)` gate, assign
 `configuration.preferences.isElementFullscreenEnabled` from the requested
-settings map (defaulting to the Dart-facing `true`). Add a creation-time-only
+settings map (defaulting to the Dart-facing `true`) — outside the
+`settingsMap` unwrap, so the default still applies when no map is sent. Add a creation-time-only
 diagnostic in `setSettings` (the `webAuthenticationSupport` precedent) so a
 runtime change is reported instead of silently dropped. Document next to the
 `isInFullscreen` handler that `onEnterFullscreen` / `onExitFullscreen` have no
@@ -90,8 +91,9 @@ is not implemented). Pin all of it with a Swift source-contract test.
   during creation (`settings == nil` guard, as `webAuthenticationSupport` does).
 - `macos` source-contract tests are not a type-check; only the CI `build-macos`
   job compiles the Swift, and it is unavailable on a Linux host.
-- macOS < 13.3 has no such preference; the availability gate keeps the code
-  compiling there.
+- `WKPreferences.isElementFullscreenEnabled` is macOS 12.3+ (not 13.3), while
+  the package floor is macOS 12.0; the availability gate keeps the code
+  compiling on 12.0-12.2, where the preference does not exist.
 
 ## Open Questions
 
