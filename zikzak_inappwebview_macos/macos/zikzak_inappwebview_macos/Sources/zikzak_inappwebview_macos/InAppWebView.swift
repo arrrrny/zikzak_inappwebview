@@ -313,6 +313,16 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                           incognito {
                     configuration.websiteDataStore = WKWebsiteDataStore.nonPersistent()
                 }
+                // Element fullscreen (issue #502): WKWebView copies its
+                // configuration at init, so this preference can only be
+                // applied here, before super.init. The Dart-facing default is
+                // true; without this write WebKit's own default (false)
+                // silently disables the Fullscreen API in every macOS
+                // WKWebView. iOS applies the same flag at creation.
+                if #available(macOS 13.3, *) {
+                    configuration.preferences.isElementFullscreenEnabled =
+                        settingsMap["isElementFullscreenEnabled"] as? Bool ?? true
+                }
                 // FOR_BROWSER (2) has no macOS surface to apply to:
                 // WKWebViewConfiguration exposes no public
                 // webAuthenticationSupport on any macOS SDK, and the private
@@ -1680,6 +1690,11 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             // macOS WKWebView has no `fullscreenState` / `inFullscreen`
             // property. Element-fullscreen is handled by the app via
             // custom JS; return false as a documented exception.
+            // onEnterFullscreen / onExitFullscreen share the exception
+            // (issue #502): the Dart docs name
+            // NSWindow.didEnterFullScreenNotification, but nothing in this
+            // package observes it or emits either callback, so attaching
+            // them can never run anything.
             result(false)
         case "pauseAllMediaPlayback":
             if #available(macOS 11.0, *) {
@@ -2204,6 +2219,19 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
             // runtime change can neither re-arm nor disarm the shim.
             print(
                 "webAuthenticationSupport cannot be changed after the WebView has been created (WKWebViewConfiguration is immutable); ignoring the new value. In-page ceremonies ride the unconditional #358 bridge regardless; this setting is diagnostic-only on macOS."
+            )
+        }
+
+        // isElementFullscreenEnabled is creation-time only (issue #502): the
+        // underlying WKWebViewConfiguration is immutable after the WKWebView
+        // is created, so a runtime change is a no-op. Surface it instead of
+        // silently dropping it (the webAuthenticationSupport precedent).
+        if newSettingsMap["isElementFullscreenEnabled"] != nil
+            && settings != nil
+            && settings!.isElementFullscreenEnabled != newSettings.isElementFullscreenEnabled
+        {
+            print(
+                "isElementFullscreenEnabled cannot be changed after the WebView has been created (WKWebViewConfiguration is immutable); ignoring the new value."
             )
         }
 
