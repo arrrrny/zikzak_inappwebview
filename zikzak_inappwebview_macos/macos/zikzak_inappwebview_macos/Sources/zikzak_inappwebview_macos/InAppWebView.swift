@@ -1,6 +1,7 @@
 import Cocoa
 import CryptoKit
 import FlutterMacOS
+import UniformTypeIdentifiers
 import WebKit
 import os
 
@@ -690,48 +691,104 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
     /// in a path cannot break the generated script (a multi-file drop used to
     /// embed a real newline inside a JS string literal, a syntax error that
     /// silently dropped every file but the first).
+    ///
+    /// Issue #507: the dispatched events land on the element under the cursor
+    /// in page CSS coordinates (the point is flipped and divided by
+    /// `pageZoom`), each `File` carries a UTType-derived MIME type, and when the
+    /// page ignores the synthetic drop (Gmail-class apps do) the same files are
+    /// set on its file input with a `change` event.
     func deliverDroppedFileURLs(_ urls: [URL], at point: CGPoint) {
         guard !urls.isEmpty else { return }
-        var payloads: [[String: String]] = []
-        for url in urls {
-            guard url.isFileURL, let data = try? Data(contentsOf: url) else { continue }
-            payloads.append([
-                "name": url.lastPathComponent,
-                "type": url.pathExtension,
-                "base64": data.base64EncodedString(),
-            ])
-        }
-        guard !payloads.isEmpty else { return }
-        let json =
-            String(data: try! JSONSerialization.data(withJSONObject: payloads), encoding: .utf8)!
-        let x = point.x, y = point.y
-        let script = """
-        (async () => {
-          try {
-            const items = JSON.parse(\(json));
-            const files = items.map((it) => {
-              const bin = atob(it.base64);
-              const bytes = new Uint8Array(bin.length);
-              for (let i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
-              return new File([bytes], it.name, { type: it.type });
-            });
-            if (!files.length) { return; }
-            const dt = new DataTransfer();
-            for (const f of files) { dt.items.add(f); }
-            const el = document.elementFromPoint(\(x), \(y)) || document.body;
-            const opts = { bubbles: true, cancelable: true, dataTransfer: dt };
-            el.dispatchEvent(new DragEvent("dragenter", opts));
-            el.dispatchEvent(new DragEvent("dragover", opts));
-            el.dispatchEvent(new DragEvent("drop", opts));
-          } catch (e) { console.warn("deliverDroppedFileURLs failed", e); }
-        })();
-        """
-        self.evaluateJavaScript(script) { _, error in
-            if let error = error {
-                Logger(subsystem: "wtf.zikzak.inappwebview", category: "InAppWebView")
-                    .error("deliverDroppedFileURLs evaluateJavaScript failed: \(error.localizedDescription, privacy: .public)")
+        // #507: the container hands over an AppKit point; the page needs CSS
+        // pixels, and `pageZoom`/`bounds` are main-thread state, so convert here.
+        let pagePoint = cssPoint(fromAppKitPoint: point)
+        // #507: reading every dropped file synchronously blocked the main thread.
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            var payloads: [[String: String]] = []
+            for url in urls {
+                guard url.isFileURL, let data = try? Data(contentsOf: url) else { continue }
+                payloads.append([
+                    "name": url.lastPathComponent,
+                    "type": InAppWebView.mimeType(for: url),
+                    "base64": data.base64EncodedString(),
+                ])
+            }
+            guard !payloads.isEmpty else { return }
+            let json =
+                String(data: try! JSONSerialization.data(withJSONObject: payloads), encoding: .utf8)!
+            let x = pagePoint.x, y = pagePoint.y
+            let script = """
+            (async () => {
+              try {
+                const items = JSON.parse(\(json));
+                const files = items.map((it) => {
+                  const bin = atob(it.base64);
+                  const bytes = new Uint8Array(bin.length);
+                  for (let i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+                  return new File([bytes], it.name, { type: it.type });
+                });
+                if (!files.length) { return; }
+                const dt = new DataTransfer();
+                for (const f of files) { dt.items.add(f); }
+                const el = document.elementFromPoint(\(x), \(y)) || document.body;
+                const opts = { bubbles: true, cancelable: true, dataTransfer: dt };
+                el.dispatchEvent(new DragEvent("dragenter", opts));
+                el.dispatchEvent(new DragEvent("dragover", opts));
+                const handled = !el.dispatchEvent(new DragEvent("drop", opts));
+                if (handled) { return; }
+                // Gmail-class apps ignore untrusted drag events; hand the same
+                // files to the page's file input and fire the change it listens for.
+                let input = null;
+                for (let n = el; n && !input; n = n.parentElement) {
+                  if (n instanceof HTMLInputElement && n.type === "file") { input = n; break; }
+                  input = n.querySelector ? n.querySelector('input[type="file"]') : null;
+                }
+                for (let n = document.activeElement; n && !input; n = n.parentElement) {
+                  if (n instanceof HTMLInputElement && n.type === "file") { input = n; break; }
+                  input = n.querySelector ? n.querySelector('input[type="file"]') : null;
+                }
+                if (!input) { input = document.querySelector('input[type="file"]'); }
+                if (!input) { return; }
+                const inputDt = new DataTransfer();
+                for (const f of files) { inputDt.items.add(f); }
+                input.files = inputDt.files;
+                input.dispatchEvent(new Event("change", { bubbles: true }));
+              } catch (e) { console.warn("deliverDroppedFileURLs failed", e); }
+            })();
+            """
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.evaluateJavaScript(script) { _, error in
+                    if let error = error {
+                        Logger(subsystem: "wtf.zikzak.inappwebview", category: "InAppWebView")
+                            .error("deliverDroppedFileURLs evaluateJavaScript failed: \(error.localizedDescription, privacy: .public)")
+                    }
+                }
             }
         }
+    }
+
+    /// Converts an AppKit drop point (bottom-left origin, view points) into page
+    /// CSS pixels (top-left origin, divided by `pageZoom`) for
+    /// `document.elementFromPoint` (issue #507). The drop container is not
+    /// flipped and is the same size as this web view, so only the y axis and the
+    /// page zoom need correcting.
+    func cssPoint(fromAppKitPoint point: CGPoint) -> CGPoint {
+        let zoom = pageZoom > 0 ? pageZoom : 1
+        return CGPoint(x: point.x / zoom, y: (bounds.height - point.y) / zoom)
+    }
+
+    /// The MIME type a page's `File` must carry for a dropped file, derived from
+    /// the file's uniform type (`.png` -> `image/png`) instead of the bare path
+    /// extension (`"png"` is not a MIME type, so `File.type` normalizes it to
+    /// `""`) (issue #507).
+    static func mimeType(for url: URL) -> String {
+        if let type = UTType(filenameExtension: url.pathExtension),
+            let mimeType = type.preferredMIMEType
+        {
+            return mimeType
+        }
+        return "application/octet-stream"
     }
 
     ///Binds the Flutter method channels for the platform view [viewId] to
