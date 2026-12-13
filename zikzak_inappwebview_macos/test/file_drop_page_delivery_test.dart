@@ -59,7 +59,10 @@ void main() {
         final body = functionBody(code, conversionSignature);
         final probe =
             '''
-import Cocoa
+import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 
 struct Probe {
     var bounds: CGRect
@@ -104,9 +107,7 @@ print("POINT-CONVERSION-OK")
           dir.deleteSync(recursive: true);
         }
       },
-      skip: swift == null
-          ? 'requires a Swift toolchain'
-          : (Platform.isMacOS ? null : 'the probe imports AppKit'),
+      skip: swift == null ? 'requires a Swift toolchain' : null,
       timeout: const Timeout(Duration(minutes: 2)),
     );
   });
@@ -127,17 +128,48 @@ print("POINT-CONVERSION-OK")
 
     test('every file of a multi-file drop is delivered', () {
       expect(raw, contains('const files = items.map('));
-      expect(raw, contains('for (const f of files) { dt.items.add(f); }'));
+      // Whitespace-normalized so a reformat does not break the contract.
+      expect(
+        _collapsed(raw),
+        contains(_collapsed('for (const f of files) { dt.items.add(f); }')),
+      );
     });
 
-    test('an unhandled drop falls back to the file input', () {
-      // Gmail ignores untrusted DragEvents; only an input change attaches.
-      expect(raw, contains('const handled = !el.dispatchEvent('));
-      expect(raw, contains('input.files = '));
-      expect(raw, contains('new Event("change"'));
+    test('the file list crosses as a JSON string literal', () {
+      // Raw JSON interpolated into JSON.parse(...) is an array literal, and
+      // JSON.parse rejects its "[object Object]" coercion: every drop failed
+      // silently until the Node harness caught it.
+      expect(raw, contains(r'JSON.parse(\(jsonLiteral))'));
+      expect(code, contains('jsonStringLiteral(payloads)'));
+    });
+
+    test(
+      'the input fallback is gated on an empty input, not the drop result',
+      () {
+        // Gmail ignores untrusted DragEvents; only an input change attaches. A
+        // page that only preventDefault()s the drop consumed nothing, so the
+        // fallback must not be skipped on the event's return value.
+        expect(raw, isNot(contains('const handled =')));
+        expect(
+          raw,
+          contains('if (input.files && input.files.length > 0) { return; }'),
+        );
+        expect(raw, contains('input.files = '));
+        expect(raw, contains('new Event("change"'));
+      },
+    );
+
+    test('drop payloads are bounded and serialized', () {
+      final body = functionBody(code, 'func deliverDroppedFileURLs');
+      expect(body, contains('fileDropQueue.async'));
+      expect(body, contains('maxFileDropBytes'));
     });
   });
 }
+
+/// Collapses every whitespace run to one space, so a formatting change in the
+/// generated JS does not fail a source contract.
+String _collapsed(String value) => value.replaceAll(RegExp(r'\s+'), ' ');
 
 /// Resolves an executable on PATH, or null when the host has no such tool.
 String? _which(String executable) {

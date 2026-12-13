@@ -674,6 +674,34 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
         self.addObserver(self, forKeyPath: #keyPath(WKWebView.pageZoom), options: .new, context: nil)
     }
 
+    /// Serial queue that reads and delivers dropped files one drop at a time.
+    /// A payload is held several times over on its way to the page (raw `Data`,
+    /// base64, JSON, the interpolated script, and again in the page), so
+    /// concurrent drops must not multiply the peak (issue #507 review).
+    static let fileDropQueue = DispatchQueue(
+        label: "wtf.zikzak.inappwebview.file-drop", qos: .userInitiated)
+
+    /// Raw-byte budget for one file drop. Each file crosses the bridge several
+    /// times (raw `Data`, base64, JSON, the interpolated script, then the page's
+    /// binary string, `Uint8Array` and `File`), so an unbounded drop can balloon
+    /// into multi-GB allocations. Files past the budget are skipped and named
+    /// to the page (issue #507 review).
+    static let maxFileDropBytes = 32 * 1024 * 1024
+
+    /// The JSON text of `value`, encoded as a JavaScript string literal.
+    /// Interpolating the bare JSON text into the page's `JSON.parse(...)` call
+    /// produces an object/array literal, and `JSON.parse` rejects its
+    /// `[object Object]` coercion; the Node harness caught every drop failing
+    /// that way.
+    static func jsonStringLiteral(_ value: Any) -> String {
+        let json = try! JSONSerialization.data(
+            withJSONObject: value, options: .fragmentsAllowed)
+        let text = String(data: json, encoding: .utf8)!
+        let quoted = try! JSONSerialization.data(
+            withJSONObject: text, options: .fragmentsAllowed)
+        return String(data: quoted, encoding: .utf8)!
+    }
+
     /// Delivers file URLs dropped onto the platform view into the page (issue
     /// #490). On macOS the Flutter platform-view container is the view in the
     /// responder chain, not the WKWebView, so WebKit's own file-drop path never
@@ -702,25 +730,46 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
         // #507: the container hands over an AppKit point; the page needs CSS
         // pixels, and `pageZoom`/`bounds` are main-thread state, so convert here.
         let pagePoint = cssPoint(fromAppKitPoint: point)
-        // #507: reading every dropped file synchronously blocked the main thread.
-        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+        // #507: reading every dropped file synchronously blocked the main
+        // thread; the serial queue also keeps one drop in flight at a time, so
+        // concurrent drops cannot pile their payloads up in memory (review).
+        InAppWebView.fileDropQueue.async { [weak self] in
             var payloads: [[String: String]] = []
+            var rejected: [String] = []
+            var totalBytes = 0
             for url in urls {
-                guard url.isFileURL, let data = try? Data(contentsOf: url) else { continue }
+                guard url.isFileURL else { continue }
+                // Check the budget against the file size BEFORE reading, so a
+                // huge file is never materialized just to be rejected.
+                let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+                guard totalBytes + size <= InAppWebView.maxFileDropBytes else {
+                    rejected.append(url.lastPathComponent)
+                    continue
+                }
+                guard let data = try? Data(contentsOf: url) else { continue }
+                guard totalBytes + data.count <= InAppWebView.maxFileDropBytes else {
+                    rejected.append(url.lastPathComponent)
+                    continue
+                }
+                totalBytes += data.count
                 payloads.append([
                     "name": url.lastPathComponent,
                     "type": InAppWebView.mimeType(for: url),
                     "base64": data.base64EncodedString(),
                 ])
             }
-            guard !payloads.isEmpty else { return }
-            let json =
-                String(data: try! JSONSerialization.data(withJSONObject: payloads), encoding: .utf8)!
+            guard !payloads.isEmpty || !rejected.isEmpty else { return }
+            let jsonLiteral = InAppWebView.jsonStringLiteral(payloads)
+            let rejectedLiteral = InAppWebView.jsonStringLiteral(rejected)
             let x = pagePoint.x, y = pagePoint.y
             let script = """
             (async () => {
               try {
-                const items = JSON.parse(\(json));
+                const items = JSON.parse(\(jsonLiteral));
+                const rejected = JSON.parse(\(rejectedLiteral));
+                if (rejected.length) {
+                  console.warn("deliverDroppedFileURLs skipped files over the drop size limit:", rejected);
+                }
                 const files = items.map((it) => {
                   const bin = atob(it.base64);
                   const bytes = new Uint8Array(bin.length);
@@ -734,10 +783,13 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                 const opts = { bubbles: true, cancelable: true, dataTransfer: dt };
                 el.dispatchEvent(new DragEvent("dragenter", opts));
                 el.dispatchEvent(new DragEvent("dragover", opts));
-                const handled = !el.dispatchEvent(new DragEvent("drop", opts));
-                if (handled) { return; }
+                el.dispatchEvent(new DragEvent("drop", opts));
                 // Gmail-class apps ignore untrusted drag events; hand the same
-                // files to the page's file input and fire the change it listens for.
+                // files to the page's file input and fire the change it listens
+                // for. Gated on the input still being empty, not on the drop's
+                // return value: a page that only preventDefault()s (to suppress
+                // navigation) consumed nothing, and an input the page already
+                // filled must not be overwritten.
                 let input = null;
                 for (let n = el; n && !input; n = n.parentElement) {
                   if (n instanceof HTMLInputElement && n.type === "file") { input = n; break; }
@@ -749,6 +801,7 @@ public class InAppWebView: WKWebView, WKNavigationDelegate, WKScriptMessageHandl
                 }
                 if (!input) { input = document.querySelector('input[type="file"]'); }
                 if (!input) { return; }
+                if (input.files && input.files.length > 0) { return; }
                 const inputDt = new DataTransfer();
                 for (const f of files) { inputDt.items.add(f); }
                 input.files = inputDt.files;
