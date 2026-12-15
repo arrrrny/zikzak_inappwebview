@@ -54,7 +54,7 @@ abstract class $PDFConfiguration implements _$PDFConfigurationRich {
 
 InAppWebViewRect? _rectFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : InAppWebViewRect.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 Size? _pageSizeFromJson(Object? value) {

@@ -49,7 +49,7 @@ class ContextMenu {
       menuItems: (map['menuItems'] as List? ?? [])
           .map((e) => ContextMenuItem.fromMap(e?.cast<String, dynamic>())!)
           .toList(),
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       settings: ContextMenuSettings.fromWire(
         map['settings']?.cast<String, dynamic>(),
       ).getOrThrow(),

@@ -36,13 +36,13 @@ abstract class $URLProtectionSpaceHttpAuthCredentials implements _$URLProtection
 
 URLProtectionSpace? _protectionSpaceFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : URLProtectionSpace.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 List<URLCredential>? _credentialsFromJson(Object? value) {
   if (value is! List) return null;
   return value
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       .map((e) => URLCredential.fromWire((e as Map).cast<String, dynamic>()).getOrThrow())
       .toList();
 }

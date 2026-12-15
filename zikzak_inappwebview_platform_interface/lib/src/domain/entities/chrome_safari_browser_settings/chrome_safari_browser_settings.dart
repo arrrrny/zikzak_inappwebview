@@ -177,12 +177,12 @@ ModalTransitionStyle? _transitionStyleFromJson(Object? value) {
 
 ActivityButton? _activityButtonFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : ActivityButton.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 UIEventAttribution? _eventAttributionFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : UIEventAttribution.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///The old wire deserialized the polymorphic display mode by its `type` key.
@@ -205,7 +205,7 @@ TrustedWebActivityDisplayMode? _displayModeFromJson(Object? value) {
 List<AndroidResource>? _startAnimationsFromJson(Object? value) {
   if (value is! List) return null;
   return value
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       .map((e) => AndroidResource.fromWire((e as Map).cast<String, dynamic>()).getOrThrow())
       .toList();
 }
@@ -213,7 +213,7 @@ List<AndroidResource>? _startAnimationsFromJson(Object? value) {
 List<AndroidResource>? _exitAnimationsFromJson(Object? value) {
   if (value is! List) return null;
   return value
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       .map((e) => AndroidResource.fromWire((e as Map).cast<String, dynamic>()).getOrThrow())
       .toList();
 }

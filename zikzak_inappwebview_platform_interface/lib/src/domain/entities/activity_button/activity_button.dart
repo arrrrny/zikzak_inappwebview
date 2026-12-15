@@ -30,6 +30,6 @@ abstract class $ActivityButton implements _$ActivityButtonRich {
 }
 
 UIImage _templateImageFromJson(Object? value) =>
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     UIImage.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 

@@ -36,11 +36,11 @@ abstract class $FrameInfo implements _$FrameInfoRich {
 
 URLRequest? _requestFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : URLRequest.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 SecurityOrigin? _securityOriginFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : SecurityOrigin.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 

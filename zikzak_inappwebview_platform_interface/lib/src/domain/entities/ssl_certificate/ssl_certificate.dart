@@ -98,13 +98,13 @@ class SslCertificate {
 
     return SslCertificate(
       issuedBy: map["issuedBy"] != null
-          // TODO(trust-boundary): handle BoundaryErr
+          // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
           ? SslCertificateDName.fromWire(
               map["issuedBy"]!.cast<String, dynamic>(),
             ).getOrThrow()
           : null,
       issuedTo: map["issuedTo"] != null
-          // TODO(trust-boundary): handle BoundaryErr
+          // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
           ? SslCertificateDName.fromWire(
               map["issuedTo"]!.cast<String, dynamic>(),
             ).getOrThrow()

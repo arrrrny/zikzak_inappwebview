@@ -49,19 +49,19 @@ class HttpAuthenticationChallenge extends URLAuthenticationChallenge {
       return null;
     }
     return HttpAuthenticationChallenge(
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       protectionSpace: URLProtectionSpace.fromWire(
         (map['protectionSpace'] as Map).cast<String, dynamic>(),
       ).getOrThrow(),
       previousFailureCount: map['previousFailureCount'],
       proposedCredential: map['proposedCredential'] != null
-          // TODO(trust-boundary): handle BoundaryErr
+          // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
           ? URLCredential.fromWire(
               (map['proposedCredential'] as Map).cast<String, dynamic>(),
             ).getOrThrow()
           : null,
       failureResponse: map['failureResponse'] != null
-          // TODO(trust-boundary): handle BoundaryErr
+          // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
           ? URLResponse.fromWire(
               (map['failureResponse'] as Map).cast<String, dynamic>(),
             ).getOrThrow()

@@ -20,11 +20,11 @@ dynamic _deserializeIcon(dynamic icon) {
   if (icon is Map<String, dynamic>) {
     final iconMap = icon as Map<String, dynamic>;
     if (iconMap.containsKey('defType')) {
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       return AndroidResource.fromWire(iconMap).getOrThrow();
     }
     if (iconMap.containsKey('systemName')) {
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       return UIImage.fromWire(iconMap).getOrThrow();
     }
   }

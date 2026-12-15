@@ -191,12 +191,12 @@ PrintJobDuplexMode? _duplexModeFromJson(Object? value) {
 
 PrintJobMediaSize? _mediaSizeFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : PrintJobMediaSize.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobResolution? _resolutionFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : PrintJobResolution.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobRenderingQuality? _forceRenderingQualityFromJson(Object? value) {

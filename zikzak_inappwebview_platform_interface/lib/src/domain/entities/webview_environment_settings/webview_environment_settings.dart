@@ -143,7 +143,7 @@ List<VirtualHostMapping>? _virtualHostMappingsFromJson(Object? value) {
   if (value is! List) return null;
   return value
       .map(
-        // TODO(trust-boundary): handle BoundaryErr
+        // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
         (e) => VirtualHostMapping.fromWire((e as Map).cast<String, dynamic>()).getOrThrow(),
       )
       .toList();

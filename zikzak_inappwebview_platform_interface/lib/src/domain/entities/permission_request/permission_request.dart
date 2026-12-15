@@ -63,7 +63,7 @@ List<PermissionResourceType>? _resourcesFromJson(Object? value) {
 
 FrameInfo? _frameFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : FrameInfo.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///PermissionResourceType native values are platform-dependent (the old

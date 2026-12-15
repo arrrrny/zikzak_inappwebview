@@ -158,7 +158,7 @@ Map<String, dynamic>? _responseHeadersFromJson(Object? value) =>
 
 AjaxRequestEvent? _eventFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : AjaxRequestEvent.fromWire(value as Map<String, dynamic>).getOrThrow();
 
 AjaxRequestAction? _actionFromJson(Object? value) {

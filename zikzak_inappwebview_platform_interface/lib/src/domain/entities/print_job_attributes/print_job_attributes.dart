@@ -134,12 +134,12 @@ PrintJobOrientation? _orientationFromJson(Object? value) {
 
 PrintJobMediaSize? _mediaSizeFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : PrintJobMediaSize.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobResolution? _resolutionFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : PrintJobResolution.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 EdgeInsets? _marginsFromJson(Object? value) => value == null
@@ -148,12 +148,12 @@ EdgeInsets? _marginsFromJson(Object? value) => value == null
 
 InAppWebViewRect? _printableRectFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : InAppWebViewRect.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 InAppWebViewRect? _paperRectFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : InAppWebViewRect.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobPaginationMode? _horizontalPaginationFromJson(Object? value) {

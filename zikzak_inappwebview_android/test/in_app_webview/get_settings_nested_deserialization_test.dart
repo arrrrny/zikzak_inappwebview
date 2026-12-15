@@ -15,10 +15,11 @@ void main() {
   late Map<String, dynamic> settingsPayload;
 
   setUp(() {
-    settingsPayload = InAppWebViewSettings(
+    settingsPayload = InAppWebViewSettings.fromTrusted(
       javaScriptEnabled: true,
-      rendererPriorityPolicy: RendererPriorityPolicy(
-        rendererRequestedPriority: RendererPriority.RENDERER_PRIORITY_IMPORTANT,
+      rendererPriorityPolicy: RendererPriorityPolicy.fromTrusted(
+        rendererRequestedPriorityWire:
+            RendererPriority.RENDERER_PRIORITY_IMPORTANT.index,
         waivedWhenNotVisible: true,
       ),
     ).toJson();

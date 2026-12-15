@@ -77,17 +77,17 @@ abstract class $NavigationAction implements _$NavigationActionRich {
 }
 
 URLRequest _requestFromJson(Object? value) =>
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     URLRequest.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 FrameInfo? _sourceFrameFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : FrameInfo.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 FrameInfo? _targetFrameFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : FrameInfo.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///NavigationType wire values are platform-dependent (the old

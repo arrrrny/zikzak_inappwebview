@@ -53,9 +53,9 @@ class InAppBrowserClassSettings {
     InAppBrowserClassSettings? instance,
   }) {
     instance ??= InAppBrowserClassSettings();
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     instance.browserSettings = InAppBrowserSettings.fromWire(settings).getOrThrow();
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     instance.webViewSettings = InAppWebViewSettings.fromWire(settings).getOrThrow();
     return instance;
   }
@@ -254,6 +254,6 @@ WindowTitlebarSeparatorStyle? _windowTitlebarSeparatorStyleFromJson(
 
 InAppWebViewRect? _windowFrameFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : InAppWebViewRect.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 

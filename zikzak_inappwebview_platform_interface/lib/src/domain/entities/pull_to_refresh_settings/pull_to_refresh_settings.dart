@@ -81,7 +81,7 @@ Color? _colorFromJson(Object? value) {
 
 AttributedString? _attributedTitleFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : AttributedString.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PullToRefreshSize? _sizeFromJson(Object? value) {

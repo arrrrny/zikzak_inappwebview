@@ -20,7 +20,7 @@ class URLAuthenticationChallenge {
       return null;
     }
     return URLAuthenticationChallenge(
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       protectionSpace: URLProtectionSpace.fromWire(
         (map['protectionSpace'] as Map).cast<String, dynamic>(),
       ).getOrThrow(),

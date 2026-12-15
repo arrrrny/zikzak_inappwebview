@@ -139,7 +139,8 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
 
           params.webviewParams!.onReceivedError!(
             controller,
-            WebResourceRequest.fromTrusted(urlWire: url != null ? WebUri(url) : WebUri('')),
+            WebResourceRequest.fromTrusted(
+                urlWire: (url != null ? WebUri(url) : WebUri('')).toString()),
             WebResourceError.fromTrusted(
               typeWire: WebResourceErrorType.values.firstWhere(
                 (t) => t.name == code,
@@ -223,7 +224,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
         if (params.webviewParams?.onReceivedHttpError != null) {
           String? url = call.arguments['request']['url'];
           var request = WebResourceRequest.fromTrusted(
-            urlWire: url != null ? WebUri(url) : WebUri(''),
+            urlWire: (url != null ? WebUri(url) : WebUri('')).toString(),
           );
           var errorResponse = WebResourceResponse.fromJson(
             call.arguments['errorResponse'].cast<String, dynamic>(),

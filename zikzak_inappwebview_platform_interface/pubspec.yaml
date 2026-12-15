@@ -20,7 +20,6 @@ dependencies:
     sdk: flutter
   plugin_platform_interface: ^2.1.8
 
-  json_annotation: ^4.12.0
   # Zorphy entities (migration from @ExchangeableObject codegen; see PROGRESS.md).
   # Declared as a version constraint so this package remains publishable.
   zorphy_annotation: ^3.6.0
@@ -32,7 +31,6 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   build_runner: ^2.4.13
-  json_serializable: ^6.8.0
   zorphy: ^3.6.0
 
 # For information on the generic Dart part of this file, see the

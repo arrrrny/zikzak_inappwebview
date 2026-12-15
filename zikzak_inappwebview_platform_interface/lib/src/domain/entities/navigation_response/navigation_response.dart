@@ -30,6 +30,6 @@ abstract class $NavigationResponse implements _$NavigationResponseRich {
 
 URLResponse? _responseFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : URLResponse.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 

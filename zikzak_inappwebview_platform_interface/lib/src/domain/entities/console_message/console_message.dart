@@ -44,17 +44,6 @@ abstract class $ConsoleMessage implements ConsoleMessageApi {
     );
   }
 
-  /// The fork's historical tolerant decoder: null/missing keys fall back to
-  /// the native defaults instead of failing the whole boundary decode.
-  static ConsoleMessage fromLegacyJson(Map<String, dynamic> json) {
-    final decoded = ConsoleMessage.fromWire(json).valueOrNull;
-    return ConsoleMessage.fromTrusted(
-      messageWire: decoded?.messageWire ?? '',
-      messageLevelWire:
-          decoded?.messageLevelWire ?? ConsoleMessageLevel.LOG.index,
-    );
-  }
-
   @override
   String? get message => messageWire ?? '';
 

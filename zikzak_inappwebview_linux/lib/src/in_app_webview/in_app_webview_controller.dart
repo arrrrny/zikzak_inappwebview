@@ -2033,7 +2033,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
       var headRequest = await client.headUrl(faviconUri);
       var headResponse = await headRequest.close();
       if (headResponse.statusCode == 200) {
-        favicons.add(Favicon.fromTrusted(urlWire: faviconUri, rel: "shortcut icon"));
+        favicons.add(Favicon.fromTrusted(urlWire: faviconUri.toString(), rel: "shortcut icon"));
       }
     } catch (e) {
       developer.log(
@@ -2131,12 +2131,12 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
         int width = int.parse(size.split("x")[0]);
         int height = int.parse(size.split("x")[1]);
         favicons.add(
-          Favicon.fromTrusted(urlWire: WebUri(urlIcon), rel: rel, width: width, height: height),
+          Favicon.fromTrusted(urlWire: WebUri(urlIcon).toString(), rel: rel, width: width, height: height),
         );
       }
     } else {
       favicons.add(
-        Favicon.fromTrusted(urlWire: WebUri(urlIcon), rel: rel, width: null, height: null),
+        Favicon.fromTrusted(urlWire: WebUri(urlIcon).toString(), rel: rel, width: null, height: null),
       );
     }
 

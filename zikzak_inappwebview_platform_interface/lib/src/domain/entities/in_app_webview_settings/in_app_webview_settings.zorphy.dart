@@ -30,7 +30,7 @@ final class InAppWebViewSettings
     this.verticalScrollBarEnabled = true,
     this.horizontalScrollBarEnabled = true,
     List<String>? resourceCustomSchemes = const [],
-    List<ContentBlocker>? contentBlockers,
+    this.contentBlockersWire,
     this.preferredContentModeWire,
     this.useShouldInterceptAjaxRequest,
     this.interceptOnlyAsyncAjaxRequests = true,
@@ -175,9 +175,6 @@ final class InAppWebViewSettings
   }) : resourceCustomSchemes = resourceCustomSchemes == null
            ? null
            : List<String>.unmodifiable(resourceCustomSchemes),
-       contentBlockers = contentBlockers == null
-           ? null
-           : List<ContentBlocker>.unmodifiable(contentBlockers),
        requestedWithHeaderOriginAllowList =
            requestedWithHeaderOriginAllowList == null
            ? null
@@ -216,7 +213,7 @@ final class InAppWebViewSettings
 
   final List<String>? resourceCustomSchemes;
 
-  final List<ContentBlocker>? contentBlockers;
+  final Object? contentBlockersWire;
 
   final Object? preferredContentModeWire;
 
@@ -531,7 +528,7 @@ final class InAppWebViewSettings
 
   static const String resourceCustomSchemesPointer = '/resourceCustomSchemes';
 
-  static const String contentBlockersPointer = '/contentBlockers';
+  static const String contentBlockersWirePointer = '/contentBlockers';
 
   static const String preferredContentModeWirePointer = '/preferredContentMode';
 
@@ -892,7 +889,7 @@ final class InAppWebViewSettings
           this.resourceCustomSchemes,
           other.resourceCustomSchemes,
         ) &&
-        ZorphyCollections.equals(this.contentBlockers, other.contentBlockers) &&
+        this.contentBlockersWire == other.contentBlockersWire &&
         this.preferredContentModeWire == other.preferredContentModeWire &&
         this.useShouldInterceptAjaxRequest ==
             other.useShouldInterceptAjaxRequest &&
@@ -1091,7 +1088,7 @@ final class InAppWebViewSettings
     verticalScrollBarEnabled,
     horizontalScrollBarEnabled,
     ZorphyCollections.hash(resourceCustomSchemes),
-    ZorphyCollections.hash(contentBlockers),
+    contentBlockersWire,
     preferredContentModeWire,
     useShouldInterceptAjaxRequest,
     interceptOnlyAsyncAjaxRequests,
@@ -1236,7 +1233,11 @@ final class InAppWebViewSettings
 
   @override
   String toString() =>
-      'InAppWebViewSettings(useShouldOverrideUrlLoading: ${useShouldOverrideUrlLoading}, useOnLoadResource: ${useOnLoadResource}, useOnDownloadStart: ${useOnDownloadStart}, userAgent: ${userAgent}, applicationNameForUserAgent: ${applicationNameForUserAgent}, javaScriptEnabled: ${javaScriptEnabled}, javaScriptCanOpenWindowsAutomatically: ${javaScriptCanOpenWindowsAutomatically}, mediaPlaybackRequiresUserGesture: ${mediaPlaybackRequiresUserGesture}, minimumFontSize: ${minimumFontSize}, verticalScrollBarEnabled: ${verticalScrollBarEnabled}, horizontalScrollBarEnabled: ${horizontalScrollBarEnabled}, resourceCustomSchemes: ${resourceCustomSchemes}, contentBlockers: ${contentBlockers}, preferredContentModeWire: ${preferredContentModeWire}, useShouldInterceptAjaxRequest: ${useShouldInterceptAjaxRequest}, interceptOnlyAsyncAjaxRequests: ${interceptOnlyAsyncAjaxRequests}, useShouldInterceptFetchRequest: ${useShouldInterceptFetchRequest}, incognito: ${incognito}, persistentStoreIdentifier: ${persistentStoreIdentifier}, cacheEnabled: ${cacheEnabled}, transparentBackground: ${transparentBackground}, disableVerticalScroll: ${disableVerticalScroll}, disableHorizontalScroll: ${disableHorizontalScroll}, disableContextMenu: ${disableContextMenu}, stylusHandwritingEnabled: ${stylusHandwritingEnabled}, supportZoom: ${supportZoom}, allowFileAccessFromFileURLs: ${allowFileAccessFromFileURLs}, allowUniversalAccessFromFileURLs: ${allowUniversalAccessFromFileURLs}, builtInZoomControls: ${builtInZoomControls}, displayZoomControls: ${displayZoomControls}, databaseEnabled: ${databaseEnabled}, domStorageEnabled: ${domStorageEnabled}, useWideViewPort: ${useWideViewPort}, safeBrowsingEnabled: ${safeBrowsingEnabled}, mixedContentModeWire: ${mixedContentModeWire}, allowContentAccess: ${allowContentAccess}, allowFileAccess: ${allowFileAccess}, blockNetworkImage: ${blockNetworkImage}, blockNetworkLoads: ${blockNetworkLoads}, cacheModeWire: ${cacheModeWire}, cursiveFontFamily: ${cursiveFontFamily}, defaultFixedFontSize: ${defaultFixedFontSize}, defaultFontSize: ${defaultFontSize}, defaultTextEncodingName: ${defaultTextEncodingName}, disabledActionModeMenuItemsWire: ${disabledActionModeMenuItemsWire}, fantasyFontFamily: ${fantasyFontFamily}, fixedFontFamily: ${fixedFontFamily}, forceDarkWire: ${forceDarkWire}, forceDarkStrategyWire: ${forceDarkStrategyWire}, geolocationEnabled: ${geolocationEnabled}, layoutAlgorithm: ${layoutAlgorithm}, loadWithOverviewMode: ${loadWithOverviewMode}, loadsImagesAutomatically: ${loadsImagesAutomatically}, minimumLogicalFontSize: ${minimumLogicalFontSize}, needInitialFocus: ${needInitialFocus}, offscreenPreRaster: ${offscreenPreRaster}, sansSerifFontFamily: ${sansSerifFontFamily}, serifFontFamily: ${serifFontFamily}, standardFontFamily: ${standardFontFamily}, saveFormData: ${saveFormData}, thirdPartyCookiesEnabled: ${thirdPartyCookiesEnabled}, hardwareAcceleration: ${hardwareAcceleration}, initialScale: ${initialScale}, supportMultipleWindows: ${supportMultipleWindows}, regexToCancelSubFramesLoading: ${regexToCancelSubFramesLoading}, regexToCancelOverrideUrlLoading: ${regexToCancelOverrideUrlLoading}, useHybridComposition: ${useHybridComposition}, useShouldInterceptRequest: ${useShouldInterceptRequest}, useOnRenderProcessGone: ${useOnRenderProcessGone}, overScrollModeWire: ${overScrollModeWire}, networkAvailable: ${networkAvailable}, scrollBarStyleWire: ${scrollBarStyleWire}, verticalScrollbarPositionWire: ${verticalScrollbarPositionWire}, scrollBarDefaultDelayBeforeFade: ${scrollBarDefaultDelayBeforeFade}, scrollbarFadingEnabled: ${scrollbarFadingEnabled}, scrollBarFadeDuration: ${scrollBarFadeDuration}, rendererPriorityPolicy: ${rendererPriorityPolicy}, disableDefaultErrorPage: ${disableDefaultErrorPage}, verticalScrollbarThumbColorWire: ${verticalScrollbarThumbColorWire}, verticalScrollbarTrackColorWire: ${verticalScrollbarTrackColorWire}, horizontalScrollbarThumbColorWire: ${horizontalScrollbarThumbColorWire}, horizontalScrollbarTrackColorWire: ${horizontalScrollbarTrackColorWire}, algorithmicDarkeningAllowed: ${algorithmicDarkeningAllowed}, paymentRequestEnabled: ${paymentRequestEnabled}, webAuthenticationSupportWire: ${webAuthenticationSupportWire}, enterpriseAuthenticationAppLinkPolicyEnabled: ${enterpriseAuthenticationAppLinkPolicyEnabled}, defaultVideoPosterWire: ${defaultVideoPosterWire}, requestedWithHeaderOriginAllowList: ${requestedWithHeaderOriginAllowList}, disallowOverScroll: ${disallowOverScroll}, enableViewportScale: ${enableViewportScale}, suppressesIncrementalRendering: ${suppressesIncrementalRendering}, allowsAirPlayForMediaPlayback: ${allowsAirPlayForMediaPlayback}, allowsBackForwardNavigationGestures: ${allowsBackForwardNavigationGestures}, allowsLinkPreview: ${allowsLinkPreview}, ignoresViewportScaleLimits: ${ignoresViewportScaleLimits}, allowsInlineMediaPlayback: ${allowsInlineMediaPlayback}, allowsPictureInPictureMediaPlayback: ${allowsPictureInPictureMediaPlayback}, isFraudulentWebsiteWarningEnabled: ${isFraudulentWebsiteWarningEnabled}, selectionGranularity: ${selectionGranularity}, dataDetectorTypes: ${dataDetectorTypes}, sharedCookiesEnabled: ${sharedCookiesEnabled}, automaticallyAdjustsScrollIndicatorInsets: ${automaticallyAdjustsScrollIndicatorInsets}, accessibilityIgnoresInvertColors: ${accessibilityIgnoresInvertColors}, decelerationRate: ${decelerationRate}, alwaysBounceVertical: ${alwaysBounceVertical}, alwaysBounceHorizontal: ${alwaysBounceHorizontal}, bouncesHorizontally: ${bouncesHorizontally}, bouncesVertically: ${bouncesVertically}, scrollsToTop: ${scrollsToTop}, isPagingEnabled: ${isPagingEnabled}, maximumZoomScale: ${maximumZoomScale}, minimumZoomScale: ${minimumZoomScale}, contentInsetAdjustmentBehavior: ${contentInsetAdjustmentBehavior}, isDirectionalLockEnabled: ${isDirectionalLockEnabled}, mediaType: ${mediaType}, pageZoom: ${pageZoom}, limitsNavigationsToAppBoundDomains: ${limitsNavigationsToAppBoundDomains}, useOnNavigationResponse: ${useOnNavigationResponse}, applePayAPIEnabled: ${applePayAPIEnabled}, allowingReadAccessToWire: ${allowingReadAccessToWire}, disableLongPressContextMenuOnLinks: ${disableLongPressContextMenuOnLinks}, disableInputAccessoryView: ${disableInputAccessoryView}, underPageBackgroundColorWire: ${underPageBackgroundColorWire}, isTextInteractionEnabled: ${isTextInteractionEnabled}, isSiteSpecificQuirksModeEnabled: ${isSiteSpecificQuirksModeEnabled}, upgradeKnownHostsToHTTPS: ${upgradeKnownHostsToHTTPS}, isElementFullscreenEnabled: ${isElementFullscreenEnabled}, isFindInteractionEnabled: ${isFindInteractionEnabled}, minimumViewportInsetWire: ${minimumViewportInsetWire}, maximumViewportInsetWire: ${maximumViewportInsetWire}, isInspectable: ${isInspectable}, shouldPrintBackgrounds: ${shouldPrintBackgrounds}, allowBackgroundAudioPlaying: ${allowBackgroundAudioPlaying}, webViewAssetLoader: ${webViewAssetLoader}, iframeAllow: ${iframeAllow}, iframeAllowFullscreen: ${iframeAllowFullscreen}, iframeSandboxWire: ${iframeSandboxWire}, iframeReferrerPolicy: ${iframeReferrerPolicy}, iframeName: ${iframeName}, iframeCsp: ${iframeCsp}, dismissDialogues: ${dismissDialogues}, consoleLogEnabled: ${consoleLogEnabled}, passkeyBridgeEnabled: ${passkeyBridgeEnabled}, insetsForWebContentToIgnoreWire: ${insetsForWebContentToIgnoreWire}, useNetworkCapture: ${useNetworkCapture}, networkCaptureMaxBodySize: ${networkCaptureMaxBodySize}, networkCaptureBodies: ${networkCaptureBodies}, networkCaptureBinaryBodies: ${networkCaptureBinaryBodies}, networkCaptureUrlPatterns: ${networkCaptureUrlPatterns}, networkCaptureUrlPatternTypeWire: ${networkCaptureUrlPatternTypeWire}, networkCaptureResourceTypesWire: ${networkCaptureResourceTypesWire}, networkCaptureMimeTypes: ${networkCaptureMimeTypes}, networkCapture: ${networkCapture})';
+      'InAppWebViewSettings(useShouldOverrideUrlLoading: ${useShouldOverrideUrlLoading}, useOnLoadResource: ${useOnLoadResource}, useOnDownloadStart: ${useOnDownloadStart}, userAgent: ${userAgent}, applicationNameForUserAgent: ${applicationNameForUserAgent}, javaScriptEnabled: ${javaScriptEnabled}, javaScriptCanOpenWindowsAutomatically: ${javaScriptCanOpenWindowsAutomatically}, mediaPlaybackRequiresUserGesture: ${mediaPlaybackRequiresUserGesture}, minimumFontSize: ${minimumFontSize}, verticalScrollBarEnabled: ${verticalScrollBarEnabled}, horizontalScrollBarEnabled: ${horizontalScrollBarEnabled}, resourceCustomSchemes: ${resourceCustomSchemes}, contentBlockersWire: ${contentBlockersWire}, preferredContentModeWire: ${preferredContentModeWire}, useShouldInterceptAjaxRequest: ${useShouldInterceptAjaxRequest}, interceptOnlyAsyncAjaxRequests: ${interceptOnlyAsyncAjaxRequests}, useShouldInterceptFetchRequest: ${useShouldInterceptFetchRequest}, incognito: ${incognito}, persistentStoreIdentifier: ${persistentStoreIdentifier}, cacheEnabled: ${cacheEnabled}, transparentBackground: ${transparentBackground}, disableVerticalScroll: ${disableVerticalScroll}, disableHorizontalScroll: ${disableHorizontalScroll}, disableContextMenu: ${disableContextMenu}, stylusHandwritingEnabled: ${stylusHandwritingEnabled}, supportZoom: ${supportZoom}, allowFileAccessFromFileURLs: ${allowFileAccessFromFileURLs}, allowUniversalAccessFromFileURLs: ${allowUniversalAccessFromFileURLs}, builtInZoomControls: ${builtInZoomControls}, displayZoomControls: ${displayZoomControls}, databaseEnabled: ${databaseEnabled}, domStorageEnabled: ${domStorageEnabled}, useWideViewPort: ${useWideViewPort}, safeBrowsingEnabled: ${safeBrowsingEnabled}, mixedContentModeWire: ${mixedContentModeWire}, allowContentAccess: ${allowContentAccess}, allowFileAccess: ${allowFileAccess}, blockNetworkImage: ${blockNetworkImage}, blockNetworkLoads: ${blockNetworkLoads}, cacheModeWire: ${cacheModeWire}, cursiveFontFamily: ${cursiveFontFamily}, defaultFixedFontSize: ${defaultFixedFontSize}, defaultFontSize: ${defaultFontSize}, defaultTextEncodingName: ${defaultTextEncodingName}, disabledActionModeMenuItemsWire: ${disabledActionModeMenuItemsWire}, fantasyFontFamily: ${fantasyFontFamily}, fixedFontFamily: ${fixedFontFamily}, forceDarkWire: ${forceDarkWire}, forceDarkStrategyWire: ${forceDarkStrategyWire}, geolocationEnabled: ${geolocationEnabled}, layoutAlgorithm: ${layoutAlgorithm}, loadWithOverviewMode: ${loadWithOverviewMode}, loadsImagesAutomatically: ${loadsImagesAutomatically}, minimumLogicalFontSize: ${minimumLogicalFontSize}, needInitialFocus: ${needInitialFocus}, offscreenPreRaster: ${offscreenPreRaster}, sansSerifFontFamily: ${sansSerifFontFamily}, serifFontFamily: ${serifFontFamily}, standardFontFamily: ${standardFontFamily}, saveFormData: ${saveFormData}, thirdPartyCookiesEnabled: ${thirdPartyCookiesEnabled}, hardwareAcceleration: ${hardwareAcceleration}, initialScale: ${initialScale}, supportMultipleWindows: ${supportMultipleWindows}, regexToCancelSubFramesLoading: ${regexToCancelSubFramesLoading}, regexToCancelOverrideUrlLoading: ${regexToCancelOverrideUrlLoading}, useHybridComposition: ${useHybridComposition}, useShouldInterceptRequest: ${useShouldInterceptRequest}, useOnRenderProcessGone: ${useOnRenderProcessGone}, overScrollModeWire: ${overScrollModeWire}, networkAvailable: ${networkAvailable}, scrollBarStyleWire: ${scrollBarStyleWire}, verticalScrollbarPositionWire: ${verticalScrollbarPositionWire}, scrollBarDefaultDelayBeforeFade: ${scrollBarDefaultDelayBeforeFade}, scrollbarFadingEnabled: ${scrollbarFadingEnabled}, scrollBarFadeDuration: ${scrollBarFadeDuration}, rendererPriorityPolicy: ${rendererPriorityPolicy}, disableDefaultErrorPage: ${disableDefaultErrorPage}, verticalScrollbarThumbColorWire: ${verticalScrollbarThumbColorWire}, verticalScrollbarTrackColorWire: ${verticalScrollbarTrackColorWire}, horizontalScrollbarThumbColorWire: ${horizontalScrollbarThumbColorWire}, horizontalScrollbarTrackColorWire: ${horizontalScrollbarTrackColorWire}, algorithmicDarkeningAllowed: ${algorithmicDarkeningAllowed}, paymentRequestEnabled: ${paymentRequestEnabled}, webAuthenticationSupportWire: ${webAuthenticationSupportWire}, enterpriseAuthenticationAppLinkPolicyEnabled: ${enterpriseAuthenticationAppLinkPolicyEnabled}, defaultVideoPosterWire: ${defaultVideoPosterWire}, requestedWithHeaderOriginAllowList: ${requestedWithHeaderOriginAllowList}, disallowOverScroll: ${disallowOverScroll}, enableViewportScale: ${enableViewportScale}, suppressesIncrementalRendering: ${suppressesIncrementalRendering}, allowsAirPlayForMediaPlayback: ${allowsAirPlayForMediaPlayback}, allowsBackForwardNavigationGestures: ${allowsBackForwardNavigationGestures}, allowsLinkPreview: ${allowsLinkPreview}, ignoresViewportScaleLimits: ${ignoresViewportScaleLimits}, allowsInlineMediaPlayback: ${allowsInlineMediaPlayback}, allowsPictureInPictureMediaPlayback: ${allowsPictureInPictureMediaPlayback}, isFraudulentWebsiteWarningEnabled: ${isFraudulentWebsiteWarningEnabled}, selectionGranularity: ${selectionGranularity}, dataDetectorTypes: ${dataDetectorTypes}, sharedCookiesEnabled: ${sharedCookiesEnabled}, automaticallyAdjustsScrollIndicatorInsets: ${automaticallyAdjustsScrollIndicatorInsets}, accessibilityIgnoresInvertColors: ${accessibilityIgnoresInvertColors}, decelerationRate: ${decelerationRate}, alwaysBounceVertical: ${alwaysBounceVertical}, alwaysBounceHorizontal: ${alwaysBounceHorizontal}, bouncesHorizontally: ${bouncesHorizontally}, bouncesVertically: ${bouncesVertically}, scrollsToTop: ${scrollsToTop}, isPagingEnabled: ${isPagingEnabled}, maximumZoomScale: ${maximumZoomScale}, minimumZoomScale: ${minimumZoomScale}, contentInsetAdjustmentBehavior: ${contentInsetAdjustmentBehavior}, isDirectionalLockEnabled: ${isDirectionalLockEnabled}, mediaType: ${mediaType}, pageZoom: ${pageZoom}, limitsNavigationsToAppBoundDomains: ${limitsNavigationsToAppBoundDomains}, useOnNavigationResponse: ${useOnNavigationResponse}, applePayAPIEnabled: ${applePayAPIEnabled}, allowingReadAccessToWire: ${allowingReadAccessToWire}, disableLongPressContextMenuOnLinks: ${disableLongPressContextMenuOnLinks}, disableInputAccessoryView: ${disableInputAccessoryView}, underPageBackgroundColorWire: ${underPageBackgroundColorWire}, isTextInteractionEnabled: ${isTextInteractionEnabled}, isSiteSpecificQuirksModeEnabled: ${isSiteSpecificQuirksModeEnabled}, upgradeKnownHostsToHTTPS: ${upgradeKnownHostsToHTTPS}, isElementFullscreenEnabled: ${isElementFullscreenEnabled}, isFindInteractionEnabled: ${isFindInteractionEnabled}, minimumViewportInsetWire: ${minimumViewportInsetWire}, maximumViewportInsetWire: ${maximumViewportInsetWire}, isInspectable: ${isInspectable}, shouldPrintBackgrounds: ${shouldPrintBackgrounds}, allowBackgroundAudioPlaying: ${allowBackgroundAudioPlaying}, webViewAssetLoader: ${webViewAssetLoader}, iframeAllow: ${iframeAllow}, iframeAllowFullscreen: ${iframeAllowFullscreen}, iframeSandboxWire: ${iframeSandboxWire}, iframeReferrerPolicy: ${iframeReferrerPolicy}, iframeName: ${iframeName}, iframeCsp: ${iframeCsp}, dismissDialogues: ${dismissDialogues}, consoleLogEnabled: ${consoleLogEnabled}, passkeyBridgeEnabled: ${passkeyBridgeEnabled}, insetsForWebContentToIgnoreWire: ${insetsForWebContentToIgnoreWire}, useNetworkCapture: ${useNetworkCapture}, networkCaptureMaxBodySize: ${networkCaptureMaxBodySize}, networkCaptureBodies: ${networkCaptureBodies}, networkCaptureBinaryBodies: ${networkCaptureBinaryBodies}, networkCaptureUrlPatterns: ${networkCaptureUrlPatterns}, networkCaptureUrlPatternTypeWire: ${networkCaptureUrlPatternTypeWire}, networkCaptureResourceTypesWire: ${networkCaptureResourceTypesWire}, networkCaptureMimeTypes: ${networkCaptureMimeTypes}, networkCapture: ${networkCapture})';
+
+  List<ContentBlocker>? get contentBlockers => contentBlockersWire == null
+      ? null
+      : _deserializeContentBlockers(contentBlockersWire);
 
   UserPreferredContentMode? get preferredContentMode =>
       preferredContentModeWire == null
@@ -1513,7 +1514,6 @@ final class InAppWebViewSettings
           'networkCaptureUrlPatternType',
           'networkCaptureResourceTypes',
           'networkCaptureMimeTypes',
-          'networkCapture',
         }.contains(key)) {
           violations.add(
             FieldViolation(
@@ -1656,29 +1656,14 @@ final class InAppWebViewSettings
         _resourceCustomSchemes = decoded_resourceCustomSchemes;
       }
     }
-    final Object? raw_contentBlockers = rawMap['contentBlockers'];
-    List<ContentBlocker>? _contentBlockers;
-    if (raw_contentBlockers != null) {
-      final list_contentBlockers = _boundaryList(
-        raw_contentBlockers,
-        contentBlockersPointer,
+    final Object? raw_contentBlockersWire = rawMap['contentBlockers'];
+    Object? _contentBlockersWire;
+    if (raw_contentBlockersWire != null) {
+      _contentBlockersWire = _boundaryAs<Object>(
+        raw_contentBlockersWire,
+        contentBlockersWirePointer,
         violations,
       );
-      if (list_contentBlockers != null) {
-        final decoded_contentBlockers = <ContentBlocker>[];
-        for (var i = 0; i < list_contentBlockers.length; i++) {
-          final path_contentBlockers = contentBlockersPointer + '[$i]';
-          final element_contentBlockers = _boundaryAs<ContentBlocker>(
-            list_contentBlockers[i],
-            path_contentBlockers,
-            violations,
-          );
-          if (element_contentBlockers != null) {
-            decoded_contentBlockers.add(element_contentBlockers);
-          }
-        }
-        _contentBlockers = decoded_contentBlockers;
-      }
     }
     final Object? raw_preferredContentModeWire = rawMap['preferredContentMode'];
     Object? _preferredContentModeWire;
@@ -3100,15 +3085,6 @@ final class InAppWebViewSettings
         _networkCaptureMimeTypes = decoded_networkCaptureMimeTypes;
       }
     }
-    final Object? raw_networkCapture = rawMap['networkCapture'];
-    NetworkCaptureController? _networkCapture;
-    if (raw_networkCapture != null) {
-      _networkCapture = _boundaryAs<NetworkCaptureController>(
-        raw_networkCapture,
-        networkCapturePointer,
-        violations,
-      );
-    }
     if (violations.isNotEmpty) {
       return BoundaryErr<InAppWebViewSettings>(
         targetType: 'InAppWebViewSettings',
@@ -3149,7 +3125,7 @@ final class InAppWebViewSettings
         resourceCustomSchemes: rawMap.containsKey('resourceCustomSchemes')
             ? _resourceCustomSchemes
             : _zorphyDefault_resourceCustomSchemes(),
-        contentBlockers: _contentBlockers,
+        contentBlockersWire: _contentBlockersWire,
         preferredContentModeWire: _preferredContentModeWire,
         useShouldInterceptAjaxRequest: _useShouldInterceptAjaxRequest,
         interceptOnlyAsyncAjaxRequests:
@@ -3491,7 +3467,7 @@ final class InAppWebViewSettings
         networkCaptureMimeTypes: rawMap.containsKey('networkCaptureMimeTypes')
             ? _networkCaptureMimeTypes
             : _zorphyDefault_networkCaptureMimeTypes(),
-        networkCapture: _networkCapture,
+        networkCapture: null,
       ),
     );
   }
@@ -3553,9 +3529,9 @@ final class InAppWebViewSettings
     map['resourceCustomSchemes'] = _resourceCustomSchemes == null
         ? null
         : _resourceCustomSchemes;
-    final _contentBlockers = this.contentBlockers;
-    if (_contentBlockers != null) {
-      map['contentBlockers'] = _contentBlockers;
+    final _contentBlockersWire = this.contentBlockersWire;
+    if (_contentBlockersWire != null) {
+      map['contentBlockers'] = _contentBlockersWire;
     }
     final _preferredContentModeWire = this.preferredContentModeWire;
     if (_preferredContentModeWire != null) {
@@ -4127,10 +4103,6 @@ final class InAppWebViewSettings
     map['networkCaptureMimeTypes'] = _networkCaptureMimeTypes == null
         ? null
         : _networkCaptureMimeTypes;
-    final _networkCapture = this.networkCapture;
-    if (_networkCapture != null) {
-      map['networkCapture'] = _networkCapture;
-    }
     return map;
   }
 
@@ -4617,11 +4589,11 @@ final class InAppWebViewSettings
         set: (root, value) =>
             root.copyWith(resourceCustomSchemes: value as List<String>?),
       ),
-      contentBlockersPointer => ZorphyLens<InAppWebViewSettings, Object?>(
-        path: contentBlockersPointer,
-        get: (root) => root.contentBlockers,
+      contentBlockersWirePointer => ZorphyLens<InAppWebViewSettings, Object?>(
+        path: contentBlockersWirePointer,
+        get: (root) => root.contentBlockersWire,
         set: (root, value) =>
-            root.copyWith(contentBlockers: value as List<ContentBlocker>?),
+            root.copyWith(contentBlockersWire: value as Object?),
       ),
       preferredContentModeWirePointer =>
         ZorphyLens<InAppWebViewSettings, Object?>(
@@ -5521,7 +5493,7 @@ abstract interface class InAppWebViewSettingsCopyWith {
     bool? verticalScrollBarEnabled,
     bool? horizontalScrollBarEnabled,
     List<String>? resourceCustomSchemes,
-    List<ContentBlocker>? contentBlockers,
+    Object? contentBlockersWire,
     Object? preferredContentModeWire,
     bool? useShouldInterceptAjaxRequest,
     bool? interceptOnlyAsyncAjaxRequests,
@@ -5685,7 +5657,7 @@ final class _InAppWebViewSettingsCopyWith
     Object? verticalScrollBarEnabled = _sentinel,
     Object? horizontalScrollBarEnabled = _sentinel,
     Object? resourceCustomSchemes = _sentinel,
-    Object? contentBlockers = _sentinel,
+    Object? contentBlockersWire = _sentinel,
     Object? preferredContentModeWire = _sentinel,
     Object? useShouldInterceptAjaxRequest = _sentinel,
     Object? interceptOnlyAsyncAjaxRequests = _sentinel,
@@ -5876,9 +5848,10 @@ final class _InAppWebViewSettingsCopyWith
           _zorphyCopyWithIdentical(resourceCustomSchemes, _sentinel)
           ? _value.resourceCustomSchemes
           : resourceCustomSchemes as List<String>?,
-      contentBlockers: _zorphyCopyWithIdentical(contentBlockers, _sentinel)
-          ? _value.contentBlockers
-          : contentBlockers as List<ContentBlocker>?,
+      contentBlockersWire:
+          _zorphyCopyWithIdentical(contentBlockersWire, _sentinel)
+          ? _value.contentBlockersWire
+          : contentBlockersWire as Object?,
       preferredContentModeWire:
           _zorphyCopyWithIdentical(preferredContentModeWire, _sentinel)
           ? _value.preferredContentModeWire
@@ -6447,7 +6420,6 @@ class InAppWebViewSettingsMockData {
       verticalScrollBarEnabled: (seed + 281) % 2 == 0,
       horizontalScrollBarEnabled: (seed + 991) % 2 == 0,
       resourceCustomSchemes: ['resourcecustomschemes-${seed}'],
-      contentBlockers: [],
       useShouldInterceptAjaxRequest: (seed + 351) % 2 == 0,
       interceptOnlyAsyncAjaxRequests: seed.isEven,
       useShouldInterceptFetchRequest: (seed + 413) % 2 == 0,
@@ -6894,20 +6866,20 @@ final class InAppWebViewSettingsLenses {
     List<String>? value,
   ) => root.copyWith(resourceCustomSchemes: value);
 
-  ZorphyLens<InAppWebViewSettings, List<ContentBlocker>?> get contentBlockers =>
-      const ZorphyLens<InAppWebViewSettings, List<ContentBlocker>?>(
-        path: InAppWebViewSettings.contentBlockersPointer,
-        get: _getContentBlockers,
-        set: _setContentBlockers,
+  ZorphyLens<InAppWebViewSettings, Object?> get contentBlockersWire =>
+      const ZorphyLens<InAppWebViewSettings, Object?>(
+        path: InAppWebViewSettings.contentBlockersWirePointer,
+        get: _getContentBlockersWire,
+        set: _setContentBlockersWire,
       );
 
-  static List<ContentBlocker>? _getContentBlockers(InAppWebViewSettings root) =>
-      root.contentBlockers;
+  static Object? _getContentBlockersWire(InAppWebViewSettings root) =>
+      root.contentBlockersWire;
 
-  static InAppWebViewSettings _setContentBlockers(
+  static InAppWebViewSettings _setContentBlockersWire(
     InAppWebViewSettings root,
-    List<ContentBlocker>? value,
-  ) => root.copyWith(contentBlockers: value);
+    Object? value,
+  ) => root.copyWith(contentBlockersWire: value);
 
   ZorphyLens<InAppWebViewSettings, Object?> get preferredContentModeWire =>
       const ZorphyLens<InAppWebViewSettings, Object?>(
@@ -9176,14 +9148,15 @@ abstract final class InAppWebViewSettingsFields {
     set: _setResourceCustomSchemes,
   );
 
-  static const ZorphyField<InAppWebViewSettings, List<ContentBlocker>?>
-  contentBlockers = ZorphyField<InAppWebViewSettings, List<ContentBlocker>?>(
-    name: 'contentBlockers',
-    jsonKey: 'contentBlockers',
-    pointer: InAppWebViewSettings.contentBlockersPointer,
-    get: _getContentBlockers,
-    set: _setContentBlockers,
-  );
+  static const ZorphyField<InAppWebViewSettings, Object?> contentBlockersWire =
+      ZorphyField<InAppWebViewSettings, Object?>(
+        name: 'contentBlockersWire',
+        jsonKey: 'contentBlockers',
+        pointer: InAppWebViewSettings.contentBlockersWirePointer,
+        wireName: 'contentBlockers',
+        get: _getContentBlockersWire,
+        set: _setContentBlockersWire,
+      );
 
   static const ZorphyField<InAppWebViewSettings, Object?>
   preferredContentModeWire = ZorphyField<InAppWebViewSettings, Object?>(
@@ -10486,6 +10459,7 @@ abstract final class InAppWebViewSettingsFields {
     name: 'networkCapture',
     jsonKey: 'networkCapture',
     pointer: InAppWebViewSettings.networkCapturePointer,
+    ignore: true,
     get: _getNetworkCapture,
     set: _setNetworkCapture,
   );
@@ -10504,7 +10478,7 @@ abstract final class InAppWebViewSettingsFields {
         verticalScrollBarEnabled.asObject,
         horizontalScrollBarEnabled.asObject,
         resourceCustomSchemes.asObject,
-        contentBlockers.asObject,
+        contentBlockersWire.asObject,
         preferredContentModeWire.asObject,
         useShouldInterceptAjaxRequest.asObject,
         interceptOnlyAsyncAjaxRequests.asObject,
@@ -10744,13 +10718,13 @@ abstract final class InAppWebViewSettingsFields {
     List<String>? value,
   ) => root.copyWith(resourceCustomSchemes: value);
 
-  static List<ContentBlocker>? _getContentBlockers(InAppWebViewSettings root) =>
-      root.contentBlockers;
+  static Object? _getContentBlockersWire(InAppWebViewSettings root) =>
+      root.contentBlockersWire;
 
-  static InAppWebViewSettings _setContentBlockers(
+  static InAppWebViewSettings _setContentBlockersWire(
     InAppWebViewSettings root,
-    List<ContentBlocker>? value,
-  ) => root.copyWith(contentBlockers: value);
+    Object? value,
+  ) => root.copyWith(contentBlockersWire: value);
 
   static Object? _getPreferredContentModeWire(InAppWebViewSettings root) =>
       root.preferredContentModeWire;

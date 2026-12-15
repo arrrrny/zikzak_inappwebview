@@ -153,7 +153,7 @@ PrintJobState? _stateFromJson(Object? value) =>
 
 Printer? _printerFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : Printer.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobPageOrder? _pageOrderFromJson(Object? value) =>
@@ -161,6 +161,6 @@ PrintJobPageOrder? _pageOrderFromJson(Object? value) =>
 
 PrintJobAttributes? _attributesFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : PrintJobAttributes.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 

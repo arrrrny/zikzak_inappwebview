@@ -89,7 +89,7 @@ SslCertificate? _sslCertificateFromJson(Object? value) => value == null
 
 SslError? _sslErrorFromJson(Object? value) => value == null
     ? null
-    // TODO(trust-boundary): handle BoundaryErr
+    // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
     : SslError.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///URLProtectionSpaceAuthenticationMethod wire values are the NSURL strings

@@ -38,7 +38,7 @@ class ChromeSafariBrowserMenuItem {
       label: map['label'],
       image: map['image'] == null
           ? null
-          // TODO(trust-boundary): handle BoundaryErr
+          // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
           : UIImage.fromWire((map['image'] as Map).cast<String, dynamic>()).getOrThrow(),
     );
   }

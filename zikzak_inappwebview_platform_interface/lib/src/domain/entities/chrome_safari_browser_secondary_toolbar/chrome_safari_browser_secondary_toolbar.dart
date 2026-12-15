@@ -28,7 +28,7 @@ class ChromeSafariBrowserSecondaryToolbar {
       return null;
     }
     return ChromeSafariBrowserSecondaryToolbar(
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       layout: AndroidResource.fromWire(map['layout']?.cast<String, dynamic>()).getOrThrow(),
       clickableIDs: (map['clickableIDs'] as List? ?? [])
           .map(
@@ -80,7 +80,7 @@ class ChromeSafariBrowserSecondaryToolbarClickableID {
       return null;
     }
     return ChromeSafariBrowserSecondaryToolbarClickableID(
-      // TODO(trust-boundary): handle BoundaryErr
+      // Trust boundary policy: strict — a malformed native payload surfaces via getOrThrow().
       id: AndroidResource.fromWire(map['id']?.cast<String, dynamic>()).getOrThrow(),
     );
   }

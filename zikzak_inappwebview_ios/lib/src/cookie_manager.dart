@@ -174,7 +174,7 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
     final setCookieCompleter = Completer<void>();
     final headlessWebView = IOSHeadlessInAppWebView(
       IOSHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest.fromTrusted(urlWire: url),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: url.toString()),
         onLoadStop: (controller, url) async {
           await controller.evaluateJavascript(
             source: 'document.cookie="$cookieValue"',
@@ -268,7 +268,7 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
     final pageLoaded = Completer<void>();
     final headlessWebView = IOSHeadlessInAppWebView(
       IOSHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest.fromTrusted(urlWire: url),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: url.toString()),
         onLoadStop: (controller, url) async {
           pageLoaded.complete();
         },

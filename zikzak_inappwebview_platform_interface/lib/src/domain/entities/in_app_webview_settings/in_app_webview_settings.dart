@@ -39,6 +39,7 @@ part 'in_app_webview_settings.zorphy.dart';
 
 ///This class represents all the WebView settings available.
 abstract interface class _$InAppWebViewSettingsRich {
+  List<ContentBlocker>? get contentBlockers;
   MixedContentMode? get mixedContentMode;
   Color? get verticalScrollbarThumbColor;
   Color? get verticalScrollbarTrackColor;
@@ -118,9 +119,14 @@ abstract class $InAppWebViewSettings implements _$InAppWebViewSettingsRich {
   final List<String>? resourceCustomSchemes;
 
   ///List of [ContentBlocker] that are a set of rules used to block content in the browser window.
-  // TODO(zorphy-migrate): @JsonKey option(s) not supported by @ZorphyField: defaultValue, fromJson, toJson
-  @ZorphyField()
-  List<ContentBlocker>? get contentBlockers;
+  @ZorphyField(wireName: 'contentBlockers')
+  Object? get contentBlockersWire;
+
+  @override
+  List<ContentBlocker>? get contentBlockers =>
+      contentBlockersWire == null
+          ? null
+          : _deserializeContentBlockers(contentBlockersWire);
 
   ///Sets the content mode that the WebView needs to use when loading and rendering a webpage. The default value is [UserPreferredContentMode.RECOMMENDED].
   @ZorphyField(wireName: 'preferredContentMode')
@@ -1073,8 +1079,7 @@ abstract class $InAppWebViewSettings implements _$InAppWebViewSettingsRich {
   ///Setting this also enables network capture (see [useNetworkCapture]).
   ///
   ///**NOTE**: this value is not serialized with the other settings.
-  // TODO(zorphy-migrate): @JsonKey option(s) not supported by @ZorphyField: includeFromJson, includeToJson
-  @ZorphyField()
+  @ZorphyField(ignore: true)
   NetworkCaptureController? get networkCapture;
 }
 
@@ -1116,4 +1121,20 @@ List<ResourceType>? _resourceTypesFromJson(Object? value) => value == null
 Set<Sandbox>? _iframeSandboxFromJson(Object? value) => value == null
     ? null
     : (value as List).map((e) => sandboxFromWire(e)!).toSet();
+
+List<ContentBlocker> _deserializeContentBlockers(Object? contentBlockersMapList) {
+  List<ContentBlocker> contentBlockers = [];
+  if (contentBlockersMapList != null) {
+    for (var contentBlocker in (contentBlockersMapList as List)) {
+      contentBlockers.add(
+        ContentBlocker.fromMap(
+          Map<dynamic, Map<dynamic, dynamic>>.from(
+            Map<dynamic, dynamic>.from(contentBlocker),
+          ),
+        ),
+      );
+    }
+  }
+  return contentBlockers;
+}
 
