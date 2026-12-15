@@ -1,27 +1,30 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'js_prompt_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class JsPromptRequest {
-  JsPromptRequest({
-    WebUri? this.url,
-    String? this.message,
-    String? this.defaultValue,
-    bool? this.isMainFrame,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class JsPromptRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$JsPromptRequestRich {
+  const JsPromptRequest.fromTrusted({
+    this.urlWire,
+    this.message,
+    this.defaultValue,
+    this.isMainFrame,
   });
 
-  factory JsPromptRequest.fromJson(Map<String, dynamic> json) =>
-      _$JsPromptRequestFromJson(json);
-
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? message;
 
@@ -29,293 +32,429 @@ class JsPromptRequest {
 
   final bool? isMainFrame;
 
-  JsPromptRequest copyWith({
-    WebUri? url,
-    String? message,
-    String? defaultValue,
-    bool? isMainFrame,
-  }) {
-    return JsPromptRequest(
-      url: url ?? this.url,
-      message: message ?? this.message,
-      defaultValue: defaultValue ?? this.defaultValue,
-      isMainFrame: isMainFrame ?? this.isMainFrame,
-    );
-  }
+  static const JsPromptRequestLenses lenses = JsPromptRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  JsPromptRequest copyWithField<T>(Field<JsPromptRequest, T> field, T value) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'message':
-        return copyWith(message: value as String?);
-      case 'defaultValue':
-        return copyWith(defaultValue: value as String?);
-      case 'isMainFrame':
-        return copyWith(isMainFrame: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'JsPromptRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  JsPromptRequest copyWithJsPromptRequest({
-    WebUri? url,
-    String? message,
-    String? defaultValue,
-    bool? isMainFrame,
-  }) {
-    return copyWith(
-      url: url,
-      message: message,
-      defaultValue: defaultValue,
-      isMainFrame: isMainFrame,
-    );
-  }
+  static const String messagePointer = '/message';
 
-  JsPromptRequest patchWithJsPromptRequest([JsPromptRequestPatch? patchInput]) {
-    final _patcher = patchInput ?? JsPromptRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return JsPromptRequest(
-      url: _patchMap.containsKey(JsPromptRequest$.url)
-          ? ((_patchMap[JsPromptRequest$.url] is Function)
-                    ? _patchMap[JsPromptRequest$.url](this.url)
-                    : (_patchMap[JsPromptRequest$.url] is Patch)
-                    ? _patchMap[JsPromptRequest$.url].applyTo(this.url)
-                    : _patchMap[JsPromptRequest$.url])
-                as WebUri?
-          : this.url,
-      message: _patchMap.containsKey(JsPromptRequest$.message)
-          ? ((_patchMap[JsPromptRequest$.message] is Function)
-                    ? _patchMap[JsPromptRequest$.message](this.message)
-                    : (_patchMap[JsPromptRequest$.message] is Patch)
-                    ? _patchMap[JsPromptRequest$.message].applyTo(this.message)
-                    : _patchMap[JsPromptRequest$.message])
-                as String?
-          : this.message,
-      defaultValue: _patchMap.containsKey(JsPromptRequest$.defaultValue)
-          ? ((_patchMap[JsPromptRequest$.defaultValue] is Function)
-                    ? _patchMap[JsPromptRequest$.defaultValue](
-                        this.defaultValue,
-                      )
-                    : (_patchMap[JsPromptRequest$.defaultValue] is Patch)
-                    ? _patchMap[JsPromptRequest$.defaultValue].applyTo(
-                        this.defaultValue,
-                      )
-                    : _patchMap[JsPromptRequest$.defaultValue])
-                as String?
-          : this.defaultValue,
-      isMainFrame: _patchMap.containsKey(JsPromptRequest$.isMainFrame)
-          ? ((_patchMap[JsPromptRequest$.isMainFrame] is Function)
-                    ? _patchMap[JsPromptRequest$.isMainFrame](this.isMainFrame)
-                    : (_patchMap[JsPromptRequest$.isMainFrame] is Patch)
-                    ? _patchMap[JsPromptRequest$.isMainFrame].applyTo(
-                        this.isMainFrame,
-                      )
-                    : _patchMap[JsPromptRequest$.isMainFrame])
-                as bool?
-          : this.isMainFrame,
-    );
-  }
+  static const String defaultValuePointer = '/defaultValue';
+
+  static const String isMainFramePointer = '/isMainFrame';
+
+  JsPromptRequestCopyWith get copyWith => _JsPromptRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is JsPromptRequest &&
-        url == other.url &&
-        message == other.message &&
-        defaultValue == other.defaultValue &&
-        isMainFrame == other.isMainFrame;
+        this.urlWire == other.urlWire &&
+        this.message == other.message &&
+        this.defaultValue == other.defaultValue &&
+        this.isMainFrame == other.isMainFrame;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.url,
-      this.message,
-      this.defaultValue,
-      this.isMainFrame,
+  int get hashCode =>
+      Object.hashAll([urlWire, message, defaultValue, isMainFrame]);
+
+  @override
+  String toString() =>
+      'JsPromptRequest(urlWire: ${urlWire}, message: ${message}, defaultValue: ${defaultValue}, isMainFrame: ${isMainFrame})';
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  static ZorphyBoundaryResult<JsPromptRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<JsPromptRequest>(
+        targetType: 'JsPromptRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'url',
+          'message',
+          'defaultValue',
+          'isMainFrame',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (raw_message != null) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    final Object? raw_defaultValue = rawMap['defaultValue'];
+    String? _defaultValue;
+    if (raw_defaultValue != null) {
+      _defaultValue = _boundaryAs<String>(
+        raw_defaultValue,
+        defaultValuePointer,
+        violations,
+      );
+    }
+    final Object? raw_isMainFrame = rawMap['isMainFrame'];
+    bool? _isMainFrame;
+    if (raw_isMainFrame != null) {
+      _isMainFrame = _boundaryAs<bool>(
+        raw_isMainFrame,
+        isMainFramePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<JsPromptRequest>(
+        targetType: 'JsPromptRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<JsPromptRequest>(
+      JsPromptRequest.fromTrusted(
+        urlWire: _urlWire,
+        message: _message,
+        defaultValue: _defaultValue,
+        isMainFrame: _isMainFrame,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'JsPromptRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'message: ${message}' +
-        ', ' +
-        'defaultValue: ${defaultValue}' +
-        ', ' +
-        'isMainFrame: ${isMainFrame})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$JsPromptRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding JsPromptRequest',
+      );
     }
-    return json;
-  }
-}
-
-extension JsPromptRequestPropertyHelpers on JsPromptRequest {
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasMessage {
-    return this.message?.isNotEmpty == true;
-  }
-
-  bool get noMessage {
-    return this.message?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _message = this.message;
+    if (_message != null) {
+      map['message'] = _message;
+    }
+    final _defaultValue = this.defaultValue;
+    if (_defaultValue != null) {
+      map['defaultValue'] = _defaultValue;
+    }
+    final _isMainFrame = this.isMainFrame;
+    if (_isMainFrame != null) {
+      map['isMainFrame'] = _isMainFrame;
+    }
+    return map;
   }
 
-  String get messageRequired {
-    return this.message ??
-        (throw StateError('message is required but was null'));
+  static ZorphyBoundaryResult<JsPromptRequest> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return JsPromptRequest.fromWire(json);
   }
 
-  bool get hasDefaultValue {
-    return this.defaultValue?.isNotEmpty == true;
-  }
-
-  bool get noDefaultValue {
-    return this.defaultValue?.isEmpty ?? true;
-  }
-
-  String get defaultValueRequired {
-    return this.defaultValue ??
-        (throw StateError('defaultValue is required but was null'));
-  }
-
-  bool get hasIsMainFrame {
-    return this.isMainFrame != null;
-  }
-
-  bool get noIsMainFrame {
-    return this.isMainFrame == null;
-  }
-
-  bool get isMainFrameRequired {
-    return this.isMainFrame ??
-        (throw StateError('isMainFrame is required but was null'));
-  }
-}
-
-extension JsPromptRequestSerialization on JsPromptRequest {
   Map<String, dynamic> toJson() {
-    return _$JsPromptRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [JsPromptRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<JsPromptRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<JsPromptRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      messagePointer => ZorphyLens<JsPromptRequest, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String?),
+      ),
+      defaultValuePointer => ZorphyLens<JsPromptRequest, Object?>(
+        path: defaultValuePointer,
+        get: (root) => root.defaultValue,
+        set: (root, value) => root.copyWith(defaultValue: value as String?),
+      ),
+      isMainFramePointer => ZorphyLens<JsPromptRequest, Object?>(
+        path: isMainFramePointer,
+        get: (root) => root.isMainFrame,
+        set: (root, value) => root.copyWith(isMainFrame: value as bool?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum JsPromptRequest$ { url, message, defaultValue, isMainFrame }
+abstract interface class JsPromptRequestCopyWith {
+  JsPromptRequest call({
+    Object? urlWire,
+    String? message,
+    String? defaultValue,
+    bool? isMainFrame,
+  });
+}
 
-class JsPromptRequestPatch
-    extends PatchBase<JsPromptRequest, JsPromptRequest$> {
-  JsPromptRequest applyTo(JsPromptRequest entity) {
-    return entity.patchWithJsPromptRequest(this);
-  }
+final class _JsPromptRequestCopyWith implements JsPromptRequestCopyWith {
+  const _JsPromptRequestCopyWith(this._value);
 
-  JsPromptRequestPatch withUrl(WebUri? value) {
-    patchMap[JsPromptRequest$.url] = value;
-    return this;
-  }
+  final JsPromptRequest _value;
 
-  JsPromptRequestPatch withMessage(String? value) {
-    patchMap[JsPromptRequest$.message] = value;
-    return this;
-  }
-
-  JsPromptRequestPatch withDefaultValue(String? value) {
-    patchMap[JsPromptRequest$.defaultValue] = value;
-    return this;
-  }
-
-  JsPromptRequestPatch withIsMainFrame(bool? value) {
-    patchMap[JsPromptRequest$.isMainFrame] = value;
-    return this;
+  @override
+  JsPromptRequest call({
+    Object? urlWire = _sentinel,
+    Object? message = _sentinel,
+    Object? defaultValue = _sentinel,
+    Object? isMainFrame = _sentinel,
+  }) {
+    _value;
+    return JsPromptRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      message: _zorphyCopyWithIdentical(message, _sentinel)
+          ? _value.message
+          : message as String?,
+      defaultValue: _zorphyCopyWithIdentical(defaultValue, _sentinel)
+          ? _value.defaultValue
+          : defaultValue as String?,
+      isMainFrame: _zorphyCopyWithIdentical(isMainFrame, _sentinel)
+          ? _value.isMainFrame
+          : isMainFrame as bool?,
+    );
   }
 }
 
-/// Field descriptors for [JsPromptRequest] query construction
+class JsPromptRequestMockData {
+  JsPromptRequestMockData._();
+
+  static JsPromptRequest single({int seed = 0, int depth = 0}) {
+    return JsPromptRequest.fromTrusted(
+      message: 'message-${seed}',
+      defaultValue: 'defaultvalue-${seed}',
+      isMainFrame: seed.isEven,
+    );
+  }
+
+  static JsPromptRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<JsPromptRequest> list({int count = 10}) {
+    return List<JsPromptRequest>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [JsPromptRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `JsPromptRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class JsPromptRequestLenses {
+  const JsPromptRequestLenses();
+
+  ZorphyLens<JsPromptRequest, Object?> get urlWire =>
+      const ZorphyLens<JsPromptRequest, Object?>(
+        path: JsPromptRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(JsPromptRequest root) => root.urlWire;
+
+  static JsPromptRequest _setUrlWire(JsPromptRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<JsPromptRequest, String?> get message =>
+      const ZorphyLens<JsPromptRequest, String?>(
+        path: JsPromptRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String? _getMessage(JsPromptRequest root) => root.message;
+
+  static JsPromptRequest _setMessage(JsPromptRequest root, String? value) =>
+      root.copyWith(message: value);
+
+  ZorphyLens<JsPromptRequest, String?> get defaultValue =>
+      const ZorphyLens<JsPromptRequest, String?>(
+        path: JsPromptRequest.defaultValuePointer,
+        get: _getDefaultValue,
+        set: _setDefaultValue,
+      );
+
+  static String? _getDefaultValue(JsPromptRequest root) => root.defaultValue;
+
+  static JsPromptRequest _setDefaultValue(
+    JsPromptRequest root,
+    String? value,
+  ) => root.copyWith(defaultValue: value);
+
+  ZorphyLens<JsPromptRequest, bool?> get isMainFrame =>
+      const ZorphyLens<JsPromptRequest, bool?>(
+        path: JsPromptRequest.isMainFramePointer,
+        get: _getIsMainFrame,
+        set: _setIsMainFrame,
+      );
+
+  static bool? _getIsMainFrame(JsPromptRequest root) => root.isMainFrame;
+
+  static JsPromptRequest _setIsMainFrame(JsPromptRequest root, bool? value) =>
+      root.copyWith(isMainFrame: value);
+}
+
+/// Typed field descriptors over [JsPromptRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `JsPromptRequestFields.all`.
 abstract final class JsPromptRequestFields {
-  static const url = Field<JsPromptRequest, WebUri?>('url', _$url);
+  static const ZorphyField<JsPromptRequest, Object?> urlWire =
+      ZorphyField<JsPromptRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: JsPromptRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-  static const message = Field<JsPromptRequest, String?>('message', _$message);
+  static const ZorphyField<JsPromptRequest, String?> message =
+      ZorphyField<JsPromptRequest, String?>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: JsPromptRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static const defaultValue = Field<JsPromptRequest, String?>(
-    'defaultValue',
-    _$defaultValue,
-  );
+  static const ZorphyField<JsPromptRequest, String?> defaultValue =
+      ZorphyField<JsPromptRequest, String?>(
+        name: 'defaultValue',
+        jsonKey: 'defaultValue',
+        pointer: JsPromptRequest.defaultValuePointer,
+        get: _getDefaultValue,
+        set: _setDefaultValue,
+      );
 
-  static const isMainFrame = Field<JsPromptRequest, bool?>(
-    'isMainFrame',
-    _$isMainFrame,
-  );
+  static const ZorphyField<JsPromptRequest, bool?> isMainFrame =
+      ZorphyField<JsPromptRequest, bool?>(
+        name: 'isMainFrame',
+        jsonKey: 'isMainFrame',
+        pointer: JsPromptRequest.isMainFramePointer,
+        get: _getIsMainFrame,
+        set: _setIsMainFrame,
+      );
 
-  static WebUri? _$url(JsPromptRequest e) {
-    return e.url;
-  }
+  static final List<ZorphyField<JsPromptRequest, Object?>> all =
+      List.unmodifiable([
+        urlWire.asObject,
+        message.asObject,
+        defaultValue.asObject,
+        isMainFrame.asObject,
+      ]);
 
-  static String? _$message(JsPromptRequest e) {
-    return e.message;
-  }
+  static Object? _getUrlWire(JsPromptRequest root) => root.urlWire;
 
-  static String? _$defaultValue(JsPromptRequest e) {
-    return e.defaultValue;
-  }
+  static JsPromptRequest _setUrlWire(JsPromptRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
 
-  static bool? _$isMainFrame(JsPromptRequest e) {
-    return e.isMainFrame;
-  }
-}
+  static String? _getMessage(JsPromptRequest root) => root.message;
 
-extension JsPromptRequestCompareE on JsPromptRequest {
-  Map<String, dynamic> compareToJsPromptRequest(JsPromptRequest other) {
-    final Map<String, dynamic> diff = {};
+  static JsPromptRequest _setMessage(JsPromptRequest root, String? value) =>
+      root.copyWith(message: value);
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static String? _getDefaultValue(JsPromptRequest root) => root.defaultValue;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
+  static JsPromptRequest _setDefaultValue(
+    JsPromptRequest root,
+    String? value,
+  ) => root.copyWith(defaultValue: value);
 
-    if (defaultValue != other.defaultValue) {
-      diff['defaultValue'] = () => other.defaultValue;
-    }
+  static bool? _getIsMainFrame(JsPromptRequest root) => root.isMainFrame;
 
-    if (isMainFrame != other.isMainFrame) {
-      diff['isMainFrame'] = () => other.isMainFrame;
-    }
-    return diff;
-  }
+  static JsPromptRequest _setIsMainFrame(JsPromptRequest root, bool? value) =>
+      root.copyWith(isMainFrame: value);
 }

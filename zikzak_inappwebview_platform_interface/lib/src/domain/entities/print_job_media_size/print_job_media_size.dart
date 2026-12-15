@@ -1,15 +1,10 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'print_job_media_size.zorphy.dart';
-part 'print_job_media_size.g.dart';
 
 ///Class representing the supported media size for a [PlatformPrintJobController].
 ///Media size is the dimension of the media on which the content is printed.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyEntity(principalKey: #id)
 abstract class $PrintJobMediaSize {
   ///The unique media size id.
   ///

@@ -1,173 +1,320 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'web_storage_item.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebStorageItem {
-  WebStorageItem({String? this.key, dynamic this.value});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory WebStorageItem.fromJson(Map<String, dynamic> json) =>
-      _$WebStorageItemFromJson(json);
+final class WebStorageItem
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebStorageItemRich {
+  const WebStorageItem.fromTrusted({this.key, this.valueWire});
 
   final String? key;
 
-  final dynamic value;
+  final Object? valueWire;
 
-  WebStorageItem copyWith({String? key, dynamic value}) {
-    return WebStorageItem(key: key ?? this.key, value: value ?? this.value);
-  }
+  static const WebStorageItemLenses lenses = WebStorageItemLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebStorageItem copyWithField<T>(Field<WebStorageItem, T> field, T value) {
-    switch (field.name) {
-      case 'key':
-        return copyWith(key: value as String?);
-      case 'value':
-        return copyWith(value: value as dynamic);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebStorageItem has no settable field with this name',
-        );
-    }
-  }
+  static const String keyPointer = '/key';
 
-  WebStorageItem copyWithWebStorageItem({String? key, dynamic value}) {
-    return copyWith(key: key, value: value);
-  }
+  static const String valueWirePointer = '/value';
 
-  WebStorageItem patchWithWebStorageItem([WebStorageItemPatch? patchInput]) {
-    final _patcher = patchInput ?? WebStorageItemPatch();
-    final _patchMap = _patcher.patchMap;
-    return WebStorageItem(
-      key: _patchMap.containsKey(WebStorageItem$.key)
-          ? ((_patchMap[WebStorageItem$.key] is Function)
-                    ? _patchMap[WebStorageItem$.key](this.key)
-                    : (_patchMap[WebStorageItem$.key] is Patch)
-                    ? _patchMap[WebStorageItem$.key].applyTo(this.key)
-                    : _patchMap[WebStorageItem$.key])
-                as String?
-          : this.key,
-      value: _patchMap.containsKey(WebStorageItem$.value)
-          ? ((_patchMap[WebStorageItem$.value] is Function)
-                    ? _patchMap[WebStorageItem$.value](this.value)
-                    : (_patchMap[WebStorageItem$.value] is Patch)
-                    ? _patchMap[WebStorageItem$.value].applyTo(this.value)
-                    : _patchMap[WebStorageItem$.value])
-                as dynamic
-          : this.value,
-    );
-  }
+  WebStorageItemCopyWith get copyWith => _WebStorageItemCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is WebStorageItem && key == other.key && value == other.value;
+    return other is WebStorageItem &&
+        this.key == other.key &&
+        this.valueWire == other.valueWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.key, this.value);
-  }
+  int get hashCode => Object.hashAll([key, valueWire]);
 
   @override
-  String toString() {
-    return 'WebStorageItem(' + 'key: ${key}' + ', ' + 'value: ${value})';
-  }
+  String toString() => 'WebStorageItem(key: ${key}, valueWire: ${valueWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebStorageItemToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  dynamic get value => valueWire;
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<WebStorageItem> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebStorageItem>(
+        targetType: 'WebStorageItem',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'key', 'value'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_key = rawMap['key'];
+    String? _key;
+    if (raw_key != null) {
+      _key = _boundaryAs<String>(raw_key, keyPointer, violations);
+    }
+    final Object? raw_valueWire = rawMap['value'];
+    Object? _valueWire;
+    if (raw_valueWire != null) {
+      _valueWire = _boundaryAs<Object>(
+        raw_valueWire,
+        valueWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebStorageItem>(
+        targetType: 'WebStorageItem',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebStorageItem>(
+      WebStorageItem.fromTrusted(key: _key, valueWire: _valueWire),
+    );
   }
-}
 
-extension WebStorageItemPropertyHelpers on WebStorageItem {
-  bool get hasKey {
-    return this.key?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebStorageItem',
+      );
+    }
+    final map = <String, Object?>{};
+    final _key = this.key;
+    if (_key != null) {
+      map['key'] = _key;
+    }
+    final _valueWire = this.valueWire;
+    if (_valueWire != null) {
+      map['value'] = _valueWire;
+    }
+    return map;
   }
 
-  bool get noKey {
-    return this.key?.isEmpty ?? true;
+  static ZorphyBoundaryResult<WebStorageItem> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebStorageItem.fromWire(json);
   }
 
-  String get keyRequired {
-    return this.key ?? (throw StateError('key is required but was null'));
-  }
-}
-
-extension WebStorageItemSerialization on WebStorageItem {
   Map<String, dynamic> toJson() {
-    return _$WebStorageItemToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebStorageItem].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebStorageItem, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      keyPointer => ZorphyLens<WebStorageItem, Object?>(
+        path: keyPointer,
+        get: (root) => root.key,
+        set: (root, value) => root.copyWith(key: value as String?),
+      ),
+      valueWirePointer => ZorphyLens<WebStorageItem, Object?>(
+        path: valueWirePointer,
+        get: (root) => root.valueWire,
+        set: (root, value) => root.copyWith(valueWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebStorageItem$ { key, value }
+abstract interface class WebStorageItemCopyWith {
+  WebStorageItem call({String? key, Object? valueWire});
+}
 
-class WebStorageItemPatch extends PatchBase<WebStorageItem, WebStorageItem$> {
-  WebStorageItem applyTo(WebStorageItem entity) {
-    return entity.patchWithWebStorageItem(this);
-  }
+final class _WebStorageItemCopyWith implements WebStorageItemCopyWith {
+  const _WebStorageItemCopyWith(this._value);
 
-  WebStorageItemPatch withKey(String? value) {
-    patchMap[WebStorageItem$.key] = value;
-    return this;
-  }
+  final WebStorageItem _value;
 
-  WebStorageItemPatch withValue(dynamic value) {
-    patchMap[WebStorageItem$.value] = value;
-    return this;
+  @override
+  WebStorageItem call({
+    Object? key = _sentinel,
+    Object? valueWire = _sentinel,
+  }) {
+    _value;
+    return WebStorageItem.fromTrusted(
+      key: _zorphyCopyWithIdentical(key, _sentinel)
+          ? _value.key
+          : key as String?,
+      valueWire: _zorphyCopyWithIdentical(valueWire, _sentinel)
+          ? _value.valueWire
+          : valueWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [WebStorageItem] query construction
+class WebStorageItemMockData {
+  WebStorageItemMockData._();
+
+  static WebStorageItem single({int seed = 0, int depth = 0}) {
+    return WebStorageItem.fromTrusted(key: 'key-${seed}');
+  }
+
+  static WebStorageItem? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebStorageItem> list({int count = 10}) {
+    return List<WebStorageItem>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [WebStorageItem] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebStorageItem.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebStorageItemLenses {
+  const WebStorageItemLenses();
+
+  ZorphyLens<WebStorageItem, String?> get key =>
+      const ZorphyLens<WebStorageItem, String?>(
+        path: WebStorageItem.keyPointer,
+        get: _getKey,
+        set: _setKey,
+      );
+
+  static String? _getKey(WebStorageItem root) => root.key;
+
+  static WebStorageItem _setKey(WebStorageItem root, String? value) =>
+      root.copyWith(key: value);
+
+  ZorphyLens<WebStorageItem, Object?> get valueWire =>
+      const ZorphyLens<WebStorageItem, Object?>(
+        path: WebStorageItem.valueWirePointer,
+        get: _getValueWire,
+        set: _setValueWire,
+      );
+
+  static Object? _getValueWire(WebStorageItem root) => root.valueWire;
+
+  static WebStorageItem _setValueWire(WebStorageItem root, Object? value) =>
+      root.copyWith(valueWire: value);
+}
+
+/// Typed field descriptors over [WebStorageItem] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebStorageItemFields.all`.
 abstract final class WebStorageItemFields {
-  static const key = Field<WebStorageItem, String?>('key', _$key);
+  static const ZorphyField<WebStorageItem, String?> key =
+      ZorphyField<WebStorageItem, String?>(
+        name: 'key',
+        jsonKey: 'key',
+        pointer: WebStorageItem.keyPointer,
+        get: _getKey,
+        set: _setKey,
+      );
 
-  static const value = Field<WebStorageItem, dynamic>('value', _$value);
+  static const ZorphyField<WebStorageItem, Object?> valueWire =
+      ZorphyField<WebStorageItem, Object?>(
+        name: 'valueWire',
+        jsonKey: 'value',
+        pointer: WebStorageItem.valueWirePointer,
+        wireName: 'value',
+        get: _getValueWire,
+        set: _setValueWire,
+      );
 
-  static String? _$key(WebStorageItem e) {
-    return e.key;
-  }
+  static final List<ZorphyField<WebStorageItem, Object?>> all =
+      List.unmodifiable([key.asObject, valueWire.asObject]);
 
-  static dynamic _$value(WebStorageItem e) {
-    return e.value;
-  }
-}
+  static String? _getKey(WebStorageItem root) => root.key;
 
-extension WebStorageItemCompareE on WebStorageItem {
-  Map<String, dynamic> compareToWebStorageItem(WebStorageItem other) {
-    final Map<String, dynamic> diff = {};
+  static WebStorageItem _setKey(WebStorageItem root, String? value) =>
+      root.copyWith(key: value);
 
-    if (key != other.key) {
-      diff['key'] = () => other.key;
-    }
+  static Object? _getValueWire(WebStorageItem root) => root.valueWire;
 
-    if (value != other.value) {
-      diff['value'] = () => other.value;
-    }
-    return diff;
-  }
+  static WebStorageItem _setValueWire(WebStorageItem root, Object? value) =>
+      root.copyWith(valueWire: value);
 }

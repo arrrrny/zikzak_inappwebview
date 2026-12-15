@@ -12,9 +12,9 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('LoadedResource', () {
     test('wire + round-trip', () {
-      final r = LoadedResource(
+      final r = LoadedResource.fromTrusted(
         initiatorType: 'script',
-        url: WebUri('https://a.dev/app.js'),
+        urlWire:  WebUri('https://a.dev/app.js').toString(),
         startTime: 1.5,
         duration: 2.25,
       );
@@ -24,42 +24,42 @@ void main() {
         'startTime': 1.5,
         'duration': 2.25,
       });
-      final back = LoadedResource.fromJson(r.toJson());
+      final back = LoadedResource.fromWire(r.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://a.dev/app.js');
       expect(back.duration, 2.25);
-      expect(LoadedResource.fromJson({}).url, isNull);
+      expect(LoadedResource.fromWire({}).getOrThrow().url, isNull);
     });
   });
 
   group('InAppWebViewHitTestResult', () {
     test('wire: type as int native value + extra', () {
-      final r = InAppWebViewHitTestResult(
-        type: InAppWebViewHitTestResultType.IMAGE_TYPE,
+      final r = InAppWebViewHitTestResult.fromTrusted(
+        typeWire:  inAppWebViewHitTestResultTypeToWire(InAppWebViewHitTestResultType.IMAGE_TYPE),
         extra: 'https://a.dev/i.png',
       );
       expect(r.toJson(), {'type': 5, 'extra': 'https://a.dev/i.png'});
-      final back = InAppWebViewHitTestResult.fromJson({
+      final back = InAppWebViewHitTestResult.fromWire({
         'type': 8,
         'extra': 'x',
-      });
+      }).getOrThrow();
       expect(back.type, InAppWebViewHitTestResultType.SRC_IMAGE_ANCHOR_TYPE);
       expect(back.extra, 'x');
     });
 
     test('unknown wire ints fall back safely', () {
-      final r = InAppWebViewHitTestResult.fromJson({'type': 99});
+      final r = InAppWebViewHitTestResult.fromWire({'type': 99}).getOrThrow();
       expect(r.type, isNull);
     });
   });
 
   group('InAppWebViewInitialData', () {
     test('wire + round-trip', () {
-      final d = InAppWebViewInitialData(
+      final d = InAppWebViewInitialData.fromTrusted(
         data: '<html></html>',
         mimeType: 'text/html',
         encoding: 'utf-8',
-        baseUrl: WebUri('https://base.dev/'),
-        historyUrl: WebUri('https://history.dev/'),
+        baseUrlWire:  WebUri('https://base.dev/').toString(),
+        historyUrlWire:  WebUri('https://history.dev/').toString(),
       );
       expect(d.toJson(), {
         'data': '<html></html>',
@@ -68,18 +68,18 @@ void main() {
         'baseUrl': 'https://base.dev/',
         'historyUrl': 'https://history.dev/',
       });
-      final back = InAppWebViewInitialData.fromJson(d.toJson());
+      final back = InAppWebViewInitialData.fromWire(d.toJson()).getOrThrow();
       expect(back.baseUrl?.toString(), 'https://base.dev/');
       expect(back.historyUrl?.toString(), 'https://history.dev/');
       // data is required.
-      expect(() => InAppWebViewInitialData.fromJson({}), throwsA(anything));
+      expect(() => InAppWebViewInitialData.fromWire({}).getOrThrow(), throwsA(anything));
     });
   });
 
   group('ScreenshotConfiguration', () {
     test('wire: compressFormat by name + nested rect', () {
-      final c = ScreenshotConfiguration(
-        rect: InAppWebViewRect(x: 0, y: 0, width: 100, height: 50),
+      final c = ScreenshotConfiguration.fromTrusted(
+        rect: InAppWebViewRect.fromTrusted(x: 0, y: 0, width: 100, height: 50),
         snapshotWidth: 100,
         compressFormat: CompressFormat.JPEG,
         quality: 90,
@@ -91,7 +91,7 @@ void main() {
       expect(map['compressFormat'], 'JPEG');
       expect(map['quality'], 90);
       expect(map['afterScreenUpdates'], true);
-      final back = ScreenshotConfiguration.fromJson(c.toJson());
+      final back = ScreenshotConfiguration.fromWire(c.toJson()).getOrThrow();
       expect(back.rect?.width, 100.0);
       expect(back.compressFormat, CompressFormat.JPEG);
     });
@@ -99,7 +99,7 @@ void main() {
 
   group('FindSession', () {
     test('wire: display style by name', () {
-      final f = FindSession(
+      final f = FindSession.fromTrusted(
         resultCount: 3,
         highlightedResultIndex: 1,
         searchResultDisplayStyle: SearchResultDisplayStyle.TOTAL,
@@ -109,7 +109,7 @@ void main() {
         'highlightedResultIndex': 1,
         'searchResultDisplayStyle': 'TOTAL',
       });
-      final back = FindSession.fromJson(f.toJson());
+      final back = FindSession.fromWire(f.toJson()).getOrThrow();
       expect(back.resultCount, 3);
       expect(back.searchResultDisplayStyle, SearchResultDisplayStyle.TOTAL);
     });
@@ -117,8 +117,8 @@ void main() {
 
   group('RequestFocusNodeHrefResult + RequestImageRefResult', () {
     test('wire + round-trip', () {
-      final f = RequestFocusNodeHrefResult(
-        url: WebUri('https://a.dev/'),
+      final f = RequestFocusNodeHrefResult.fromTrusted(
+        urlWire:  WebUri('https://a.dev/').toString(),
         title: 't',
         src: 'https://a.dev/i.png',
       );
@@ -127,14 +127,14 @@ void main() {
         'title': 't',
         'src': 'https://a.dev/i.png',
       });
-      final back = RequestFocusNodeHrefResult.fromJson(f.toJson());
+      final back = RequestFocusNodeHrefResult.fromWire(f.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://a.dev/');
       expect(back.src, 'https://a.dev/i.png');
 
-      final img = RequestImageRefResult(url: WebUri('https://a.dev/i.png'));
+      final img = RequestImageRefResult.fromTrusted(urlWire:  WebUri('https://a.dev/i.png').toString());
       expect(img.toJson(), {'url': 'https://a.dev/i.png'});
       expect(
-        RequestImageRefResult.fromJson(img.toJson()).url?.toString(),
+        RequestImageRefResult.fromWire(img.toJson()).getOrThrow().url?.toString(),
         'https://a.dev/i.png',
       );
     });
@@ -142,18 +142,18 @@ void main() {
 
   group('PrewarmingToken', () {
     test('wire + round-trip', () {
-      final t = PrewarmingToken(id: 'token-1');
+      final t = PrewarmingToken.fromTrusted(id: 'token-1');
       expect(t.toJson(), {'id': 'token-1'});
-      final back = PrewarmingToken.fromJson(t.toJson());
+      final back = PrewarmingToken.fromWire(t.toJson()).getOrThrow();
       expect(back.id, 'token-1');
     });
   });
 
   group('WebViewPackageInfo', () {
     test('wire + round-trip', () {
-      final p = WebViewPackageInfo(versionName: '1.2.3', packageName: 'com.x');
+      final p = WebViewPackageInfo.fromTrusted(versionName: '1.2.3', packageName: 'com.x');
       expect(p.toJson(), {'versionName': '1.2.3', 'packageName': 'com.x'});
-      final back = WebViewPackageInfo.fromJson(p.toJson());
+      final back = WebViewPackageInfo.fromWire(p.toJson()).getOrThrow();
       expect(back.versionName, '1.2.3');
       expect(back.packageName, 'com.x');
     });
@@ -161,7 +161,7 @@ void main() {
 
   group('WindowFeatures', () {
     test('wire + defaults', () {
-      final w = WindowFeatures(
+      final w = WindowFeatures.fromTrusted(
         allowsResizing: true,
         height: 100,
         menuBarVisibility: true,
@@ -181,7 +181,7 @@ void main() {
         'x': 1,
         'y': 2,
       });
-      final back = WindowFeatures.fromJson(w.toJson());
+      final back = WindowFeatures.fromWire(w.toJson()).getOrThrow();
       expect(back.width, 200);
       expect(back.x, 1);
     });
@@ -189,13 +189,13 @@ void main() {
 
   group('URLResponse', () {
     test('wire + round-trip', () {
-      final r = URLResponse(
-        url: WebUri('https://a.dev/r'),
+      final r = URLResponse.fromTrusted(
+        urlWire:  WebUri('https://a.dev/r').toString(),
         expectedContentLength: 100,
         mimeType: 'text/html',
         suggestedFilename: 'r.html',
         textEncodingName: 'utf-8',
-        headers: {'x-a': 'b'},
+        headersWire:  {'x-a': 'b'},
         statusCode: 200,
       );
       expect(r.toJson(), {
@@ -207,7 +207,7 @@ void main() {
         'headers': {'x-a': 'b'},
         'statusCode': 200,
       });
-      final back = URLResponse.fromJson(r.toJson());
+      final back = URLResponse.fromWire(r.toJson()).getOrThrow();
       expect(back.url.toString(), 'https://a.dev/r');
       expect(back.statusCode, 200);
       expect(back.headers, {'x-a': 'b'});
@@ -216,8 +216,8 @@ void main() {
 
   group('DownloadStartRequest', () {
     test('wire + round-trip', () {
-      final d = DownloadStartRequest(
-        url: WebUri('https://a.dev/file.zip'),
+      final d = DownloadStartRequest.fromTrusted(
+        urlWire:  WebUri('https://a.dev/file.zip').toString(),
         userAgent: 'ua',
         contentDisposition: 'attachment',
         mimeType: 'application/zip',
@@ -234,7 +234,7 @@ void main() {
         'suggestedFilename': 'file.zip',
         'textEncodingName': null,
       });
-      final back = DownloadStartRequest.fromJson(d.toJson());
+      final back = DownloadStartRequest.fromWire(d.toJson()).getOrThrow();
       expect(back.url.toString(), 'https://a.dev/file.zip');
       expect(back.contentLength, 100);
     });
@@ -242,28 +242,28 @@ void main() {
 
   group('CustomSchemeResponse', () {
     test('wire: data as Uint8List pass-through', () {
-      final r = CustomSchemeResponse(
-        data: Uint8List.fromList([1, 2, 3]),
+      final r = CustomSchemeResponse.fromTrusted(
+        dataWire:  Uint8List.fromList([1, 2, 3]),
         contentType: 'application/octet-stream',
         contentEncoding: 'utf-8',
       );
       expect(r.toJson()['data'], Uint8List.fromList([1, 2, 3]));
       expect(r.toJson()['contentType'], 'application/octet-stream');
-      final back = CustomSchemeResponse.fromJson(r.toJson());
+      final back = CustomSchemeResponse.fromWire(r.toJson()).getOrThrow();
       expect(back.data, Uint8List.fromList([1, 2, 3]));
       // accepts List<int> too
-      final viaList = CustomSchemeResponse.fromJson({
+      final viaList = CustomSchemeResponse.fromWire({
         'data': [4, 5],
         'contentType': 'text/plain',
         'contentEncoding': 'utf-8',
-      });
+      }).getOrThrow();
       expect(viaList.data, Uint8List.fromList([4, 5]));
       // data is required
       expect(
-        () => CustomSchemeResponse.fromJson({
+        () => CustomSchemeResponse.fromWire({
           'contentType': 'x',
           'contentEncoding': 'y',
-        }),
+        }).getOrThrow(),
         throwsA(anything),
       );
     });
@@ -271,12 +271,12 @@ void main() {
 
   group('WebsiteDataRecord', () {
     test('wire: dataTypes as WKWebsiteDataType strings', () {
-      final r = WebsiteDataRecord(
+      final r = WebsiteDataRecord.fromTrusted(
         displayName: 'flutter.dev',
-        dataTypes: {
+        dataTypesWire:  {
           WebsiteDataType.WKWebsiteDataTypeCookies,
           WebsiteDataType.WKWebsiteDataTypeSessionStorage,
-        },
+        }.map((e) => websiteDataTypeToWire(e)).toList(),
       );
       final map = r.toJson();
       expect(map['displayName'], 'flutter.dev');
@@ -284,7 +284,7 @@ void main() {
         'WKWebsiteDataTypeCookies',
         'WKWebsiteDataTypeSessionStorage',
       });
-      final back = WebsiteDataRecord.fromJson(r.toJson());
+      final back = WebsiteDataRecord.fromWire(r.toJson()).getOrThrow();
       expect(back.displayName, 'flutter.dev');
       expect(back.dataTypes, {
         WebsiteDataType.WKWebsiteDataTypeCookies,

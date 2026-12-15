@@ -6,7 +6,6 @@ import '../../../inappwebview_platform.dart';
 import '../web_resource_response/web_resource_response.dart';
 
 part 'platform_webview_asset_loader.zorphy.dart';
-part 'platform_webview_asset_loader.g.dart';
 
 ///Helper class to load local files including application's static assets and resources using http(s):// URLs inside a `WebView` class.
 ///Loading local files using web-like URLs instead of `file://` is desirable as it is compatible with the Same-Origin policy.
@@ -20,12 +19,12 @@ part 'platform_webview_asset_loader.g.dart';
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///Android native WebView
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebViewAssetLoader {
+abstract interface class _$WebViewAssetLoaderRich {
+  List<PlatformPathHandler>? get pathHandlers;
+}
+
+@ZorphyValue()
+abstract class $WebViewAssetLoader implements _$WebViewAssetLoaderRich {
   ///Set the domain under which app assets can be accessed. The default domain is `appassets.androidplatform.net`.
   String? get domain;
 
@@ -36,8 +35,11 @@ abstract class $WebViewAssetLoader {
   ///
   ///[WebViewAssetLoader] will try Path Handlers in the order they're registered,
   ///and will use whichever is the first to return a non-null.
-  @JsonKey(fromJson: _pathHandlersFromJson, toJson: _pathHandlersToJson)
-  List<PlatformPathHandler>? get pathHandlers;
+  @ZorphyField(wireName: 'pathHandlers')
+  Object? get pathHandlersWire;
+
+  @override
+  List<PlatformPathHandler>? get pathHandlers => _pathHandlersFromJson(pathHandlersWire);
 }
 
 /// Object specifying creation parameters for creating a [PlatformPathHandler].
@@ -433,5 +435,3 @@ abstract class PlatformCustomPathHandler extends PlatformInterface
 List<PlatformPathHandler>? _pathHandlersFromJson(Object? value) =>
     value is List ? List<PlatformPathHandler>.from(value.map((e) => e)) : null;
 
-Object? _pathHandlersToJson(List<PlatformPathHandler>? pathHandlers) =>
-    pathHandlers?.map((e) => e.toMap()).toList();

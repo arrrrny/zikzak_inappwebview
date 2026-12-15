@@ -1,336 +1,473 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'url_credential.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class URLCredential {
-  URLCredential({
-    String? this.username,
-    String? this.password,
-    List<X509Certificate>? this.certificates,
-    URLCredentialPersistence? this.persistence,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class URLCredential
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$URLCredentialRich {
+  const URLCredential.fromTrusted({
+    this.username,
+    this.password,
+    this.certificatesWire,
+    this.persistenceWire,
   });
-
-  factory URLCredential.fromJson(Map<String, dynamic> json) =>
-      _$URLCredentialFromJson(json);
 
   final String? username;
 
   final String? password;
 
-  @JsonKey(toJson: _certificatesToJson, fromJson: _certificatesFromJson)
-  final List<X509Certificate>? certificates;
+  final Object? certificatesWire;
 
-  @JsonKey(toJson: _persistenceToJson, fromJson: _persistenceFromJson)
-  final URLCredentialPersistence? persistence;
+  final Object? persistenceWire;
 
-  URLCredential copyWith({
-    String? username,
-    String? password,
-    List<X509Certificate>? certificates,
-    URLCredentialPersistence? persistence,
-  }) {
-    return URLCredential(
-      username: username ?? this.username,
-      password: password ?? this.password,
-      certificates: certificates ?? this.certificates,
-      persistence: persistence ?? this.persistence,
-    );
-  }
+  static const URLCredentialLenses lenses = URLCredentialLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  URLCredential copyWithField<T>(Field<URLCredential, T> field, T value) {
-    switch (field.name) {
-      case 'username':
-        return copyWith(username: value as String?);
-      case 'password':
-        return copyWith(password: value as String?);
-      case 'certificates':
-        return copyWith(certificates: value as List<X509Certificate>?);
-      case 'persistence':
-        return copyWith(persistence: value as URLCredentialPersistence?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'URLCredential has no settable field with this name',
-        );
-    }
-  }
+  static const String usernamePointer = '/username';
 
-  URLCredential copyWithURLCredential({
-    String? username,
-    String? password,
-    List<X509Certificate>? certificates,
-    URLCredentialPersistence? persistence,
-  }) {
-    return copyWith(
-      username: username,
-      password: password,
-      certificates: certificates,
-      persistence: persistence,
-    );
-  }
+  static const String passwordPointer = '/password';
 
-  URLCredential patchWithURLCredential([URLCredentialPatch? patchInput]) {
-    final _patcher = patchInput ?? URLCredentialPatch();
-    final _patchMap = _patcher.patchMap;
-    return URLCredential(
-      username: _patchMap.containsKey(URLCredential$.username)
-          ? ((_patchMap[URLCredential$.username] is Function)
-                    ? _patchMap[URLCredential$.username](this.username)
-                    : (_patchMap[URLCredential$.username] is Patch)
-                    ? _patchMap[URLCredential$.username].applyTo(this.username)
-                    : _patchMap[URLCredential$.username])
-                as String?
-          : this.username,
-      password: _patchMap.containsKey(URLCredential$.password)
-          ? ((_patchMap[URLCredential$.password] is Function)
-                    ? _patchMap[URLCredential$.password](this.password)
-                    : (_patchMap[URLCredential$.password] is Patch)
-                    ? _patchMap[URLCredential$.password].applyTo(this.password)
-                    : _patchMap[URLCredential$.password])
-                as String?
-          : this.password,
-      certificates: _patchMap.containsKey(URLCredential$.certificates)
-          ? ((_patchMap[URLCredential$.certificates] is Function)
-                    ? _patchMap[URLCredential$.certificates](this.certificates)
-                    : (_patchMap[URLCredential$.certificates] is Patch)
-                    ? _patchMap[URLCredential$.certificates].applyTo(
-                        this.certificates,
-                      )
-                    : _patchMap[URLCredential$.certificates])
-                as List<X509Certificate>?
-          : this.certificates,
-      persistence: _patchMap.containsKey(URLCredential$.persistence)
-          ? ((_patchMap[URLCredential$.persistence] is Function)
-                    ? _patchMap[URLCredential$.persistence](this.persistence)
-                    : (_patchMap[URLCredential$.persistence] is Patch)
-                    ? _patchMap[URLCredential$.persistence].applyTo(
-                        this.persistence,
-                      )
-                    : _patchMap[URLCredential$.persistence])
-                as URLCredentialPersistence?
-          : this.persistence,
-    );
-  }
+  static const String certificatesWirePointer = '/certificates';
+
+  static const String persistenceWirePointer = '/persistence';
+
+  URLCredentialCopyWith get copyWith => _URLCredentialCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is URLCredential &&
-        username == other.username &&
-        password == other.password &&
-        certificates == other.certificates &&
-        persistence == other.persistence;
+        this.username == other.username &&
+        this.password == other.password &&
+        this.certificatesWire == other.certificatesWire &&
+        this.persistenceWire == other.persistenceWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.username,
-      this.password,
-      this.certificates,
-      this.persistence,
+  int get hashCode =>
+      Object.hashAll([username, password, certificatesWire, persistenceWire]);
+
+  @override
+  String toString() =>
+      'URLCredential(username: ${username}, password: ${password}, certificatesWire: ${certificatesWire}, persistenceWire: ${persistenceWire})';
+
+  List<X509Certificate>? get certificates =>
+      _certificatesFromJson(certificatesWire);
+
+  URLCredentialPersistence? get persistence =>
+      _persistenceFromJson(persistenceWire);
+
+  static ZorphyBoundaryResult<URLCredential> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<URLCredential>(
+        targetType: 'URLCredential',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'username',
+          'password',
+          'certificates',
+          'persistence',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_username = rawMap['username'];
+    String? _username;
+    if (raw_username != null) {
+      _username = _boundaryAs<String>(
+        raw_username,
+        usernamePointer,
+        violations,
+      );
+    }
+    final Object? raw_password = rawMap['password'];
+    String? _password;
+    if (raw_password != null) {
+      _password = _boundaryAs<String>(
+        raw_password,
+        passwordPointer,
+        violations,
+      );
+    }
+    final Object? raw_certificatesWire = rawMap['certificates'];
+    Object? _certificatesWire;
+    if (raw_certificatesWire != null) {
+      _certificatesWire = _boundaryAs<Object>(
+        raw_certificatesWire,
+        certificatesWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_persistenceWire = rawMap['persistence'];
+    Object? _persistenceWire;
+    if (raw_persistenceWire != null) {
+      _persistenceWire = _boundaryAs<Object>(
+        raw_persistenceWire,
+        persistenceWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<URLCredential>(
+        targetType: 'URLCredential',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<URLCredential>(
+      URLCredential.fromTrusted(
+        username: _username,
+        password: _password,
+        certificatesWire: _certificatesWire,
+        persistenceWire: _persistenceWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'URLCredential(' +
-        'username: ${username}' +
-        ', ' +
-        'password: ${password}' +
-        ', ' +
-        'certificates: ${certificates}' +
-        ', ' +
-        'persistence: ${persistence})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$URLCredentialToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding URLCredential',
+      );
     }
-    return json;
-  }
-}
-
-extension URLCredentialPropertyHelpers on URLCredential {
-  bool get hasUsername {
-    return this.username?.isNotEmpty == true;
-  }
-
-  bool get noUsername {
-    return this.username?.isEmpty ?? true;
-  }
-
-  String get usernameRequired {
-    return this.username ??
-        (throw StateError('username is required but was null'));
-  }
-
-  bool get hasPassword {
-    return this.password?.isNotEmpty == true;
+    final map = <String, Object?>{};
+    final _username = this.username;
+    if (_username != null) {
+      map['username'] = _username;
+    }
+    final _password = this.password;
+    if (_password != null) {
+      map['password'] = _password;
+    }
+    final _certificatesWire = this.certificatesWire;
+    if (_certificatesWire != null) {
+      map['certificates'] = _certificatesWire;
+    }
+    final _persistenceWire = this.persistenceWire;
+    if (_persistenceWire != null) {
+      map['persistence'] = _persistenceWire;
+    }
+    return map;
   }
 
-  bool get noPassword {
-    return this.password?.isEmpty ?? true;
+  static ZorphyBoundaryResult<URLCredential> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return URLCredential.fromWire(json);
   }
 
-  String get passwordRequired {
-    return this.password ??
-        (throw StateError('password is required but was null'));
-  }
-
-  List<X509Certificate> get certificatesRequired {
-    return this.certificates ??
-        (throw StateError('certificates is required but was null'));
-  }
-
-  bool get hasCertificates {
-    return this.certificates?.isNotEmpty ?? false;
-  }
-
-  bool get noCertificates {
-    return this.certificates?.isEmpty ?? true;
-  }
-
-  bool get hasPersistence {
-    return this.persistence != null;
-  }
-
-  bool get noPersistence {
-    return this.persistence == null;
-  }
-
-  URLCredentialPersistence get persistenceRequired {
-    return this.persistence ??
-        (throw StateError('persistence is required but was null'));
-  }
-
-  bool get isPersistenceNONE {
-    return this.persistence == URLCredentialPersistence.NONE;
-  }
-
-  bool get isPersistenceFOR_SESSION {
-    return this.persistence == URLCredentialPersistence.FOR_SESSION;
-  }
-
-  bool get isPersistencePERMANENT {
-    return this.persistence == URLCredentialPersistence.PERMANENT;
-  }
-
-  bool get isPersistenceSYNCHRONIZABLE {
-    return this.persistence == URLCredentialPersistence.SYNCHRONIZABLE;
-  }
-}
-
-extension URLCredentialSerialization on URLCredential {
   Map<String, dynamic> toJson() {
-    return _$URLCredentialToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [URLCredential].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<URLCredential, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      usernamePointer => ZorphyLens<URLCredential, Object?>(
+        path: usernamePointer,
+        get: (root) => root.username,
+        set: (root, value) => root.copyWith(username: value as String?),
+      ),
+      passwordPointer => ZorphyLens<URLCredential, Object?>(
+        path: passwordPointer,
+        get: (root) => root.password,
+        set: (root, value) => root.copyWith(password: value as String?),
+      ),
+      certificatesWirePointer => ZorphyLens<URLCredential, Object?>(
+        path: certificatesWirePointer,
+        get: (root) => root.certificatesWire,
+        set: (root, value) => root.copyWith(certificatesWire: value as Object?),
+      ),
+      persistenceWirePointer => ZorphyLens<URLCredential, Object?>(
+        path: persistenceWirePointer,
+        get: (root) => root.persistenceWire,
+        set: (root, value) => root.copyWith(persistenceWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum URLCredential$ { username, password, certificates, persistence }
+abstract interface class URLCredentialCopyWith {
+  URLCredential call({
+    String? username,
+    String? password,
+    Object? certificatesWire,
+    Object? persistenceWire,
+  });
+}
 
-class URLCredentialPatch extends PatchBase<URLCredential, URLCredential$> {
-  URLCredential applyTo(URLCredential entity) {
-    return entity.patchWithURLCredential(this);
-  }
+final class _URLCredentialCopyWith implements URLCredentialCopyWith {
+  const _URLCredentialCopyWith(this._value);
 
-  URLCredentialPatch withUsername(String? value) {
-    patchMap[URLCredential$.username] = value;
-    return this;
-  }
+  final URLCredential _value;
 
-  URLCredentialPatch withPassword(String? value) {
-    patchMap[URLCredential$.password] = value;
-    return this;
-  }
-
-  URLCredentialPatch withCertificates(List<X509Certificate>? value) {
-    patchMap[URLCredential$.certificates] = value;
-    return this;
-  }
-
-  URLCredentialPatch withPersistence(URLCredentialPersistence? value) {
-    patchMap[URLCredential$.persistence] = value;
-    return this;
+  @override
+  URLCredential call({
+    Object? username = _sentinel,
+    Object? password = _sentinel,
+    Object? certificatesWire = _sentinel,
+    Object? persistenceWire = _sentinel,
+  }) {
+    _value;
+    return URLCredential.fromTrusted(
+      username: _zorphyCopyWithIdentical(username, _sentinel)
+          ? _value.username
+          : username as String?,
+      password: _zorphyCopyWithIdentical(password, _sentinel)
+          ? _value.password
+          : password as String?,
+      certificatesWire: _zorphyCopyWithIdentical(certificatesWire, _sentinel)
+          ? _value.certificatesWire
+          : certificatesWire as Object?,
+      persistenceWire: _zorphyCopyWithIdentical(persistenceWire, _sentinel)
+          ? _value.persistenceWire
+          : persistenceWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [URLCredential] query construction
+class URLCredentialMockData {
+  URLCredentialMockData._();
+
+  static URLCredential single({int seed = 0, int depth = 0}) {
+    return URLCredential.fromTrusted(
+      username: 'username-${seed}',
+      password: 'password-${seed}',
+    );
+  }
+
+  static URLCredential? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<URLCredential> list({int count = 10}) {
+    return List<URLCredential>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [URLCredential] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `URLCredential.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class URLCredentialLenses {
+  const URLCredentialLenses();
+
+  ZorphyLens<URLCredential, String?> get username =>
+      const ZorphyLens<URLCredential, String?>(
+        path: URLCredential.usernamePointer,
+        get: _getUsername,
+        set: _setUsername,
+      );
+
+  static String? _getUsername(URLCredential root) => root.username;
+
+  static URLCredential _setUsername(URLCredential root, String? value) =>
+      root.copyWith(username: value);
+
+  ZorphyLens<URLCredential, String?> get password =>
+      const ZorphyLens<URLCredential, String?>(
+        path: URLCredential.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
+
+  static String? _getPassword(URLCredential root) => root.password;
+
+  static URLCredential _setPassword(URLCredential root, String? value) =>
+      root.copyWith(password: value);
+
+  ZorphyLens<URLCredential, Object?> get certificatesWire =>
+      const ZorphyLens<URLCredential, Object?>(
+        path: URLCredential.certificatesWirePointer,
+        get: _getCertificatesWire,
+        set: _setCertificatesWire,
+      );
+
+  static Object? _getCertificatesWire(URLCredential root) =>
+      root.certificatesWire;
+
+  static URLCredential _setCertificatesWire(
+    URLCredential root,
+    Object? value,
+  ) => root.copyWith(certificatesWire: value);
+
+  ZorphyLens<URLCredential, Object?> get persistenceWire =>
+      const ZorphyLens<URLCredential, Object?>(
+        path: URLCredential.persistenceWirePointer,
+        get: _getPersistenceWire,
+        set: _setPersistenceWire,
+      );
+
+  static Object? _getPersistenceWire(URLCredential root) =>
+      root.persistenceWire;
+
+  static URLCredential _setPersistenceWire(URLCredential root, Object? value) =>
+      root.copyWith(persistenceWire: value);
+}
+
+/// Typed field descriptors over [URLCredential] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `URLCredentialFields.all`.
 abstract final class URLCredentialFields {
-  static const username = Field<URLCredential, String?>('username', _$username);
+  static const ZorphyField<URLCredential, String?> username =
+      ZorphyField<URLCredential, String?>(
+        name: 'username',
+        jsonKey: 'username',
+        pointer: URLCredential.usernamePointer,
+        get: _getUsername,
+        set: _setUsername,
+      );
 
-  static const password = Field<URLCredential, String?>('password', _$password);
+  static const ZorphyField<URLCredential, String?> password =
+      ZorphyField<URLCredential, String?>(
+        name: 'password',
+        jsonKey: 'password',
+        pointer: URLCredential.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
 
-  static const certificates = Field<URLCredential, List<X509Certificate>?>(
-    'certificates',
-    _$certificates,
-  );
+  static const ZorphyField<URLCredential, Object?> certificatesWire =
+      ZorphyField<URLCredential, Object?>(
+        name: 'certificatesWire',
+        jsonKey: 'certificates',
+        pointer: URLCredential.certificatesWirePointer,
+        wireName: 'certificates',
+        get: _getCertificatesWire,
+        set: _setCertificatesWire,
+      );
 
-  static const persistence = Field<URLCredential, URLCredentialPersistence?>(
-    'persistence',
-    _$persistence,
-  );
+  static const ZorphyField<URLCredential, Object?> persistenceWire =
+      ZorphyField<URLCredential, Object?>(
+        name: 'persistenceWire',
+        jsonKey: 'persistence',
+        pointer: URLCredential.persistenceWirePointer,
+        wireName: 'persistence',
+        get: _getPersistenceWire,
+        set: _setPersistenceWire,
+      );
 
-  static String? _$username(URLCredential e) {
-    return e.username;
-  }
+  static final List<ZorphyField<URLCredential, Object?>> all =
+      List.unmodifiable([
+        username.asObject,
+        password.asObject,
+        certificatesWire.asObject,
+        persistenceWire.asObject,
+      ]);
 
-  static String? _$password(URLCredential e) {
-    return e.password;
-  }
+  static String? _getUsername(URLCredential root) => root.username;
 
-  static List<X509Certificate>? _$certificates(URLCredential e) {
-    return e.certificates;
-  }
+  static URLCredential _setUsername(URLCredential root, String? value) =>
+      root.copyWith(username: value);
 
-  static URLCredentialPersistence? _$persistence(URLCredential e) {
-    return e.persistence;
-  }
-}
+  static String? _getPassword(URLCredential root) => root.password;
 
-extension URLCredentialCompareE on URLCredential {
-  Map<String, dynamic> compareToURLCredential(URLCredential other) {
-    final Map<String, dynamic> diff = {};
+  static URLCredential _setPassword(URLCredential root, String? value) =>
+      root.copyWith(password: value);
 
-    if (username != other.username) {
-      diff['username'] = () => other.username;
-    }
+  static Object? _getCertificatesWire(URLCredential root) =>
+      root.certificatesWire;
 
-    if (password != other.password) {
-      diff['password'] = () => other.password;
-    }
+  static URLCredential _setCertificatesWire(
+    URLCredential root,
+    Object? value,
+  ) => root.copyWith(certificatesWire: value);
 
-    if (certificates != other.certificates) {
-      diff['certificates'] = () => other.certificates;
-    }
+  static Object? _getPersistenceWire(URLCredential root) =>
+      root.persistenceWire;
 
-    if (persistence != other.persistence) {
-      diff['persistence'] = () => other.persistence;
-    }
-    return diff;
-  }
+  static URLCredential _setPersistenceWire(URLCredential root, Object? value) =>
+      root.copyWith(persistenceWire: value);
 }

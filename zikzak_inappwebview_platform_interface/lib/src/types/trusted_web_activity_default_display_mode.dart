@@ -29,6 +29,11 @@ class TrustedWebActivityDefaultDisplayMode
   }
 
   @override
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    return toMap();
+  }
+
+  @override
   TrustedWebActivityDefaultDisplayMode copyWith() {
     return TrustedWebActivityDefaultDisplayMode();
   }

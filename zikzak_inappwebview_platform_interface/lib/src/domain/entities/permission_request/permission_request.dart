@@ -14,39 +14,44 @@ import '../../../web_uri.dart';
 import '../enums/index.dart';
 
 part 'permission_request.zorphy.dart';
-part 'permission_request.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onPermissionRequest] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $PermissionRequest {
-  ///The origin of web content which attempt to access the restricted resources.
-  @JsonKey(fromJson: _originFromJson, toJson: _originToJson)
+abstract interface class _$PermissionRequestRich {
   WebUri? get origin;
+  FrameInfo? get frame;
+  List<PermissionResourceType>? get resources;
+}
+
+
+@ZorphyValue()
+abstract class $PermissionRequest implements _$PermissionRequestRich {
+  ///The origin of web content which attempt to access the restricted resources.
+  @ZorphyField(wireName: 'origin')
+  Object? get originWire;
+
+  @override
+  WebUri? get origin => _originFromJson(originWire);
 
   ///List of resources the web content wants to access.
   ///
   ///**NOTE for iOS**: this list will have only 1 element and will be used by the [PermissionResponse.action]
   ///as the resource to consider when applying the corresponding action.
-  @JsonKey(
-    defaultValue: [],
-    fromJson: _resourcesFromJson,
-    toJson: _resourcesToJson,
-  )
-  List<PermissionResourceType>? get resources;
+  @ZorphyField(wireName: 'resources')
+  Object? get resourcesWire;
+
+  @override
+  List<PermissionResourceType>? get resources => resourcesWire == null ? [] : _resourcesFromJson(resourcesWire);
 
   ///The frame that initiates the request in the web view.
-  @JsonKey(fromJson: _frameFromJson, toJson: _frameToJson)
-  FrameInfo? get frame;
+  @ZorphyField(wireName: 'frame')
+  Object? get frameWire;
+
+  @override
+  FrameInfo? get frame => _frameFromJson(frameWire);
 }
 
 WebUri? _originFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
-
-Object? _originToJson(WebUri? value) => value?.toString();
 
 List<PermissionResourceType>? _resourcesFromJson(Object? value) {
   if (value is! List) return null;
@@ -56,14 +61,10 @@ List<PermissionResourceType>? _resourcesFromJson(Object? value) {
       .toList();
 }
 
-Object? _resourcesToJson(List<PermissionResourceType>? resources) =>
-    resources?.map(_resourceTypeToNative).toList();
-
 FrameInfo? _frameFromJson(Object? value) => value == null
     ? null
-    : FrameInfo.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _frameToJson(FrameInfo? frame) => frame?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : FrameInfo.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///PermissionResourceType native values are platform-dependent (the old
 ///ExchangeableEnum codegen dispatched on `defaultTargetPlatform`): Android
@@ -108,42 +109,3 @@ PermissionResourceType? _resourceTypeFromNative(Object? value) {
   return null;
 }
 
-Object? _resourceTypeToNative(PermissionResourceType type) {
-  switch (defaultTargetPlatform) {
-    case TargetPlatform.android:
-      switch (type) {
-        case PermissionResourceType.CAMERA:
-          return 'android.webkit.resource.VIDEO_CAPTURE';
-        case PermissionResourceType.MICROPHONE:
-          return 'android.webkit.resource.AUDIO_CAPTURE';
-        case PermissionResourceType.MIDI_SYSEX:
-          return 'android.webkit.resource.MIDI_SYSEX';
-        case PermissionResourceType.PROTECTED_MEDIA_ID:
-          return 'android.webkit.resource.PROTECTED_MEDIA_ID';
-        case PermissionResourceType.NOTIFICATIONS:
-          return 'android.webkit.resource.NOTIFICATIONS';
-        case PermissionResourceType.CAMERA_AND_MICROPHONE:
-        case PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION:
-          return null;
-      }
-    case TargetPlatform.iOS:
-    case TargetPlatform.macOS:
-      switch (type) {
-        case PermissionResourceType.CAMERA:
-          return 0;
-        case PermissionResourceType.MICROPHONE:
-          return 1;
-        case PermissionResourceType.CAMERA_AND_MICROPHONE:
-          return 2;
-        case PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION:
-          return 'deviceOrientationAndMotion';
-        case PermissionResourceType.NOTIFICATIONS:
-          return 'notifications';
-        case PermissionResourceType.MIDI_SYSEX:
-        case PermissionResourceType.PROTECTED_MEDIA_ID:
-          return null;
-      }
-    default:
-      return null;
-  }
-}

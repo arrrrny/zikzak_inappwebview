@@ -10,32 +10,38 @@ import 'dart:typed_data';
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'web_resource_response.zorphy.dart';
-part 'web_resource_response.g.dart';
 
 ///Class representing a resource response of the `WebView`.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebResourceResponse {
+abstract interface class _$WebResourceResponseRich {
+  Uint8List? get data;
+  Map<String, String>? get headers;
+}
+
+@ZorphyValue()
+abstract class $WebResourceResponse implements _$WebResourceResponseRich {
+  const $WebResourceResponse({this.contentType = '', this.contentEncoding = 'utf-8'});
+
   ///The resource response's MIME type, for example `text/html`.
-  @JsonKey(defaultValue: '')
-  String? get contentType;
+  final String? contentType;
 
   ///The resource response's encoding. The default value is `utf-8`.
-  @JsonKey(defaultValue: 'utf-8')
-  String? get contentEncoding;
+  final String? contentEncoding;
 
   ///The data provided by the resource response.
-  @JsonKey(fromJson: _dataFromJson, toJson: _dataToJson)
-  Uint8List? get data;
+  @ZorphyField(wireName: 'data')
+  Object? get dataWire;
+
+  @override
+  Uint8List? get data => _dataFromJson(dataWire);
 
   ///The headers for the resource response. If [headers] isn't `null`, then you need to set also [statusCode] and [reasonPhrase].
   ///
   ///**NOTE**: available on Android 21+. For Android < 21 it won't be used.
-  @JsonKey(fromJson: _headersFromJson, toJson: _headersToJson)
-  Map<String, String>? get headers;
+  @ZorphyField(wireName: 'headers')
+  Object? get headersWire;
+
+  @override
+  Map<String, String>? get headers => _headersFromJson(headersWire);
 
   ///The status code needs to be in the ranges [100, 299], [400, 599]. Causing a redirect by specifying a 3xx code is not supported.
   ///If statusCode is set, then you need to set also [headers] and [reasonPhrase]. This value cannot be `null`.
@@ -63,9 +69,6 @@ Uint8List? _dataFromJson(Object? value) {
   return null;
 }
 
-Object? _dataToJson(Uint8List? data) => data;
-
 Map<String, String>? _headersFromJson(Object? value) =>
     value == null ? null : (value as Map).cast<String, String>();
 
-Object? _headersToJson(Map<String, String>? headers) => headers;

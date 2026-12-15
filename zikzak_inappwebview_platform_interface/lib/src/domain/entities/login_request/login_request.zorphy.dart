@@ -1,23 +1,24 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'login_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class LoginRequest {
-  LoginRequest({
-    required String this.realm,
-    String? this.account,
-    required String this.args,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class LoginRequest
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const LoginRequest.fromTrusted({
+    required this.realm,
+    this.account,
+    required this.args,
   });
-
-  factory LoginRequest.fromJson(Map<String, dynamic> json) =>
-      _$LoginRequestFromJson(json);
 
   final String realm;
 
@@ -25,213 +26,336 @@ class LoginRequest {
 
   final String args;
 
-  LoginRequest copyWith({String? realm, String? account, String? args}) {
-    return LoginRequest(
-      realm: realm ?? this.realm,
-      account: account ?? this.account,
-      args: args ?? this.args,
-    );
-  }
+  static const LoginRequestLenses lenses = LoginRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  LoginRequest copyWithField<T>(Field<LoginRequest, T> field, T value) {
-    switch (field.name) {
-      case 'realm':
-        return copyWith(realm: value as String);
-      case 'account':
-        return copyWith(account: value as String?);
-      case 'args':
-        return copyWith(args: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'LoginRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String realmPointer = '/realm';
 
-  LoginRequest copyWithLoginRequest({
-    String? realm,
-    String? account,
-    String? args,
-  }) {
-    return copyWith(realm: realm, account: account, args: args);
-  }
+  static const String accountPointer = '/account';
 
-  LoginRequest patchWithLoginRequest([LoginRequestPatch? patchInput]) {
-    final _patcher = patchInput ?? LoginRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return LoginRequest(
-      realm: _patchMap.containsKey(LoginRequest$.realm)
-          ? ((_patchMap[LoginRequest$.realm] is Function)
-                    ? _patchMap[LoginRequest$.realm](this.realm)
-                    : (_patchMap[LoginRequest$.realm] is Patch)
-                    ? _patchMap[LoginRequest$.realm].applyTo(this.realm)
-                    : _patchMap[LoginRequest$.realm])
-                as String
-          : this.realm,
-      account: _patchMap.containsKey(LoginRequest$.account)
-          ? ((_patchMap[LoginRequest$.account] is Function)
-                    ? _patchMap[LoginRequest$.account](this.account)
-                    : (_patchMap[LoginRequest$.account] is Patch)
-                    ? _patchMap[LoginRequest$.account].applyTo(this.account)
-                    : _patchMap[LoginRequest$.account])
-                as String?
-          : this.account,
-      args: _patchMap.containsKey(LoginRequest$.args)
-          ? ((_patchMap[LoginRequest$.args] is Function)
-                    ? _patchMap[LoginRequest$.args](this.args)
-                    : (_patchMap[LoginRequest$.args] is Patch)
-                    ? _patchMap[LoginRequest$.args].applyTo(this.args)
-                    : _patchMap[LoginRequest$.args])
-                as String
-          : this.args,
-    );
-  }
+  static const String argsPointer = '/args';
+
+  LoginRequestCopyWith get copyWith => _LoginRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is LoginRequest &&
-        realm == other.realm &&
-        account == other.account &&
-        args == other.args;
+        this.realm == other.realm &&
+        this.account == other.account &&
+        this.args == other.args;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.realm, this.account, this.args);
-  }
+  int get hashCode => Object.hashAll([realm, account, args]);
 
   @override
-  String toString() {
-    return 'LoginRequest(' +
-        'realm: ${realm}' +
-        ', ' +
-        'account: ${account}' +
-        ', ' +
-        'args: ${args})';
-  }
+  String toString() =>
+      'LoginRequest(realm: ${realm}, account: ${account}, args: ${args})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$LoginRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<LoginRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LoginRequest>(
+        targetType: 'LoginRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'realm', 'account', 'args'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_realm = rawMap['realm'];
+    final String? _realm = _boundaryAs<String>(
+      raw_realm,
+      realmPointer,
+      violations,
+    );
+    final Object? raw_account = rawMap['account'];
+    String? _account;
+    if (raw_account != null) {
+      _account = _boundaryAs<String>(raw_account, accountPointer, violations);
+    }
+    final Object? raw_args = rawMap['args'];
+    final String? _args = _boundaryAs<String>(
+      raw_args,
+      argsPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LoginRequest>(
+        targetType: 'LoginRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LoginRequest>(
+      LoginRequest.fromTrusted(realm: _realm!, account: _account, args: _args!),
+    );
   }
-}
 
-extension LoginRequestPropertyHelpers on LoginRequest {
-  bool get hasRealm {
-    return this.realm.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LoginRequest',
+      );
+    }
+    final map = <String, Object?>{};
+    map['realm'] = this.realm;
+    final _account = this.account;
+    if (_account != null) {
+      map['account'] = _account;
+    }
+    map['args'] = this.args;
+    return map;
   }
 
-  bool get noRealm {
-    return this.realm.isEmpty;
+  static ZorphyBoundaryResult<LoginRequest> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LoginRequest.fromWire(json);
   }
 
-  bool get hasAccount {
-    return this.account?.isNotEmpty == true;
-  }
-
-  bool get noAccount {
-    return this.account?.isEmpty ?? true;
-  }
-
-  String get accountRequired {
-    return this.account ??
-        (throw StateError('account is required but was null'));
-  }
-
-  bool get hasArgs {
-    return this.args.isNotEmpty;
-  }
-
-  bool get noArgs {
-    return this.args.isEmpty;
-  }
-}
-
-extension LoginRequestSerialization on LoginRequest {
   Map<String, dynamic> toJson() {
-    return _$LoginRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LoginRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LoginRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      realmPointer => ZorphyLens<LoginRequest, Object?>(
+        path: realmPointer,
+        get: (root) => root.realm,
+        set: (root, value) => root.copyWith(realm: value as String),
+      ),
+      accountPointer => ZorphyLens<LoginRequest, Object?>(
+        path: accountPointer,
+        get: (root) => root.account,
+        set: (root, value) => root.copyWith(account: value as String?),
+      ),
+      argsPointer => ZorphyLens<LoginRequest, Object?>(
+        path: argsPointer,
+        get: (root) => root.args,
+        set: (root, value) => root.copyWith(args: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum LoginRequest$ { realm, account, args }
+abstract interface class LoginRequestCopyWith {
+  LoginRequest call({String? realm, String? account, String? args});
+}
 
-class LoginRequestPatch extends PatchBase<LoginRequest, LoginRequest$> {
-  LoginRequest applyTo(LoginRequest entity) {
-    return entity.patchWithLoginRequest(this);
-  }
+final class _LoginRequestCopyWith implements LoginRequestCopyWith {
+  const _LoginRequestCopyWith(this._value);
 
-  LoginRequestPatch withRealm(String? value) {
-    patchMap[LoginRequest$.realm] = value;
-    return this;
-  }
+  final LoginRequest _value;
 
-  LoginRequestPatch withAccount(String? value) {
-    patchMap[LoginRequest$.account] = value;
-    return this;
-  }
-
-  LoginRequestPatch withArgs(String? value) {
-    patchMap[LoginRequest$.args] = value;
-    return this;
+  @override
+  LoginRequest call({
+    Object? realm,
+    Object? account = _sentinel,
+    Object? args,
+  }) {
+    _value;
+    return LoginRequest.fromTrusted(
+      realm: realm == null ? _value.realm : realm as String,
+      account: _zorphyCopyWithIdentical(account, _sentinel)
+          ? _value.account
+          : account as String?,
+      args: args == null ? _value.args : args as String,
+    );
   }
 }
 
-/// Field descriptors for [LoginRequest] query construction
+class LoginRequestMockData {
+  LoginRequestMockData._();
+
+  static LoginRequest single({int seed = 0, int depth = 0}) {
+    return LoginRequest.fromTrusted(
+      realm: 'realm-${seed}',
+      account: 'account-${seed}',
+      args: 'args-${seed}',
+    );
+  }
+
+  static LoginRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LoginRequest> list({int count = 10}) {
+    return List<LoginRequest>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [LoginRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LoginRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LoginRequestLenses {
+  const LoginRequestLenses();
+
+  ZorphyLens<LoginRequest, String> get realm =>
+      const ZorphyLens<LoginRequest, String>(
+        path: LoginRequest.realmPointer,
+        get: _getRealm,
+        set: _setRealm,
+      );
+
+  static String _getRealm(LoginRequest root) => root.realm;
+
+  static LoginRequest _setRealm(LoginRequest root, String value) =>
+      root.copyWith(realm: value);
+
+  ZorphyLens<LoginRequest, String?> get account =>
+      const ZorphyLens<LoginRequest, String?>(
+        path: LoginRequest.accountPointer,
+        get: _getAccount,
+        set: _setAccount,
+      );
+
+  static String? _getAccount(LoginRequest root) => root.account;
+
+  static LoginRequest _setAccount(LoginRequest root, String? value) =>
+      root.copyWith(account: value);
+
+  ZorphyLens<LoginRequest, String> get args =>
+      const ZorphyLens<LoginRequest, String>(
+        path: LoginRequest.argsPointer,
+        get: _getArgs,
+        set: _setArgs,
+      );
+
+  static String _getArgs(LoginRequest root) => root.args;
+
+  static LoginRequest _setArgs(LoginRequest root, String value) =>
+      root.copyWith(args: value);
+}
+
+/// Typed field descriptors over [LoginRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LoginRequestFields.all`.
 abstract final class LoginRequestFields {
-  static const realm = Field<LoginRequest, String>('realm', _$realm);
+  static const ZorphyField<LoginRequest, String> realm =
+      ZorphyField<LoginRequest, String>(
+        name: 'realm',
+        jsonKey: 'realm',
+        pointer: LoginRequest.realmPointer,
+        get: _getRealm,
+        set: _setRealm,
+      );
 
-  static const account = Field<LoginRequest, String?>('account', _$account);
+  static const ZorphyField<LoginRequest, String?> account =
+      ZorphyField<LoginRequest, String?>(
+        name: 'account',
+        jsonKey: 'account',
+        pointer: LoginRequest.accountPointer,
+        get: _getAccount,
+        set: _setAccount,
+      );
 
-  static const args = Field<LoginRequest, String>('args', _$args);
+  static const ZorphyField<LoginRequest, String> args =
+      ZorphyField<LoginRequest, String>(
+        name: 'args',
+        jsonKey: 'args',
+        pointer: LoginRequest.argsPointer,
+        get: _getArgs,
+        set: _setArgs,
+      );
 
-  static String _$realm(LoginRequest e) {
-    return e.realm;
-  }
+  static final List<ZorphyField<LoginRequest, Object?>> all = List.unmodifiable(
+    [realm.asObject, account.asObject, args.asObject],
+  );
 
-  static String? _$account(LoginRequest e) {
-    return e.account;
-  }
+  static String _getRealm(LoginRequest root) => root.realm;
 
-  static String _$args(LoginRequest e) {
-    return e.args;
-  }
-}
+  static LoginRequest _setRealm(LoginRequest root, String value) =>
+      root.copyWith(realm: value);
 
-extension LoginRequestCompareE on LoginRequest {
-  Map<String, dynamic> compareToLoginRequest(LoginRequest other) {
-    final Map<String, dynamic> diff = {};
+  static String? _getAccount(LoginRequest root) => root.account;
 
-    if (realm != other.realm) {
-      diff['realm'] = () => other.realm;
-    }
+  static LoginRequest _setAccount(LoginRequest root, String? value) =>
+      root.copyWith(account: value);
 
-    if (account != other.account) {
-      diff['account'] = () => other.account;
-    }
+  static String _getArgs(LoginRequest root) => root.args;
 
-    if (args != other.args) {
-      diff['args'] = () => other.args;
-    }
-    return diff;
-  }
+  static LoginRequest _setArgs(LoginRequest root, String value) =>
+      root.copyWith(args: value);
 }

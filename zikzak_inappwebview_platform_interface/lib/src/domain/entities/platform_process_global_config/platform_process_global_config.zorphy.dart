@@ -1,525 +1,777 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'platform_process_global_config.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProcessGlobalConfigSettings {
-  ProcessGlobalConfigSettings({
-    String? this.dataDirectorySuffix,
-    ProcessGlobalConfigDirectoryBasePaths? this.directoryBasePaths,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class ProcessGlobalConfigSettings
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const ProcessGlobalConfigSettings.fromTrusted({
+    this.dataDirectorySuffix,
+    this.directoryBasePaths,
   });
-
-  factory ProcessGlobalConfigSettings.fromJson(Map<String, dynamic> json) =>
-      _$ProcessGlobalConfigSettingsFromJson(json);
 
   final String? dataDirectorySuffix;
 
   final ProcessGlobalConfigDirectoryBasePaths? directoryBasePaths;
 
-  ProcessGlobalConfigSettings copyWith({
-    String? dataDirectorySuffix,
-    ProcessGlobalConfigDirectoryBasePaths? directoryBasePaths,
-  }) {
-    return ProcessGlobalConfigSettings(
-      dataDirectorySuffix: dataDirectorySuffix ?? this.dataDirectorySuffix,
-      directoryBasePaths: directoryBasePaths ?? this.directoryBasePaths,
-    );
-  }
+  static const ProcessGlobalConfigSettingsLenses lenses =
+      ProcessGlobalConfigSettingsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProcessGlobalConfigSettings copyWithField<T>(
-    Field<ProcessGlobalConfigSettings, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'dataDirectorySuffix':
-        return copyWith(dataDirectorySuffix: value as String?);
-      case 'directoryBasePaths':
-        return copyWith(
-          directoryBasePaths: value as ProcessGlobalConfigDirectoryBasePaths?,
-        );
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProcessGlobalConfigSettings has no settable field with this name',
-        );
-    }
-  }
+  static const String dataDirectorySuffixPointer = '/dataDirectorySuffix';
 
-  ProcessGlobalConfigSettings copyWithProcessGlobalConfigSettings({
-    String? dataDirectorySuffix,
-    ProcessGlobalConfigDirectoryBasePaths? directoryBasePaths,
-  }) {
-    return copyWith(
-      dataDirectorySuffix: dataDirectorySuffix,
-      directoryBasePaths: directoryBasePaths,
-    );
-  }
+  static const String directoryBasePathsPointer = '/directoryBasePaths';
 
-  ProcessGlobalConfigSettings patchWithProcessGlobalConfigSettings([
-    ProcessGlobalConfigSettingsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ProcessGlobalConfigSettingsPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProcessGlobalConfigSettings(
-      dataDirectorySuffix:
-          _patchMap.containsKey(
-            ProcessGlobalConfigSettings$.dataDirectorySuffix,
-          )
-          ? ((_patchMap[ProcessGlobalConfigSettings$.dataDirectorySuffix]
-                        is Function)
-                    ? _patchMap[ProcessGlobalConfigSettings$
-                          .dataDirectorySuffix](this.dataDirectorySuffix)
-                    : (_patchMap[ProcessGlobalConfigSettings$
-                              .dataDirectorySuffix]
-                          is Patch)
-                    ? _patchMap[ProcessGlobalConfigSettings$
-                              .dataDirectorySuffix]
-                          .applyTo(this.dataDirectorySuffix)
-                    : _patchMap[ProcessGlobalConfigSettings$
-                          .dataDirectorySuffix])
-                as String?
-          : this.dataDirectorySuffix,
-      directoryBasePaths:
-          _patchMap.containsKey(ProcessGlobalConfigSettings$.directoryBasePaths)
-          ? ((_patchMap[ProcessGlobalConfigSettings$.directoryBasePaths]
-                        is Function)
-                    ? _patchMap[ProcessGlobalConfigSettings$
-                          .directoryBasePaths](this.directoryBasePaths)
-                    : (_patchMap[ProcessGlobalConfigSettings$
-                              .directoryBasePaths]
-                          is Patch)
-                    ? _patchMap[ProcessGlobalConfigSettings$.directoryBasePaths]
-                          .applyTo(this.directoryBasePaths)
-                    : _patchMap[ProcessGlobalConfigSettings$
-                          .directoryBasePaths])
-                as ProcessGlobalConfigDirectoryBasePaths?
-          : this.directoryBasePaths,
-    );
-  }
+  ProcessGlobalConfigSettingsCopyWith get copyWith =>
+      _ProcessGlobalConfigSettingsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProcessGlobalConfigSettings &&
-        dataDirectorySuffix == other.dataDirectorySuffix &&
-        directoryBasePaths == other.directoryBasePaths;
+        this.dataDirectorySuffix == other.dataDirectorySuffix &&
+        this.directoryBasePaths == other.directoryBasePaths;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.dataDirectorySuffix, this.directoryBasePaths);
-  }
+  int get hashCode => Object.hashAll([dataDirectorySuffix, directoryBasePaths]);
 
   @override
-  String toString() {
-    return 'ProcessGlobalConfigSettings(' +
-        'dataDirectorySuffix: ${dataDirectorySuffix}' +
-        ', ' +
-        'directoryBasePaths: ${directoryBasePaths})';
-  }
+  String toString() =>
+      'ProcessGlobalConfigSettings(dataDirectorySuffix: ${dataDirectorySuffix}, directoryBasePaths: ${directoryBasePaths})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProcessGlobalConfigSettingsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
-    }
-    return json;
-  }
-}
-
-extension ProcessGlobalConfigSettingsPropertyHelpers
-    on ProcessGlobalConfigSettings {
-  bool get hasDataDirectorySuffix {
-    return this.dataDirectorySuffix?.isNotEmpty == true;
-  }
-
-  bool get noDataDirectorySuffix {
-    return this.dataDirectorySuffix?.isEmpty ?? true;
-  }
-
-  String get dataDirectorySuffixRequired {
-    return this.dataDirectorySuffix ??
-        (throw StateError('dataDirectorySuffix is required but was null'));
-  }
-
-  bool get hasDirectoryBasePaths {
-    return this.directoryBasePaths != null;
-  }
-
-  bool get noDirectoryBasePaths {
-    return this.directoryBasePaths == null;
-  }
-
-  ProcessGlobalConfigDirectoryBasePaths get directoryBasePathsRequired {
-    return this.directoryBasePaths ??
-        (throw StateError('directoryBasePaths is required but was null'));
-  }
-}
-
-extension ProcessGlobalConfigSettingsSerialization
-    on ProcessGlobalConfigSettings {
-  Map<String, dynamic> toJson() {
-    return _$ProcessGlobalConfigSettingsToJson(this);
-  }
-}
-
-enum ProcessGlobalConfigSettings$ { dataDirectorySuffix, directoryBasePaths }
-
-class ProcessGlobalConfigSettingsPatch
-    extends
-        PatchBase<ProcessGlobalConfigSettings, ProcessGlobalConfigSettings$> {
-  ProcessGlobalConfigSettings applyTo(ProcessGlobalConfigSettings entity) {
-    return entity.patchWithProcessGlobalConfigSettings(this);
-  }
-
-  ProcessGlobalConfigSettingsPatch withDataDirectorySuffix(String? value) {
-    patchMap[ProcessGlobalConfigSettings$.dataDirectorySuffix] = value;
-    return this;
-  }
-
-  ProcessGlobalConfigSettingsPatch withDirectoryBasePaths(
-    ProcessGlobalConfigDirectoryBasePaths? value,
-  ) {
-    patchMap[ProcessGlobalConfigSettings$.directoryBasePaths] = value;
-    return this;
-  }
-
-  ProcessGlobalConfigSettingsPatch withDirectoryBasePathsPatch(
-    ProcessGlobalConfigDirectoryBasePathsPatch patch,
-  ) {
-    patchMap[ProcessGlobalConfigSettings$.directoryBasePaths] = patch;
-    return this;
-  }
-
-  ProcessGlobalConfigSettingsPatch withDirectoryBasePathsPatchFunc(
-    ProcessGlobalConfigDirectoryBasePathsPatch Function(
-      ProcessGlobalConfigDirectoryBasePathsPatch,
-    )
-    patch,
-  ) {
-    patchMap[ProcessGlobalConfigSettings$.directoryBasePaths] =
-        (dynamic current) {
-          var currentPatch = ProcessGlobalConfigDirectoryBasePathsPatch();
-          return patch(currentPatch)
-              .applyTo(current as ProcessGlobalConfigDirectoryBasePaths);
-        };
-    return this;
-  }
-}
-
-/// Field descriptors for [ProcessGlobalConfigSettings] query construction
-abstract final class ProcessGlobalConfigSettingsFields {
-  static const dataDirectorySuffix =
-      Field<ProcessGlobalConfigSettings, String?>(
-        'dataDirectorySuffix',
-        _$dataDirectorySuffix,
+  static ZorphyBoundaryResult<ProcessGlobalConfigSettings> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
       );
-
-  static const directoryBasePaths =
-      Field<
-        ProcessGlobalConfigSettings,
-        ProcessGlobalConfigDirectoryBasePaths?
-      >('directoryBasePaths', _$directoryBasePaths);
-
-  static String? _$dataDirectorySuffix(ProcessGlobalConfigSettings e) {
-    return e.dataDirectorySuffix;
-  }
-
-  static ProcessGlobalConfigDirectoryBasePaths? _$directoryBasePaths(
-    ProcessGlobalConfigSettings e,
-  ) {
-    return e.directoryBasePaths;
-  }
-}
-
-extension ProcessGlobalConfigSettingsCompareE on ProcessGlobalConfigSettings {
-  Map<String, dynamic> compareToProcessGlobalConfigSettings(
-    ProcessGlobalConfigSettings other,
-  ) {
-    final Map<String, dynamic> diff = {};
-
-    if (dataDirectorySuffix != other.dataDirectorySuffix) {
-      diff['dataDirectorySuffix'] = () => other.dataDirectorySuffix;
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-
-    if (directoryBasePaths != other.directoryBasePaths) {
-      diff['directoryBasePaths'] = () => other.directoryBasePaths;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
     }
-    return diff;
+    if (depth > maxDepth) {
+      return BoundaryErr<ProcessGlobalConfigSettings>(
+        targetType: 'ProcessGlobalConfigSettings',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'dataDirectorySuffix',
+          'directoryBasePaths',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_dataDirectorySuffix = rawMap['dataDirectorySuffix'];
+    String? _dataDirectorySuffix;
+    if (raw_dataDirectorySuffix != null) {
+      _dataDirectorySuffix = _boundaryAs<String>(
+        raw_dataDirectorySuffix,
+        dataDirectorySuffixPointer,
+        violations,
+      );
+    }
+    final Object? raw_directoryBasePaths = rawMap['directoryBasePaths'];
+    ProcessGlobalConfigDirectoryBasePaths? _directoryBasePaths;
+    if (raw_directoryBasePaths != null) {
+      final map_directoryBasePaths = _boundaryObject(
+        raw_directoryBasePaths,
+        directoryBasePathsPointer,
+        violations,
+      );
+      if (map_directoryBasePaths != null) {
+        ProcessGlobalConfigDirectoryBasePaths.fromWire(
+          map_directoryBasePaths,
+          mode: mode,
+          depth: depth + 1,
+          maxDepth: maxDepth,
+        ).fold(
+          (value) {
+            _directoryBasePaths = value;
+          },
+          (error) => violations.addAll(
+            _boundaryPrefix(error.violations, directoryBasePathsPointer),
+          ),
+        );
+      }
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProcessGlobalConfigSettings>(
+        targetType: 'ProcessGlobalConfigSettings',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProcessGlobalConfigSettings>(
+      ProcessGlobalConfigSettings.fromTrusted(
+        dataDirectorySuffix: _dataDirectorySuffix,
+        directoryBasePaths: _directoryBasePaths,
+      ),
+    );
   }
-}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProcessGlobalConfigDirectoryBasePaths {
-  ProcessGlobalConfigDirectoryBasePaths({
-    required String this.dataDirectoryBasePath,
-    required String this.cacheDirectoryBasePath,
-  });
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProcessGlobalConfigSettings',
+      );
+    }
+    final map = <String, Object?>{};
+    final _dataDirectorySuffix = this.dataDirectorySuffix;
+    if (_dataDirectorySuffix != null) {
+      map['dataDirectorySuffix'] = _dataDirectorySuffix;
+    }
+    final _directoryBasePaths = this.directoryBasePaths;
+    if (_directoryBasePaths != null) {
+      map['directoryBasePaths'] = _directoryBasePaths.toWire(
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      );
+    }
+    return map;
+  }
 
-  factory ProcessGlobalConfigDirectoryBasePaths.fromJson(
+  static ZorphyBoundaryResult<ProcessGlobalConfigSettings> fromJson(
     Map<String, dynamic> json,
-  ) => _$ProcessGlobalConfigDirectoryBasePathsFromJson(json);
+  ) {
+    return ProcessGlobalConfigSettings.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProcessGlobalConfigSettings].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProcessGlobalConfigSettings, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      dataDirectorySuffixPointer =>
+        ZorphyLens<ProcessGlobalConfigSettings, Object?>(
+          path: dataDirectorySuffixPointer,
+          get: (root) => root.dataDirectorySuffix,
+          set: (root, value) =>
+              root.copyWith(dataDirectorySuffix: value as String?),
+        ),
+      directoryBasePathsPointer =>
+        ZorphyLens<ProcessGlobalConfigSettings, Object?>(
+          path: directoryBasePathsPointer,
+          get: (root) => root.directoryBasePaths,
+          set: (root, value) => root.copyWith(
+            directoryBasePaths: value as ProcessGlobalConfigDirectoryBasePaths?,
+          ),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ProcessGlobalConfigSettingsCopyWith {
+  ProcessGlobalConfigSettings call({
+    String? dataDirectorySuffix,
+    ProcessGlobalConfigDirectoryBasePaths? directoryBasePaths,
+  });
+}
+
+final class _ProcessGlobalConfigSettingsCopyWith
+    implements ProcessGlobalConfigSettingsCopyWith {
+  const _ProcessGlobalConfigSettingsCopyWith(this._value);
+
+  final ProcessGlobalConfigSettings _value;
+
+  @override
+  ProcessGlobalConfigSettings call({
+    Object? dataDirectorySuffix = _sentinel,
+    Object? directoryBasePaths = _sentinel,
+  }) {
+    _value;
+    return ProcessGlobalConfigSettings.fromTrusted(
+      dataDirectorySuffix:
+          _zorphyCopyWithIdentical(dataDirectorySuffix, _sentinel)
+          ? _value.dataDirectorySuffix
+          : dataDirectorySuffix as String?,
+      directoryBasePaths:
+          _zorphyCopyWithIdentical(directoryBasePaths, _sentinel)
+          ? _value.directoryBasePaths
+          : directoryBasePaths as ProcessGlobalConfigDirectoryBasePaths?,
+    );
+  }
+}
+
+class ProcessGlobalConfigSettingsMockData {
+  ProcessGlobalConfigSettingsMockData._();
+
+  static ProcessGlobalConfigSettings single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'ProcessGlobalConfigSettingsMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return ProcessGlobalConfigSettings.fromTrusted(
+      dataDirectorySuffix: 'datadirectorysuffix-${seed}',
+      directoryBasePaths:
+          ProcessGlobalConfigDirectoryBasePathsMockData.maybeSingle(
+            seed: seed,
+            depth: depth + 1,
+          ),
+    );
+  }
+
+  static ProcessGlobalConfigSettings? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProcessGlobalConfigSettings> list({int count = 10}) {
+    return List<ProcessGlobalConfigSettings>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class ProcessGlobalConfigDirectoryBasePaths
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const ProcessGlobalConfigDirectoryBasePaths.fromTrusted({
+    required this.dataDirectoryBasePath,
+    required this.cacheDirectoryBasePath,
+  });
 
   final String dataDirectoryBasePath;
 
   final String cacheDirectoryBasePath;
 
-  ProcessGlobalConfigDirectoryBasePaths copyWith({
-    String? dataDirectoryBasePath,
-    String? cacheDirectoryBasePath,
-  }) {
-    return ProcessGlobalConfigDirectoryBasePaths(
-      dataDirectoryBasePath:
-          dataDirectoryBasePath ?? this.dataDirectoryBasePath,
-      cacheDirectoryBasePath:
-          cacheDirectoryBasePath ?? this.cacheDirectoryBasePath,
-    );
-  }
+  static const ProcessGlobalConfigDirectoryBasePathsLenses lenses =
+      ProcessGlobalConfigDirectoryBasePathsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProcessGlobalConfigDirectoryBasePaths copyWithField<T>(
-    Field<ProcessGlobalConfigDirectoryBasePaths, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'dataDirectoryBasePath':
-        return copyWith(dataDirectoryBasePath: value as String);
-      case 'cacheDirectoryBasePath':
-        return copyWith(cacheDirectoryBasePath: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProcessGlobalConfigDirectoryBasePaths has no settable field with this name',
-        );
-    }
-  }
+  static const String dataDirectoryBasePathPointer = '/dataDirectoryBasePath';
 
-  ProcessGlobalConfigDirectoryBasePaths
-  copyWithProcessGlobalConfigDirectoryBasePaths({
-    String? dataDirectoryBasePath,
-    String? cacheDirectoryBasePath,
-  }) {
-    return copyWith(
-      dataDirectoryBasePath: dataDirectoryBasePath,
-      cacheDirectoryBasePath: cacheDirectoryBasePath,
-    );
-  }
+  static const String cacheDirectoryBasePathPointer = '/cacheDirectoryBasePath';
 
-  ProcessGlobalConfigDirectoryBasePaths
-  patchWithProcessGlobalConfigDirectoryBasePaths([
-    ProcessGlobalConfigDirectoryBasePathsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ProcessGlobalConfigDirectoryBasePathsPatch();
-    final _patchMap = _patcher.patchMap;
-    return ProcessGlobalConfigDirectoryBasePaths(
-      dataDirectoryBasePath:
-          _patchMap.containsKey(
-            ProcessGlobalConfigDirectoryBasePaths$.dataDirectoryBasePath,
-          )
-          ? ((_patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                            .dataDirectoryBasePath]
-                        is Function)
-                    ? _patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                          .dataDirectoryBasePath](this.dataDirectoryBasePath)
-                    : (_patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                              .dataDirectoryBasePath]
-                          is Patch)
-                    ? _patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                              .dataDirectoryBasePath]
-                          .applyTo(this.dataDirectoryBasePath)
-                    : _patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                          .dataDirectoryBasePath])
-                as String
-          : this.dataDirectoryBasePath,
-      cacheDirectoryBasePath:
-          _patchMap.containsKey(
-            ProcessGlobalConfigDirectoryBasePaths$.cacheDirectoryBasePath,
-          )
-          ? ((_patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                            .cacheDirectoryBasePath]
-                        is Function)
-                    ? _patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                          .cacheDirectoryBasePath](this.cacheDirectoryBasePath)
-                    : (_patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                              .cacheDirectoryBasePath]
-                          is Patch)
-                    ? _patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                              .cacheDirectoryBasePath]
-                          .applyTo(this.cacheDirectoryBasePath)
-                    : _patchMap[ProcessGlobalConfigDirectoryBasePaths$
-                          .cacheDirectoryBasePath])
-                as String
-          : this.cacheDirectoryBasePath,
-    );
-  }
+  ProcessGlobalConfigDirectoryBasePathsCopyWith get copyWith =>
+      _ProcessGlobalConfigDirectoryBasePathsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProcessGlobalConfigDirectoryBasePaths &&
-        dataDirectoryBasePath == other.dataDirectoryBasePath &&
-        cacheDirectoryBasePath == other.cacheDirectoryBasePath;
+        this.dataDirectoryBasePath == other.dataDirectoryBasePath &&
+        this.cacheDirectoryBasePath == other.cacheDirectoryBasePath;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.dataDirectoryBasePath, this.cacheDirectoryBasePath);
-  }
+  int get hashCode =>
+      Object.hashAll([dataDirectoryBasePath, cacheDirectoryBasePath]);
 
   @override
-  String toString() {
-    return 'ProcessGlobalConfigDirectoryBasePaths(' +
-        'dataDirectoryBasePath: ${dataDirectoryBasePath}' +
-        ', ' +
-        'cacheDirectoryBasePath: ${cacheDirectoryBasePath})';
-  }
+  String toString() =>
+      'ProcessGlobalConfigDirectoryBasePaths(dataDirectoryBasePath: ${dataDirectoryBasePath}, cacheDirectoryBasePath: ${cacheDirectoryBasePath})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data =
-        _$ProcessGlobalConfigDirectoryBasePathsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ProcessGlobalConfigDirectoryBasePaths> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProcessGlobalConfigDirectoryBasePaths>(
+        targetType: 'ProcessGlobalConfigDirectoryBasePaths',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'dataDirectoryBasePath',
+          'cacheDirectoryBasePath',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_dataDirectoryBasePath = rawMap['dataDirectoryBasePath'];
+    final String? _dataDirectoryBasePath = _boundaryAs<String>(
+      raw_dataDirectoryBasePath,
+      dataDirectoryBasePathPointer,
+      violations,
+    );
+    final Object? raw_cacheDirectoryBasePath = rawMap['cacheDirectoryBasePath'];
+    final String? _cacheDirectoryBasePath = _boundaryAs<String>(
+      raw_cacheDirectoryBasePath,
+      cacheDirectoryBasePathPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProcessGlobalConfigDirectoryBasePaths>(
+        targetType: 'ProcessGlobalConfigDirectoryBasePaths',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProcessGlobalConfigDirectoryBasePaths>(
+      ProcessGlobalConfigDirectoryBasePaths.fromTrusted(
+        dataDirectoryBasePath: _dataDirectoryBasePath!,
+        cacheDirectoryBasePath: _cacheDirectoryBasePath!,
+      ),
+    );
   }
-}
 
-extension ProcessGlobalConfigDirectoryBasePathsPropertyHelpers
-    on ProcessGlobalConfigDirectoryBasePaths {
-  bool get hasDataDirectoryBasePath {
-    return this.dataDirectoryBasePath.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProcessGlobalConfigDirectoryBasePaths',
+      );
+    }
+    final map = <String, Object?>{};
+    map['dataDirectoryBasePath'] = this.dataDirectoryBasePath;
+    map['cacheDirectoryBasePath'] = this.cacheDirectoryBasePath;
+    return map;
   }
 
-  bool get noDataDirectoryBasePath {
-    return this.dataDirectoryBasePath.isEmpty;
+  static ZorphyBoundaryResult<ProcessGlobalConfigDirectoryBasePaths> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ProcessGlobalConfigDirectoryBasePaths.fromWire(json);
   }
 
-  bool get hasCacheDirectoryBasePath {
-    return this.cacheDirectoryBasePath.isNotEmpty;
-  }
-
-  bool get noCacheDirectoryBasePath {
-    return this.cacheDirectoryBasePath.isEmpty;
-  }
-}
-
-extension ProcessGlobalConfigDirectoryBasePathsSerialization
-    on ProcessGlobalConfigDirectoryBasePaths {
   Map<String, dynamic> toJson() {
-    return _$ProcessGlobalConfigDirectoryBasePathsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProcessGlobalConfigDirectoryBasePaths].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, Object?>?
+  resolvePath(String pointer) {
+    return switch (pointer) {
+      dataDirectoryBasePathPointer =>
+        ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, Object?>(
+          path: dataDirectoryBasePathPointer,
+          get: (root) => root.dataDirectoryBasePath,
+          set: (root, value) =>
+              root.copyWith(dataDirectoryBasePath: value as String),
+        ),
+      cacheDirectoryBasePathPointer =>
+        ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, Object?>(
+          path: cacheDirectoryBasePathPointer,
+          get: (root) => root.cacheDirectoryBasePath,
+          set: (root, value) =>
+              root.copyWith(cacheDirectoryBasePath: value as String),
+        ),
+      _ => null,
+    };
   }
 }
 
-enum ProcessGlobalConfigDirectoryBasePaths$ {
-  dataDirectoryBasePath,
-  cacheDirectoryBasePath,
+abstract interface class ProcessGlobalConfigDirectoryBasePathsCopyWith {
+  ProcessGlobalConfigDirectoryBasePaths call({
+    String? dataDirectoryBasePath,
+    String? cacheDirectoryBasePath,
+  });
 }
 
-class ProcessGlobalConfigDirectoryBasePathsPatch
-    extends
-        PatchBase<
-          ProcessGlobalConfigDirectoryBasePaths,
-          ProcessGlobalConfigDirectoryBasePaths$
-        > {
-  ProcessGlobalConfigDirectoryBasePaths applyTo(
-    ProcessGlobalConfigDirectoryBasePaths entity,
-  ) {
-    return entity.patchWithProcessGlobalConfigDirectoryBasePaths(this);
+final class _ProcessGlobalConfigDirectoryBasePathsCopyWith
+    implements ProcessGlobalConfigDirectoryBasePathsCopyWith {
+  const _ProcessGlobalConfigDirectoryBasePathsCopyWith(this._value);
+
+  final ProcessGlobalConfigDirectoryBasePaths _value;
+
+  @override
+  ProcessGlobalConfigDirectoryBasePaths call({
+    Object? dataDirectoryBasePath,
+    Object? cacheDirectoryBasePath,
+  }) {
+    _value;
+    return ProcessGlobalConfigDirectoryBasePaths.fromTrusted(
+      dataDirectoryBasePath: dataDirectoryBasePath == null
+          ? _value.dataDirectoryBasePath
+          : dataDirectoryBasePath as String,
+      cacheDirectoryBasePath: cacheDirectoryBasePath == null
+          ? _value.cacheDirectoryBasePath
+          : cacheDirectoryBasePath as String,
+    );
+  }
+}
+
+class ProcessGlobalConfigDirectoryBasePathsMockData {
+  ProcessGlobalConfigDirectoryBasePathsMockData._();
+
+  static ProcessGlobalConfigDirectoryBasePaths single({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    return ProcessGlobalConfigDirectoryBasePaths.fromTrusted(
+      dataDirectoryBasePath: 'datadirectorybasepath-${seed}',
+      cacheDirectoryBasePath: 'cachedirectorybasepath-${seed}',
+    );
   }
 
-  ProcessGlobalConfigDirectoryBasePathsPatch withDataDirectoryBasePath(
+  static ProcessGlobalConfigDirectoryBasePaths? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProcessGlobalConfigDirectoryBasePaths> list({int count = 10}) {
+    return List<ProcessGlobalConfigDirectoryBasePaths>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ProcessGlobalConfigSettings] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProcessGlobalConfigSettings.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProcessGlobalConfigSettingsLenses {
+  const ProcessGlobalConfigSettingsLenses();
+
+  ZorphyLens<ProcessGlobalConfigSettings, String?> get dataDirectorySuffix =>
+      const ZorphyLens<ProcessGlobalConfigSettings, String?>(
+        path: ProcessGlobalConfigSettings.dataDirectorySuffixPointer,
+        get: _getDataDirectorySuffix,
+        set: _setDataDirectorySuffix,
+      );
+
+  static String? _getDataDirectorySuffix(ProcessGlobalConfigSettings root) =>
+      root.dataDirectorySuffix;
+
+  static ProcessGlobalConfigSettings _setDataDirectorySuffix(
+    ProcessGlobalConfigSettings root,
     String? value,
-  ) {
-    patchMap[ProcessGlobalConfigDirectoryBasePaths$.dataDirectoryBasePath] =
-        value;
-    return this;
-  }
+  ) => root.copyWith(dataDirectorySuffix: value);
 
-  ProcessGlobalConfigDirectoryBasePathsPatch withCacheDirectoryBasePath(
-    String? value,
-  ) {
-    patchMap[ProcessGlobalConfigDirectoryBasePaths$.cacheDirectoryBasePath] =
-        value;
-    return this;
-  }
+  ZorphyLens<
+    ProcessGlobalConfigSettings,
+    ProcessGlobalConfigDirectoryBasePaths?
+  >
+  get directoryBasePaths =>
+      const ZorphyLens<
+        ProcessGlobalConfigSettings,
+        ProcessGlobalConfigDirectoryBasePaths?
+      >(
+        path: ProcessGlobalConfigSettings.directoryBasePathsPointer,
+        get: _getDirectoryBasePaths,
+        set: _setDirectoryBasePaths,
+      );
+
+  static ProcessGlobalConfigDirectoryBasePaths? _getDirectoryBasePaths(
+    ProcessGlobalConfigSettings root,
+  ) => root.directoryBasePaths;
+
+  static ProcessGlobalConfigSettings _setDirectoryBasePaths(
+    ProcessGlobalConfigSettings root,
+    ProcessGlobalConfigDirectoryBasePaths? value,
+  ) => root.copyWith(directoryBasePaths: value);
 }
 
-/// Field descriptors for [ProcessGlobalConfigDirectoryBasePaths] query construction
+/// Typed lenses over [ProcessGlobalConfigDirectoryBasePaths] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProcessGlobalConfigDirectoryBasePaths.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProcessGlobalConfigDirectoryBasePathsLenses {
+  const ProcessGlobalConfigDirectoryBasePathsLenses();
+
+  ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, String>
+  get dataDirectoryBasePath =>
+      const ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, String>(
+        path:
+            ProcessGlobalConfigDirectoryBasePaths.dataDirectoryBasePathPointer,
+        get: _getDataDirectoryBasePath,
+        set: _setDataDirectoryBasePath,
+      );
+
+  static String _getDataDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+  ) => root.dataDirectoryBasePath;
+
+  static ProcessGlobalConfigDirectoryBasePaths _setDataDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+    String value,
+  ) => root.copyWith(dataDirectoryBasePath: value);
+
+  ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, String>
+  get cacheDirectoryBasePath =>
+      const ZorphyLens<ProcessGlobalConfigDirectoryBasePaths, String>(
+        path:
+            ProcessGlobalConfigDirectoryBasePaths.cacheDirectoryBasePathPointer,
+        get: _getCacheDirectoryBasePath,
+        set: _setCacheDirectoryBasePath,
+      );
+
+  static String _getCacheDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+  ) => root.cacheDirectoryBasePath;
+
+  static ProcessGlobalConfigDirectoryBasePaths _setCacheDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+    String value,
+  ) => root.copyWith(cacheDirectoryBasePath: value);
+}
+
+/// Typed field descriptors over [ProcessGlobalConfigSettings] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProcessGlobalConfigSettingsFields.all`.
+abstract final class ProcessGlobalConfigSettingsFields {
+  static const ZorphyField<ProcessGlobalConfigSettings, String?>
+  dataDirectorySuffix = ZorphyField<ProcessGlobalConfigSettings, String?>(
+    name: 'dataDirectorySuffix',
+    jsonKey: 'dataDirectorySuffix',
+    pointer: ProcessGlobalConfigSettings.dataDirectorySuffixPointer,
+    get: _getDataDirectorySuffix,
+    set: _setDataDirectorySuffix,
+  );
+
+  static const ZorphyField<
+    ProcessGlobalConfigSettings,
+    ProcessGlobalConfigDirectoryBasePaths?
+  >
+  directoryBasePaths =
+      ZorphyField<
+        ProcessGlobalConfigSettings,
+        ProcessGlobalConfigDirectoryBasePaths?
+      >(
+        name: 'directoryBasePaths',
+        jsonKey: 'directoryBasePaths',
+        pointer: ProcessGlobalConfigSettings.directoryBasePathsPointer,
+        get: _getDirectoryBasePaths,
+        set: _setDirectoryBasePaths,
+      );
+
+  static final List<ZorphyField<ProcessGlobalConfigSettings, Object?>> all =
+      List.unmodifiable([
+        dataDirectorySuffix.asObject,
+        directoryBasePaths.asObject,
+      ]);
+
+  static String? _getDataDirectorySuffix(ProcessGlobalConfigSettings root) =>
+      root.dataDirectorySuffix;
+
+  static ProcessGlobalConfigSettings _setDataDirectorySuffix(
+    ProcessGlobalConfigSettings root,
+    String? value,
+  ) => root.copyWith(dataDirectorySuffix: value);
+
+  static ProcessGlobalConfigDirectoryBasePaths? _getDirectoryBasePaths(
+    ProcessGlobalConfigSettings root,
+  ) => root.directoryBasePaths;
+
+  static ProcessGlobalConfigSettings _setDirectoryBasePaths(
+    ProcessGlobalConfigSettings root,
+    ProcessGlobalConfigDirectoryBasePaths? value,
+  ) => root.copyWith(directoryBasePaths: value);
+}
+
+/// Typed field descriptors over [ProcessGlobalConfigDirectoryBasePaths] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProcessGlobalConfigDirectoryBasePathsFields.all`.
 abstract final class ProcessGlobalConfigDirectoryBasePathsFields {
-  static const dataDirectoryBasePath =
-      Field<ProcessGlobalConfigDirectoryBasePaths, String>(
-        'dataDirectoryBasePath',
-        _$dataDirectoryBasePath,
+  static const ZorphyField<ProcessGlobalConfigDirectoryBasePaths, String>
+  dataDirectoryBasePath =
+      ZorphyField<ProcessGlobalConfigDirectoryBasePaths, String>(
+        name: 'dataDirectoryBasePath',
+        jsonKey: 'dataDirectoryBasePath',
+        pointer:
+            ProcessGlobalConfigDirectoryBasePaths.dataDirectoryBasePathPointer,
+        get: _getDataDirectoryBasePath,
+        set: _setDataDirectoryBasePath,
       );
 
-  static const cacheDirectoryBasePath =
-      Field<ProcessGlobalConfigDirectoryBasePaths, String>(
-        'cacheDirectoryBasePath',
-        _$cacheDirectoryBasePath,
+  static const ZorphyField<ProcessGlobalConfigDirectoryBasePaths, String>
+  cacheDirectoryBasePath =
+      ZorphyField<ProcessGlobalConfigDirectoryBasePaths, String>(
+        name: 'cacheDirectoryBasePath',
+        jsonKey: 'cacheDirectoryBasePath',
+        pointer:
+            ProcessGlobalConfigDirectoryBasePaths.cacheDirectoryBasePathPointer,
+        get: _getCacheDirectoryBasePath,
+        set: _setCacheDirectoryBasePath,
       );
 
-  static String _$dataDirectoryBasePath(
-    ProcessGlobalConfigDirectoryBasePaths e,
-  ) {
-    return e.dataDirectoryBasePath;
-  }
+  static final List<ZorphyField<ProcessGlobalConfigDirectoryBasePaths, Object?>>
+  all = List.unmodifiable([
+    dataDirectoryBasePath.asObject,
+    cacheDirectoryBasePath.asObject,
+  ]);
 
-  static String _$cacheDirectoryBasePath(
-    ProcessGlobalConfigDirectoryBasePaths e,
-  ) {
-    return e.cacheDirectoryBasePath;
-  }
-}
+  static String _getDataDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+  ) => root.dataDirectoryBasePath;
 
-extension ProcessGlobalConfigDirectoryBasePathsCompareE
-    on ProcessGlobalConfigDirectoryBasePaths {
-  Map<String, dynamic> compareToProcessGlobalConfigDirectoryBasePaths(
-    ProcessGlobalConfigDirectoryBasePaths other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static ProcessGlobalConfigDirectoryBasePaths _setDataDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+    String value,
+  ) => root.copyWith(dataDirectoryBasePath: value);
 
-    if (dataDirectoryBasePath != other.dataDirectoryBasePath) {
-      diff['dataDirectoryBasePath'] = () => other.dataDirectoryBasePath;
-    }
+  static String _getCacheDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+  ) => root.cacheDirectoryBasePath;
 
-    if (cacheDirectoryBasePath != other.cacheDirectoryBasePath) {
-      diff['cacheDirectoryBasePath'] = () => other.cacheDirectoryBasePath;
-    }
-    return diff;
-  }
+  static ProcessGlobalConfigDirectoryBasePaths _setCacheDirectoryBasePath(
+    ProcessGlobalConfigDirectoryBasePaths root,
+    String value,
+  ) => root.copyWith(cacheDirectoryBasePath: value);
 }

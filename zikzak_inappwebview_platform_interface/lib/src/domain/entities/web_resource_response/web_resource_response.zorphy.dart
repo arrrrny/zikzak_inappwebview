@@ -1,457 +1,628 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'web_resource_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebResourceResponse {
-  WebResourceResponse({
-    String? contentType,
-    String? contentEncoding,
-    Uint8List? this.data,
-    Map<String, String>? this.headers,
-    int? this.statusCode,
-    String? this.reasonPhrase,
-  }) : this.contentType = contentType ?? '',
-       this.contentEncoding = contentEncoding ?? 'utf-8';
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory WebResourceResponse.fromJson(Map<String, dynamic> json) =>
-      _$WebResourceResponseFromJson(json);
+final class WebResourceResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebResourceResponseRich {
+  const WebResourceResponse.fromTrusted({
+    this.contentType = '',
+    this.contentEncoding = 'utf-8',
+    this.dataWire,
+    this.headersWire,
+    this.statusCode,
+    this.reasonPhrase,
+  });
 
-  @JsonKey(defaultValue: '')
   final String? contentType;
 
-  @JsonKey(defaultValue: 'utf-8')
   final String? contentEncoding;
 
-  @JsonKey(toJson: _dataToJson, fromJson: _dataFromJson)
-  final Uint8List? data;
+  final Object? dataWire;
 
-  @JsonKey(toJson: _headersToJson, fromJson: _headersFromJson)
-  final Map<String, String>? headers;
+  final Object? headersWire;
 
   final int? statusCode;
 
   final String? reasonPhrase;
 
-  WebResourceResponse copyWith({
-    String? contentType,
-    String? contentEncoding,
-    Uint8List? data,
-    Map<String, String>? headers,
-    int? statusCode,
-    String? reasonPhrase,
-  }) {
-    return WebResourceResponse(
-      contentType: contentType ?? this.contentType,
-      contentEncoding: contentEncoding ?? this.contentEncoding,
-      data: data ?? this.data,
-      headers: headers ?? this.headers,
-      statusCode: statusCode ?? this.statusCode,
-      reasonPhrase: reasonPhrase ?? this.reasonPhrase,
-    );
-  }
+  static const WebResourceResponseLenses lenses = WebResourceResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebResourceResponse copyWithField<T>(
-    Field<WebResourceResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'contentType':
-        return copyWith(contentType: value as String?);
-      case 'contentEncoding':
-        return copyWith(contentEncoding: value as String?);
-      case 'data':
-        return copyWith(data: value as Uint8List?);
-      case 'headers':
-        return copyWith(headers: value as Map<String, String>?);
-      case 'statusCode':
-        return copyWith(statusCode: value as int?);
-      case 'reasonPhrase':
-        return copyWith(reasonPhrase: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebResourceResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String contentTypePointer = '/contentType';
 
-  WebResourceResponse copyWithWebResourceResponse({
-    String? contentType,
-    String? contentEncoding,
-    Uint8List? data,
-    Map<String, String>? headers,
-    int? statusCode,
-    String? reasonPhrase,
-  }) {
-    return copyWith(
-      contentType: contentType,
-      contentEncoding: contentEncoding,
-      data: data,
-      headers: headers,
-      statusCode: statusCode,
-      reasonPhrase: reasonPhrase,
-    );
-  }
+  static const String contentEncodingPointer = '/contentEncoding';
 
-  WebResourceResponse patchWithWebResourceResponse([
-    WebResourceResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? WebResourceResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return WebResourceResponse(
-      contentType: _patchMap.containsKey(WebResourceResponse$.contentType)
-          ? ((_patchMap[WebResourceResponse$.contentType] is Function)
-                    ? _patchMap[WebResourceResponse$.contentType](
-                        this.contentType,
-                      )
-                    : (_patchMap[WebResourceResponse$.contentType] is Patch)
-                    ? _patchMap[WebResourceResponse$.contentType].applyTo(
-                        this.contentType,
-                      )
-                    : _patchMap[WebResourceResponse$.contentType])
-                as String?
-          : this.contentType,
-      contentEncoding:
-          _patchMap.containsKey(WebResourceResponse$.contentEncoding)
-          ? ((_patchMap[WebResourceResponse$.contentEncoding] is Function)
-                    ? _patchMap[WebResourceResponse$.contentEncoding](
-                        this.contentEncoding,
-                      )
-                    : (_patchMap[WebResourceResponse$.contentEncoding] is Patch)
-                    ? _patchMap[WebResourceResponse$.contentEncoding].applyTo(
-                        this.contentEncoding,
-                      )
-                    : _patchMap[WebResourceResponse$.contentEncoding])
-                as String?
-          : this.contentEncoding,
-      data: _patchMap.containsKey(WebResourceResponse$.data)
-          ? ((_patchMap[WebResourceResponse$.data] is Function)
-                    ? _patchMap[WebResourceResponse$.data](this.data)
-                    : (_patchMap[WebResourceResponse$.data] is Patch)
-                    ? _patchMap[WebResourceResponse$.data].applyTo(this.data)
-                    : _patchMap[WebResourceResponse$.data])
-                as Uint8List?
-          : this.data,
-      headers: _patchMap.containsKey(WebResourceResponse$.headers)
-          ? ((_patchMap[WebResourceResponse$.headers] is Function)
-                    ? _patchMap[WebResourceResponse$.headers](this.headers)
-                    : (_patchMap[WebResourceResponse$.headers] is Patch)
-                    ? _patchMap[WebResourceResponse$.headers].applyTo(
-                        this.headers,
-                      )
-                    : _patchMap[WebResourceResponse$.headers])
-                as Map<String, String>?
-          : this.headers,
-      statusCode: _patchMap.containsKey(WebResourceResponse$.statusCode)
-          ? ((_patchMap[WebResourceResponse$.statusCode] is Function)
-                    ? _patchMap[WebResourceResponse$.statusCode](
-                        this.statusCode,
-                      )
-                    : (_patchMap[WebResourceResponse$.statusCode] is Patch)
-                    ? _patchMap[WebResourceResponse$.statusCode].applyTo(
-                        this.statusCode,
-                      )
-                    : _patchMap[WebResourceResponse$.statusCode])
-                as int?
-          : this.statusCode,
-      reasonPhrase: _patchMap.containsKey(WebResourceResponse$.reasonPhrase)
-          ? ((_patchMap[WebResourceResponse$.reasonPhrase] is Function)
-                    ? _patchMap[WebResourceResponse$.reasonPhrase](
-                        this.reasonPhrase,
-                      )
-                    : (_patchMap[WebResourceResponse$.reasonPhrase] is Patch)
-                    ? _patchMap[WebResourceResponse$.reasonPhrase].applyTo(
-                        this.reasonPhrase,
-                      )
-                    : _patchMap[WebResourceResponse$.reasonPhrase])
-                as String?
-          : this.reasonPhrase,
-    );
-  }
+  static const String dataWirePointer = '/data';
+
+  static const String headersWirePointer = '/headers';
+
+  static const String statusCodePointer = '/statusCode';
+
+  static const String reasonPhrasePointer = '/reasonPhrase';
+
+  WebResourceResponseCopyWith get copyWith =>
+      _WebResourceResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebResourceResponse &&
-        contentType == other.contentType &&
-        contentEncoding == other.contentEncoding &&
-        data == other.data &&
-        headers == other.headers &&
-        statusCode == other.statusCode &&
-        reasonPhrase == other.reasonPhrase;
+        this.contentType == other.contentType &&
+        this.contentEncoding == other.contentEncoding &&
+        this.dataWire == other.dataWire &&
+        this.headersWire == other.headersWire &&
+        this.statusCode == other.statusCode &&
+        this.reasonPhrase == other.reasonPhrase;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.contentType,
-      this.contentEncoding,
-      this.data,
-      this.headers,
-      this.statusCode,
-      this.reasonPhrase,
+  int get hashCode => Object.hashAll([
+    contentType,
+    contentEncoding,
+    dataWire,
+    headersWire,
+    statusCode,
+    reasonPhrase,
+  ]);
+
+  @override
+  String toString() =>
+      'WebResourceResponse(contentType: ${contentType}, contentEncoding: ${contentEncoding}, dataWire: ${dataWire}, headersWire: ${headersWire}, statusCode: ${statusCode}, reasonPhrase: ${reasonPhrase})';
+
+  Uint8List? get data => _dataFromJson(dataWire);
+
+  Map<String, String>? get headers => _headersFromJson(headersWire);
+
+  static ZorphyBoundaryResult<WebResourceResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebResourceResponse>(
+        targetType: 'WebResourceResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'contentType',
+          'contentEncoding',
+          'data',
+          'headers',
+          'statusCode',
+          'reasonPhrase',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_contentType = rawMap['contentType'];
+    String? _contentType;
+    if (raw_contentType != null) {
+      _contentType = _boundaryAs<String>(
+        raw_contentType,
+        contentTypePointer,
+        violations,
+      );
+    }
+    final Object? raw_contentEncoding = rawMap['contentEncoding'];
+    String? _contentEncoding;
+    if (raw_contentEncoding != null) {
+      _contentEncoding = _boundaryAs<String>(
+        raw_contentEncoding,
+        contentEncodingPointer,
+        violations,
+      );
+    }
+    final Object? raw_dataWire = rawMap['data'];
+    Object? _dataWire;
+    if (raw_dataWire != null) {
+      _dataWire = _boundaryAs<Object>(
+        raw_dataWire,
+        dataWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_headersWire = rawMap['headers'];
+    Object? _headersWire;
+    if (raw_headersWire != null) {
+      _headersWire = _boundaryAs<Object>(
+        raw_headersWire,
+        headersWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_statusCode = rawMap['statusCode'];
+    int? _statusCode;
+    if (raw_statusCode != null) {
+      _statusCode = _boundaryAs<int>(
+        raw_statusCode,
+        statusCodePointer,
+        violations,
+      );
+    }
+    final Object? raw_reasonPhrase = rawMap['reasonPhrase'];
+    String? _reasonPhrase;
+    if (raw_reasonPhrase != null) {
+      _reasonPhrase = _boundaryAs<String>(
+        raw_reasonPhrase,
+        reasonPhrasePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebResourceResponse>(
+        targetType: 'WebResourceResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebResourceResponse>(
+      WebResourceResponse.fromTrusted(
+        contentType: rawMap.containsKey('contentType')
+            ? _contentType
+            : _zorphyDefault_contentType(),
+        contentEncoding: rawMap.containsKey('contentEncoding')
+            ? _contentEncoding
+            : _zorphyDefault_contentEncoding(),
+        dataWire: _dataWire,
+        headersWire: _headersWire,
+        statusCode: _statusCode,
+        reasonPhrase: _reasonPhrase,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'WebResourceResponse(' +
-        'contentType: ${contentType}' +
-        ', ' +
-        'contentEncoding: ${contentEncoding}' +
-        ', ' +
-        'data: ${data}' +
-        ', ' +
-        'headers: ${headers}' +
-        ', ' +
-        'statusCode: ${statusCode}' +
-        ', ' +
-        'reasonPhrase: ${reasonPhrase})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebResourceResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebResourceResponse',
+      );
     }
-    return json;
-  }
-}
-
-extension WebResourceResponsePropertyHelpers on WebResourceResponse {
-  bool get hasContentType {
-    return this.contentType?.isNotEmpty == true;
-  }
-
-  bool get noContentType {
-    return this.contentType?.isEmpty ?? true;
-  }
-
-  String get contentTypeRequired {
-    return this.contentType ??
-        (throw StateError('contentType is required but was null'));
-  }
-
-  bool get hasContentEncoding {
-    return this.contentEncoding?.isNotEmpty == true;
-  }
-
-  bool get noContentEncoding {
-    return this.contentEncoding?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _contentType = this.contentType;
+    map['contentType'] = _contentType == null ? null : _contentType;
+    final _contentEncoding = this.contentEncoding;
+    map['contentEncoding'] = _contentEncoding == null ? null : _contentEncoding;
+    final _dataWire = this.dataWire;
+    if (_dataWire != null) {
+      map['data'] = _dataWire;
+    }
+    final _headersWire = this.headersWire;
+    if (_headersWire != null) {
+      map['headers'] = _headersWire;
+    }
+    final _statusCode = this.statusCode;
+    if (_statusCode != null) {
+      map['statusCode'] = _statusCode;
+    }
+    final _reasonPhrase = this.reasonPhrase;
+    if (_reasonPhrase != null) {
+      map['reasonPhrase'] = _reasonPhrase;
+    }
+    return map;
   }
 
-  String get contentEncodingRequired {
-    return this.contentEncoding ??
-        (throw StateError('contentEncoding is required but was null'));
+  static String? _zorphyDefault_contentType() {
+    return '';
   }
 
-  bool get hasData {
-    return this.data != null;
+  static String? _zorphyDefault_contentEncoding() {
+    return 'utf-8';
   }
 
-  bool get noData {
-    return this.data == null;
+  static ZorphyBoundaryResult<WebResourceResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebResourceResponse.fromWire(json);
   }
 
-  Uint8List get dataRequired {
-    return this.data ?? (throw StateError('data is required but was null'));
-  }
-
-  Map<String, String> get headersRequired {
-    return this.headers ??
-        (throw StateError('headers is required but was null'));
-  }
-
-  bool get hasHeaders {
-    return this.headers?.isNotEmpty ?? false;
-  }
-
-  bool get noHeaders {
-    return this.headers?.isEmpty ?? true;
-  }
-
-  bool get hasStatusCode {
-    return this.statusCode != null;
-  }
-
-  bool get noStatusCode {
-    return this.statusCode == null;
-  }
-
-  int get statusCodeRequired {
-    return this.statusCode ??
-        (throw StateError('statusCode is required but was null'));
-  }
-
-  bool get hasReasonPhrase {
-    return this.reasonPhrase?.isNotEmpty == true;
-  }
-
-  bool get noReasonPhrase {
-    return this.reasonPhrase?.isEmpty ?? true;
-  }
-
-  String get reasonPhraseRequired {
-    return this.reasonPhrase ??
-        (throw StateError('reasonPhrase is required but was null'));
-  }
-}
-
-extension WebResourceResponseSerialization on WebResourceResponse {
   Map<String, dynamic> toJson() {
-    return _$WebResourceResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebResourceResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebResourceResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      contentTypePointer => ZorphyLens<WebResourceResponse, Object?>(
+        path: contentTypePointer,
+        get: (root) => root.contentType,
+        set: (root, value) => root.copyWith(contentType: value as String?),
+      ),
+      contentEncodingPointer => ZorphyLens<WebResourceResponse, Object?>(
+        path: contentEncodingPointer,
+        get: (root) => root.contentEncoding,
+        set: (root, value) => root.copyWith(contentEncoding: value as String?),
+      ),
+      dataWirePointer => ZorphyLens<WebResourceResponse, Object?>(
+        path: dataWirePointer,
+        get: (root) => root.dataWire,
+        set: (root, value) => root.copyWith(dataWire: value as Object?),
+      ),
+      headersWirePointer => ZorphyLens<WebResourceResponse, Object?>(
+        path: headersWirePointer,
+        get: (root) => root.headersWire,
+        set: (root, value) => root.copyWith(headersWire: value as Object?),
+      ),
+      statusCodePointer => ZorphyLens<WebResourceResponse, Object?>(
+        path: statusCodePointer,
+        get: (root) => root.statusCode,
+        set: (root, value) => root.copyWith(statusCode: value as int?),
+      ),
+      reasonPhrasePointer => ZorphyLens<WebResourceResponse, Object?>(
+        path: reasonPhrasePointer,
+        get: (root) => root.reasonPhrase,
+        set: (root, value) => root.copyWith(reasonPhrase: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebResourceResponse$ {
-  contentType,
-  contentEncoding,
-  data,
-  headers,
-  statusCode,
-  reasonPhrase,
+abstract interface class WebResourceResponseCopyWith {
+  WebResourceResponse call({
+    String? contentType,
+    String? contentEncoding,
+    Object? dataWire,
+    Object? headersWire,
+    int? statusCode,
+    String? reasonPhrase,
+  });
 }
 
-class WebResourceResponsePatch
-    extends PatchBase<WebResourceResponse, WebResourceResponse$> {
-  WebResourceResponse applyTo(WebResourceResponse entity) {
-    return entity.patchWithWebResourceResponse(this);
-  }
+final class _WebResourceResponseCopyWith
+    implements WebResourceResponseCopyWith {
+  const _WebResourceResponseCopyWith(this._value);
 
-  WebResourceResponsePatch withContentType(String? value) {
-    patchMap[WebResourceResponse$.contentType] = value;
-    return this;
-  }
+  final WebResourceResponse _value;
 
-  WebResourceResponsePatch withContentEncoding(String? value) {
-    patchMap[WebResourceResponse$.contentEncoding] = value;
-    return this;
-  }
-
-  WebResourceResponsePatch withData(Uint8List? value) {
-    patchMap[WebResourceResponse$.data] = value;
-    return this;
-  }
-
-  WebResourceResponsePatch withHeaders(Map<String, String>? value) {
-    patchMap[WebResourceResponse$.headers] = value;
-    return this;
-  }
-
-  WebResourceResponsePatch withStatusCode(int? value) {
-    patchMap[WebResourceResponse$.statusCode] = value;
-    return this;
-  }
-
-  WebResourceResponsePatch withReasonPhrase(String? value) {
-    patchMap[WebResourceResponse$.reasonPhrase] = value;
-    return this;
+  @override
+  WebResourceResponse call({
+    Object? contentType = _sentinel,
+    Object? contentEncoding = _sentinel,
+    Object? dataWire = _sentinel,
+    Object? headersWire = _sentinel,
+    Object? statusCode = _sentinel,
+    Object? reasonPhrase = _sentinel,
+  }) {
+    _value;
+    return WebResourceResponse.fromTrusted(
+      contentType: _zorphyCopyWithIdentical(contentType, _sentinel)
+          ? _value.contentType
+          : contentType as String?,
+      contentEncoding: _zorphyCopyWithIdentical(contentEncoding, _sentinel)
+          ? _value.contentEncoding
+          : contentEncoding as String?,
+      dataWire: _zorphyCopyWithIdentical(dataWire, _sentinel)
+          ? _value.dataWire
+          : dataWire as Object?,
+      headersWire: _zorphyCopyWithIdentical(headersWire, _sentinel)
+          ? _value.headersWire
+          : headersWire as Object?,
+      statusCode: _zorphyCopyWithIdentical(statusCode, _sentinel)
+          ? _value.statusCode
+          : statusCode as int?,
+      reasonPhrase: _zorphyCopyWithIdentical(reasonPhrase, _sentinel)
+          ? _value.reasonPhrase
+          : reasonPhrase as String?,
+    );
   }
 }
 
-/// Field descriptors for [WebResourceResponse] query construction
+class WebResourceResponseMockData {
+  WebResourceResponseMockData._();
+
+  static WebResourceResponse single({int seed = 0, int depth = 0}) {
+    return WebResourceResponse.fromTrusted(
+      contentType: 'contenttype-${seed}',
+      contentEncoding: 'contentencoding-${seed}',
+      statusCode: seed % 97 + 535,
+      reasonPhrase: 'reasonphrase-${seed}',
+    );
+  }
+
+  static WebResourceResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebResourceResponse> list({int count = 10}) {
+    return List<WebResourceResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [WebResourceResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebResourceResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebResourceResponseLenses {
+  const WebResourceResponseLenses();
+
+  ZorphyLens<WebResourceResponse, String?> get contentType =>
+      const ZorphyLens<WebResourceResponse, String?>(
+        path: WebResourceResponse.contentTypePointer,
+        get: _getContentType,
+        set: _setContentType,
+      );
+
+  static String? _getContentType(WebResourceResponse root) => root.contentType;
+
+  static WebResourceResponse _setContentType(
+    WebResourceResponse root,
+    String? value,
+  ) => root.copyWith(contentType: value);
+
+  ZorphyLens<WebResourceResponse, String?> get contentEncoding =>
+      const ZorphyLens<WebResourceResponse, String?>(
+        path: WebResourceResponse.contentEncodingPointer,
+        get: _getContentEncoding,
+        set: _setContentEncoding,
+      );
+
+  static String? _getContentEncoding(WebResourceResponse root) =>
+      root.contentEncoding;
+
+  static WebResourceResponse _setContentEncoding(
+    WebResourceResponse root,
+    String? value,
+  ) => root.copyWith(contentEncoding: value);
+
+  ZorphyLens<WebResourceResponse, Object?> get dataWire =>
+      const ZorphyLens<WebResourceResponse, Object?>(
+        path: WebResourceResponse.dataWirePointer,
+        get: _getDataWire,
+        set: _setDataWire,
+      );
+
+  static Object? _getDataWire(WebResourceResponse root) => root.dataWire;
+
+  static WebResourceResponse _setDataWire(
+    WebResourceResponse root,
+    Object? value,
+  ) => root.copyWith(dataWire: value);
+
+  ZorphyLens<WebResourceResponse, Object?> get headersWire =>
+      const ZorphyLens<WebResourceResponse, Object?>(
+        path: WebResourceResponse.headersWirePointer,
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
+
+  static Object? _getHeadersWire(WebResourceResponse root) => root.headersWire;
+
+  static WebResourceResponse _setHeadersWire(
+    WebResourceResponse root,
+    Object? value,
+  ) => root.copyWith(headersWire: value);
+
+  ZorphyLens<WebResourceResponse, int?> get statusCode =>
+      const ZorphyLens<WebResourceResponse, int?>(
+        path: WebResourceResponse.statusCodePointer,
+        get: _getStatusCode,
+        set: _setStatusCode,
+      );
+
+  static int? _getStatusCode(WebResourceResponse root) => root.statusCode;
+
+  static WebResourceResponse _setStatusCode(
+    WebResourceResponse root,
+    int? value,
+  ) => root.copyWith(statusCode: value);
+
+  ZorphyLens<WebResourceResponse, String?> get reasonPhrase =>
+      const ZorphyLens<WebResourceResponse, String?>(
+        path: WebResourceResponse.reasonPhrasePointer,
+        get: _getReasonPhrase,
+        set: _setReasonPhrase,
+      );
+
+  static String? _getReasonPhrase(WebResourceResponse root) =>
+      root.reasonPhrase;
+
+  static WebResourceResponse _setReasonPhrase(
+    WebResourceResponse root,
+    String? value,
+  ) => root.copyWith(reasonPhrase: value);
+}
+
+/// Typed field descriptors over [WebResourceResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebResourceResponseFields.all`.
 abstract final class WebResourceResponseFields {
-  static const contentType = Field<WebResourceResponse, String?>(
-    'contentType',
-    _$contentType,
-  );
+  static const ZorphyField<WebResourceResponse, String?> contentType =
+      ZorphyField<WebResourceResponse, String?>(
+        name: 'contentType',
+        jsonKey: 'contentType',
+        pointer: WebResourceResponse.contentTypePointer,
+        get: _getContentType,
+        set: _setContentType,
+      );
 
-  static const contentEncoding = Field<WebResourceResponse, String?>(
-    'contentEncoding',
-    _$contentEncoding,
-  );
+  static const ZorphyField<WebResourceResponse, String?> contentEncoding =
+      ZorphyField<WebResourceResponse, String?>(
+        name: 'contentEncoding',
+        jsonKey: 'contentEncoding',
+        pointer: WebResourceResponse.contentEncodingPointer,
+        get: _getContentEncoding,
+        set: _setContentEncoding,
+      );
 
-  static const data = Field<WebResourceResponse, Uint8List?>('data', _$data);
+  static const ZorphyField<WebResourceResponse, Object?> dataWire =
+      ZorphyField<WebResourceResponse, Object?>(
+        name: 'dataWire',
+        jsonKey: 'data',
+        pointer: WebResourceResponse.dataWirePointer,
+        wireName: 'data',
+        get: _getDataWire,
+        set: _setDataWire,
+      );
 
-  static const headers = Field<WebResourceResponse, Map<String, String>?>(
-    'headers',
-    _$headers,
-  );
+  static const ZorphyField<WebResourceResponse, Object?> headersWire =
+      ZorphyField<WebResourceResponse, Object?>(
+        name: 'headersWire',
+        jsonKey: 'headers',
+        pointer: WebResourceResponse.headersWirePointer,
+        wireName: 'headers',
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
 
-  static const statusCode = Field<WebResourceResponse, int?>(
-    'statusCode',
-    _$statusCode,
-  );
+  static const ZorphyField<WebResourceResponse, int?> statusCode =
+      ZorphyField<WebResourceResponse, int?>(
+        name: 'statusCode',
+        jsonKey: 'statusCode',
+        pointer: WebResourceResponse.statusCodePointer,
+        get: _getStatusCode,
+        set: _setStatusCode,
+      );
 
-  static const reasonPhrase = Field<WebResourceResponse, String?>(
-    'reasonPhrase',
-    _$reasonPhrase,
-  );
+  static const ZorphyField<WebResourceResponse, String?> reasonPhrase =
+      ZorphyField<WebResourceResponse, String?>(
+        name: 'reasonPhrase',
+        jsonKey: 'reasonPhrase',
+        pointer: WebResourceResponse.reasonPhrasePointer,
+        get: _getReasonPhrase,
+        set: _setReasonPhrase,
+      );
 
-  static String? _$contentType(WebResourceResponse e) {
-    return e.contentType;
-  }
+  static final List<ZorphyField<WebResourceResponse, Object?>> all =
+      List.unmodifiable([
+        contentType.asObject,
+        contentEncoding.asObject,
+        dataWire.asObject,
+        headersWire.asObject,
+        statusCode.asObject,
+        reasonPhrase.asObject,
+      ]);
 
-  static String? _$contentEncoding(WebResourceResponse e) {
-    return e.contentEncoding;
-  }
+  static String? _getContentType(WebResourceResponse root) => root.contentType;
 
-  static Uint8List? _$data(WebResourceResponse e) {
-    return e.data;
-  }
+  static WebResourceResponse _setContentType(
+    WebResourceResponse root,
+    String? value,
+  ) => root.copyWith(contentType: value);
 
-  static Map<String, String>? _$headers(WebResourceResponse e) {
-    return e.headers;
-  }
+  static String? _getContentEncoding(WebResourceResponse root) =>
+      root.contentEncoding;
 
-  static int? _$statusCode(WebResourceResponse e) {
-    return e.statusCode;
-  }
+  static WebResourceResponse _setContentEncoding(
+    WebResourceResponse root,
+    String? value,
+  ) => root.copyWith(contentEncoding: value);
 
-  static String? _$reasonPhrase(WebResourceResponse e) {
-    return e.reasonPhrase;
-  }
-}
+  static Object? _getDataWire(WebResourceResponse root) => root.dataWire;
 
-extension WebResourceResponseCompareE on WebResourceResponse {
-  Map<String, dynamic> compareToWebResourceResponse(WebResourceResponse other) {
-    final Map<String, dynamic> diff = {};
+  static WebResourceResponse _setDataWire(
+    WebResourceResponse root,
+    Object? value,
+  ) => root.copyWith(dataWire: value);
 
-    if (contentType != other.contentType) {
-      diff['contentType'] = () => other.contentType;
-    }
+  static Object? _getHeadersWire(WebResourceResponse root) => root.headersWire;
 
-    if (contentEncoding != other.contentEncoding) {
-      diff['contentEncoding'] = () => other.contentEncoding;
-    }
+  static WebResourceResponse _setHeadersWire(
+    WebResourceResponse root,
+    Object? value,
+  ) => root.copyWith(headersWire: value);
 
-    if (data != other.data) {
-      diff['data'] = () => other.data;
-    }
+  static int? _getStatusCode(WebResourceResponse root) => root.statusCode;
 
-    if (headers != other.headers) {
-      diff['headers'] = () => other.headers;
-    }
+  static WebResourceResponse _setStatusCode(
+    WebResourceResponse root,
+    int? value,
+  ) => root.copyWith(statusCode: value);
 
-    if (statusCode != other.statusCode) {
-      diff['statusCode'] = () => other.statusCode;
-    }
+  static String? _getReasonPhrase(WebResourceResponse root) =>
+      root.reasonPhrase;
 
-    if (reasonPhrase != other.reasonPhrase) {
-      diff['reasonPhrase'] = () => other.reasonPhrase;
-    }
-    return diff;
-  }
+  static WebResourceResponse _setReasonPhrase(
+    WebResourceResponse root,
+    String? value,
+  ) => root.copyWith(reasonPhrase: value);
 }

@@ -12,9 +12,9 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('UserScript', () {
     test('default constructor keeps the fork defaults', () {
-      final s = UserScript(
+      final s = UserScript.fromTrusted(allowedOriginRules: const {'*'}, forMainFrameOnly: true, 
         source: 'console.log(1)',
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+        injectionTimeWire:  UserScriptInjectionTime.AT_DOCUMENT_START.index,
       );
       expect(s.source, 'console.log(1)');
       expect(s.allowedOriginRules, {'*'});
@@ -25,13 +25,13 @@ void main() {
     });
 
     test('toJson emits the wire format', () {
-      final s = UserScript(
+      final s = UserScript.fromTrusted(
         source: 'js',
         allowedOriginRules: {'https://a.dev', 'https://b.dev'},
-        contentWorld: ContentWorld.world(name: 'custom'),
+        contentWorldWire:  ContentWorld.world(name: 'custom').toMap(),
         forMainFrameOnly: false,
         groupName: 'g',
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+        injectionTimeWire:  UserScriptInjectionTime.AT_DOCUMENT_END.index,
       );
       final map = s.toJson();
       expect(map['source'], 'js');
@@ -43,7 +43,7 @@ void main() {
     });
 
     test('fromJson applies fork defaults on missing keys', () {
-      final s = UserScript.fromJson({'source': 'x', 'injectionTime': 0});
+      final s = UserScript.fromWire({'source': 'x', 'injectionTime': 0}).getOrThrow();
       expect(s.source, 'x');
       expect(s.allowedOriginRules, {'*'});
       expect(s.forMainFrameOnly, true);
@@ -53,24 +53,24 @@ void main() {
 
       // source is required.
       expect(
-        () => UserScript.fromJson({'injectionTime': 0}),
+        () => UserScript.fromWire({'injectionTime': 0}).getOrThrow(),
         throwsA(anything),
       );
       // injectionTime requires an int.
       expect(
-        () => UserScript.fromJson({'source': 'x', 'injectionTime': 'end'}),
+        () => UserScript.fromWire({'source': 'x', 'injectionTime': 'end'}).getOrThrow(),
         throwsA(anything),
       );
     });
 
     test('round-trip (custom content world + rules) + copyWith', () {
-      final s = UserScript(
+      final s = UserScript.fromTrusted(forMainFrameOnly: true, 
         source: 'js',
         allowedOriginRules: {'https://only.dev'},
-        contentWorld: ContentWorld.world(name: 'mine'),
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+        contentWorldWire:  ContentWorld.world(name: 'mine').toMap(),
+        injectionTimeWire:  UserScriptInjectionTime.AT_DOCUMENT_END.index,
       );
-      final back = UserScript.fromJson(s.toJson());
+      final back = UserScript.fromWire(s.toJson()).getOrThrow();
       expect(back.allowedOriginRules, {'https://only.dev'});
       expect(back.contentWorld?.name, 'mine');
       expect(back.injectionTime, UserScriptInjectionTime.AT_DOCUMENT_END);
@@ -87,10 +87,10 @@ void main() {
 
   group('MetaTag', () {
     test('toJson nests MetaTagAttribute maps', () {
-      final t = MetaTag(
+      final t = MetaTag.fromTrusted(
         name: 'viewport',
         content: 'width=device-width',
-        attrs: [MetaTagAttribute(name: 'data-x', value: '1')],
+        attrs: [MetaTagAttribute.fromTrusted(name: 'data-x', value: '1')],
       );
       expect(t.toJson(), {
         'name': 'viewport',
@@ -102,17 +102,17 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant + round-trip', () {
-      final t = MetaTag.fromJson({});
+      final t = MetaTag.fromWire({}).getOrThrow();
       expect(t.name, isNull);
       expect(t.content, isNull);
       expect(t.attrs, isNull);
 
-      final full = MetaTag(
+      final full = MetaTag.fromTrusted(
         name: 'n',
         content: 'c',
-        attrs: [MetaTagAttribute(name: 'a', value: 'b')],
+        attrs: [MetaTagAttribute.fromTrusted(name: 'a', value: 'b')],
       );
-      final back = MetaTag.fromJson(full.toJson());
+      final back = MetaTag.fromWire(full.toJson()).getOrThrow();
       expect(back.name, 'n');
       expect(back.attrs, hasLength(1));
       expect(back.attrs!.first.name, 'a');

@@ -1,46 +1,44 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'url_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class URLRequest {
-  URLRequest({
-    WebUri? this.url,
-    String? this.method,
-    Map<String, String>? this.headers,
-    Uint8List? this.body,
-    bool? this.allowsCellularAccess,
-    bool? this.allowsConstrainedNetworkAccess,
-    bool? this.allowsExpensiveNetworkAccess,
-    URLRequestCachePolicy? this.cachePolicy,
-    bool? this.httpShouldHandleCookies,
-    bool? this.httpShouldUsePipelining,
-    URLRequestNetworkServiceType? this.networkServiceType,
-    double? this.timeoutInterval,
-    WebUri? this.mainDocumentURL,
-    bool? this.assumesHTTP3Capable,
-    URLRequestAttribution? this.attribution,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class URLRequest
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$URLRequestRich {
+  const URLRequest.fromTrusted({
+    this.urlWire,
+    this.method,
+    this.headersWire,
+    this.bodyWire,
+    this.allowsCellularAccess,
+    this.allowsConstrainedNetworkAccess,
+    this.allowsExpensiveNetworkAccess,
+    this.cachePolicyWire,
+    this.httpShouldHandleCookies,
+    this.httpShouldUsePipelining,
+    this.networkServiceTypeWire,
+    this.timeoutInterval,
+    this.mainDocumentURLWire,
+    this.assumesHTTP3Capable,
+    this.attributionWire,
   });
 
-  factory URLRequest.fromJson(Map<String, dynamic> json) =>
-      _$URLRequestFromJson(json);
-
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? method;
 
-  @JsonKey(toJson: _headersToJson, fromJson: _headersFromJson)
-  final Map<String, String>? headers;
+  final Object? headersWire;
 
-  @JsonKey(toJson: _bodyToJson, fromJson: _bodyFromJson)
-  final Uint8List? body;
+  final Object? bodyWire;
 
   final bool? allowsCellularAccess;
 
@@ -48,992 +46,1152 @@ class URLRequest {
 
   final bool? allowsExpensiveNetworkAccess;
 
-  @JsonKey(toJson: _cachePolicyToJson, fromJson: _cachePolicyFromJson)
-  final URLRequestCachePolicy? cachePolicy;
+  final Object? cachePolicyWire;
 
   final bool? httpShouldHandleCookies;
 
   final bool? httpShouldUsePipelining;
 
-  @JsonKey(
-    toJson: _networkServiceTypeToJson,
-    fromJson: _networkServiceTypeFromJson,
-  )
-  final URLRequestNetworkServiceType? networkServiceType;
+  final Object? networkServiceTypeWire;
 
   final double? timeoutInterval;
 
-  @JsonKey(toJson: _mainDocumentURLToJson, fromJson: _mainDocumentURLFromJson)
-  final WebUri? mainDocumentURL;
+  final Object? mainDocumentURLWire;
 
   final bool? assumesHTTP3Capable;
 
-  @JsonKey(toJson: _attributionToJson, fromJson: _attributionFromJson)
-  final URLRequestAttribution? attribution;
+  final Object? attributionWire;
 
-  URLRequest copyWith({
-    WebUri? url,
-    String? method,
-    Map<String, String>? headers,
-    Uint8List? body,
-    bool? allowsCellularAccess,
-    bool? allowsConstrainedNetworkAccess,
-    bool? allowsExpensiveNetworkAccess,
-    URLRequestCachePolicy? cachePolicy,
-    bool? httpShouldHandleCookies,
-    bool? httpShouldUsePipelining,
-    URLRequestNetworkServiceType? networkServiceType,
-    double? timeoutInterval,
-    WebUri? mainDocumentURL,
-    bool? assumesHTTP3Capable,
-    URLRequestAttribution? attribution,
-  }) {
-    return URLRequest(
-      url: url ?? this.url,
-      method: method ?? this.method,
-      headers: headers ?? this.headers,
-      body: body ?? this.body,
-      allowsCellularAccess: allowsCellularAccess ?? this.allowsCellularAccess,
-      allowsConstrainedNetworkAccess:
-          allowsConstrainedNetworkAccess ?? this.allowsConstrainedNetworkAccess,
-      allowsExpensiveNetworkAccess:
-          allowsExpensiveNetworkAccess ?? this.allowsExpensiveNetworkAccess,
-      cachePolicy: cachePolicy ?? this.cachePolicy,
-      httpShouldHandleCookies:
-          httpShouldHandleCookies ?? this.httpShouldHandleCookies,
-      httpShouldUsePipelining:
-          httpShouldUsePipelining ?? this.httpShouldUsePipelining,
-      networkServiceType: networkServiceType ?? this.networkServiceType,
-      timeoutInterval: timeoutInterval ?? this.timeoutInterval,
-      mainDocumentURL: mainDocumentURL ?? this.mainDocumentURL,
-      assumesHTTP3Capable: assumesHTTP3Capable ?? this.assumesHTTP3Capable,
-      attribution: attribution ?? this.attribution,
-    );
-  }
+  static const URLRequestLenses lenses = URLRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  URLRequest copyWithField<T>(Field<URLRequest, T> field, T value) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'method':
-        return copyWith(method: value as String?);
-      case 'headers':
-        return copyWith(headers: value as Map<String, String>?);
-      case 'body':
-        return copyWith(body: value as Uint8List?);
-      case 'allowsCellularAccess':
-        return copyWith(allowsCellularAccess: value as bool?);
-      case 'allowsConstrainedNetworkAccess':
-        return copyWith(allowsConstrainedNetworkAccess: value as bool?);
-      case 'allowsExpensiveNetworkAccess':
-        return copyWith(allowsExpensiveNetworkAccess: value as bool?);
-      case 'cachePolicy':
-        return copyWith(cachePolicy: value as URLRequestCachePolicy?);
-      case 'httpShouldHandleCookies':
-        return copyWith(httpShouldHandleCookies: value as bool?);
-      case 'httpShouldUsePipelining':
-        return copyWith(httpShouldUsePipelining: value as bool?);
-      case 'networkServiceType':
-        return copyWith(
-          networkServiceType: value as URLRequestNetworkServiceType?,
-        );
-      case 'timeoutInterval':
-        return copyWith(timeoutInterval: value as double?);
-      case 'mainDocumentURL':
-        return copyWith(mainDocumentURL: value as WebUri?);
-      case 'assumesHTTP3Capable':
-        return copyWith(assumesHTTP3Capable: value as bool?);
-      case 'attribution':
-        return copyWith(attribution: value as URLRequestAttribution?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'URLRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  URLRequest copyWithURLRequest({
-    WebUri? url,
-    String? method,
-    Map<String, String>? headers,
-    Uint8List? body,
-    bool? allowsCellularAccess,
-    bool? allowsConstrainedNetworkAccess,
-    bool? allowsExpensiveNetworkAccess,
-    URLRequestCachePolicy? cachePolicy,
-    bool? httpShouldHandleCookies,
-    bool? httpShouldUsePipelining,
-    URLRequestNetworkServiceType? networkServiceType,
-    double? timeoutInterval,
-    WebUri? mainDocumentURL,
-    bool? assumesHTTP3Capable,
-    URLRequestAttribution? attribution,
-  }) {
-    return copyWith(
-      url: url,
-      method: method,
-      headers: headers,
-      body: body,
-      allowsCellularAccess: allowsCellularAccess,
-      allowsConstrainedNetworkAccess: allowsConstrainedNetworkAccess,
-      allowsExpensiveNetworkAccess: allowsExpensiveNetworkAccess,
-      cachePolicy: cachePolicy,
-      httpShouldHandleCookies: httpShouldHandleCookies,
-      httpShouldUsePipelining: httpShouldUsePipelining,
-      networkServiceType: networkServiceType,
-      timeoutInterval: timeoutInterval,
-      mainDocumentURL: mainDocumentURL,
-      assumesHTTP3Capable: assumesHTTP3Capable,
-      attribution: attribution,
-    );
-  }
+  static const String methodPointer = '/method';
 
-  URLRequest patchWithURLRequest([URLRequestPatch? patchInput]) {
-    final _patcher = patchInput ?? URLRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return URLRequest(
-      url: _patchMap.containsKey(URLRequest$.url)
-          ? ((_patchMap[URLRequest$.url] is Function)
-                    ? _patchMap[URLRequest$.url](this.url)
-                    : (_patchMap[URLRequest$.url] is Patch)
-                    ? _patchMap[URLRequest$.url].applyTo(this.url)
-                    : _patchMap[URLRequest$.url])
-                as WebUri?
-          : this.url,
-      method: _patchMap.containsKey(URLRequest$.method)
-          ? ((_patchMap[URLRequest$.method] is Function)
-                    ? _patchMap[URLRequest$.method](this.method)
-                    : (_patchMap[URLRequest$.method] is Patch)
-                    ? _patchMap[URLRequest$.method].applyTo(this.method)
-                    : _patchMap[URLRequest$.method])
-                as String?
-          : this.method,
-      headers: _patchMap.containsKey(URLRequest$.headers)
-          ? ((_patchMap[URLRequest$.headers] is Function)
-                    ? _patchMap[URLRequest$.headers](this.headers)
-                    : (_patchMap[URLRequest$.headers] is Patch)
-                    ? _patchMap[URLRequest$.headers].applyTo(this.headers)
-                    : _patchMap[URLRequest$.headers])
-                as Map<String, String>?
-          : this.headers,
-      body: _patchMap.containsKey(URLRequest$.body)
-          ? ((_patchMap[URLRequest$.body] is Function)
-                    ? _patchMap[URLRequest$.body](this.body)
-                    : (_patchMap[URLRequest$.body] is Patch)
-                    ? _patchMap[URLRequest$.body].applyTo(this.body)
-                    : _patchMap[URLRequest$.body])
-                as Uint8List?
-          : this.body,
-      allowsCellularAccess:
-          _patchMap.containsKey(URLRequest$.allowsCellularAccess)
-          ? ((_patchMap[URLRequest$.allowsCellularAccess] is Function)
-                    ? _patchMap[URLRequest$.allowsCellularAccess](
-                        this.allowsCellularAccess,
-                      )
-                    : (_patchMap[URLRequest$.allowsCellularAccess] is Patch)
-                    ? _patchMap[URLRequest$.allowsCellularAccess].applyTo(
-                        this.allowsCellularAccess,
-                      )
-                    : _patchMap[URLRequest$.allowsCellularAccess])
-                as bool?
-          : this.allowsCellularAccess,
-      allowsConstrainedNetworkAccess:
-          _patchMap.containsKey(URLRequest$.allowsConstrainedNetworkAccess)
-          ? ((_patchMap[URLRequest$.allowsConstrainedNetworkAccess] is Function)
-                    ? _patchMap[URLRequest$.allowsConstrainedNetworkAccess](
-                        this.allowsConstrainedNetworkAccess,
-                      )
-                    : (_patchMap[URLRequest$.allowsConstrainedNetworkAccess]
-                          is Patch)
-                    ? _patchMap[URLRequest$.allowsConstrainedNetworkAccess]
-                          .applyTo(this.allowsConstrainedNetworkAccess)
-                    : _patchMap[URLRequest$.allowsConstrainedNetworkAccess])
-                as bool?
-          : this.allowsConstrainedNetworkAccess,
-      allowsExpensiveNetworkAccess:
-          _patchMap.containsKey(URLRequest$.allowsExpensiveNetworkAccess)
-          ? ((_patchMap[URLRequest$.allowsExpensiveNetworkAccess] is Function)
-                    ? _patchMap[URLRequest$.allowsExpensiveNetworkAccess](
-                        this.allowsExpensiveNetworkAccess,
-                      )
-                    : (_patchMap[URLRequest$.allowsExpensiveNetworkAccess]
-                          is Patch)
-                    ? _patchMap[URLRequest$.allowsExpensiveNetworkAccess]
-                          .applyTo(this.allowsExpensiveNetworkAccess)
-                    : _patchMap[URLRequest$.allowsExpensiveNetworkAccess])
-                as bool?
-          : this.allowsExpensiveNetworkAccess,
-      cachePolicy: _patchMap.containsKey(URLRequest$.cachePolicy)
-          ? ((_patchMap[URLRequest$.cachePolicy] is Function)
-                    ? _patchMap[URLRequest$.cachePolicy](this.cachePolicy)
-                    : (_patchMap[URLRequest$.cachePolicy] is Patch)
-                    ? _patchMap[URLRequest$.cachePolicy].applyTo(
-                        this.cachePolicy,
-                      )
-                    : _patchMap[URLRequest$.cachePolicy])
-                as URLRequestCachePolicy?
-          : this.cachePolicy,
-      httpShouldHandleCookies:
-          _patchMap.containsKey(URLRequest$.httpShouldHandleCookies)
-          ? ((_patchMap[URLRequest$.httpShouldHandleCookies] is Function)
-                    ? _patchMap[URLRequest$.httpShouldHandleCookies](
-                        this.httpShouldHandleCookies,
-                      )
-                    : (_patchMap[URLRequest$.httpShouldHandleCookies] is Patch)
-                    ? _patchMap[URLRequest$.httpShouldHandleCookies].applyTo(
-                        this.httpShouldHandleCookies,
-                      )
-                    : _patchMap[URLRequest$.httpShouldHandleCookies])
-                as bool?
-          : this.httpShouldHandleCookies,
-      httpShouldUsePipelining:
-          _patchMap.containsKey(URLRequest$.httpShouldUsePipelining)
-          ? ((_patchMap[URLRequest$.httpShouldUsePipelining] is Function)
-                    ? _patchMap[URLRequest$.httpShouldUsePipelining](
-                        this.httpShouldUsePipelining,
-                      )
-                    : (_patchMap[URLRequest$.httpShouldUsePipelining] is Patch)
-                    ? _patchMap[URLRequest$.httpShouldUsePipelining].applyTo(
-                        this.httpShouldUsePipelining,
-                      )
-                    : _patchMap[URLRequest$.httpShouldUsePipelining])
-                as bool?
-          : this.httpShouldUsePipelining,
-      networkServiceType: _patchMap.containsKey(URLRequest$.networkServiceType)
-          ? ((_patchMap[URLRequest$.networkServiceType] is Function)
-                    ? _patchMap[URLRequest$.networkServiceType](
-                        this.networkServiceType,
-                      )
-                    : (_patchMap[URLRequest$.networkServiceType] is Patch)
-                    ? _patchMap[URLRequest$.networkServiceType].applyTo(
-                        this.networkServiceType,
-                      )
-                    : _patchMap[URLRequest$.networkServiceType])
-                as URLRequestNetworkServiceType?
-          : this.networkServiceType,
-      timeoutInterval: _patchMap.containsKey(URLRequest$.timeoutInterval)
-          ? ((_patchMap[URLRequest$.timeoutInterval] is Function)
-                    ? _patchMap[URLRequest$.timeoutInterval](
-                        this.timeoutInterval,
-                      )
-                    : (_patchMap[URLRequest$.timeoutInterval] is Patch)
-                    ? _patchMap[URLRequest$.timeoutInterval].applyTo(
-                        this.timeoutInterval,
-                      )
-                    : _patchMap[URLRequest$.timeoutInterval])
-                as double?
-          : this.timeoutInterval,
-      mainDocumentURL: _patchMap.containsKey(URLRequest$.mainDocumentURL)
-          ? ((_patchMap[URLRequest$.mainDocumentURL] is Function)
-                    ? _patchMap[URLRequest$.mainDocumentURL](
-                        this.mainDocumentURL,
-                      )
-                    : (_patchMap[URLRequest$.mainDocumentURL] is Patch)
-                    ? _patchMap[URLRequest$.mainDocumentURL].applyTo(
-                        this.mainDocumentURL,
-                      )
-                    : _patchMap[URLRequest$.mainDocumentURL])
-                as WebUri?
-          : this.mainDocumentURL,
-      assumesHTTP3Capable:
-          _patchMap.containsKey(URLRequest$.assumesHTTP3Capable)
-          ? ((_patchMap[URLRequest$.assumesHTTP3Capable] is Function)
-                    ? _patchMap[URLRequest$.assumesHTTP3Capable](
-                        this.assumesHTTP3Capable,
-                      )
-                    : (_patchMap[URLRequest$.assumesHTTP3Capable] is Patch)
-                    ? _patchMap[URLRequest$.assumesHTTP3Capable].applyTo(
-                        this.assumesHTTP3Capable,
-                      )
-                    : _patchMap[URLRequest$.assumesHTTP3Capable])
-                as bool?
-          : this.assumesHTTP3Capable,
-      attribution: _patchMap.containsKey(URLRequest$.attribution)
-          ? ((_patchMap[URLRequest$.attribution] is Function)
-                    ? _patchMap[URLRequest$.attribution](this.attribution)
-                    : (_patchMap[URLRequest$.attribution] is Patch)
-                    ? _patchMap[URLRequest$.attribution].applyTo(
-                        this.attribution,
-                      )
-                    : _patchMap[URLRequest$.attribution])
-                as URLRequestAttribution?
-          : this.attribution,
-    );
-  }
+  static const String headersWirePointer = '/headers';
+
+  static const String bodyWirePointer = '/body';
+
+  static const String allowsCellularAccessPointer = '/allowsCellularAccess';
+
+  static const String allowsConstrainedNetworkAccessPointer =
+      '/allowsConstrainedNetworkAccess';
+
+  static const String allowsExpensiveNetworkAccessPointer =
+      '/allowsExpensiveNetworkAccess';
+
+  static const String cachePolicyWirePointer = '/cachePolicy';
+
+  static const String httpShouldHandleCookiesPointer =
+      '/httpShouldHandleCookies';
+
+  static const String httpShouldUsePipeliningPointer =
+      '/httpShouldUsePipelining';
+
+  static const String networkServiceTypeWirePointer = '/networkServiceType';
+
+  static const String timeoutIntervalPointer = '/timeoutInterval';
+
+  static const String mainDocumentURLWirePointer = '/mainDocumentURL';
+
+  static const String assumesHTTP3CapablePointer = '/assumesHTTP3Capable';
+
+  static const String attributionWirePointer = '/attribution';
+
+  URLRequestCopyWith get copyWith => _URLRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is URLRequest &&
-        url == other.url &&
-        method == other.method &&
-        headers == other.headers &&
-        body == other.body &&
-        allowsCellularAccess == other.allowsCellularAccess &&
-        allowsConstrainedNetworkAccess ==
+        this.urlWire == other.urlWire &&
+        this.method == other.method &&
+        this.headersWire == other.headersWire &&
+        this.bodyWire == other.bodyWire &&
+        this.allowsCellularAccess == other.allowsCellularAccess &&
+        this.allowsConstrainedNetworkAccess ==
             other.allowsConstrainedNetworkAccess &&
-        allowsExpensiveNetworkAccess == other.allowsExpensiveNetworkAccess &&
-        cachePolicy == other.cachePolicy &&
-        httpShouldHandleCookies == other.httpShouldHandleCookies &&
-        httpShouldUsePipelining == other.httpShouldUsePipelining &&
-        networkServiceType == other.networkServiceType &&
-        timeoutInterval == other.timeoutInterval &&
-        mainDocumentURL == other.mainDocumentURL &&
-        assumesHTTP3Capable == other.assumesHTTP3Capable &&
-        attribution == other.attribution;
+        this.allowsExpensiveNetworkAccess ==
+            other.allowsExpensiveNetworkAccess &&
+        this.cachePolicyWire == other.cachePolicyWire &&
+        this.httpShouldHandleCookies == other.httpShouldHandleCookies &&
+        this.httpShouldUsePipelining == other.httpShouldUsePipelining &&
+        this.networkServiceTypeWire == other.networkServiceTypeWire &&
+        this.timeoutInterval == other.timeoutInterval &&
+        this.mainDocumentURLWire == other.mainDocumentURLWire &&
+        this.assumesHTTP3Capable == other.assumesHTTP3Capable &&
+        this.attributionWire == other.attributionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.url,
-      this.method,
-      this.headers,
-      this.body,
-      this.allowsCellularAccess,
-      this.allowsConstrainedNetworkAccess,
-      this.allowsExpensiveNetworkAccess,
-      this.cachePolicy,
-      this.httpShouldHandleCookies,
-      this.httpShouldUsePipelining,
-      this.networkServiceType,
-      this.timeoutInterval,
-      this.mainDocumentURL,
-      this.assumesHTTP3Capable,
-      this.attribution,
+  int get hashCode => Object.hashAll([
+    urlWire,
+    method,
+    headersWire,
+    bodyWire,
+    allowsCellularAccess,
+    allowsConstrainedNetworkAccess,
+    allowsExpensiveNetworkAccess,
+    cachePolicyWire,
+    httpShouldHandleCookies,
+    httpShouldUsePipelining,
+    networkServiceTypeWire,
+    timeoutInterval,
+    mainDocumentURLWire,
+    assumesHTTP3Capable,
+    attributionWire,
+  ]);
+
+  @override
+  String toString() =>
+      'URLRequest(urlWire: ${urlWire}, method: ${method}, headersWire: ${headersWire}, bodyWire: ${bodyWire}, allowsCellularAccess: ${allowsCellularAccess}, allowsConstrainedNetworkAccess: ${allowsConstrainedNetworkAccess}, allowsExpensiveNetworkAccess: ${allowsExpensiveNetworkAccess}, cachePolicyWire: ${cachePolicyWire}, httpShouldHandleCookies: ${httpShouldHandleCookies}, httpShouldUsePipelining: ${httpShouldUsePipelining}, networkServiceTypeWire: ${networkServiceTypeWire}, timeoutInterval: ${timeoutInterval}, mainDocumentURLWire: ${mainDocumentURLWire}, assumesHTTP3Capable: ${assumesHTTP3Capable}, attributionWire: ${attributionWire})';
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  Map<String, String>? get headers => _headersFromJson(headersWire);
+
+  Uint8List? get body => _bodyFromJson(bodyWire);
+
+  URLRequestCachePolicy? get cachePolicy =>
+      _cachePolicyFromJson(cachePolicyWire);
+
+  URLRequestNetworkServiceType? get networkServiceType =>
+      _networkServiceTypeFromJson(networkServiceTypeWire);
+
+  WebUri? get mainDocumentURL => _mainDocumentURLFromJson(mainDocumentURLWire);
+
+  URLRequestAttribution? get attribution =>
+      _attributionFromJson(attributionWire);
+
+  static ZorphyBoundaryResult<URLRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<URLRequest>(
+        targetType: 'URLRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'url',
+          'method',
+          'headers',
+          'body',
+          'allowsCellularAccess',
+          'allowsConstrainedNetworkAccess',
+          'allowsExpensiveNetworkAccess',
+          'cachePolicy',
+          'httpShouldHandleCookies',
+          'httpShouldUsePipelining',
+          'networkServiceType',
+          'timeoutInterval',
+          'mainDocumentURL',
+          'assumesHTTP3Capable',
+          'attribution',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_method = rawMap['method'];
+    String? _method;
+    if (raw_method != null) {
+      _method = _boundaryAs<String>(raw_method, methodPointer, violations);
+    }
+    final Object? raw_headersWire = rawMap['headers'];
+    Object? _headersWire;
+    if (raw_headersWire != null) {
+      _headersWire = _boundaryAs<Object>(
+        raw_headersWire,
+        headersWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_bodyWire = rawMap['body'];
+    Object? _bodyWire;
+    if (raw_bodyWire != null) {
+      _bodyWire = _boundaryAs<Object>(
+        raw_bodyWire,
+        bodyWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_allowsCellularAccess = rawMap['allowsCellularAccess'];
+    bool? _allowsCellularAccess;
+    if (raw_allowsCellularAccess != null) {
+      _allowsCellularAccess = _boundaryAs<bool>(
+        raw_allowsCellularAccess,
+        allowsCellularAccessPointer,
+        violations,
+      );
+    }
+    final Object? raw_allowsConstrainedNetworkAccess =
+        rawMap['allowsConstrainedNetworkAccess'];
+    bool? _allowsConstrainedNetworkAccess;
+    if (raw_allowsConstrainedNetworkAccess != null) {
+      _allowsConstrainedNetworkAccess = _boundaryAs<bool>(
+        raw_allowsConstrainedNetworkAccess,
+        allowsConstrainedNetworkAccessPointer,
+        violations,
+      );
+    }
+    final Object? raw_allowsExpensiveNetworkAccess =
+        rawMap['allowsExpensiveNetworkAccess'];
+    bool? _allowsExpensiveNetworkAccess;
+    if (raw_allowsExpensiveNetworkAccess != null) {
+      _allowsExpensiveNetworkAccess = _boundaryAs<bool>(
+        raw_allowsExpensiveNetworkAccess,
+        allowsExpensiveNetworkAccessPointer,
+        violations,
+      );
+    }
+    final Object? raw_cachePolicyWire = rawMap['cachePolicy'];
+    Object? _cachePolicyWire;
+    if (raw_cachePolicyWire != null) {
+      _cachePolicyWire = _boundaryAs<Object>(
+        raw_cachePolicyWire,
+        cachePolicyWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_httpShouldHandleCookies =
+        rawMap['httpShouldHandleCookies'];
+    bool? _httpShouldHandleCookies;
+    if (raw_httpShouldHandleCookies != null) {
+      _httpShouldHandleCookies = _boundaryAs<bool>(
+        raw_httpShouldHandleCookies,
+        httpShouldHandleCookiesPointer,
+        violations,
+      );
+    }
+    final Object? raw_httpShouldUsePipelining =
+        rawMap['httpShouldUsePipelining'];
+    bool? _httpShouldUsePipelining;
+    if (raw_httpShouldUsePipelining != null) {
+      _httpShouldUsePipelining = _boundaryAs<bool>(
+        raw_httpShouldUsePipelining,
+        httpShouldUsePipeliningPointer,
+        violations,
+      );
+    }
+    final Object? raw_networkServiceTypeWire = rawMap['networkServiceType'];
+    Object? _networkServiceTypeWire;
+    if (raw_networkServiceTypeWire != null) {
+      _networkServiceTypeWire = _boundaryAs<Object>(
+        raw_networkServiceTypeWire,
+        networkServiceTypeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_timeoutInterval = rawMap['timeoutInterval'];
+    double? _timeoutInterval;
+    if (raw_timeoutInterval != null) {
+      _timeoutInterval = _boundaryDouble(
+        raw_timeoutInterval,
+        timeoutIntervalPointer,
+        violations,
+      );
+    }
+    final Object? raw_mainDocumentURLWire = rawMap['mainDocumentURL'];
+    Object? _mainDocumentURLWire;
+    if (raw_mainDocumentURLWire != null) {
+      _mainDocumentURLWire = _boundaryAs<Object>(
+        raw_mainDocumentURLWire,
+        mainDocumentURLWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_assumesHTTP3Capable = rawMap['assumesHTTP3Capable'];
+    bool? _assumesHTTP3Capable;
+    if (raw_assumesHTTP3Capable != null) {
+      _assumesHTTP3Capable = _boundaryAs<bool>(
+        raw_assumesHTTP3Capable,
+        assumesHTTP3CapablePointer,
+        violations,
+      );
+    }
+    final Object? raw_attributionWire = rawMap['attribution'];
+    Object? _attributionWire;
+    if (raw_attributionWire != null) {
+      _attributionWire = _boundaryAs<Object>(
+        raw_attributionWire,
+        attributionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<URLRequest>(
+        targetType: 'URLRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<URLRequest>(
+      URLRequest.fromTrusted(
+        urlWire: _urlWire,
+        method: _method,
+        headersWire: _headersWire,
+        bodyWire: _bodyWire,
+        allowsCellularAccess: _allowsCellularAccess,
+        allowsConstrainedNetworkAccess: _allowsConstrainedNetworkAccess,
+        allowsExpensiveNetworkAccess: _allowsExpensiveNetworkAccess,
+        cachePolicyWire: _cachePolicyWire,
+        httpShouldHandleCookies: _httpShouldHandleCookies,
+        httpShouldUsePipelining: _httpShouldUsePipelining,
+        networkServiceTypeWire: _networkServiceTypeWire,
+        timeoutInterval: _timeoutInterval,
+        mainDocumentURLWire: _mainDocumentURLWire,
+        assumesHTTP3Capable: _assumesHTTP3Capable,
+        attributionWire: _attributionWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'URLRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'method: ${method}' +
-        ', ' +
-        'headers: ${headers}' +
-        ', ' +
-        'body: ${body}' +
-        ', ' +
-        'allowsCellularAccess: ${allowsCellularAccess}' +
-        ', ' +
-        'allowsConstrainedNetworkAccess: ${allowsConstrainedNetworkAccess}' +
-        ', ' +
-        'allowsExpensiveNetworkAccess: ${allowsExpensiveNetworkAccess}' +
-        ', ' +
-        'cachePolicy: ${cachePolicy}' +
-        ', ' +
-        'httpShouldHandleCookies: ${httpShouldHandleCookies}' +
-        ', ' +
-        'httpShouldUsePipelining: ${httpShouldUsePipelining}' +
-        ', ' +
-        'networkServiceType: ${networkServiceType}' +
-        ', ' +
-        'timeoutInterval: ${timeoutInterval}' +
-        ', ' +
-        'mainDocumentURL: ${mainDocumentURL}' +
-        ', ' +
-        'assumesHTTP3Capable: ${assumesHTTP3Capable}' +
-        ', ' +
-        'attribution: ${attribution})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$URLRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding URLRequest',
+      );
     }
-    return json;
-  }
-}
-
-extension URLRequestPropertyHelpers on URLRequest {
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasMethod {
-    return this.method?.isNotEmpty == true;
-  }
-
-  bool get noMethod {
-    return this.method?.isEmpty ?? true;
-  }
-
-  String get methodRequired {
-    return this.method ?? (throw StateError('method is required but was null'));
-  }
-
-  Map<String, String> get headersRequired {
-    return this.headers ??
-        (throw StateError('headers is required but was null'));
-  }
-
-  bool get hasHeaders {
-    return this.headers?.isNotEmpty ?? false;
-  }
-
-  bool get noHeaders {
-    return this.headers?.isEmpty ?? true;
-  }
-
-  bool get hasBody {
-    return this.body != null;
-  }
-
-  bool get noBody {
-    return this.body == null;
-  }
-
-  Uint8List get bodyRequired {
-    return this.body ?? (throw StateError('body is required but was null'));
-  }
-
-  bool get hasAllowsCellularAccess {
-    return this.allowsCellularAccess != null;
-  }
-
-  bool get noAllowsCellularAccess {
-    return this.allowsCellularAccess == null;
-  }
-
-  bool get allowsCellularAccessRequired {
-    return this.allowsCellularAccess ??
-        (throw StateError('allowsCellularAccess is required but was null'));
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _method = this.method;
+    if (_method != null) {
+      map['method'] = _method;
+    }
+    final _headersWire = this.headersWire;
+    if (_headersWire != null) {
+      map['headers'] = _headersWire;
+    }
+    final _bodyWire = this.bodyWire;
+    if (_bodyWire != null) {
+      map['body'] = _bodyWire;
+    }
+    final _allowsCellularAccess = this.allowsCellularAccess;
+    if (_allowsCellularAccess != null) {
+      map['allowsCellularAccess'] = _allowsCellularAccess;
+    }
+    final _allowsConstrainedNetworkAccess = this.allowsConstrainedNetworkAccess;
+    if (_allowsConstrainedNetworkAccess != null) {
+      map['allowsConstrainedNetworkAccess'] = _allowsConstrainedNetworkAccess;
+    }
+    final _allowsExpensiveNetworkAccess = this.allowsExpensiveNetworkAccess;
+    if (_allowsExpensiveNetworkAccess != null) {
+      map['allowsExpensiveNetworkAccess'] = _allowsExpensiveNetworkAccess;
+    }
+    final _cachePolicyWire = this.cachePolicyWire;
+    if (_cachePolicyWire != null) {
+      map['cachePolicy'] = _cachePolicyWire;
+    }
+    final _httpShouldHandleCookies = this.httpShouldHandleCookies;
+    if (_httpShouldHandleCookies != null) {
+      map['httpShouldHandleCookies'] = _httpShouldHandleCookies;
+    }
+    final _httpShouldUsePipelining = this.httpShouldUsePipelining;
+    if (_httpShouldUsePipelining != null) {
+      map['httpShouldUsePipelining'] = _httpShouldUsePipelining;
+    }
+    final _networkServiceTypeWire = this.networkServiceTypeWire;
+    if (_networkServiceTypeWire != null) {
+      map['networkServiceType'] = _networkServiceTypeWire;
+    }
+    final _timeoutInterval = this.timeoutInterval;
+    if (_timeoutInterval != null) {
+      map['timeoutInterval'] = _timeoutInterval;
+    }
+    final _mainDocumentURLWire = this.mainDocumentURLWire;
+    if (_mainDocumentURLWire != null) {
+      map['mainDocumentURL'] = _mainDocumentURLWire;
+    }
+    final _assumesHTTP3Capable = this.assumesHTTP3Capable;
+    if (_assumesHTTP3Capable != null) {
+      map['assumesHTTP3Capable'] = _assumesHTTP3Capable;
+    }
+    final _attributionWire = this.attributionWire;
+    if (_attributionWire != null) {
+      map['attribution'] = _attributionWire;
+    }
+    return map;
   }
 
-  bool get hasAllowsConstrainedNetworkAccess {
-    return this.allowsConstrainedNetworkAccess != null;
+  static ZorphyBoundaryResult<URLRequest> fromJson(Map<String, dynamic> json) {
+    return URLRequest.fromWire(json);
   }
 
-  bool get noAllowsConstrainedNetworkAccess {
-    return this.allowsConstrainedNetworkAccess == null;
-  }
-
-  bool get allowsConstrainedNetworkAccessRequired {
-    return this.allowsConstrainedNetworkAccess ??
-        (throw StateError(
-          'allowsConstrainedNetworkAccess is required but was null',
-        ));
-  }
-
-  bool get hasAllowsExpensiveNetworkAccess {
-    return this.allowsExpensiveNetworkAccess != null;
-  }
-
-  bool get noAllowsExpensiveNetworkAccess {
-    return this.allowsExpensiveNetworkAccess == null;
-  }
-
-  bool get allowsExpensiveNetworkAccessRequired {
-    return this.allowsExpensiveNetworkAccess ??
-        (throw StateError(
-          'allowsExpensiveNetworkAccess is required but was null',
-        ));
-  }
-
-  bool get hasCachePolicy {
-    return this.cachePolicy != null;
-  }
-
-  bool get noCachePolicy {
-    return this.cachePolicy == null;
-  }
-
-  URLRequestCachePolicy get cachePolicyRequired {
-    return this.cachePolicy ??
-        (throw StateError('cachePolicy is required but was null'));
-  }
-
-  bool get isCachePolicyUSE_PROTOCOL_CACHE_POLICY {
-    return this.cachePolicy == URLRequestCachePolicy.USE_PROTOCOL_CACHE_POLICY;
-  }
-
-  bool get isCachePolicyRELOAD_IGNORING_LOCAL_CACHE_DATA {
-    return this.cachePolicy ==
-        URLRequestCachePolicy.RELOAD_IGNORING_LOCAL_CACHE_DATA;
-  }
-
-  bool get isCachePolicyRETURN_CACHE_DATA_ELSE_LOAD {
-    return this.cachePolicy ==
-        URLRequestCachePolicy.RETURN_CACHE_DATA_ELSE_LOAD;
-  }
-
-  bool get isCachePolicyRETURN_CACHE_DATA_DONT_LOAD {
-    return this.cachePolicy ==
-        URLRequestCachePolicy.RETURN_CACHE_DATA_DONT_LOAD;
-  }
-
-  bool get isCachePolicyRELOAD_IGNORING_LOCAL_AND_REMOTE_CACHE_DATA {
-    return this.cachePolicy ==
-        URLRequestCachePolicy.RELOAD_IGNORING_LOCAL_AND_REMOTE_CACHE_DATA;
-  }
-
-  bool get isCachePolicyRELOAD_REVALIDATING_CACHE_DATA {
-    return this.cachePolicy ==
-        URLRequestCachePolicy.RELOAD_REVALIDATING_CACHE_DATA;
-  }
-
-  bool get hasHttpShouldHandleCookies {
-    return this.httpShouldHandleCookies != null;
-  }
-
-  bool get noHttpShouldHandleCookies {
-    return this.httpShouldHandleCookies == null;
-  }
-
-  bool get httpShouldHandleCookiesRequired {
-    return this.httpShouldHandleCookies ??
-        (throw StateError('httpShouldHandleCookies is required but was null'));
-  }
-
-  bool get hasHttpShouldUsePipelining {
-    return this.httpShouldUsePipelining != null;
-  }
-
-  bool get noHttpShouldUsePipelining {
-    return this.httpShouldUsePipelining == null;
-  }
-
-  bool get httpShouldUsePipeliningRequired {
-    return this.httpShouldUsePipelining ??
-        (throw StateError('httpShouldUsePipelining is required but was null'));
-  }
-
-  bool get hasNetworkServiceType {
-    return this.networkServiceType != null;
-  }
-
-  bool get noNetworkServiceType {
-    return this.networkServiceType == null;
-  }
-
-  URLRequestNetworkServiceType get networkServiceTypeRequired {
-    return this.networkServiceType ??
-        (throw StateError('networkServiceType is required but was null'));
-  }
-
-  bool get isNetworkServiceTypeDEFAULT {
-    return this.networkServiceType == URLRequestNetworkServiceType.DEFAULT;
-  }
-
-  bool get isNetworkServiceTypeVIDEO {
-    return this.networkServiceType == URLRequestNetworkServiceType.VIDEO;
-  }
-
-  bool get isNetworkServiceTypeBACKGROUND {
-    return this.networkServiceType == URLRequestNetworkServiceType.BACKGROUND;
-  }
-
-  bool get isNetworkServiceTypeVOICE {
-    return this.networkServiceType == URLRequestNetworkServiceType.VOICE;
-  }
-
-  bool get isNetworkServiceTypeRESPONSIVE_DATA {
-    return this.networkServiceType ==
-        URLRequestNetworkServiceType.RESPONSIVE_DATA;
-  }
-
-  bool get isNetworkServiceTypeAV_STREAMING {
-    return this.networkServiceType == URLRequestNetworkServiceType.AV_STREAMING;
-  }
-
-  bool get isNetworkServiceTypeRESPONSIVE_AV {
-    return this.networkServiceType ==
-        URLRequestNetworkServiceType.RESPONSIVE_AV;
-  }
-
-  bool get isNetworkServiceTypeCALL_SIGNALING {
-    return this.networkServiceType ==
-        URLRequestNetworkServiceType.CALL_SIGNALING;
-  }
-
-  bool get hasTimeoutInterval {
-    return this.timeoutInterval != null;
-  }
-
-  bool get noTimeoutInterval {
-    return this.timeoutInterval == null;
-  }
-
-  double get timeoutIntervalRequired {
-    return this.timeoutInterval ??
-        (throw StateError('timeoutInterval is required but was null'));
-  }
-
-  bool get hasMainDocumentURL {
-    return this.mainDocumentURL != null;
-  }
-
-  bool get noMainDocumentURL {
-    return this.mainDocumentURL == null;
-  }
-
-  WebUri get mainDocumentURLRequired {
-    return this.mainDocumentURL ??
-        (throw StateError('mainDocumentURL is required but was null'));
-  }
-
-  bool get hasAssumesHTTP3Capable {
-    return this.assumesHTTP3Capable != null;
-  }
-
-  bool get noAssumesHTTP3Capable {
-    return this.assumesHTTP3Capable == null;
-  }
-
-  bool get assumesHTTP3CapableRequired {
-    return this.assumesHTTP3Capable ??
-        (throw StateError('assumesHTTP3Capable is required but was null'));
-  }
-
-  bool get hasAttribution {
-    return this.attribution != null;
-  }
-
-  bool get noAttribution {
-    return this.attribution == null;
-  }
-
-  URLRequestAttribution get attributionRequired {
-    return this.attribution ??
-        (throw StateError('attribution is required but was null'));
-  }
-
-  bool get isAttributionDEVELOPER {
-    return this.attribution == URLRequestAttribution.DEVELOPER;
-  }
-
-  bool get isAttributionUSER {
-    return this.attribution == URLRequestAttribution.USER;
-  }
-}
-
-extension URLRequestSerialization on URLRequest {
   Map<String, dynamic> toJson() {
-    return _$URLRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [URLRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<URLRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      methodPointer => ZorphyLens<URLRequest, Object?>(
+        path: methodPointer,
+        get: (root) => root.method,
+        set: (root, value) => root.copyWith(method: value as String?),
+      ),
+      headersWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: headersWirePointer,
+        get: (root) => root.headersWire,
+        set: (root, value) => root.copyWith(headersWire: value as Object?),
+      ),
+      bodyWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: bodyWirePointer,
+        get: (root) => root.bodyWire,
+        set: (root, value) => root.copyWith(bodyWire: value as Object?),
+      ),
+      allowsCellularAccessPointer => ZorphyLens<URLRequest, Object?>(
+        path: allowsCellularAccessPointer,
+        get: (root) => root.allowsCellularAccess,
+        set: (root, value) =>
+            root.copyWith(allowsCellularAccess: value as bool?),
+      ),
+      allowsConstrainedNetworkAccessPointer => ZorphyLens<URLRequest, Object?>(
+        path: allowsConstrainedNetworkAccessPointer,
+        get: (root) => root.allowsConstrainedNetworkAccess,
+        set: (root, value) =>
+            root.copyWith(allowsConstrainedNetworkAccess: value as bool?),
+      ),
+      allowsExpensiveNetworkAccessPointer => ZorphyLens<URLRequest, Object?>(
+        path: allowsExpensiveNetworkAccessPointer,
+        get: (root) => root.allowsExpensiveNetworkAccess,
+        set: (root, value) =>
+            root.copyWith(allowsExpensiveNetworkAccess: value as bool?),
+      ),
+      cachePolicyWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: cachePolicyWirePointer,
+        get: (root) => root.cachePolicyWire,
+        set: (root, value) => root.copyWith(cachePolicyWire: value as Object?),
+      ),
+      httpShouldHandleCookiesPointer => ZorphyLens<URLRequest, Object?>(
+        path: httpShouldHandleCookiesPointer,
+        get: (root) => root.httpShouldHandleCookies,
+        set: (root, value) =>
+            root.copyWith(httpShouldHandleCookies: value as bool?),
+      ),
+      httpShouldUsePipeliningPointer => ZorphyLens<URLRequest, Object?>(
+        path: httpShouldUsePipeliningPointer,
+        get: (root) => root.httpShouldUsePipelining,
+        set: (root, value) =>
+            root.copyWith(httpShouldUsePipelining: value as bool?),
+      ),
+      networkServiceTypeWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: networkServiceTypeWirePointer,
+        get: (root) => root.networkServiceTypeWire,
+        set: (root, value) =>
+            root.copyWith(networkServiceTypeWire: value as Object?),
+      ),
+      timeoutIntervalPointer => ZorphyLens<URLRequest, Object?>(
+        path: timeoutIntervalPointer,
+        get: (root) => root.timeoutInterval,
+        set: (root, value) => root.copyWith(timeoutInterval: value as double?),
+      ),
+      mainDocumentURLWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: mainDocumentURLWirePointer,
+        get: (root) => root.mainDocumentURLWire,
+        set: (root, value) =>
+            root.copyWith(mainDocumentURLWire: value as Object?),
+      ),
+      assumesHTTP3CapablePointer => ZorphyLens<URLRequest, Object?>(
+        path: assumesHTTP3CapablePointer,
+        get: (root) => root.assumesHTTP3Capable,
+        set: (root, value) =>
+            root.copyWith(assumesHTTP3Capable: value as bool?),
+      ),
+      attributionWirePointer => ZorphyLens<URLRequest, Object?>(
+        path: attributionWirePointer,
+        get: (root) => root.attributionWire,
+        set: (root, value) => root.copyWith(attributionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum URLRequest$ {
-  url,
-  method,
-  headers,
-  body,
-  allowsCellularAccess,
-  allowsConstrainedNetworkAccess,
-  allowsExpensiveNetworkAccess,
-  cachePolicy,
-  httpShouldHandleCookies,
-  httpShouldUsePipelining,
-  networkServiceType,
-  timeoutInterval,
-  mainDocumentURL,
-  assumesHTTP3Capable,
-  attribution,
+abstract interface class URLRequestCopyWith {
+  URLRequest call({
+    Object? urlWire,
+    String? method,
+    Object? headersWire,
+    Object? bodyWire,
+    bool? allowsCellularAccess,
+    bool? allowsConstrainedNetworkAccess,
+    bool? allowsExpensiveNetworkAccess,
+    Object? cachePolicyWire,
+    bool? httpShouldHandleCookies,
+    bool? httpShouldUsePipelining,
+    Object? networkServiceTypeWire,
+    double? timeoutInterval,
+    Object? mainDocumentURLWire,
+    bool? assumesHTTP3Capable,
+    Object? attributionWire,
+  });
 }
 
-class URLRequestPatch extends PatchBase<URLRequest, URLRequest$> {
-  URLRequest applyTo(URLRequest entity) {
-    return entity.patchWithURLRequest(this);
-  }
+final class _URLRequestCopyWith implements URLRequestCopyWith {
+  const _URLRequestCopyWith(this._value);
 
-  URLRequestPatch withUrl(WebUri? value) {
-    patchMap[URLRequest$.url] = value;
-    return this;
-  }
+  final URLRequest _value;
 
-  URLRequestPatch withMethod(String? value) {
-    patchMap[URLRequest$.method] = value;
-    return this;
-  }
-
-  URLRequestPatch withHeaders(Map<String, String>? value) {
-    patchMap[URLRequest$.headers] = value;
-    return this;
-  }
-
-  URLRequestPatch withBody(Uint8List? value) {
-    patchMap[URLRequest$.body] = value;
-    return this;
-  }
-
-  URLRequestPatch withAllowsCellularAccess(bool? value) {
-    patchMap[URLRequest$.allowsCellularAccess] = value;
-    return this;
-  }
-
-  URLRequestPatch withAllowsConstrainedNetworkAccess(bool? value) {
-    patchMap[URLRequest$.allowsConstrainedNetworkAccess] = value;
-    return this;
-  }
-
-  URLRequestPatch withAllowsExpensiveNetworkAccess(bool? value) {
-    patchMap[URLRequest$.allowsExpensiveNetworkAccess] = value;
-    return this;
-  }
-
-  URLRequestPatch withCachePolicy(URLRequestCachePolicy? value) {
-    patchMap[URLRequest$.cachePolicy] = value;
-    return this;
-  }
-
-  URLRequestPatch withHttpShouldHandleCookies(bool? value) {
-    patchMap[URLRequest$.httpShouldHandleCookies] = value;
-    return this;
-  }
-
-  URLRequestPatch withHttpShouldUsePipelining(bool? value) {
-    patchMap[URLRequest$.httpShouldUsePipelining] = value;
-    return this;
-  }
-
-  URLRequestPatch withNetworkServiceType(URLRequestNetworkServiceType? value) {
-    patchMap[URLRequest$.networkServiceType] = value;
-    return this;
-  }
-
-  URLRequestPatch withTimeoutInterval(double? value) {
-    patchMap[URLRequest$.timeoutInterval] = value;
-    return this;
-  }
-
-  URLRequestPatch withMainDocumentURL(WebUri? value) {
-    patchMap[URLRequest$.mainDocumentURL] = value;
-    return this;
-  }
-
-  URLRequestPatch withAssumesHTTP3Capable(bool? value) {
-    patchMap[URLRequest$.assumesHTTP3Capable] = value;
-    return this;
-  }
-
-  URLRequestPatch withAttribution(URLRequestAttribution? value) {
-    patchMap[URLRequest$.attribution] = value;
-    return this;
+  @override
+  URLRequest call({
+    Object? urlWire = _sentinel,
+    Object? method = _sentinel,
+    Object? headersWire = _sentinel,
+    Object? bodyWire = _sentinel,
+    Object? allowsCellularAccess = _sentinel,
+    Object? allowsConstrainedNetworkAccess = _sentinel,
+    Object? allowsExpensiveNetworkAccess = _sentinel,
+    Object? cachePolicyWire = _sentinel,
+    Object? httpShouldHandleCookies = _sentinel,
+    Object? httpShouldUsePipelining = _sentinel,
+    Object? networkServiceTypeWire = _sentinel,
+    Object? timeoutInterval = _sentinel,
+    Object? mainDocumentURLWire = _sentinel,
+    Object? assumesHTTP3Capable = _sentinel,
+    Object? attributionWire = _sentinel,
+  }) {
+    _value;
+    return URLRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      method: _zorphyCopyWithIdentical(method, _sentinel)
+          ? _value.method
+          : method as String?,
+      headersWire: _zorphyCopyWithIdentical(headersWire, _sentinel)
+          ? _value.headersWire
+          : headersWire as Object?,
+      bodyWire: _zorphyCopyWithIdentical(bodyWire, _sentinel)
+          ? _value.bodyWire
+          : bodyWire as Object?,
+      allowsCellularAccess:
+          _zorphyCopyWithIdentical(allowsCellularAccess, _sentinel)
+          ? _value.allowsCellularAccess
+          : allowsCellularAccess as bool?,
+      allowsConstrainedNetworkAccess:
+          _zorphyCopyWithIdentical(allowsConstrainedNetworkAccess, _sentinel)
+          ? _value.allowsConstrainedNetworkAccess
+          : allowsConstrainedNetworkAccess as bool?,
+      allowsExpensiveNetworkAccess:
+          _zorphyCopyWithIdentical(allowsExpensiveNetworkAccess, _sentinel)
+          ? _value.allowsExpensiveNetworkAccess
+          : allowsExpensiveNetworkAccess as bool?,
+      cachePolicyWire: _zorphyCopyWithIdentical(cachePolicyWire, _sentinel)
+          ? _value.cachePolicyWire
+          : cachePolicyWire as Object?,
+      httpShouldHandleCookies:
+          _zorphyCopyWithIdentical(httpShouldHandleCookies, _sentinel)
+          ? _value.httpShouldHandleCookies
+          : httpShouldHandleCookies as bool?,
+      httpShouldUsePipelining:
+          _zorphyCopyWithIdentical(httpShouldUsePipelining, _sentinel)
+          ? _value.httpShouldUsePipelining
+          : httpShouldUsePipelining as bool?,
+      networkServiceTypeWire:
+          _zorphyCopyWithIdentical(networkServiceTypeWire, _sentinel)
+          ? _value.networkServiceTypeWire
+          : networkServiceTypeWire as Object?,
+      timeoutInterval: _zorphyCopyWithIdentical(timeoutInterval, _sentinel)
+          ? _value.timeoutInterval
+          : timeoutInterval as double?,
+      mainDocumentURLWire:
+          _zorphyCopyWithIdentical(mainDocumentURLWire, _sentinel)
+          ? _value.mainDocumentURLWire
+          : mainDocumentURLWire as Object?,
+      assumesHTTP3Capable:
+          _zorphyCopyWithIdentical(assumesHTTP3Capable, _sentinel)
+          ? _value.assumesHTTP3Capable
+          : assumesHTTP3Capable as bool?,
+      attributionWire: _zorphyCopyWithIdentical(attributionWire, _sentinel)
+          ? _value.attributionWire
+          : attributionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [URLRequest] query construction
-abstract final class URLRequestFields {
-  static const url = Field<URLRequest, WebUri?>('url', _$url);
+class URLRequestMockData {
+  URLRequestMockData._();
 
-  static const method = Field<URLRequest, String?>('method', _$method);
+  static URLRequest single({int seed = 0, int depth = 0}) {
+    return URLRequest.fromTrusted(
+      method: 'method-${seed}',
+      allowsCellularAccess: seed.isEven,
+      allowsConstrainedNetworkAccess: seed.isEven,
+      allowsExpensiveNetworkAccess: (seed + 569) % 2 == 0,
+      httpShouldHandleCookies: seed.isEven,
+      httpShouldUsePipelining: (seed + 971) % 2 == 0,
+      timeoutInterval: (seed % 97 + 582).toDouble() + 0.5,
+      assumesHTTP3Capable: seed.isEven,
+    );
+  }
 
-  static const headers = Field<URLRequest, Map<String, String>?>(
-    'headers',
-    _$headers,
+  static URLRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<URLRequest> list({int count = 10}) {
+    return List<URLRequest>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const body = Field<URLRequest, Uint8List?>('body', _$body);
-
-  static const allowsCellularAccess = Field<URLRequest, bool?>(
-    'allowsCellularAccess',
-    _$allowsCellularAccess,
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const allowsConstrainedNetworkAccess = Field<URLRequest, bool?>(
-    'allowsConstrainedNetworkAccess',
-    _$allowsConstrainedNetworkAccess,
-  );
+/// Typed lenses over [URLRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `URLRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class URLRequestLenses {
+  const URLRequestLenses();
 
-  static const allowsExpensiveNetworkAccess = Field<URLRequest, bool?>(
-    'allowsExpensiveNetworkAccess',
-    _$allowsExpensiveNetworkAccess,
-  );
-
-  static const cachePolicy = Field<URLRequest, URLRequestCachePolicy?>(
-    'cachePolicy',
-    _$cachePolicy,
-  );
-
-  static const httpShouldHandleCookies = Field<URLRequest, bool?>(
-    'httpShouldHandleCookies',
-    _$httpShouldHandleCookies,
-  );
-
-  static const httpShouldUsePipelining = Field<URLRequest, bool?>(
-    'httpShouldUsePipelining',
-    _$httpShouldUsePipelining,
-  );
-
-  static const networkServiceType =
-      Field<URLRequest, URLRequestNetworkServiceType?>(
-        'networkServiceType',
-        _$networkServiceType,
+  ZorphyLens<URLRequest, Object?> get urlWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
       );
 
-  static const timeoutInterval = Field<URLRequest, double?>(
-    'timeoutInterval',
-    _$timeoutInterval,
-  );
+  static Object? _getUrlWire(URLRequest root) => root.urlWire;
 
-  static const mainDocumentURL = Field<URLRequest, WebUri?>(
-    'mainDocumentURL',
-    _$mainDocumentURL,
-  );
+  static URLRequest _setUrlWire(URLRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
 
-  static const assumesHTTP3Capable = Field<URLRequest, bool?>(
-    'assumesHTTP3Capable',
-    _$assumesHTTP3Capable,
-  );
+  ZorphyLens<URLRequest, String?> get method =>
+      const ZorphyLens<URLRequest, String?>(
+        path: URLRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
 
-  static const attribution = Field<URLRequest, URLRequestAttribution?>(
-    'attribution',
-    _$attribution,
-  );
+  static String? _getMethod(URLRequest root) => root.method;
 
-  static WebUri? _$url(URLRequest e) {
-    return e.url;
-  }
+  static URLRequest _setMethod(URLRequest root, String? value) =>
+      root.copyWith(method: value);
 
-  static String? _$method(URLRequest e) {
-    return e.method;
-  }
+  ZorphyLens<URLRequest, Object?> get headersWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.headersWirePointer,
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
 
-  static Map<String, String>? _$headers(URLRequest e) {
-    return e.headers;
-  }
+  static Object? _getHeadersWire(URLRequest root) => root.headersWire;
 
-  static Uint8List? _$body(URLRequest e) {
-    return e.body;
-  }
+  static URLRequest _setHeadersWire(URLRequest root, Object? value) =>
+      root.copyWith(headersWire: value);
 
-  static bool? _$allowsCellularAccess(URLRequest e) {
-    return e.allowsCellularAccess;
-  }
+  ZorphyLens<URLRequest, Object?> get bodyWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.bodyWirePointer,
+        get: _getBodyWire,
+        set: _setBodyWire,
+      );
 
-  static bool? _$allowsConstrainedNetworkAccess(URLRequest e) {
-    return e.allowsConstrainedNetworkAccess;
-  }
+  static Object? _getBodyWire(URLRequest root) => root.bodyWire;
 
-  static bool? _$allowsExpensiveNetworkAccess(URLRequest e) {
-    return e.allowsExpensiveNetworkAccess;
-  }
+  static URLRequest _setBodyWire(URLRequest root, Object? value) =>
+      root.copyWith(bodyWire: value);
 
-  static URLRequestCachePolicy? _$cachePolicy(URLRequest e) {
-    return e.cachePolicy;
-  }
+  ZorphyLens<URLRequest, bool?> get allowsCellularAccess =>
+      const ZorphyLens<URLRequest, bool?>(
+        path: URLRequest.allowsCellularAccessPointer,
+        get: _getAllowsCellularAccess,
+        set: _setAllowsCellularAccess,
+      );
 
-  static bool? _$httpShouldHandleCookies(URLRequest e) {
-    return e.httpShouldHandleCookies;
-  }
+  static bool? _getAllowsCellularAccess(URLRequest root) =>
+      root.allowsCellularAccess;
 
-  static bool? _$httpShouldUsePipelining(URLRequest e) {
-    return e.httpShouldUsePipelining;
-  }
+  static URLRequest _setAllowsCellularAccess(URLRequest root, bool? value) =>
+      root.copyWith(allowsCellularAccess: value);
 
-  static URLRequestNetworkServiceType? _$networkServiceType(URLRequest e) {
-    return e.networkServiceType;
-  }
+  ZorphyLens<URLRequest, bool?> get allowsConstrainedNetworkAccess =>
+      const ZorphyLens<URLRequest, bool?>(
+        path: URLRequest.allowsConstrainedNetworkAccessPointer,
+        get: _getAllowsConstrainedNetworkAccess,
+        set: _setAllowsConstrainedNetworkAccess,
+      );
 
-  static double? _$timeoutInterval(URLRequest e) {
-    return e.timeoutInterval;
-  }
+  static bool? _getAllowsConstrainedNetworkAccess(URLRequest root) =>
+      root.allowsConstrainedNetworkAccess;
 
-  static WebUri? _$mainDocumentURL(URLRequest e) {
-    return e.mainDocumentURL;
-  }
+  static URLRequest _setAllowsConstrainedNetworkAccess(
+    URLRequest root,
+    bool? value,
+  ) => root.copyWith(allowsConstrainedNetworkAccess: value);
 
-  static bool? _$assumesHTTP3Capable(URLRequest e) {
-    return e.assumesHTTP3Capable;
-  }
+  ZorphyLens<URLRequest, bool?> get allowsExpensiveNetworkAccess =>
+      const ZorphyLens<URLRequest, bool?>(
+        path: URLRequest.allowsExpensiveNetworkAccessPointer,
+        get: _getAllowsExpensiveNetworkAccess,
+        set: _setAllowsExpensiveNetworkAccess,
+      );
 
-  static URLRequestAttribution? _$attribution(URLRequest e) {
-    return e.attribution;
-  }
+  static bool? _getAllowsExpensiveNetworkAccess(URLRequest root) =>
+      root.allowsExpensiveNetworkAccess;
+
+  static URLRequest _setAllowsExpensiveNetworkAccess(
+    URLRequest root,
+    bool? value,
+  ) => root.copyWith(allowsExpensiveNetworkAccess: value);
+
+  ZorphyLens<URLRequest, Object?> get cachePolicyWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.cachePolicyWirePointer,
+        get: _getCachePolicyWire,
+        set: _setCachePolicyWire,
+      );
+
+  static Object? _getCachePolicyWire(URLRequest root) => root.cachePolicyWire;
+
+  static URLRequest _setCachePolicyWire(URLRequest root, Object? value) =>
+      root.copyWith(cachePolicyWire: value);
+
+  ZorphyLens<URLRequest, bool?> get httpShouldHandleCookies =>
+      const ZorphyLens<URLRequest, bool?>(
+        path: URLRequest.httpShouldHandleCookiesPointer,
+        get: _getHttpShouldHandleCookies,
+        set: _setHttpShouldHandleCookies,
+      );
+
+  static bool? _getHttpShouldHandleCookies(URLRequest root) =>
+      root.httpShouldHandleCookies;
+
+  static URLRequest _setHttpShouldHandleCookies(URLRequest root, bool? value) =>
+      root.copyWith(httpShouldHandleCookies: value);
+
+  ZorphyLens<URLRequest, bool?> get httpShouldUsePipelining =>
+      const ZorphyLens<URLRequest, bool?>(
+        path: URLRequest.httpShouldUsePipeliningPointer,
+        get: _getHttpShouldUsePipelining,
+        set: _setHttpShouldUsePipelining,
+      );
+
+  static bool? _getHttpShouldUsePipelining(URLRequest root) =>
+      root.httpShouldUsePipelining;
+
+  static URLRequest _setHttpShouldUsePipelining(URLRequest root, bool? value) =>
+      root.copyWith(httpShouldUsePipelining: value);
+
+  ZorphyLens<URLRequest, Object?> get networkServiceTypeWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.networkServiceTypeWirePointer,
+        get: _getNetworkServiceTypeWire,
+        set: _setNetworkServiceTypeWire,
+      );
+
+  static Object? _getNetworkServiceTypeWire(URLRequest root) =>
+      root.networkServiceTypeWire;
+
+  static URLRequest _setNetworkServiceTypeWire(
+    URLRequest root,
+    Object? value,
+  ) => root.copyWith(networkServiceTypeWire: value);
+
+  ZorphyLens<URLRequest, double?> get timeoutInterval =>
+      const ZorphyLens<URLRequest, double?>(
+        path: URLRequest.timeoutIntervalPointer,
+        get: _getTimeoutInterval,
+        set: _setTimeoutInterval,
+      );
+
+  static double? _getTimeoutInterval(URLRequest root) => root.timeoutInterval;
+
+  static URLRequest _setTimeoutInterval(URLRequest root, double? value) =>
+      root.copyWith(timeoutInterval: value);
+
+  ZorphyLens<URLRequest, Object?> get mainDocumentURLWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.mainDocumentURLWirePointer,
+        get: _getMainDocumentURLWire,
+        set: _setMainDocumentURLWire,
+      );
+
+  static Object? _getMainDocumentURLWire(URLRequest root) =>
+      root.mainDocumentURLWire;
+
+  static URLRequest _setMainDocumentURLWire(URLRequest root, Object? value) =>
+      root.copyWith(mainDocumentURLWire: value);
+
+  ZorphyLens<URLRequest, bool?> get assumesHTTP3Capable =>
+      const ZorphyLens<URLRequest, bool?>(
+        path: URLRequest.assumesHTTP3CapablePointer,
+        get: _getAssumesHTTP3Capable,
+        set: _setAssumesHTTP3Capable,
+      );
+
+  static bool? _getAssumesHTTP3Capable(URLRequest root) =>
+      root.assumesHTTP3Capable;
+
+  static URLRequest _setAssumesHTTP3Capable(URLRequest root, bool? value) =>
+      root.copyWith(assumesHTTP3Capable: value);
+
+  ZorphyLens<URLRequest, Object?> get attributionWire =>
+      const ZorphyLens<URLRequest, Object?>(
+        path: URLRequest.attributionWirePointer,
+        get: _getAttributionWire,
+        set: _setAttributionWire,
+      );
+
+  static Object? _getAttributionWire(URLRequest root) => root.attributionWire;
+
+  static URLRequest _setAttributionWire(URLRequest root, Object? value) =>
+      root.copyWith(attributionWire: value);
 }
 
-extension URLRequestCompareE on URLRequest {
-  Map<String, dynamic> compareToURLRequest(URLRequest other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [URLRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `URLRequestFields.all`.
+abstract final class URLRequestFields {
+  static const ZorphyField<URLRequest, Object?> urlWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: URLRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static const ZorphyField<URLRequest, String?> method =
+      ZorphyField<URLRequest, String?>(
+        name: 'method',
+        jsonKey: 'method',
+        pointer: URLRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
 
-    if (method != other.method) {
-      diff['method'] = () => other.method;
-    }
+  static const ZorphyField<URLRequest, Object?> headersWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'headersWire',
+        jsonKey: 'headers',
+        pointer: URLRequest.headersWirePointer,
+        wireName: 'headers',
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
 
-    if (headers != other.headers) {
-      diff['headers'] = () => other.headers;
-    }
+  static const ZorphyField<URLRequest, Object?> bodyWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'bodyWire',
+        jsonKey: 'body',
+        pointer: URLRequest.bodyWirePointer,
+        wireName: 'body',
+        get: _getBodyWire,
+        set: _setBodyWire,
+      );
 
-    if (body != other.body) {
-      diff['body'] = () => other.body;
-    }
+  static const ZorphyField<URLRequest, bool?> allowsCellularAccess =
+      ZorphyField<URLRequest, bool?>(
+        name: 'allowsCellularAccess',
+        jsonKey: 'allowsCellularAccess',
+        pointer: URLRequest.allowsCellularAccessPointer,
+        get: _getAllowsCellularAccess,
+        set: _setAllowsCellularAccess,
+      );
 
-    if (allowsCellularAccess != other.allowsCellularAccess) {
-      diff['allowsCellularAccess'] = () => other.allowsCellularAccess;
-    }
+  static const ZorphyField<URLRequest, bool?> allowsConstrainedNetworkAccess =
+      ZorphyField<URLRequest, bool?>(
+        name: 'allowsConstrainedNetworkAccess',
+        jsonKey: 'allowsConstrainedNetworkAccess',
+        pointer: URLRequest.allowsConstrainedNetworkAccessPointer,
+        get: _getAllowsConstrainedNetworkAccess,
+        set: _setAllowsConstrainedNetworkAccess,
+      );
 
-    if (allowsConstrainedNetworkAccess !=
-        other.allowsConstrainedNetworkAccess) {
-      diff['allowsConstrainedNetworkAccess'] = () =>
-          other.allowsConstrainedNetworkAccess;
-    }
+  static const ZorphyField<URLRequest, bool?> allowsExpensiveNetworkAccess =
+      ZorphyField<URLRequest, bool?>(
+        name: 'allowsExpensiveNetworkAccess',
+        jsonKey: 'allowsExpensiveNetworkAccess',
+        pointer: URLRequest.allowsExpensiveNetworkAccessPointer,
+        get: _getAllowsExpensiveNetworkAccess,
+        set: _setAllowsExpensiveNetworkAccess,
+      );
 
-    if (allowsExpensiveNetworkAccess != other.allowsExpensiveNetworkAccess) {
-      diff['allowsExpensiveNetworkAccess'] = () =>
-          other.allowsExpensiveNetworkAccess;
-    }
+  static const ZorphyField<URLRequest, Object?> cachePolicyWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'cachePolicyWire',
+        jsonKey: 'cachePolicy',
+        pointer: URLRequest.cachePolicyWirePointer,
+        wireName: 'cachePolicy',
+        get: _getCachePolicyWire,
+        set: _setCachePolicyWire,
+      );
 
-    if (cachePolicy != other.cachePolicy) {
-      diff['cachePolicy'] = () => other.cachePolicy;
-    }
+  static const ZorphyField<URLRequest, bool?> httpShouldHandleCookies =
+      ZorphyField<URLRequest, bool?>(
+        name: 'httpShouldHandleCookies',
+        jsonKey: 'httpShouldHandleCookies',
+        pointer: URLRequest.httpShouldHandleCookiesPointer,
+        get: _getHttpShouldHandleCookies,
+        set: _setHttpShouldHandleCookies,
+      );
 
-    if (httpShouldHandleCookies != other.httpShouldHandleCookies) {
-      diff['httpShouldHandleCookies'] = () => other.httpShouldHandleCookies;
-    }
+  static const ZorphyField<URLRequest, bool?> httpShouldUsePipelining =
+      ZorphyField<URLRequest, bool?>(
+        name: 'httpShouldUsePipelining',
+        jsonKey: 'httpShouldUsePipelining',
+        pointer: URLRequest.httpShouldUsePipeliningPointer,
+        get: _getHttpShouldUsePipelining,
+        set: _setHttpShouldUsePipelining,
+      );
 
-    if (httpShouldUsePipelining != other.httpShouldUsePipelining) {
-      diff['httpShouldUsePipelining'] = () => other.httpShouldUsePipelining;
-    }
+  static const ZorphyField<URLRequest, Object?> networkServiceTypeWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'networkServiceTypeWire',
+        jsonKey: 'networkServiceType',
+        pointer: URLRequest.networkServiceTypeWirePointer,
+        wireName: 'networkServiceType',
+        get: _getNetworkServiceTypeWire,
+        set: _setNetworkServiceTypeWire,
+      );
 
-    if (networkServiceType != other.networkServiceType) {
-      diff['networkServiceType'] = () => other.networkServiceType;
-    }
+  static const ZorphyField<URLRequest, double?> timeoutInterval =
+      ZorphyField<URLRequest, double?>(
+        name: 'timeoutInterval',
+        jsonKey: 'timeoutInterval',
+        pointer: URLRequest.timeoutIntervalPointer,
+        get: _getTimeoutInterval,
+        set: _setTimeoutInterval,
+      );
 
-    if (timeoutInterval != other.timeoutInterval) {
-      diff['timeoutInterval'] = () => other.timeoutInterval;
-    }
+  static const ZorphyField<URLRequest, Object?> mainDocumentURLWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'mainDocumentURLWire',
+        jsonKey: 'mainDocumentURL',
+        pointer: URLRequest.mainDocumentURLWirePointer,
+        wireName: 'mainDocumentURL',
+        get: _getMainDocumentURLWire,
+        set: _setMainDocumentURLWire,
+      );
 
-    if (mainDocumentURL != other.mainDocumentURL) {
-      diff['mainDocumentURL'] = () => other.mainDocumentURL;
-    }
+  static const ZorphyField<URLRequest, bool?> assumesHTTP3Capable =
+      ZorphyField<URLRequest, bool?>(
+        name: 'assumesHTTP3Capable',
+        jsonKey: 'assumesHTTP3Capable',
+        pointer: URLRequest.assumesHTTP3CapablePointer,
+        get: _getAssumesHTTP3Capable,
+        set: _setAssumesHTTP3Capable,
+      );
 
-    if (assumesHTTP3Capable != other.assumesHTTP3Capable) {
-      diff['assumesHTTP3Capable'] = () => other.assumesHTTP3Capable;
-    }
+  static const ZorphyField<URLRequest, Object?> attributionWire =
+      ZorphyField<URLRequest, Object?>(
+        name: 'attributionWire',
+        jsonKey: 'attribution',
+        pointer: URLRequest.attributionWirePointer,
+        wireName: 'attribution',
+        get: _getAttributionWire,
+        set: _setAttributionWire,
+      );
 
-    if (attribution != other.attribution) {
-      diff['attribution'] = () => other.attribution;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<URLRequest, Object?>> all = List.unmodifiable([
+    urlWire.asObject,
+    method.asObject,
+    headersWire.asObject,
+    bodyWire.asObject,
+    allowsCellularAccess.asObject,
+    allowsConstrainedNetworkAccess.asObject,
+    allowsExpensiveNetworkAccess.asObject,
+    cachePolicyWire.asObject,
+    httpShouldHandleCookies.asObject,
+    httpShouldUsePipelining.asObject,
+    networkServiceTypeWire.asObject,
+    timeoutInterval.asObject,
+    mainDocumentURLWire.asObject,
+    assumesHTTP3Capable.asObject,
+    attributionWire.asObject,
+  ]);
+
+  static Object? _getUrlWire(URLRequest root) => root.urlWire;
+
+  static URLRequest _setUrlWire(URLRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  static String? _getMethod(URLRequest root) => root.method;
+
+  static URLRequest _setMethod(URLRequest root, String? value) =>
+      root.copyWith(method: value);
+
+  static Object? _getHeadersWire(URLRequest root) => root.headersWire;
+
+  static URLRequest _setHeadersWire(URLRequest root, Object? value) =>
+      root.copyWith(headersWire: value);
+
+  static Object? _getBodyWire(URLRequest root) => root.bodyWire;
+
+  static URLRequest _setBodyWire(URLRequest root, Object? value) =>
+      root.copyWith(bodyWire: value);
+
+  static bool? _getAllowsCellularAccess(URLRequest root) =>
+      root.allowsCellularAccess;
+
+  static URLRequest _setAllowsCellularAccess(URLRequest root, bool? value) =>
+      root.copyWith(allowsCellularAccess: value);
+
+  static bool? _getAllowsConstrainedNetworkAccess(URLRequest root) =>
+      root.allowsConstrainedNetworkAccess;
+
+  static URLRequest _setAllowsConstrainedNetworkAccess(
+    URLRequest root,
+    bool? value,
+  ) => root.copyWith(allowsConstrainedNetworkAccess: value);
+
+  static bool? _getAllowsExpensiveNetworkAccess(URLRequest root) =>
+      root.allowsExpensiveNetworkAccess;
+
+  static URLRequest _setAllowsExpensiveNetworkAccess(
+    URLRequest root,
+    bool? value,
+  ) => root.copyWith(allowsExpensiveNetworkAccess: value);
+
+  static Object? _getCachePolicyWire(URLRequest root) => root.cachePolicyWire;
+
+  static URLRequest _setCachePolicyWire(URLRequest root, Object? value) =>
+      root.copyWith(cachePolicyWire: value);
+
+  static bool? _getHttpShouldHandleCookies(URLRequest root) =>
+      root.httpShouldHandleCookies;
+
+  static URLRequest _setHttpShouldHandleCookies(URLRequest root, bool? value) =>
+      root.copyWith(httpShouldHandleCookies: value);
+
+  static bool? _getHttpShouldUsePipelining(URLRequest root) =>
+      root.httpShouldUsePipelining;
+
+  static URLRequest _setHttpShouldUsePipelining(URLRequest root, bool? value) =>
+      root.copyWith(httpShouldUsePipelining: value);
+
+  static Object? _getNetworkServiceTypeWire(URLRequest root) =>
+      root.networkServiceTypeWire;
+
+  static URLRequest _setNetworkServiceTypeWire(
+    URLRequest root,
+    Object? value,
+  ) => root.copyWith(networkServiceTypeWire: value);
+
+  static double? _getTimeoutInterval(URLRequest root) => root.timeoutInterval;
+
+  static URLRequest _setTimeoutInterval(URLRequest root, double? value) =>
+      root.copyWith(timeoutInterval: value);
+
+  static Object? _getMainDocumentURLWire(URLRequest root) =>
+      root.mainDocumentURLWire;
+
+  static URLRequest _setMainDocumentURLWire(URLRequest root, Object? value) =>
+      root.copyWith(mainDocumentURLWire: value);
+
+  static bool? _getAssumesHTTP3Capable(URLRequest root) =>
+      root.assumesHTTP3Capable;
+
+  static URLRequest _setAssumesHTTP3Capable(URLRequest root, bool? value) =>
+      root.copyWith(assumesHTTP3Capable: value);
+
+  static Object? _getAttributionWire(URLRequest root) => root.attributionWire;
+
+  static URLRequest _setAttributionWire(URLRequest root, Object? value) =>
+      root.copyWith(attributionWire: value);
 }

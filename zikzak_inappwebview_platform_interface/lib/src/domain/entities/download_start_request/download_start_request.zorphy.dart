@@ -1,30 +1,33 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'download_start_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class DownloadStartRequest {
-  DownloadStartRequest({
-    required WebUri this.url,
-    String? this.userAgent,
-    String? this.contentDisposition,
-    String? this.mimeType,
-    required int this.contentLength,
-    String? this.suggestedFilename,
-    String? this.textEncodingName,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class DownloadStartRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$DownloadStartRequestRich {
+  const DownloadStartRequest.fromTrusted({
+    this.urlWire,
+    this.userAgent,
+    this.contentDisposition,
+    this.mimeType,
+    required this.contentLength,
+    this.suggestedFilename,
+    this.textEncodingName,
   });
 
-  factory DownloadStartRequest.fromJson(Map<String, dynamic> json) =>
-      _$DownloadStartRequestFromJson(json);
-
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri url;
+  final Object? urlWire;
 
   final String? userAgent;
 
@@ -38,451 +41,639 @@ class DownloadStartRequest {
 
   final String? textEncodingName;
 
-  DownloadStartRequest copyWith({
-    WebUri? url,
-    String? userAgent,
-    String? contentDisposition,
-    String? mimeType,
-    int? contentLength,
-    String? suggestedFilename,
-    String? textEncodingName,
-  }) {
-    return DownloadStartRequest(
-      url: url ?? this.url,
-      userAgent: userAgent ?? this.userAgent,
-      contentDisposition: contentDisposition ?? this.contentDisposition,
-      mimeType: mimeType ?? this.mimeType,
-      contentLength: contentLength ?? this.contentLength,
-      suggestedFilename: suggestedFilename ?? this.suggestedFilename,
-      textEncodingName: textEncodingName ?? this.textEncodingName,
-    );
-  }
+  static const DownloadStartRequestLenses lenses = DownloadStartRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  DownloadStartRequest copyWithField<T>(
-    Field<DownloadStartRequest, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri);
-      case 'userAgent':
-        return copyWith(userAgent: value as String?);
-      case 'contentDisposition':
-        return copyWith(contentDisposition: value as String?);
-      case 'mimeType':
-        return copyWith(mimeType: value as String?);
-      case 'contentLength':
-        return copyWith(contentLength: value as int);
-      case 'suggestedFilename':
-        return copyWith(suggestedFilename: value as String?);
-      case 'textEncodingName':
-        return copyWith(textEncodingName: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'DownloadStartRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  DownloadStartRequest copyWithDownloadStartRequest({
-    WebUri? url,
-    String? userAgent,
-    String? contentDisposition,
-    String? mimeType,
-    int? contentLength,
-    String? suggestedFilename,
-    String? textEncodingName,
-  }) {
-    return copyWith(
-      url: url,
-      userAgent: userAgent,
-      contentDisposition: contentDisposition,
-      mimeType: mimeType,
-      contentLength: contentLength,
-      suggestedFilename: suggestedFilename,
-      textEncodingName: textEncodingName,
-    );
-  }
+  static const String userAgentPointer = '/userAgent';
 
-  DownloadStartRequest patchWithDownloadStartRequest([
-    DownloadStartRequestPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? DownloadStartRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return DownloadStartRequest(
-      url: _patchMap.containsKey(DownloadStartRequest$.url)
-          ? ((_patchMap[DownloadStartRequest$.url] is Function)
-                    ? _patchMap[DownloadStartRequest$.url](this.url)
-                    : (_patchMap[DownloadStartRequest$.url] is Patch)
-                    ? _patchMap[DownloadStartRequest$.url].applyTo(this.url)
-                    : _patchMap[DownloadStartRequest$.url])
-                as WebUri
-          : this.url,
-      userAgent: _patchMap.containsKey(DownloadStartRequest$.userAgent)
-          ? ((_patchMap[DownloadStartRequest$.userAgent] is Function)
-                    ? _patchMap[DownloadStartRequest$.userAgent](this.userAgent)
-                    : (_patchMap[DownloadStartRequest$.userAgent] is Patch)
-                    ? _patchMap[DownloadStartRequest$.userAgent].applyTo(
-                        this.userAgent,
-                      )
-                    : _patchMap[DownloadStartRequest$.userAgent])
-                as String?
-          : this.userAgent,
-      contentDisposition:
-          _patchMap.containsKey(DownloadStartRequest$.contentDisposition)
-          ? ((_patchMap[DownloadStartRequest$.contentDisposition] is Function)
-                    ? _patchMap[DownloadStartRequest$.contentDisposition](
-                        this.contentDisposition,
-                      )
-                    : (_patchMap[DownloadStartRequest$.contentDisposition]
-                          is Patch)
-                    ? _patchMap[DownloadStartRequest$.contentDisposition]
-                          .applyTo(this.contentDisposition)
-                    : _patchMap[DownloadStartRequest$.contentDisposition])
-                as String?
-          : this.contentDisposition,
-      mimeType: _patchMap.containsKey(DownloadStartRequest$.mimeType)
-          ? ((_patchMap[DownloadStartRequest$.mimeType] is Function)
-                    ? _patchMap[DownloadStartRequest$.mimeType](this.mimeType)
-                    : (_patchMap[DownloadStartRequest$.mimeType] is Patch)
-                    ? _patchMap[DownloadStartRequest$.mimeType].applyTo(
-                        this.mimeType,
-                      )
-                    : _patchMap[DownloadStartRequest$.mimeType])
-                as String?
-          : this.mimeType,
-      contentLength: _patchMap.containsKey(DownloadStartRequest$.contentLength)
-          ? ((_patchMap[DownloadStartRequest$.contentLength] is Function)
-                    ? _patchMap[DownloadStartRequest$.contentLength](
-                        this.contentLength,
-                      )
-                    : (_patchMap[DownloadStartRequest$.contentLength] is Patch)
-                    ? _patchMap[DownloadStartRequest$.contentLength].applyTo(
-                        this.contentLength,
-                      )
-                    : _patchMap[DownloadStartRequest$.contentLength])
-                as int
-          : this.contentLength,
-      suggestedFilename:
-          _patchMap.containsKey(DownloadStartRequest$.suggestedFilename)
-          ? ((_patchMap[DownloadStartRequest$.suggestedFilename] is Function)
-                    ? _patchMap[DownloadStartRequest$.suggestedFilename](
-                        this.suggestedFilename,
-                      )
-                    : (_patchMap[DownloadStartRequest$.suggestedFilename]
-                          is Patch)
-                    ? _patchMap[DownloadStartRequest$.suggestedFilename]
-                          .applyTo(this.suggestedFilename)
-                    : _patchMap[DownloadStartRequest$.suggestedFilename])
-                as String?
-          : this.suggestedFilename,
-      textEncodingName:
-          _patchMap.containsKey(DownloadStartRequest$.textEncodingName)
-          ? ((_patchMap[DownloadStartRequest$.textEncodingName] is Function)
-                    ? _patchMap[DownloadStartRequest$.textEncodingName](
-                        this.textEncodingName,
-                      )
-                    : (_patchMap[DownloadStartRequest$.textEncodingName]
-                          is Patch)
-                    ? _patchMap[DownloadStartRequest$.textEncodingName].applyTo(
-                        this.textEncodingName,
-                      )
-                    : _patchMap[DownloadStartRequest$.textEncodingName])
-                as String?
-          : this.textEncodingName,
-    );
-  }
+  static const String contentDispositionPointer = '/contentDisposition';
+
+  static const String mimeTypePointer = '/mimeType';
+
+  static const String contentLengthPointer = '/contentLength';
+
+  static const String suggestedFilenamePointer = '/suggestedFilename';
+
+  static const String textEncodingNamePointer = '/textEncodingName';
+
+  DownloadStartRequestCopyWith get copyWith =>
+      _DownloadStartRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is DownloadStartRequest &&
-        url == other.url &&
-        userAgent == other.userAgent &&
-        contentDisposition == other.contentDisposition &&
-        mimeType == other.mimeType &&
-        contentLength == other.contentLength &&
-        suggestedFilename == other.suggestedFilename &&
-        textEncodingName == other.textEncodingName;
+        this.urlWire == other.urlWire &&
+        this.userAgent == other.userAgent &&
+        this.contentDisposition == other.contentDisposition &&
+        this.mimeType == other.mimeType &&
+        this.contentLength == other.contentLength &&
+        this.suggestedFilename == other.suggestedFilename &&
+        this.textEncodingName == other.textEncodingName;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.url,
-      this.userAgent,
-      this.contentDisposition,
-      this.mimeType,
-      this.contentLength,
-      this.suggestedFilename,
-      this.textEncodingName,
+  int get hashCode => Object.hashAll([
+    urlWire,
+    userAgent,
+    contentDisposition,
+    mimeType,
+    contentLength,
+    suggestedFilename,
+    textEncodingName,
+  ]);
+
+  @override
+  String toString() =>
+      'DownloadStartRequest(urlWire: ${urlWire}, userAgent: ${userAgent}, contentDisposition: ${contentDisposition}, mimeType: ${mimeType}, contentLength: ${contentLength}, suggestedFilename: ${suggestedFilename}, textEncodingName: ${textEncodingName})';
+
+  WebUri get url => _urlFromJson(urlWire);
+
+  static ZorphyBoundaryResult<DownloadStartRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<DownloadStartRequest>(
+        targetType: 'DownloadStartRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'url',
+          'userAgent',
+          'contentDisposition',
+          'mimeType',
+          'contentLength',
+          'suggestedFilename',
+          'textEncodingName',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_userAgent = rawMap['userAgent'];
+    String? _userAgent;
+    if (raw_userAgent != null) {
+      _userAgent = _boundaryAs<String>(
+        raw_userAgent,
+        userAgentPointer,
+        violations,
+      );
+    }
+    final Object? raw_contentDisposition = rawMap['contentDisposition'];
+    String? _contentDisposition;
+    if (raw_contentDisposition != null) {
+      _contentDisposition = _boundaryAs<String>(
+        raw_contentDisposition,
+        contentDispositionPointer,
+        violations,
+      );
+    }
+    final Object? raw_mimeType = rawMap['mimeType'];
+    String? _mimeType;
+    if (raw_mimeType != null) {
+      _mimeType = _boundaryAs<String>(
+        raw_mimeType,
+        mimeTypePointer,
+        violations,
+      );
+    }
+    final Object? raw_contentLength = rawMap['contentLength'];
+    final int? _contentLength = _boundaryAs<int>(
+      raw_contentLength,
+      contentLengthPointer,
+      violations,
+    );
+    final Object? raw_suggestedFilename = rawMap['suggestedFilename'];
+    String? _suggestedFilename;
+    if (raw_suggestedFilename != null) {
+      _suggestedFilename = _boundaryAs<String>(
+        raw_suggestedFilename,
+        suggestedFilenamePointer,
+        violations,
+      );
+    }
+    final Object? raw_textEncodingName = rawMap['textEncodingName'];
+    String? _textEncodingName;
+    if (raw_textEncodingName != null) {
+      _textEncodingName = _boundaryAs<String>(
+        raw_textEncodingName,
+        textEncodingNamePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<DownloadStartRequest>(
+        targetType: 'DownloadStartRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<DownloadStartRequest>(
+      DownloadStartRequest.fromTrusted(
+        urlWire: _urlWire,
+        userAgent: _userAgent,
+        contentDisposition: _contentDisposition,
+        mimeType: _mimeType,
+        contentLength: _contentLength!,
+        suggestedFilename: _suggestedFilename,
+        textEncodingName: _textEncodingName,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'DownloadStartRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'userAgent: ${userAgent}' +
-        ', ' +
-        'contentDisposition: ${contentDisposition}' +
-        ', ' +
-        'mimeType: ${mimeType}' +
-        ', ' +
-        'contentLength: ${contentLength}' +
-        ', ' +
-        'suggestedFilename: ${suggestedFilename}' +
-        ', ' +
-        'textEncodingName: ${textEncodingName})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$DownloadStartRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding DownloadStartRequest',
+      );
     }
-    return json;
-  }
-}
-
-extension DownloadStartRequestPropertyHelpers on DownloadStartRequest {
-  bool get hasUserAgent {
-    return this.userAgent?.isNotEmpty == true;
-  }
-
-  bool get noUserAgent {
-    return this.userAgent?.isEmpty ?? true;
-  }
-
-  String get userAgentRequired {
-    return this.userAgent ??
-        (throw StateError('userAgent is required but was null'));
-  }
-
-  bool get hasContentDisposition {
-    return this.contentDisposition?.isNotEmpty == true;
-  }
-
-  bool get noContentDisposition {
-    return this.contentDisposition?.isEmpty ?? true;
-  }
-
-  String get contentDispositionRequired {
-    return this.contentDisposition ??
-        (throw StateError('contentDisposition is required but was null'));
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _userAgent = this.userAgent;
+    if (_userAgent != null) {
+      map['userAgent'] = _userAgent;
+    }
+    final _contentDisposition = this.contentDisposition;
+    if (_contentDisposition != null) {
+      map['contentDisposition'] = _contentDisposition;
+    }
+    final _mimeType = this.mimeType;
+    if (_mimeType != null) {
+      map['mimeType'] = _mimeType;
+    }
+    map['contentLength'] = this.contentLength;
+    final _suggestedFilename = this.suggestedFilename;
+    if (_suggestedFilename != null) {
+      map['suggestedFilename'] = _suggestedFilename;
+    }
+    final _textEncodingName = this.textEncodingName;
+    if (_textEncodingName != null) {
+      map['textEncodingName'] = _textEncodingName;
+    }
+    return map;
   }
 
-  bool get hasMimeType {
-    return this.mimeType?.isNotEmpty == true;
-  }
-
-  bool get noMimeType {
-    return this.mimeType?.isEmpty ?? true;
-  }
-
-  String get mimeTypeRequired {
-    return this.mimeType ??
-        (throw StateError('mimeType is required but was null'));
-  }
-
-  bool get hasSuggestedFilename {
-    return this.suggestedFilename?.isNotEmpty == true;
-  }
-
-  bool get noSuggestedFilename {
-    return this.suggestedFilename?.isEmpty ?? true;
-  }
-
-  String get suggestedFilenameRequired {
-    return this.suggestedFilename ??
-        (throw StateError('suggestedFilename is required but was null'));
-  }
-
-  bool get hasTextEncodingName {
-    return this.textEncodingName?.isNotEmpty == true;
-  }
-
-  bool get noTextEncodingName {
-    return this.textEncodingName?.isEmpty ?? true;
-  }
-
-  String get textEncodingNameRequired {
-    return this.textEncodingName ??
-        (throw StateError('textEncodingName is required but was null'));
-  }
-}
-
-extension DownloadStartRequestSerialization on DownloadStartRequest {
-  Map<String, dynamic> toJson() {
-    return _$DownloadStartRequestToJson(this);
-  }
-}
-
-enum DownloadStartRequest$ {
-  url,
-  userAgent,
-  contentDisposition,
-  mimeType,
-  contentLength,
-  suggestedFilename,
-  textEncodingName,
-}
-
-class DownloadStartRequestPatch
-    extends PatchBase<DownloadStartRequest, DownloadStartRequest$> {
-  DownloadStartRequest applyTo(DownloadStartRequest entity) {
-    return entity.patchWithDownloadStartRequest(this);
-  }
-
-  DownloadStartRequestPatch withUrl(WebUri? value) {
-    patchMap[DownloadStartRequest$.url] = value;
-    return this;
-  }
-
-  DownloadStartRequestPatch withUserAgent(String? value) {
-    patchMap[DownloadStartRequest$.userAgent] = value;
-    return this;
-  }
-
-  DownloadStartRequestPatch withContentDisposition(String? value) {
-    patchMap[DownloadStartRequest$.contentDisposition] = value;
-    return this;
-  }
-
-  DownloadStartRequestPatch withMimeType(String? value) {
-    patchMap[DownloadStartRequest$.mimeType] = value;
-    return this;
-  }
-
-  DownloadStartRequestPatch withContentLength(int? value) {
-    patchMap[DownloadStartRequest$.contentLength] = value;
-    return this;
-  }
-
-  DownloadStartRequestPatch withSuggestedFilename(String? value) {
-    patchMap[DownloadStartRequest$.suggestedFilename] = value;
-    return this;
-  }
-
-  DownloadStartRequestPatch withTextEncodingName(String? value) {
-    patchMap[DownloadStartRequest$.textEncodingName] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [DownloadStartRequest] query construction
-abstract final class DownloadStartRequestFields {
-  static const url = Field<DownloadStartRequest, WebUri>('url', _$url);
-
-  static const userAgent = Field<DownloadStartRequest, String?>(
-    'userAgent',
-    _$userAgent,
-  );
-
-  static const contentDisposition = Field<DownloadStartRequest, String?>(
-    'contentDisposition',
-    _$contentDisposition,
-  );
-
-  static const mimeType = Field<DownloadStartRequest, String?>(
-    'mimeType',
-    _$mimeType,
-  );
-
-  static const contentLength = Field<DownloadStartRequest, int>(
-    'contentLength',
-    _$contentLength,
-  );
-
-  static const suggestedFilename = Field<DownloadStartRequest, String?>(
-    'suggestedFilename',
-    _$suggestedFilename,
-  );
-
-  static const textEncodingName = Field<DownloadStartRequest, String?>(
-    'textEncodingName',
-    _$textEncodingName,
-  );
-
-  static WebUri _$url(DownloadStartRequest e) {
-    return e.url;
-  }
-
-  static String? _$userAgent(DownloadStartRequest e) {
-    return e.userAgent;
-  }
-
-  static String? _$contentDisposition(DownloadStartRequest e) {
-    return e.contentDisposition;
-  }
-
-  static String? _$mimeType(DownloadStartRequest e) {
-    return e.mimeType;
-  }
-
-  static int _$contentLength(DownloadStartRequest e) {
-    return e.contentLength;
-  }
-
-  static String? _$suggestedFilename(DownloadStartRequest e) {
-    return e.suggestedFilename;
-  }
-
-  static String? _$textEncodingName(DownloadStartRequest e) {
-    return e.textEncodingName;
-  }
-}
-
-extension DownloadStartRequestCompareE on DownloadStartRequest {
-  Map<String, dynamic> compareToDownloadStartRequest(
-    DownloadStartRequest other,
+  static ZorphyBoundaryResult<DownloadStartRequest> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
-
-    if (userAgent != other.userAgent) {
-      diff['userAgent'] = () => other.userAgent;
-    }
-
-    if (contentDisposition != other.contentDisposition) {
-      diff['contentDisposition'] = () => other.contentDisposition;
-    }
-
-    if (mimeType != other.mimeType) {
-      diff['mimeType'] = () => other.mimeType;
-    }
-
-    if (contentLength != other.contentLength) {
-      diff['contentLength'] = () => other.contentLength;
-    }
-
-    if (suggestedFilename != other.suggestedFilename) {
-      diff['suggestedFilename'] = () => other.suggestedFilename;
-    }
-
-    if (textEncodingName != other.textEncodingName) {
-      diff['textEncodingName'] = () => other.textEncodingName;
-    }
-    return diff;
+    return DownloadStartRequest.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [DownloadStartRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<DownloadStartRequest, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      userAgentPointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: userAgentPointer,
+        get: (root) => root.userAgent,
+        set: (root, value) => root.copyWith(userAgent: value as String?),
+      ),
+      contentDispositionPointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: contentDispositionPointer,
+        get: (root) => root.contentDisposition,
+        set: (root, value) =>
+            root.copyWith(contentDisposition: value as String?),
+      ),
+      mimeTypePointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: mimeTypePointer,
+        get: (root) => root.mimeType,
+        set: (root, value) => root.copyWith(mimeType: value as String?),
+      ),
+      contentLengthPointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: contentLengthPointer,
+        get: (root) => root.contentLength,
+        set: (root, value) => root.copyWith(contentLength: value as int),
+      ),
+      suggestedFilenamePointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: suggestedFilenamePointer,
+        get: (root) => root.suggestedFilename,
+        set: (root, value) =>
+            root.copyWith(suggestedFilename: value as String?),
+      ),
+      textEncodingNamePointer => ZorphyLens<DownloadStartRequest, Object?>(
+        path: textEncodingNamePointer,
+        get: (root) => root.textEncodingName,
+        set: (root, value) => root.copyWith(textEncodingName: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class DownloadStartRequestCopyWith {
+  DownloadStartRequest call({
+    Object? urlWire,
+    String? userAgent,
+    String? contentDisposition,
+    String? mimeType,
+    int? contentLength,
+    String? suggestedFilename,
+    String? textEncodingName,
+  });
+}
+
+final class _DownloadStartRequestCopyWith
+    implements DownloadStartRequestCopyWith {
+  const _DownloadStartRequestCopyWith(this._value);
+
+  final DownloadStartRequest _value;
+
+  @override
+  DownloadStartRequest call({
+    Object? urlWire = _sentinel,
+    Object? userAgent = _sentinel,
+    Object? contentDisposition = _sentinel,
+    Object? mimeType = _sentinel,
+    Object? contentLength,
+    Object? suggestedFilename = _sentinel,
+    Object? textEncodingName = _sentinel,
+  }) {
+    _value;
+    return DownloadStartRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      userAgent: _zorphyCopyWithIdentical(userAgent, _sentinel)
+          ? _value.userAgent
+          : userAgent as String?,
+      contentDisposition:
+          _zorphyCopyWithIdentical(contentDisposition, _sentinel)
+          ? _value.contentDisposition
+          : contentDisposition as String?,
+      mimeType: _zorphyCopyWithIdentical(mimeType, _sentinel)
+          ? _value.mimeType
+          : mimeType as String?,
+      contentLength: contentLength == null
+          ? _value.contentLength
+          : contentLength as int,
+      suggestedFilename: _zorphyCopyWithIdentical(suggestedFilename, _sentinel)
+          ? _value.suggestedFilename
+          : suggestedFilename as String?,
+      textEncodingName: _zorphyCopyWithIdentical(textEncodingName, _sentinel)
+          ? _value.textEncodingName
+          : textEncodingName as String?,
+    );
+  }
+}
+
+class DownloadStartRequestMockData {
+  DownloadStartRequestMockData._();
+
+  static DownloadStartRequest single({int seed = 0, int depth = 0}) {
+    return DownloadStartRequest.fromTrusted(
+      userAgent: 'useragent-${seed}',
+      contentDisposition: 'contentdisposition-${seed}',
+      mimeType: 'mimetype-${seed}',
+      contentLength: seed % 97 + 63,
+      suggestedFilename: 'suggestedfilename-${seed}',
+      textEncodingName: 'textencodingname-${seed}',
+    );
+  }
+
+  static DownloadStartRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<DownloadStartRequest> list({int count = 10}) {
+    return List<DownloadStartRequest>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [DownloadStartRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `DownloadStartRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class DownloadStartRequestLenses {
+  const DownloadStartRequestLenses();
+
+  ZorphyLens<DownloadStartRequest, Object?> get urlWire =>
+      const ZorphyLens<DownloadStartRequest, Object?>(
+        path: DownloadStartRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(DownloadStartRequest root) => root.urlWire;
+
+  static DownloadStartRequest _setUrlWire(
+    DownloadStartRequest root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  ZorphyLens<DownloadStartRequest, String?> get userAgent =>
+      const ZorphyLens<DownloadStartRequest, String?>(
+        path: DownloadStartRequest.userAgentPointer,
+        get: _getUserAgent,
+        set: _setUserAgent,
+      );
+
+  static String? _getUserAgent(DownloadStartRequest root) => root.userAgent;
+
+  static DownloadStartRequest _setUserAgent(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(userAgent: value);
+
+  ZorphyLens<DownloadStartRequest, String?> get contentDisposition =>
+      const ZorphyLens<DownloadStartRequest, String?>(
+        path: DownloadStartRequest.contentDispositionPointer,
+        get: _getContentDisposition,
+        set: _setContentDisposition,
+      );
+
+  static String? _getContentDisposition(DownloadStartRequest root) =>
+      root.contentDisposition;
+
+  static DownloadStartRequest _setContentDisposition(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(contentDisposition: value);
+
+  ZorphyLens<DownloadStartRequest, String?> get mimeType =>
+      const ZorphyLens<DownloadStartRequest, String?>(
+        path: DownloadStartRequest.mimeTypePointer,
+        get: _getMimeType,
+        set: _setMimeType,
+      );
+
+  static String? _getMimeType(DownloadStartRequest root) => root.mimeType;
+
+  static DownloadStartRequest _setMimeType(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(mimeType: value);
+
+  ZorphyLens<DownloadStartRequest, int> get contentLength =>
+      const ZorphyLens<DownloadStartRequest, int>(
+        path: DownloadStartRequest.contentLengthPointer,
+        get: _getContentLength,
+        set: _setContentLength,
+      );
+
+  static int _getContentLength(DownloadStartRequest root) => root.contentLength;
+
+  static DownloadStartRequest _setContentLength(
+    DownloadStartRequest root,
+    int value,
+  ) => root.copyWith(contentLength: value);
+
+  ZorphyLens<DownloadStartRequest, String?> get suggestedFilename =>
+      const ZorphyLens<DownloadStartRequest, String?>(
+        path: DownloadStartRequest.suggestedFilenamePointer,
+        get: _getSuggestedFilename,
+        set: _setSuggestedFilename,
+      );
+
+  static String? _getSuggestedFilename(DownloadStartRequest root) =>
+      root.suggestedFilename;
+
+  static DownloadStartRequest _setSuggestedFilename(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(suggestedFilename: value);
+
+  ZorphyLens<DownloadStartRequest, String?> get textEncodingName =>
+      const ZorphyLens<DownloadStartRequest, String?>(
+        path: DownloadStartRequest.textEncodingNamePointer,
+        get: _getTextEncodingName,
+        set: _setTextEncodingName,
+      );
+
+  static String? _getTextEncodingName(DownloadStartRequest root) =>
+      root.textEncodingName;
+
+  static DownloadStartRequest _setTextEncodingName(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(textEncodingName: value);
+}
+
+/// Typed field descriptors over [DownloadStartRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `DownloadStartRequestFields.all`.
+abstract final class DownloadStartRequestFields {
+  static const ZorphyField<DownloadStartRequest, Object?> urlWire =
+      ZorphyField<DownloadStartRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: DownloadStartRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<DownloadStartRequest, String?> userAgent =
+      ZorphyField<DownloadStartRequest, String?>(
+        name: 'userAgent',
+        jsonKey: 'userAgent',
+        pointer: DownloadStartRequest.userAgentPointer,
+        get: _getUserAgent,
+        set: _setUserAgent,
+      );
+
+  static const ZorphyField<DownloadStartRequest, String?> contentDisposition =
+      ZorphyField<DownloadStartRequest, String?>(
+        name: 'contentDisposition',
+        jsonKey: 'contentDisposition',
+        pointer: DownloadStartRequest.contentDispositionPointer,
+        get: _getContentDisposition,
+        set: _setContentDisposition,
+      );
+
+  static const ZorphyField<DownloadStartRequest, String?> mimeType =
+      ZorphyField<DownloadStartRequest, String?>(
+        name: 'mimeType',
+        jsonKey: 'mimeType',
+        pointer: DownloadStartRequest.mimeTypePointer,
+        get: _getMimeType,
+        set: _setMimeType,
+      );
+
+  static const ZorphyField<DownloadStartRequest, int> contentLength =
+      ZorphyField<DownloadStartRequest, int>(
+        name: 'contentLength',
+        jsonKey: 'contentLength',
+        pointer: DownloadStartRequest.contentLengthPointer,
+        get: _getContentLength,
+        set: _setContentLength,
+      );
+
+  static const ZorphyField<DownloadStartRequest, String?> suggestedFilename =
+      ZorphyField<DownloadStartRequest, String?>(
+        name: 'suggestedFilename',
+        jsonKey: 'suggestedFilename',
+        pointer: DownloadStartRequest.suggestedFilenamePointer,
+        get: _getSuggestedFilename,
+        set: _setSuggestedFilename,
+      );
+
+  static const ZorphyField<DownloadStartRequest, String?> textEncodingName =
+      ZorphyField<DownloadStartRequest, String?>(
+        name: 'textEncodingName',
+        jsonKey: 'textEncodingName',
+        pointer: DownloadStartRequest.textEncodingNamePointer,
+        get: _getTextEncodingName,
+        set: _setTextEncodingName,
+      );
+
+  static final List<ZorphyField<DownloadStartRequest, Object?>> all =
+      List.unmodifiable([
+        urlWire.asObject,
+        userAgent.asObject,
+        contentDisposition.asObject,
+        mimeType.asObject,
+        contentLength.asObject,
+        suggestedFilename.asObject,
+        textEncodingName.asObject,
+      ]);
+
+  static Object? _getUrlWire(DownloadStartRequest root) => root.urlWire;
+
+  static DownloadStartRequest _setUrlWire(
+    DownloadStartRequest root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  static String? _getUserAgent(DownloadStartRequest root) => root.userAgent;
+
+  static DownloadStartRequest _setUserAgent(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(userAgent: value);
+
+  static String? _getContentDisposition(DownloadStartRequest root) =>
+      root.contentDisposition;
+
+  static DownloadStartRequest _setContentDisposition(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(contentDisposition: value);
+
+  static String? _getMimeType(DownloadStartRequest root) => root.mimeType;
+
+  static DownloadStartRequest _setMimeType(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(mimeType: value);
+
+  static int _getContentLength(DownloadStartRequest root) => root.contentLength;
+
+  static DownloadStartRequest _setContentLength(
+    DownloadStartRequest root,
+    int value,
+  ) => root.copyWith(contentLength: value);
+
+  static String? _getSuggestedFilename(DownloadStartRequest root) =>
+      root.suggestedFilename;
+
+  static DownloadStartRequest _setSuggestedFilename(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(suggestedFilename: value);
+
+  static String? _getTextEncodingName(DownloadStartRequest root) =>
+      root.textEncodingName;
+
+  static DownloadStartRequest _setTextEncodingName(
+    DownloadStartRequest root,
+    String? value,
+  ) => root.copyWith(textEncodingName: value);
 }

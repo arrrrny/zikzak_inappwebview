@@ -1,333 +1,482 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'http_auth_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class HttpAuthResponse {
-  HttpAuthResponse({
-    String? username,
-    String? password,
-    bool? permanentPersistence,
-    HttpAuthResponseAction? action,
-  }) : this.username = username ?? "",
-       this.password = password ?? "",
-       this.permanentPersistence = permanentPersistence ?? false,
-       this.action = action ?? HttpAuthResponseAction.CANCEL;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory HttpAuthResponse.fromJson(Map<String, dynamic> json) =>
-      _$HttpAuthResponseFromJson(json);
+final class HttpAuthResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$HttpAuthResponseRich {
+  const HttpAuthResponse.fromTrusted({
+    this.username = "",
+    this.password = "",
+    this.permanentPersistence = false,
+    this.actionWire,
+  });
 
-  @JsonKey(defaultValue: "")
   final String username;
 
-  @JsonKey(defaultValue: "")
   final String password;
 
-  @JsonKey(defaultValue: false)
   final bool permanentPersistence;
 
-  @JsonKey(
-    defaultValue: HttpAuthResponseAction.CANCEL,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final HttpAuthResponseAction? action;
+  final Object? actionWire;
 
-  HttpAuthResponse copyWith({
-    String? username,
-    String? password,
-    bool? permanentPersistence,
-    HttpAuthResponseAction? action,
-  }) {
-    return HttpAuthResponse(
-      username: username ?? this.username,
-      password: password ?? this.password,
-      permanentPersistence: permanentPersistence ?? this.permanentPersistence,
-      action: action ?? this.action,
-    );
-  }
+  static const HttpAuthResponseLenses lenses = HttpAuthResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  HttpAuthResponse copyWithField<T>(Field<HttpAuthResponse, T> field, T value) {
-    switch (field.name) {
-      case 'username':
-        return copyWith(username: value as String);
-      case 'password':
-        return copyWith(password: value as String);
-      case 'permanentPersistence':
-        return copyWith(permanentPersistence: value as bool);
-      case 'action':
-        return copyWith(action: value as HttpAuthResponseAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'HttpAuthResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String usernamePointer = '/username';
 
-  HttpAuthResponse copyWithHttpAuthResponse({
-    String? username,
-    String? password,
-    bool? permanentPersistence,
-    HttpAuthResponseAction? action,
-  }) {
-    return copyWith(
-      username: username,
-      password: password,
-      permanentPersistence: permanentPersistence,
-      action: action,
-    );
-  }
+  static const String passwordPointer = '/password';
 
-  HttpAuthResponse patchWithHttpAuthResponse([
-    HttpAuthResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? HttpAuthResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return HttpAuthResponse(
-      username: _patchMap.containsKey(HttpAuthResponse$.username)
-          ? ((_patchMap[HttpAuthResponse$.username] is Function)
-                    ? _patchMap[HttpAuthResponse$.username](this.username)
-                    : (_patchMap[HttpAuthResponse$.username] is Patch)
-                    ? _patchMap[HttpAuthResponse$.username].applyTo(
-                        this.username,
-                      )
-                    : _patchMap[HttpAuthResponse$.username])
-                as String
-          : this.username,
-      password: _patchMap.containsKey(HttpAuthResponse$.password)
-          ? ((_patchMap[HttpAuthResponse$.password] is Function)
-                    ? _patchMap[HttpAuthResponse$.password](this.password)
-                    : (_patchMap[HttpAuthResponse$.password] is Patch)
-                    ? _patchMap[HttpAuthResponse$.password].applyTo(
-                        this.password,
-                      )
-                    : _patchMap[HttpAuthResponse$.password])
-                as String
-          : this.password,
-      permanentPersistence:
-          _patchMap.containsKey(HttpAuthResponse$.permanentPersistence)
-          ? ((_patchMap[HttpAuthResponse$.permanentPersistence] is Function)
-                    ? _patchMap[HttpAuthResponse$.permanentPersistence](
-                        this.permanentPersistence,
-                      )
-                    : (_patchMap[HttpAuthResponse$.permanentPersistence]
-                          is Patch)
-                    ? _patchMap[HttpAuthResponse$.permanentPersistence].applyTo(
-                        this.permanentPersistence,
-                      )
-                    : _patchMap[HttpAuthResponse$.permanentPersistence])
-                as bool
-          : this.permanentPersistence,
-      action: _patchMap.containsKey(HttpAuthResponse$.action)
-          ? ((_patchMap[HttpAuthResponse$.action] is Function)
-                    ? _patchMap[HttpAuthResponse$.action](this.action)
-                    : (_patchMap[HttpAuthResponse$.action] is Patch)
-                    ? _patchMap[HttpAuthResponse$.action].applyTo(this.action)
-                    : _patchMap[HttpAuthResponse$.action])
-                as HttpAuthResponseAction?
-          : this.action,
-    );
-  }
+  static const String permanentPersistencePointer = '/permanentPersistence';
+
+  static const String actionWirePointer = '/action';
+
+  HttpAuthResponseCopyWith get copyWith => _HttpAuthResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is HttpAuthResponse &&
-        username == other.username &&
-        password == other.password &&
-        permanentPersistence == other.permanentPersistence &&
-        action == other.action;
+        this.username == other.username &&
+        this.password == other.password &&
+        this.permanentPersistence == other.permanentPersistence &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.username,
-      this.password,
-      this.permanentPersistence,
-      this.action,
+  int get hashCode =>
+      Object.hashAll([username, password, permanentPersistence, actionWire]);
+
+  @override
+  String toString() =>
+      'HttpAuthResponse(username: ${username}, password: ${password}, permanentPersistence: ${permanentPersistence}, actionWire: ${actionWire})';
+
+  HttpAuthResponseAction? get action => actionWire == null
+      ? HttpAuthResponseAction.CANCEL
+      : _actionFromJson(actionWire);
+
+  static ZorphyBoundaryResult<HttpAuthResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<HttpAuthResponse>(
+        targetType: 'HttpAuthResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'username',
+          'password',
+          'permanentPersistence',
+          'action',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_username = rawMap['username'];
+    String? _username;
+    if (rawMap.containsKey('username')) {
+      _username = _boundaryAs<String>(
+        raw_username,
+        usernamePointer,
+        violations,
+      );
+    }
+    final Object? raw_password = rawMap['password'];
+    String? _password;
+    if (rawMap.containsKey('password')) {
+      _password = _boundaryAs<String>(
+        raw_password,
+        passwordPointer,
+        violations,
+      );
+    }
+    final Object? raw_permanentPersistence = rawMap['permanentPersistence'];
+    bool? _permanentPersistence;
+    if (rawMap.containsKey('permanentPersistence')) {
+      _permanentPersistence = _boundaryAs<bool>(
+        raw_permanentPersistence,
+        permanentPersistencePointer,
+        violations,
+      );
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<HttpAuthResponse>(
+        targetType: 'HttpAuthResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<HttpAuthResponse>(
+      HttpAuthResponse.fromTrusted(
+        username: rawMap.containsKey('username')
+            ? _username!
+            : _zorphyDefault_username(),
+        password: rawMap.containsKey('password')
+            ? _password!
+            : _zorphyDefault_password(),
+        permanentPersistence: rawMap.containsKey('permanentPersistence')
+            ? _permanentPersistence!
+            : _zorphyDefault_permanentPersistence(),
+        actionWire: _actionWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'HttpAuthResponse(' +
-        'username: ${username}' +
-        ', ' +
-        'password: ${password}' +
-        ', ' +
-        'permanentPersistence: ${permanentPersistence}' +
-        ', ' +
-        'action: ${action})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$HttpAuthResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding HttpAuthResponse',
+      );
     }
-    return json;
-  }
-}
-
-extension HttpAuthResponsePropertyHelpers on HttpAuthResponse {
-  bool get hasUsername {
-    return this.username.isNotEmpty;
-  }
-
-  bool get noUsername {
-    return this.username.isEmpty;
+    final map = <String, Object?>{};
+    map['username'] = this.username;
+    map['password'] = this.password;
+    map['permanentPersistence'] = this.permanentPersistence;
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get hasPassword {
-    return this.password.isNotEmpty;
+  static String _zorphyDefault_username() {
+    return "";
   }
 
-  bool get noPassword {
-    return this.password.isEmpty;
+  static String _zorphyDefault_password() {
+    return "";
   }
 
-  bool get hasAction {
-    return this.action != null;
+  static bool _zorphyDefault_permanentPersistence() {
+    return false;
   }
 
-  bool get noAction {
-    return this.action == null;
+  static ZorphyBoundaryResult<HttpAuthResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return HttpAuthResponse.fromWire(json);
   }
 
-  HttpAuthResponseAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionCANCEL {
-    return this.action == HttpAuthResponseAction.CANCEL;
-  }
-
-  bool get isActionPROCEED {
-    return this.action == HttpAuthResponseAction.PROCEED;
-  }
-
-  bool get isActionUSE_SAVED_HTTP_AUTH_CREDENTIALS {
-    return this.action ==
-        HttpAuthResponseAction.USE_SAVED_HTTP_AUTH_CREDENTIALS;
-  }
-}
-
-extension HttpAuthResponseSerialization on HttpAuthResponse {
   Map<String, dynamic> toJson() {
-    return _$HttpAuthResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [HttpAuthResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<HttpAuthResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      usernamePointer => ZorphyLens<HttpAuthResponse, Object?>(
+        path: usernamePointer,
+        get: (root) => root.username,
+        set: (root, value) => root.copyWith(username: value as String),
+      ),
+      passwordPointer => ZorphyLens<HttpAuthResponse, Object?>(
+        path: passwordPointer,
+        get: (root) => root.password,
+        set: (root, value) => root.copyWith(password: value as String),
+      ),
+      permanentPersistencePointer => ZorphyLens<HttpAuthResponse, Object?>(
+        path: permanentPersistencePointer,
+        get: (root) => root.permanentPersistence,
+        set: (root, value) =>
+            root.copyWith(permanentPersistence: value as bool),
+      ),
+      actionWirePointer => ZorphyLens<HttpAuthResponse, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum HttpAuthResponse$ { username, password, permanentPersistence, action }
+abstract interface class HttpAuthResponseCopyWith {
+  HttpAuthResponse call({
+    String? username,
+    String? password,
+    bool? permanentPersistence,
+    Object? actionWire,
+  });
+}
 
-class HttpAuthResponsePatch
-    extends PatchBase<HttpAuthResponse, HttpAuthResponse$> {
-  HttpAuthResponse applyTo(HttpAuthResponse entity) {
-    return entity.patchWithHttpAuthResponse(this);
-  }
+final class _HttpAuthResponseCopyWith implements HttpAuthResponseCopyWith {
+  const _HttpAuthResponseCopyWith(this._value);
 
-  HttpAuthResponsePatch withUsername(String? value) {
-    patchMap[HttpAuthResponse$.username] = value;
-    return this;
-  }
+  final HttpAuthResponse _value;
 
-  HttpAuthResponsePatch withPassword(String? value) {
-    patchMap[HttpAuthResponse$.password] = value;
-    return this;
-  }
-
-  HttpAuthResponsePatch withPermanentPersistence(bool? value) {
-    patchMap[HttpAuthResponse$.permanentPersistence] = value;
-    return this;
-  }
-
-  HttpAuthResponsePatch withAction(HttpAuthResponseAction? value) {
-    patchMap[HttpAuthResponse$.action] = value;
-    return this;
+  @override
+  HttpAuthResponse call({
+    Object? username,
+    Object? password,
+    Object? permanentPersistence,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return HttpAuthResponse.fromTrusted(
+      username: username == null ? _value.username : username as String,
+      password: password == null ? _value.password : password as String,
+      permanentPersistence: permanentPersistence == null
+          ? _value.permanentPersistence
+          : permanentPersistence as bool,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [HttpAuthResponse] query construction
+class HttpAuthResponseMockData {
+  HttpAuthResponseMockData._();
+
+  static HttpAuthResponse single({int seed = 0, int depth = 0}) {
+    return HttpAuthResponse.fromTrusted(
+      username: 'username-${seed}',
+      password: 'password-${seed}',
+      permanentPersistence: (seed + 697) % 2 == 0,
+    );
+  }
+
+  static HttpAuthResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<HttpAuthResponse> list({int count = 10}) {
+    return List<HttpAuthResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [HttpAuthResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `HttpAuthResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class HttpAuthResponseLenses {
+  const HttpAuthResponseLenses();
+
+  ZorphyLens<HttpAuthResponse, String> get username =>
+      const ZorphyLens<HttpAuthResponse, String>(
+        path: HttpAuthResponse.usernamePointer,
+        get: _getUsername,
+        set: _setUsername,
+      );
+
+  static String _getUsername(HttpAuthResponse root) => root.username;
+
+  static HttpAuthResponse _setUsername(HttpAuthResponse root, String value) =>
+      root.copyWith(username: value);
+
+  ZorphyLens<HttpAuthResponse, String> get password =>
+      const ZorphyLens<HttpAuthResponse, String>(
+        path: HttpAuthResponse.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
+
+  static String _getPassword(HttpAuthResponse root) => root.password;
+
+  static HttpAuthResponse _setPassword(HttpAuthResponse root, String value) =>
+      root.copyWith(password: value);
+
+  ZorphyLens<HttpAuthResponse, bool> get permanentPersistence =>
+      const ZorphyLens<HttpAuthResponse, bool>(
+        path: HttpAuthResponse.permanentPersistencePointer,
+        get: _getPermanentPersistence,
+        set: _setPermanentPersistence,
+      );
+
+  static bool _getPermanentPersistence(HttpAuthResponse root) =>
+      root.permanentPersistence;
+
+  static HttpAuthResponse _setPermanentPersistence(
+    HttpAuthResponse root,
+    bool value,
+  ) => root.copyWith(permanentPersistence: value);
+
+  ZorphyLens<HttpAuthResponse, Object?> get actionWire =>
+      const ZorphyLens<HttpAuthResponse, Object?>(
+        path: HttpAuthResponse.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(HttpAuthResponse root) => root.actionWire;
+
+  static HttpAuthResponse _setActionWire(
+    HttpAuthResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
+}
+
+/// Typed field descriptors over [HttpAuthResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `HttpAuthResponseFields.all`.
 abstract final class HttpAuthResponseFields {
-  static const username = Field<HttpAuthResponse, String>(
-    'username',
-    _$username,
-  );
+  static const ZorphyField<HttpAuthResponse, String> username =
+      ZorphyField<HttpAuthResponse, String>(
+        name: 'username',
+        jsonKey: 'username',
+        pointer: HttpAuthResponse.usernamePointer,
+        get: _getUsername,
+        set: _setUsername,
+      );
 
-  static const password = Field<HttpAuthResponse, String>(
-    'password',
-    _$password,
-  );
+  static const ZorphyField<HttpAuthResponse, String> password =
+      ZorphyField<HttpAuthResponse, String>(
+        name: 'password',
+        jsonKey: 'password',
+        pointer: HttpAuthResponse.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
 
-  static const permanentPersistence = Field<HttpAuthResponse, bool>(
-    'permanentPersistence',
-    _$permanentPersistence,
-  );
+  static const ZorphyField<HttpAuthResponse, bool> permanentPersistence =
+      ZorphyField<HttpAuthResponse, bool>(
+        name: 'permanentPersistence',
+        jsonKey: 'permanentPersistence',
+        pointer: HttpAuthResponse.permanentPersistencePointer,
+        get: _getPermanentPersistence,
+        set: _setPermanentPersistence,
+      );
 
-  static const action = Field<HttpAuthResponse, HttpAuthResponseAction?>(
-    'action',
-    _$action,
-  );
+  static const ZorphyField<HttpAuthResponse, Object?> actionWire =
+      ZorphyField<HttpAuthResponse, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: HttpAuthResponse.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
 
-  static String _$username(HttpAuthResponse e) {
-    return e.username;
-  }
+  static final List<ZorphyField<HttpAuthResponse, Object?>> all =
+      List.unmodifiable([
+        username.asObject,
+        password.asObject,
+        permanentPersistence.asObject,
+        actionWire.asObject,
+      ]);
 
-  static String _$password(HttpAuthResponse e) {
-    return e.password;
-  }
+  static String _getUsername(HttpAuthResponse root) => root.username;
 
-  static bool _$permanentPersistence(HttpAuthResponse e) {
-    return e.permanentPersistence;
-  }
+  static HttpAuthResponse _setUsername(HttpAuthResponse root, String value) =>
+      root.copyWith(username: value);
 
-  static HttpAuthResponseAction? _$action(HttpAuthResponse e) {
-    return e.action;
-  }
-}
+  static String _getPassword(HttpAuthResponse root) => root.password;
 
-extension HttpAuthResponseCompareE on HttpAuthResponse {
-  Map<String, dynamic> compareToHttpAuthResponse(HttpAuthResponse other) {
-    final Map<String, dynamic> diff = {};
+  static HttpAuthResponse _setPassword(HttpAuthResponse root, String value) =>
+      root.copyWith(password: value);
 
-    if (username != other.username) {
-      diff['username'] = () => other.username;
-    }
+  static bool _getPermanentPersistence(HttpAuthResponse root) =>
+      root.permanentPersistence;
 
-    if (password != other.password) {
-      diff['password'] = () => other.password;
-    }
+  static HttpAuthResponse _setPermanentPersistence(
+    HttpAuthResponse root,
+    bool value,
+  ) => root.copyWith(permanentPersistence: value);
 
-    if (permanentPersistence != other.permanentPersistence) {
-      diff['permanentPersistence'] = () => other.permanentPersistence;
-    }
+  static Object? _getActionWire(HttpAuthResponse root) => root.actionWire;
 
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static HttpAuthResponse _setActionWire(
+    HttpAuthResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }

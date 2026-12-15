@@ -12,7 +12,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('JsAlertResponse', () {
     test('default constructor keeps the fork defaults', () {
-      final r = JsAlertResponse();
+      final r = JsAlertResponse.fromTrusted(confirmButtonTitle: '', handledByClient: false, message: '', );
       expect(r.message, '');
       expect(r.confirmButtonTitle, '');
       expect(r.handledByClient, false);
@@ -20,7 +20,7 @@ void main() {
     });
 
     test('toJson emits the fork wire format (int action)', () {
-      final r = JsAlertResponse(message: 'hello', handledByClient: true);
+      final r = JsAlertResponse.fromTrusted(confirmButtonTitle: '', message: 'hello', handledByClient: true);
       expect(r.toJson(), {
         'message': 'hello',
         'confirmButtonTitle': '',
@@ -30,12 +30,12 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant (same as old fromMap)', () {
-      final r = JsAlertResponse.fromJson({
+      final r = JsAlertResponse.fromWire({
         'message': null,
         'confirmButtonTitle': null,
         'handledByClient': null,
         'action': null,
-      });
+      }).getOrThrow();
       expect(r.message, '');
       expect(r.confirmButtonTitle, '');
       expect(r.handledByClient, false);
@@ -43,17 +43,17 @@ void main() {
     });
 
     test('fromJson(toJson) round-trips', () {
-      final r = JsAlertResponse(
+      final r = JsAlertResponse.fromTrusted(
         message: 'm',
         confirmButtonTitle: 'OK',
         handledByClient: true,
-        action: JsAlertResponseAction.CONFIRM,
+        actionWire: JsAlertResponseAction.CONFIRM,
       );
-      expect(JsAlertResponse.fromJson(r.toJson()), r);
+      expect(JsAlertResponse.fromWire(r.toJson()).getOrThrow(), r);
     });
 
     test('copyWith is available (zorphy addition)', () {
-      final r = JsAlertResponse(message: 'a');
+      final r = JsAlertResponse.fromTrusted(confirmButtonTitle: '', handledByClient: false, message: 'a');
       expect(r.copyWith(message: 'b').message, 'b');
       expect(r.copyWith().message, 'a');
     });
@@ -61,8 +61,8 @@ void main() {
 
   group('JsAlertRequest', () {
     test('WebUri round-trips through toJson/fromJson via toString', () {
-      final r = JsAlertRequest(
-        url: WebUri('https://flutter.dev'),
+      final r = JsAlertRequest.fromTrusted(
+        urlWire:  WebUri('https://flutter.dev').toString(),
         message: 'm',
         isMainFrame: true,
       );
@@ -70,14 +70,14 @@ void main() {
       expect(map['url'], 'https://flutter.dev');
       expect(map['message'], 'm');
       expect(map['isMainFrame'], true);
-      final back = JsAlertRequest.fromJson(map);
+      final back = JsAlertRequest.fromWire(map).getOrThrow();
       expect(back.url?.toString(), 'https://flutter.dev');
       expect(back.message, 'm');
       expect(back.isMainFrame, true);
     });
 
     test('null url and missing keys stay null', () {
-      final r = JsAlertRequest.fromJson({'message': 'only'});
+      final r = JsAlertRequest.fromWire({'message': 'only'}).getOrThrow();
       expect(r.url, isNull);
       expect(r.isMainFrame, isNull);
       expect(r.message, 'only');
@@ -86,10 +86,10 @@ void main() {
 
   group('JsConfirmResponse / JsPromptResponse / JsBeforeUnloadResponse', () {
     test('default actions match the fork', () {
-      expect(JsConfirmResponse().action, JsConfirmResponseAction.CANCEL);
-      expect(JsPromptResponse().action, JsPromptResponseAction.CANCEL);
+      expect(JsConfirmResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', handledByClient: false, message: '', ).action, JsConfirmResponseAction.CANCEL);
+      expect(JsPromptResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', defaultValue: '', handledByClient: false, message: '', ).action, JsPromptResponseAction.CANCEL);
       expect(
-        JsBeforeUnloadResponse().action,
+        JsBeforeUnloadResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', handledByClient: false, message: '', ).action,
         JsBeforeUnloadResponseAction.CONFIRM,
       );
     });
@@ -97,18 +97,18 @@ void main() {
     test('action enums serialize as ints on the wire', () {
       expect(JsConfirmResponseAction.CONFIRM.index, 0);
       expect(JsConfirmResponseAction.CANCEL.index, 1);
-      final r = JsConfirmResponse(action: JsConfirmResponseAction.CANCEL);
+      final r = JsConfirmResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', handledByClient: false, message: '', actionWire: JsConfirmResponseAction.CANCEL);
       expect(r.toJson()['action'], 1);
       expect(
-        JsConfirmResponse.fromJson({'action': 1}).action,
+        JsConfirmResponse.fromWire({'action': 1}).getOrThrow().action,
         JsConfirmResponseAction.CANCEL,
       );
     });
 
     test('prompt value field is nullable and round-trips', () {
-      final r = JsPromptResponse(value: 'typed');
+      final r = JsPromptResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', defaultValue: '', handledByClient: false, message: '', value: 'typed');
       expect(r.toJson()['value'], 'typed');
-      expect(JsPromptResponse.fromJson({'value': 'typed'}).value, 'typed');
+      expect(JsPromptResponse.fromWire({'value': 'typed'}).getOrThrow().value, 'typed');
     });
   });
 }

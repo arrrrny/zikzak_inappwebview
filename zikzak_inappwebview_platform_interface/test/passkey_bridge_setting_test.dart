@@ -9,7 +9,7 @@ import 'package:zikzak_inappwebview_platform_interface/src/domain/entities/in_ap
 void main() {
   group('passkeyBridgeEnabled setting (issue #384 B2)', () {
     test('exists on InAppWebViewSettings and serializes the armed default', () {
-      final settings = InAppWebViewSettings();
+      final settings = InAppWebViewSettings.fromTrusted();
       final map = settings.toJson();
       expect(map.containsKey('passkeyBridgeEnabled'), isTrue);
       // The armed default is what ships on the wire; the native layer treats
@@ -19,16 +19,16 @@ void main() {
     });
 
     test('an explicit false round-trips false', () {
-      final settings = InAppWebViewSettings(passkeyBridgeEnabled: false);
+      final settings = InAppWebViewSettings.fromTrusted(passkeyBridgeEnabled: false);
       final map = settings.toJson();
       expect(map['passkeyBridgeEnabled'], isFalse);
 
-      final restored = InAppWebViewSettings.fromJson(map);
+      final restored = InAppWebViewSettings.fromWire(map).getOrThrow();
       expect(restored.passkeyBridgeEnabled, isFalse);
     });
 
     test('an explicit true round-trips true', () {
-      final settings = InAppWebViewSettings(passkeyBridgeEnabled: true);
+      final settings = InAppWebViewSettings.fromTrusted(passkeyBridgeEnabled: true);
       final map = settings.toJson();
       expect(map['passkeyBridgeEnabled'], isTrue);
     });

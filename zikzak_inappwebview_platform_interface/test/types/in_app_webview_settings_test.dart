@@ -19,7 +19,7 @@ void main() {
     test(
       'default-constructed settings omit the key (includeIfNull: false)',
       () {
-        final settings = InAppWebViewSettings();
+        final settings = InAppWebViewSettings.fromTrusted();
         final map = settings.toJson();
         expect(
           map.containsKey('persistentStoreIdentifier'),
@@ -36,7 +36,7 @@ void main() {
 
     test('a non-null value is included verbatim in the wire format', () {
       const id = 'alice-profile';
-      final settings = InAppWebViewSettings(persistentStoreIdentifier: id);
+      final settings = InAppWebViewSettings.fromTrusted(persistentStoreIdentifier: id);
       final map = settings.toJson();
       expect(map['persistentStoreIdentifier'], 'alice-profile');
       expect(settings.persistentStoreIdentifier, 'alice-profile');
@@ -44,8 +44,8 @@ void main() {
 
     test('round-trips a raw UUID string', () {
       const id = '550e8400-e29b-41d4-a716-446655440000';
-      final settings = InAppWebViewSettings(persistentStoreIdentifier: id);
-      final restored = InAppWebViewSettings.fromJson(settings.toJson());
+      final settings = InAppWebViewSettings.fromTrusted(persistentStoreIdentifier: id);
+      final restored = InAppWebViewSettings.fromWire(settings.toJson()).getOrThrow();
       expect(restored.persistentStoreIdentifier, id);
     });
 
@@ -54,15 +54,15 @@ void main() {
       // derived from a profile dir's canonical path.
       const id =
           '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08';
-      final settings = InAppWebViewSettings(persistentStoreIdentifier: id);
-      final restored = InAppWebViewSettings.fromJson(settings.toJson());
+      final settings = InAppWebViewSettings.fromTrusted(persistentStoreIdentifier: id);
+      final restored = InAppWebViewSettings.fromWire(settings.toJson()).getOrThrow();
       expect(restored.persistentStoreIdentifier, id);
     });
 
     test('round-trips an arbitrary stable string (SHA-256-fallback path)', () {
       const id = 'multi-account-dashboard::profile-7';
-      final settings = InAppWebViewSettings(persistentStoreIdentifier: id);
-      final restored = InAppWebViewSettings.fromJson(settings.toJson());
+      final settings = InAppWebViewSettings.fromTrusted(persistentStoreIdentifier: id);
+      final restored = InAppWebViewSettings.fromWire(settings.toJson()).getOrThrow();
       expect(restored.persistentStoreIdentifier, id);
     });
 
@@ -74,7 +74,7 @@ void main() {
         // string leak through and surprise the native side — verify the
         // explicit-null path produces a missing key, mirroring the
         // includeIfNull: false semantics.
-        final settings = InAppWebViewSettings(persistentStoreIdentifier: null);
+        final settings = InAppWebViewSettings.fromTrusted(persistentStoreIdentifier: null);
         final map = settings.toJson();
         expect(map.containsKey('persistentStoreIdentifier'), isFalse);
       },
@@ -86,7 +86,7 @@ void main() {
       // exclusion; the native init resolves it (incognito takes
       // precedence). Pin the wire format so the native side reliably
       // receives both keys when both are set.
-      final settings = InAppWebViewSettings(
+      final settings = InAppWebViewSettings.fromTrusted(
         incognito: true,
         persistentStoreIdentifier: 'alice-profile',
       );
@@ -100,7 +100,7 @@ void main() {
     // U1 — FR-002: the option MUST default to disabled (false) so overlays are
     // preserved unless the developer explicitly opts in.
     test('default-constructed settings expose dismissDialogues == false', () {
-      final settings = InAppWebViewSettings();
+      final settings = InAppWebViewSettings.fromTrusted();
       expect(
         settings.dismissDialogues,
         isFalse,
@@ -110,7 +110,7 @@ void main() {
 
     // U2 — FR-001: the option MUST be settable to true.
     test('dismissDialogues: true is exposed as true', () {
-      final settings = InAppWebViewSettings(dismissDialogues: true);
+      final settings = InAppWebViewSettings.fromTrusted(dismissDialogues: true);
       expect(settings.dismissDialogues, isTrue);
     });
 
@@ -120,8 +120,8 @@ void main() {
       'dismissDialogues round-trips through toJson/fromJson (true and false)',
       () {
         for (final value in const [true, false]) {
-          final settings = InAppWebViewSettings(dismissDialogues: value);
-          final restored = InAppWebViewSettings.fromJson(settings.toJson());
+          final settings = InAppWebViewSettings.fromTrusted(dismissDialogues: value);
+          final restored = InAppWebViewSettings.fromWire(settings.toJson()).getOrThrow();
           expect(
             restored.dismissDialogues,
             value,
@@ -131,9 +131,9 @@ void main() {
           );
         }
         // The implicit default also serializes to false and restores to false.
-        final def = InAppWebViewSettings();
+        final def = InAppWebViewSettings.fromTrusted();
         expect(
-          InAppWebViewSettings.fromJson(def.toJson()).dismissDialogues,
+          InAppWebViewSettings.fromWire(def.toJson()).getOrThrow().dismissDialogues,
           isFalse,
         );
       },

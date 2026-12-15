@@ -1,14 +1,9 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'printer.zorphy.dart';
-part 'printer.g.dart';
 
 ///Class representing the printer used by a [PlatformPrintJobController].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $Printer {
   ///The unique id of the printer.
   String? get id;

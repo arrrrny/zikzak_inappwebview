@@ -9,7 +9,3 @@ targets:
         enabled: true
         generate_for:
           - lib/src/domain/entities/**
-      json_serializable:json_serializable:
-        enabled: true
-        generate_for:
-          - lib/src/domain/entities/**

@@ -3,7 +3,6 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'dart:typed_data';
 
 part 'ui_image.zorphy.dart';
-part 'ui_image.g.dart';
 
 ///Class that represents an object that manages iOS and MacOS image data in your app.
 ///
@@ -13,12 +12,12 @@ part 'ui_image.g.dart';
 ///**Officially Supported Platforms/Implementations**:
 ///iOS
 ///MacOS
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $UIImage {
+abstract interface class _$UIImageRich {
+  Uint8List? get data;
+}
+
+@ZorphyValue()
+abstract class $UIImage implements _$UIImageRich {
   ///The name of the image asset or file.
   String? get name;
 
@@ -26,11 +25,13 @@ abstract class $UIImage {
   String? get systemName;
 
   ///The data object containing the image data.
-  @JsonKey(fromJson: _dataFromJson, toJson: _dataToJson)
-  Uint8List? get data;
+  @ZorphyField(wireName: 'data')
+  Object? get dataWire;
+
+  @override
+  Uint8List? get data => _dataFromJson(dataWire);
 }
 
 Uint8List? _dataFromJson(Object? value) =>
     value == null ? null : Uint8List.fromList((value as List).cast<int>());
 
-Object? _dataToJson(Uint8List? value) => value?.toList();

@@ -7,18 +7,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'ajax_request_event.zorphy.dart';
-part 'ajax_request_event.g.dart';
 
 ///Class used by [AjaxRequest] class. It represents events measuring progress of an [AjaxRequest].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $AjaxRequestEvent {
-  ///Event type.
-  @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)
+abstract interface class _$AjaxRequestEventRich {
   AjaxRequestEventType? get type;
+}
+
+@ZorphyValue()
+abstract class $AjaxRequestEvent implements _$AjaxRequestEventRich {
+  ///Event type.
+  @ZorphyField(wireName: 'type')
+  Object? get typeWire;
+
+  @override
+  AjaxRequestEventType? get type => _typeFromJson(typeWire);
 
   ///Is a Boolean flag indicating if the total work to be done, and the amount of work already done, by the underlying process is calculable.
   ///In other words, it tells if the progress is measurable or not.
@@ -55,23 +57,3 @@ AjaxRequestEventType? _typeFromJson(Object? value) {
   return null;
 }
 
-Object? _typeToJson(AjaxRequestEventType? type) {
-  switch (type) {
-    case AjaxRequestEventType.LOADSTART:
-      return 'loadstart';
-    case AjaxRequestEventType.LOAD:
-      return 'load';
-    case AjaxRequestEventType.LOADEND:
-      return 'loadend';
-    case AjaxRequestEventType.PROGRESS:
-      return 'progress';
-    case AjaxRequestEventType.ERROR:
-      return 'error';
-    case AjaxRequestEventType.ABORT:
-      return 'abort';
-    case AjaxRequestEventType.TIMEOUT:
-      return 'timeout';
-    case null:
-      return null;
-  }
-}

@@ -1,27 +1,30 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'ajax_request_event.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class AjaxRequestEvent {
-  AjaxRequestEvent({
-    AjaxRequestEventType? this.type,
-    bool? this.lengthComputable,
-    int? this.loaded,
-    int? this.total,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class AjaxRequestEvent
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$AjaxRequestEventRich {
+  const AjaxRequestEvent.fromTrusted({
+    this.typeWire,
+    this.lengthComputable,
+    this.loaded,
+    this.total,
   });
 
-  factory AjaxRequestEvent.fromJson(Map<String, dynamic> json) =>
-      _$AjaxRequestEventFromJson(json);
-
-  @JsonKey(toJson: _typeToJson, fromJson: _typeFromJson)
-  final AjaxRequestEventType? type;
+  final Object? typeWire;
 
   final bool? lengthComputable;
 
@@ -29,320 +32,431 @@ class AjaxRequestEvent {
 
   final int? total;
 
-  AjaxRequestEvent copyWith({
-    AjaxRequestEventType? type,
-    bool? lengthComputable,
-    int? loaded,
-    int? total,
-  }) {
-    return AjaxRequestEvent(
-      type: type ?? this.type,
-      lengthComputable: lengthComputable ?? this.lengthComputable,
-      loaded: loaded ?? this.loaded,
-      total: total ?? this.total,
-    );
-  }
+  static const AjaxRequestEventLenses lenses = AjaxRequestEventLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  AjaxRequestEvent copyWithField<T>(Field<AjaxRequestEvent, T> field, T value) {
-    switch (field.name) {
-      case 'type':
-        return copyWith(type: value as AjaxRequestEventType?);
-      case 'lengthComputable':
-        return copyWith(lengthComputable: value as bool?);
-      case 'loaded':
-        return copyWith(loaded: value as int?);
-      case 'total':
-        return copyWith(total: value as int?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'AjaxRequestEvent has no settable field with this name',
-        );
-    }
-  }
+  static const String typeWirePointer = '/type';
 
-  AjaxRequestEvent copyWithAjaxRequestEvent({
-    AjaxRequestEventType? type,
-    bool? lengthComputable,
-    int? loaded,
-    int? total,
-  }) {
-    return copyWith(
-      type: type,
-      lengthComputable: lengthComputable,
-      loaded: loaded,
-      total: total,
-    );
-  }
+  static const String lengthComputablePointer = '/lengthComputable';
 
-  AjaxRequestEvent patchWithAjaxRequestEvent([
-    AjaxRequestEventPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? AjaxRequestEventPatch();
-    final _patchMap = _patcher.patchMap;
-    return AjaxRequestEvent(
-      type: _patchMap.containsKey(AjaxRequestEvent$.type)
-          ? ((_patchMap[AjaxRequestEvent$.type] is Function)
-                    ? _patchMap[AjaxRequestEvent$.type](this.type)
-                    : (_patchMap[AjaxRequestEvent$.type] is Patch)
-                    ? _patchMap[AjaxRequestEvent$.type].applyTo(this.type)
-                    : _patchMap[AjaxRequestEvent$.type])
-                as AjaxRequestEventType?
-          : this.type,
-      lengthComputable:
-          _patchMap.containsKey(AjaxRequestEvent$.lengthComputable)
-          ? ((_patchMap[AjaxRequestEvent$.lengthComputable] is Function)
-                    ? _patchMap[AjaxRequestEvent$.lengthComputable](
-                        this.lengthComputable,
-                      )
-                    : (_patchMap[AjaxRequestEvent$.lengthComputable] is Patch)
-                    ? _patchMap[AjaxRequestEvent$.lengthComputable].applyTo(
-                        this.lengthComputable,
-                      )
-                    : _patchMap[AjaxRequestEvent$.lengthComputable])
-                as bool?
-          : this.lengthComputable,
-      loaded: _patchMap.containsKey(AjaxRequestEvent$.loaded)
-          ? ((_patchMap[AjaxRequestEvent$.loaded] is Function)
-                    ? _patchMap[AjaxRequestEvent$.loaded](this.loaded)
-                    : (_patchMap[AjaxRequestEvent$.loaded] is Patch)
-                    ? _patchMap[AjaxRequestEvent$.loaded].applyTo(this.loaded)
-                    : _patchMap[AjaxRequestEvent$.loaded])
-                as int?
-          : this.loaded,
-      total: _patchMap.containsKey(AjaxRequestEvent$.total)
-          ? ((_patchMap[AjaxRequestEvent$.total] is Function)
-                    ? _patchMap[AjaxRequestEvent$.total](this.total)
-                    : (_patchMap[AjaxRequestEvent$.total] is Patch)
-                    ? _patchMap[AjaxRequestEvent$.total].applyTo(this.total)
-                    : _patchMap[AjaxRequestEvent$.total])
-                as int?
-          : this.total,
-    );
-  }
+  static const String loadedPointer = '/loaded';
+
+  static const String totalPointer = '/total';
+
+  AjaxRequestEventCopyWith get copyWith => _AjaxRequestEventCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is AjaxRequestEvent &&
-        type == other.type &&
-        lengthComputable == other.lengthComputable &&
-        loaded == other.loaded &&
-        total == other.total;
+        this.typeWire == other.typeWire &&
+        this.lengthComputable == other.lengthComputable &&
+        this.loaded == other.loaded &&
+        this.total == other.total;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.type,
-      this.lengthComputable,
-      this.loaded,
-      this.total,
+  int get hashCode =>
+      Object.hashAll([typeWire, lengthComputable, loaded, total]);
+
+  @override
+  String toString() =>
+      'AjaxRequestEvent(typeWire: ${typeWire}, lengthComputable: ${lengthComputable}, loaded: ${loaded}, total: ${total})';
+
+  AjaxRequestEventType? get type => _typeFromJson(typeWire);
+
+  static ZorphyBoundaryResult<AjaxRequestEvent> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AjaxRequestEvent>(
+        targetType: 'AjaxRequestEvent',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'type',
+          'lengthComputable',
+          'loaded',
+          'total',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_typeWire = rawMap['type'];
+    Object? _typeWire;
+    if (raw_typeWire != null) {
+      _typeWire = _boundaryAs<Object>(
+        raw_typeWire,
+        typeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_lengthComputable = rawMap['lengthComputable'];
+    bool? _lengthComputable;
+    if (raw_lengthComputable != null) {
+      _lengthComputable = _boundaryAs<bool>(
+        raw_lengthComputable,
+        lengthComputablePointer,
+        violations,
+      );
+    }
+    final Object? raw_loaded = rawMap['loaded'];
+    int? _loaded;
+    if (raw_loaded != null) {
+      _loaded = _boundaryAs<int>(raw_loaded, loadedPointer, violations);
+    }
+    final Object? raw_total = rawMap['total'];
+    int? _total;
+    if (raw_total != null) {
+      _total = _boundaryAs<int>(raw_total, totalPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AjaxRequestEvent>(
+        targetType: 'AjaxRequestEvent',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AjaxRequestEvent>(
+      AjaxRequestEvent.fromTrusted(
+        typeWire: _typeWire,
+        lengthComputable: _lengthComputable,
+        loaded: _loaded,
+        total: _total,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'AjaxRequestEvent(' +
-        'type: ${type}' +
-        ', ' +
-        'lengthComputable: ${lengthComputable}' +
-        ', ' +
-        'loaded: ${loaded}' +
-        ', ' +
-        'total: ${total})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$AjaxRequestEventToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AjaxRequestEvent',
+      );
     }
-    return json;
-  }
-}
-
-extension AjaxRequestEventPropertyHelpers on AjaxRequestEvent {
-  bool get hasType {
-    return this.type != null;
-  }
-
-  bool get noType {
-    return this.type == null;
-  }
-
-  AjaxRequestEventType get typeRequired {
-    return this.type ?? (throw StateError('type is required but was null'));
-  }
-
-  bool get isTypeLOADSTART {
-    return this.type == AjaxRequestEventType.LOADSTART;
-  }
-
-  bool get isTypeLOAD {
-    return this.type == AjaxRequestEventType.LOAD;
+    final map = <String, Object?>{};
+    final _typeWire = this.typeWire;
+    if (_typeWire != null) {
+      map['type'] = _typeWire;
+    }
+    final _lengthComputable = this.lengthComputable;
+    if (_lengthComputable != null) {
+      map['lengthComputable'] = _lengthComputable;
+    }
+    final _loaded = this.loaded;
+    if (_loaded != null) {
+      map['loaded'] = _loaded;
+    }
+    final _total = this.total;
+    if (_total != null) {
+      map['total'] = _total;
+    }
+    return map;
   }
 
-  bool get isTypeLOADEND {
-    return this.type == AjaxRequestEventType.LOADEND;
+  static ZorphyBoundaryResult<AjaxRequestEvent> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AjaxRequestEvent.fromWire(json);
   }
 
-  bool get isTypePROGRESS {
-    return this.type == AjaxRequestEventType.PROGRESS;
-  }
-
-  bool get isTypeERROR {
-    return this.type == AjaxRequestEventType.ERROR;
-  }
-
-  bool get isTypeABORT {
-    return this.type == AjaxRequestEventType.ABORT;
-  }
-
-  bool get isTypeTIMEOUT {
-    return this.type == AjaxRequestEventType.TIMEOUT;
-  }
-
-  bool get hasLengthComputable {
-    return this.lengthComputable != null;
-  }
-
-  bool get noLengthComputable {
-    return this.lengthComputable == null;
-  }
-
-  bool get lengthComputableRequired {
-    return this.lengthComputable ??
-        (throw StateError('lengthComputable is required but was null'));
-  }
-
-  bool get hasLoaded {
-    return this.loaded != null;
-  }
-
-  bool get noLoaded {
-    return this.loaded == null;
-  }
-
-  int get loadedRequired {
-    return this.loaded ?? (throw StateError('loaded is required but was null'));
-  }
-
-  bool get hasTotal {
-    return this.total != null;
-  }
-
-  bool get noTotal {
-    return this.total == null;
-  }
-
-  int get totalRequired {
-    return this.total ?? (throw StateError('total is required but was null'));
-  }
-}
-
-extension AjaxRequestEventSerialization on AjaxRequestEvent {
   Map<String, dynamic> toJson() {
-    return _$AjaxRequestEventToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AjaxRequestEvent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AjaxRequestEvent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      typeWirePointer => ZorphyLens<AjaxRequestEvent, Object?>(
+        path: typeWirePointer,
+        get: (root) => root.typeWire,
+        set: (root, value) => root.copyWith(typeWire: value as Object?),
+      ),
+      lengthComputablePointer => ZorphyLens<AjaxRequestEvent, Object?>(
+        path: lengthComputablePointer,
+        get: (root) => root.lengthComputable,
+        set: (root, value) => root.copyWith(lengthComputable: value as bool?),
+      ),
+      loadedPointer => ZorphyLens<AjaxRequestEvent, Object?>(
+        path: loadedPointer,
+        get: (root) => root.loaded,
+        set: (root, value) => root.copyWith(loaded: value as int?),
+      ),
+      totalPointer => ZorphyLens<AjaxRequestEvent, Object?>(
+        path: totalPointer,
+        get: (root) => root.total,
+        set: (root, value) => root.copyWith(total: value as int?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum AjaxRequestEvent$ { type, lengthComputable, loaded, total }
+abstract interface class AjaxRequestEventCopyWith {
+  AjaxRequestEvent call({
+    Object? typeWire,
+    bool? lengthComputable,
+    int? loaded,
+    int? total,
+  });
+}
 
-class AjaxRequestEventPatch
-    extends PatchBase<AjaxRequestEvent, AjaxRequestEvent$> {
-  AjaxRequestEvent applyTo(AjaxRequestEvent entity) {
-    return entity.patchWithAjaxRequestEvent(this);
-  }
+final class _AjaxRequestEventCopyWith implements AjaxRequestEventCopyWith {
+  const _AjaxRequestEventCopyWith(this._value);
 
-  AjaxRequestEventPatch withType(AjaxRequestEventType? value) {
-    patchMap[AjaxRequestEvent$.type] = value;
-    return this;
-  }
+  final AjaxRequestEvent _value;
 
-  AjaxRequestEventPatch withLengthComputable(bool? value) {
-    patchMap[AjaxRequestEvent$.lengthComputable] = value;
-    return this;
-  }
-
-  AjaxRequestEventPatch withLoaded(int? value) {
-    patchMap[AjaxRequestEvent$.loaded] = value;
-    return this;
-  }
-
-  AjaxRequestEventPatch withTotal(int? value) {
-    patchMap[AjaxRequestEvent$.total] = value;
-    return this;
+  @override
+  AjaxRequestEvent call({
+    Object? typeWire = _sentinel,
+    Object? lengthComputable = _sentinel,
+    Object? loaded = _sentinel,
+    Object? total = _sentinel,
+  }) {
+    _value;
+    return AjaxRequestEvent.fromTrusted(
+      typeWire: _zorphyCopyWithIdentical(typeWire, _sentinel)
+          ? _value.typeWire
+          : typeWire as Object?,
+      lengthComputable: _zorphyCopyWithIdentical(lengthComputable, _sentinel)
+          ? _value.lengthComputable
+          : lengthComputable as bool?,
+      loaded: _zorphyCopyWithIdentical(loaded, _sentinel)
+          ? _value.loaded
+          : loaded as int?,
+      total: _zorphyCopyWithIdentical(total, _sentinel)
+          ? _value.total
+          : total as int?,
+    );
   }
 }
 
-/// Field descriptors for [AjaxRequestEvent] query construction
+class AjaxRequestEventMockData {
+  AjaxRequestEventMockData._();
+
+  static AjaxRequestEvent single({int seed = 0, int depth = 0}) {
+    return AjaxRequestEvent.fromTrusted(
+      lengthComputable: seed.isEven,
+      loaded: seed % 97 + 197,
+      total: seed % 97 + 828,
+    );
+  }
+
+  static AjaxRequestEvent? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AjaxRequestEvent> list({int count = 10}) {
+    return List<AjaxRequestEvent>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [AjaxRequestEvent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AjaxRequestEvent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AjaxRequestEventLenses {
+  const AjaxRequestEventLenses();
+
+  ZorphyLens<AjaxRequestEvent, Object?> get typeWire =>
+      const ZorphyLens<AjaxRequestEvent, Object?>(
+        path: AjaxRequestEvent.typeWirePointer,
+        get: _getTypeWire,
+        set: _setTypeWire,
+      );
+
+  static Object? _getTypeWire(AjaxRequestEvent root) => root.typeWire;
+
+  static AjaxRequestEvent _setTypeWire(AjaxRequestEvent root, Object? value) =>
+      root.copyWith(typeWire: value);
+
+  ZorphyLens<AjaxRequestEvent, bool?> get lengthComputable =>
+      const ZorphyLens<AjaxRequestEvent, bool?>(
+        path: AjaxRequestEvent.lengthComputablePointer,
+        get: _getLengthComputable,
+        set: _setLengthComputable,
+      );
+
+  static bool? _getLengthComputable(AjaxRequestEvent root) =>
+      root.lengthComputable;
+
+  static AjaxRequestEvent _setLengthComputable(
+    AjaxRequestEvent root,
+    bool? value,
+  ) => root.copyWith(lengthComputable: value);
+
+  ZorphyLens<AjaxRequestEvent, int?> get loaded =>
+      const ZorphyLens<AjaxRequestEvent, int?>(
+        path: AjaxRequestEvent.loadedPointer,
+        get: _getLoaded,
+        set: _setLoaded,
+      );
+
+  static int? _getLoaded(AjaxRequestEvent root) => root.loaded;
+
+  static AjaxRequestEvent _setLoaded(AjaxRequestEvent root, int? value) =>
+      root.copyWith(loaded: value);
+
+  ZorphyLens<AjaxRequestEvent, int?> get total =>
+      const ZorphyLens<AjaxRequestEvent, int?>(
+        path: AjaxRequestEvent.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
+
+  static int? _getTotal(AjaxRequestEvent root) => root.total;
+
+  static AjaxRequestEvent _setTotal(AjaxRequestEvent root, int? value) =>
+      root.copyWith(total: value);
+}
+
+/// Typed field descriptors over [AjaxRequestEvent] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AjaxRequestEventFields.all`.
 abstract final class AjaxRequestEventFields {
-  static const type = Field<AjaxRequestEvent, AjaxRequestEventType?>(
-    'type',
-    _$type,
-  );
+  static const ZorphyField<AjaxRequestEvent, Object?> typeWire =
+      ZorphyField<AjaxRequestEvent, Object?>(
+        name: 'typeWire',
+        jsonKey: 'type',
+        pointer: AjaxRequestEvent.typeWirePointer,
+        wireName: 'type',
+        get: _getTypeWire,
+        set: _setTypeWire,
+      );
 
-  static const lengthComputable = Field<AjaxRequestEvent, bool?>(
-    'lengthComputable',
-    _$lengthComputable,
-  );
+  static const ZorphyField<AjaxRequestEvent, bool?> lengthComputable =
+      ZorphyField<AjaxRequestEvent, bool?>(
+        name: 'lengthComputable',
+        jsonKey: 'lengthComputable',
+        pointer: AjaxRequestEvent.lengthComputablePointer,
+        get: _getLengthComputable,
+        set: _setLengthComputable,
+      );
 
-  static const loaded = Field<AjaxRequestEvent, int?>('loaded', _$loaded);
+  static const ZorphyField<AjaxRequestEvent, int?> loaded =
+      ZorphyField<AjaxRequestEvent, int?>(
+        name: 'loaded',
+        jsonKey: 'loaded',
+        pointer: AjaxRequestEvent.loadedPointer,
+        get: _getLoaded,
+        set: _setLoaded,
+      );
 
-  static const total = Field<AjaxRequestEvent, int?>('total', _$total);
+  static const ZorphyField<AjaxRequestEvent, int?> total =
+      ZorphyField<AjaxRequestEvent, int?>(
+        name: 'total',
+        jsonKey: 'total',
+        pointer: AjaxRequestEvent.totalPointer,
+        get: _getTotal,
+        set: _setTotal,
+      );
 
-  static AjaxRequestEventType? _$type(AjaxRequestEvent e) {
-    return e.type;
-  }
+  static final List<ZorphyField<AjaxRequestEvent, Object?>> all =
+      List.unmodifiable([
+        typeWire.asObject,
+        lengthComputable.asObject,
+        loaded.asObject,
+        total.asObject,
+      ]);
 
-  static bool? _$lengthComputable(AjaxRequestEvent e) {
-    return e.lengthComputable;
-  }
+  static Object? _getTypeWire(AjaxRequestEvent root) => root.typeWire;
 
-  static int? _$loaded(AjaxRequestEvent e) {
-    return e.loaded;
-  }
+  static AjaxRequestEvent _setTypeWire(AjaxRequestEvent root, Object? value) =>
+      root.copyWith(typeWire: value);
 
-  static int? _$total(AjaxRequestEvent e) {
-    return e.total;
-  }
-}
+  static bool? _getLengthComputable(AjaxRequestEvent root) =>
+      root.lengthComputable;
 
-extension AjaxRequestEventCompareE on AjaxRequestEvent {
-  Map<String, dynamic> compareToAjaxRequestEvent(AjaxRequestEvent other) {
-    final Map<String, dynamic> diff = {};
+  static AjaxRequestEvent _setLengthComputable(
+    AjaxRequestEvent root,
+    bool? value,
+  ) => root.copyWith(lengthComputable: value);
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static int? _getLoaded(AjaxRequestEvent root) => root.loaded;
 
-    if (lengthComputable != other.lengthComputable) {
-      diff['lengthComputable'] = () => other.lengthComputable;
-    }
+  static AjaxRequestEvent _setLoaded(AjaxRequestEvent root, int? value) =>
+      root.copyWith(loaded: value);
 
-    if (loaded != other.loaded) {
-      diff['loaded'] = () => other.loaded;
-    }
+  static int? _getTotal(AjaxRequestEvent root) => root.total;
 
-    if (total != other.total) {
-      diff['total'] = () => other.total;
-    }
-    return diff;
-  }
+  static AjaxRequestEvent _setTotal(AjaxRequestEvent root, int? value) =>
+      root.copyWith(total: value);
 }

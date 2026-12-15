@@ -13,31 +13,31 @@ import 'package:zikzak_inappwebview_platform_interface/src/domain/entities/in_ap
 void main() {
   group('hideCloseButton on the wire (issue #438)', () {
     test('defaults to false', () {
-      final map = InAppBrowserSettings().toJson();
+      final map = InAppBrowserSettings.fromTrusted().toJson();
       expect(map.containsKey('hideCloseButton'), isTrue);
       expect(map['hideCloseButton'], isFalse);
     });
 
     test('an explicit true round-trips true', () {
-      final map = InAppBrowserSettings(hideCloseButton: true).toJson();
+      final map = InAppBrowserSettings.fromTrusted(hideCloseButton: true).toJson();
       expect(map['hideCloseButton'], isTrue);
     });
 
     test('the browser class settings merge keeps the key', () {
       final map = InAppBrowserClassSettings(
-        browserSettings: InAppBrowserSettings(hideCloseButton: true),
+        browserSettings: InAppBrowserSettings.fromTrusted(hideCloseButton: true),
       ).toJson();
       expect(map['hideCloseButton'], isTrue);
     });
 
     test('it survives a JSON round-trip', () {
-      final settings = InAppBrowserSettings(hideCloseButton: true);
-      final rehydrated = InAppBrowserSettings.fromJson(settings.toJson());
+      final settings = InAppBrowserSettings.fromTrusted(hideCloseButton: true);
+      final rehydrated = InAppBrowserSettings.fromWire(settings.toJson()).getOrThrow();
       expect(rehydrated.hideCloseButton, isTrue);
     });
 
     test('copyWith can turn it on', () {
-      final settings = InAppBrowserSettings().copyWith(hideCloseButton: true);
+      final settings = InAppBrowserSettings.fromTrusted().copyWith(hideCloseButton: true);
       expect(settings.hideCloseButton, isTrue);
     });
   });

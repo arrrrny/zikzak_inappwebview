@@ -7,33 +7,42 @@ import '../enums/pull_to_refresh_size.dart';
 import '../../../util.dart';
 
 part 'pull_to_refresh_settings.zorphy.dart';
-part 'pull_to_refresh_settings.g.dart';
 
 ///Pull-To-Refresh Settings
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $PullToRefreshSettings {
+abstract interface class _$PullToRefreshSettingsRich {
+  Color? get color;
+  Color? get backgroundColor;
+  PullToRefreshSize? get size;
+  AttributedString? get attributedTitle;
+}
+
+@ZorphyValue()
+abstract class $PullToRefreshSettings implements _$PullToRefreshSettingsRich {
+  const $PullToRefreshSettings({this.enabled = true});
+
   ///Sets whether the pull-to-refresh feature is enabled or not.
   ///The default value is `true`.
   ///
   ///**Officially Supported Platforms/Implementations**:
-  @JsonKey(defaultValue: true)
-  bool? get enabled;
+  final bool? enabled;
 
   ///The color of the refresh control.
   ///
   ///**Officially Supported Platforms/Implementations**:
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get color;
+  @ZorphyField(wireName: 'color')
+  Object? get colorWire;
+
+  @override
+  Color? get color => _colorFromJson(colorWire);
 
   ///The background color of the refresh control.
   ///
   ///**Officially Supported Platforms/Implementations**:
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get backgroundColor;
+  @ZorphyField(wireName: 'backgroundColor')
+  Object? get backgroundColorWire;
+
+  @override
+  Color? get backgroundColor => _colorFromJson(backgroundColorWire);
 
   ///The distance to trigger a sync in dips.
   ///
@@ -48,14 +57,20 @@ abstract class $PullToRefreshSettings {
   ///The size of the refresh indicator.
   ///
   ///**Officially Supported Platforms/Implementations**:
-  @JsonKey(fromJson: _sizeFromJson, toJson: _sizeToJson)
-  PullToRefreshSize? get size;
+  @ZorphyField(wireName: 'size')
+  Object? get sizeWire;
+
+  @override
+  PullToRefreshSize? get size => _sizeFromJson(sizeWire);
 
   ///The title text to display in the refresh control.
   ///
   ///**Officially Supported Platforms/Implementations**:
-  @JsonKey(fromJson: _attributedTitleFromJson, toJson: _attributedTitleToJson)
-  AttributedString? get attributedTitle;
+  @ZorphyField(wireName: 'attributedTitle')
+  Object? get attributedTitleWire;
+
+  @override
+  AttributedString? get attributedTitle => _attributedTitleFromJson(attributedTitleWire);
 }
 
 Color? _colorFromJson(Object? value) {
@@ -64,14 +79,10 @@ Color? _colorFromJson(Object? value) {
   return color == null ? null : Color_(color.value);
 }
 
-Object? _colorToJson(Color? color) => color?.toHex();
-
 AttributedString? _attributedTitleFromJson(Object? value) => value == null
     ? null
-    : AttributedString.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _attributedTitleToJson(AttributedString? attributedTitle) =>
-    attributedTitle?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : AttributedString.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PullToRefreshSize? _sizeFromJson(Object? value) {
   if (value is! int) return null;
@@ -82,5 +93,3 @@ PullToRefreshSize? _sizeFromJson(Object? value) {
   };
 }
 
-Object? _sizeToJson(PullToRefreshSize? size) =>
-    size == null ? null : pullToRefreshSizeToWire(size);

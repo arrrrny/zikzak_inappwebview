@@ -223,10 +223,8 @@ class ASN1DERDecoder {
   ///[contentData] the UTCTime value to convert.
   static DateTime? utcTimeToDate({required List<int> contentData}) {
     /* The following formats can be used:
-      YYMMDDhhmmZ
       YYMMDDhhmm+hh'mm'
       YYMMDDhhmm-hh'mm'
-      YYMMDDhhmmssZ
       YYMMDDhhmmss+hh'mm'
       YYMMDDhhmmss-hh'mm'
       Where:
@@ -314,10 +312,6 @@ class ASN1DERDecoder {
   ///[contentData] the GeneralizedTime value to convert.
   static DateTime? generalizedTimeToDate({required List<int> contentData}) {
     /* The following formats can be used:
-      YYYYMMDDHHMMSS
-      YYYYMMDDHHMMSS.fff
-      YYYYMMDDHHMMSSZ
-      YYYYMMDDHHMMSS.fffZ
       YYYYMMDDHHMMSS+hh'mm'
       YYYYMMDDHHMMSS.fff+hh'mm'
       YYYYMMDDHHMMSS-hh'mm'

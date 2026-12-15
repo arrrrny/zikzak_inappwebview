@@ -1,241 +1,347 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'permission_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class PermissionResponse {
-  PermissionResponse({
-    List<PermissionResourceType>? resources,
-    PermissionResponseAction? action,
-  }) : this.resources = resources ?? const [],
-       this.action = action ?? PermissionResponseAction.DENY;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory PermissionResponse.fromJson(Map<String, dynamic> json) =>
-      _$PermissionResponseFromJson(json);
+final class PermissionResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$PermissionResponseRich {
+  const PermissionResponse.fromTrusted({this.resourcesWire, this.actionWire});
 
-  @JsonKey(
-    defaultValue: [],
-    toJson: _resourcesToJson,
-    fromJson: _resourcesFromJson,
-  )
-  final List<PermissionResourceType>? resources;
+  final Object? resourcesWire;
 
-  @JsonKey(
-    defaultValue: PermissionResponseAction.DENY,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final PermissionResponseAction? action;
+  final Object? actionWire;
 
-  PermissionResponse copyWith({
-    List<PermissionResourceType>? resources,
-    PermissionResponseAction? action,
-  }) {
-    return PermissionResponse(
-      resources: resources ?? this.resources,
-      action: action ?? this.action,
-    );
-  }
+  static const PermissionResponseLenses lenses = PermissionResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PermissionResponse copyWithField<T>(
-    Field<PermissionResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'resources':
-        return copyWith(resources: value as List<PermissionResourceType>?);
-      case 'action':
-        return copyWith(action: value as PermissionResponseAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PermissionResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String resourcesWirePointer = '/resources';
 
-  PermissionResponse copyWithPermissionResponse({
-    List<PermissionResourceType>? resources,
-    PermissionResponseAction? action,
-  }) {
-    return copyWith(resources: resources, action: action);
-  }
+  static const String actionWirePointer = '/action';
 
-  PermissionResponse patchWithPermissionResponse([
-    PermissionResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PermissionResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return PermissionResponse(
-      resources: _patchMap.containsKey(PermissionResponse$.resources)
-          ? ((_patchMap[PermissionResponse$.resources] is Function)
-                    ? _patchMap[PermissionResponse$.resources](this.resources)
-                    : (_patchMap[PermissionResponse$.resources] is Patch)
-                    ? _patchMap[PermissionResponse$.resources].applyTo(
-                        this.resources,
-                      )
-                    : _patchMap[PermissionResponse$.resources])
-                as List<PermissionResourceType>?
-          : this.resources,
-      action: _patchMap.containsKey(PermissionResponse$.action)
-          ? ((_patchMap[PermissionResponse$.action] is Function)
-                    ? _patchMap[PermissionResponse$.action](this.action)
-                    : (_patchMap[PermissionResponse$.action] is Patch)
-                    ? _patchMap[PermissionResponse$.action].applyTo(this.action)
-                    : _patchMap[PermissionResponse$.action])
-                as PermissionResponseAction?
-          : this.action,
-    );
-  }
+  PermissionResponseCopyWith get copyWith => _PermissionResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PermissionResponse &&
-        resources == other.resources &&
-        action == other.action;
+        this.resourcesWire == other.resourcesWire &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.resources, this.action);
-  }
+  int get hashCode => Object.hashAll([resourcesWire, actionWire]);
 
   @override
-  String toString() {
-    return 'PermissionResponse(' +
-        'resources: ${resources}' +
-        ', ' +
-        'action: ${action})';
-  }
+  String toString() =>
+      'PermissionResponse(resourcesWire: ${resourcesWire}, actionWire: ${actionWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PermissionResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  List<PermissionResourceType>? get resources =>
+      resourcesWire == null ? [] : _resourcesFromJson(resourcesWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  PermissionResponseAction? get action => actionWire == null
+      ? PermissionResponseAction.DENY
+      : _actionFromJson(actionWire);
+
+  static ZorphyBoundaryResult<PermissionResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PermissionResponse>(
+        targetType: 'PermissionResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'resources', 'action'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_resourcesWire = rawMap['resources'];
+    Object? _resourcesWire;
+    if (raw_resourcesWire != null) {
+      _resourcesWire = _boundaryAs<Object>(
+        raw_resourcesWire,
+        resourcesWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PermissionResponse>(
+        targetType: 'PermissionResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PermissionResponse>(
+      PermissionResponse.fromTrusted(
+        resourcesWire: _resourcesWire,
+        actionWire: _actionWire,
+      ),
+    );
   }
-}
 
-extension PermissionResponsePropertyHelpers on PermissionResponse {
-  List<PermissionResourceType> get resourcesRequired {
-    return this.resources ??
-        (throw StateError('resources is required but was null'));
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PermissionResponse',
+      );
+    }
+    final map = <String, Object?>{};
+    final _resourcesWire = this.resourcesWire;
+    if (_resourcesWire != null) {
+      map['resources'] = _resourcesWire;
+    }
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get hasResources {
-    return this.resources?.isNotEmpty ?? false;
+  static ZorphyBoundaryResult<PermissionResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PermissionResponse.fromWire(json);
   }
 
-  bool get noResources {
-    return this.resources?.isEmpty ?? true;
-  }
-
-  bool get hasAction {
-    return this.action != null;
-  }
-
-  bool get noAction {
-    return this.action == null;
-  }
-
-  PermissionResponseAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionDENY {
-    return this.action == PermissionResponseAction.DENY;
-  }
-
-  bool get isActionGRANT {
-    return this.action == PermissionResponseAction.GRANT;
-  }
-
-  bool get isActionPROMPT {
-    return this.action == PermissionResponseAction.PROMPT;
-  }
-}
-
-extension PermissionResponseSerialization on PermissionResponse {
   Map<String, dynamic> toJson() {
-    return _$PermissionResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PermissionResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PermissionResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      resourcesWirePointer => ZorphyLens<PermissionResponse, Object?>(
+        path: resourcesWirePointer,
+        get: (root) => root.resourcesWire,
+        set: (root, value) => root.copyWith(resourcesWire: value as Object?),
+      ),
+      actionWirePointer => ZorphyLens<PermissionResponse, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum PermissionResponse$ { resources, action }
+abstract interface class PermissionResponseCopyWith {
+  PermissionResponse call({Object? resourcesWire, Object? actionWire});
+}
 
-class PermissionResponsePatch
-    extends PatchBase<PermissionResponse, PermissionResponse$> {
-  PermissionResponse applyTo(PermissionResponse entity) {
-    return entity.patchWithPermissionResponse(this);
-  }
+final class _PermissionResponseCopyWith implements PermissionResponseCopyWith {
+  const _PermissionResponseCopyWith(this._value);
 
-  PermissionResponsePatch withResources(List<PermissionResourceType>? value) {
-    patchMap[PermissionResponse$.resources] = value;
-    return this;
-  }
+  final PermissionResponse _value;
 
-  PermissionResponsePatch withAction(PermissionResponseAction? value) {
-    patchMap[PermissionResponse$.action] = value;
-    return this;
+  @override
+  PermissionResponse call({
+    Object? resourcesWire = _sentinel,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return PermissionResponse.fromTrusted(
+      resourcesWire: _zorphyCopyWithIdentical(resourcesWire, _sentinel)
+          ? _value.resourcesWire
+          : resourcesWire as Object?,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [PermissionResponse] query construction
-abstract final class PermissionResponseFields {
-  static const resources =
-      Field<PermissionResponse, List<PermissionResourceType>?>(
-        'resources',
-        _$resources,
+class PermissionResponseMockData {
+  PermissionResponseMockData._();
+
+  static PermissionResponse single({int seed = 0, int depth = 0}) {
+    return PermissionResponse.fromTrusted();
+  }
+
+  static PermissionResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PermissionResponse> list({int count = 10}) {
+    return List<PermissionResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PermissionResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PermissionResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PermissionResponseLenses {
+  const PermissionResponseLenses();
+
+  ZorphyLens<PermissionResponse, Object?> get resourcesWire =>
+      const ZorphyLens<PermissionResponse, Object?>(
+        path: PermissionResponse.resourcesWirePointer,
+        get: _getResourcesWire,
+        set: _setResourcesWire,
       );
 
-  static const action = Field<PermissionResponse, PermissionResponseAction?>(
-    'action',
-    _$action,
-  );
+  static Object? _getResourcesWire(PermissionResponse root) =>
+      root.resourcesWire;
 
-  static List<PermissionResourceType>? _$resources(PermissionResponse e) {
-    return e.resources;
-  }
+  static PermissionResponse _setResourcesWire(
+    PermissionResponse root,
+    Object? value,
+  ) => root.copyWith(resourcesWire: value);
 
-  static PermissionResponseAction? _$action(PermissionResponse e) {
-    return e.action;
-  }
+  ZorphyLens<PermissionResponse, Object?> get actionWire =>
+      const ZorphyLens<PermissionResponse, Object?>(
+        path: PermissionResponse.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(PermissionResponse root) => root.actionWire;
+
+  static PermissionResponse _setActionWire(
+    PermissionResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }
 
-extension PermissionResponseCompareE on PermissionResponse {
-  Map<String, dynamic> compareToPermissionResponse(PermissionResponse other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [PermissionResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PermissionResponseFields.all`.
+abstract final class PermissionResponseFields {
+  static const ZorphyField<PermissionResponse, Object?> resourcesWire =
+      ZorphyField<PermissionResponse, Object?>(
+        name: 'resourcesWire',
+        jsonKey: 'resources',
+        pointer: PermissionResponse.resourcesWirePointer,
+        wireName: 'resources',
+        get: _getResourcesWire,
+        set: _setResourcesWire,
+      );
 
-    if (resources != other.resources) {
-      diff['resources'] = () => other.resources;
-    }
+  static const ZorphyField<PermissionResponse, Object?> actionWire =
+      ZorphyField<PermissionResponse, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: PermissionResponse.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
 
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<PermissionResponse, Object?>> all =
+      List.unmodifiable([resourcesWire.asObject, actionWire.asObject]);
+
+  static Object? _getResourcesWire(PermissionResponse root) =>
+      root.resourcesWire;
+
+  static PermissionResponse _setResourcesWire(
+    PermissionResponse root,
+    Object? value,
+  ) => root.copyWith(resourcesWire: value);
+
+  static Object? _getActionWire(PermissionResponse root) => root.actionWire;
+
+  static PermissionResponse _setActionWire(
+    PermissionResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }

@@ -3,18 +3,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'favicon.zorphy.dart';
-part 'favicon.g.dart';
 
 ///Class that represents a favicon of a website. It is used by [PlatformInAppWebViewController.getFavicons] method.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $Favicon {
-  ///The url of the favicon image.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$FaviconRich {
   WebUri get url;
+}
+
+@ZorphyValue()
+abstract class $Favicon implements _$FaviconRich {
+  ///The url of the favicon image.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri get url => _urlFromJson(urlWire);
 
   ///The relationship between the current web page and the favicon image.
   String? get rel;
@@ -28,4 +30,3 @@ abstract class $Favicon {
 
 WebUri _urlFromJson(Object? value) => WebUri(value as String);
 
-Object? _urlToJson(WebUri value) => value.toString();

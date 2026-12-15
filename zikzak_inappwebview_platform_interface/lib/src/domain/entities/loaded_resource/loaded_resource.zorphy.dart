@@ -1,323 +1,466 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'loaded_resource.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class LoadedResource {
-  LoadedResource({
-    String? this.initiatorType,
-    WebUri? this.url,
-    double? this.startTime,
-    double? this.duration,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class LoadedResource
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$LoadedResourceRich {
+  const LoadedResource.fromTrusted({
+    this.initiatorType,
+    this.urlWire,
+    this.startTime,
+    this.duration,
   });
-
-  factory LoadedResource.fromJson(Map<String, dynamic> json) =>
-      _$LoadedResourceFromJson(json);
 
   final String? initiatorType;
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final double? startTime;
 
   final double? duration;
 
-  LoadedResource copyWith({
-    String? initiatorType,
-    WebUri? url,
-    double? startTime,
-    double? duration,
-  }) {
-    return LoadedResource(
-      initiatorType: initiatorType ?? this.initiatorType,
-      url: url ?? this.url,
-      startTime: startTime ?? this.startTime,
-      duration: duration ?? this.duration,
-    );
-  }
+  static const LoadedResourceLenses lenses = LoadedResourceLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  LoadedResource copyWithField<T>(Field<LoadedResource, T> field, T value) {
-    switch (field.name) {
-      case 'initiatorType':
-        return copyWith(initiatorType: value as String?);
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'startTime':
-        return copyWith(startTime: value as double?);
-      case 'duration':
-        return copyWith(duration: value as double?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'LoadedResource has no settable field with this name',
-        );
-    }
-  }
+  static const String initiatorTypePointer = '/initiatorType';
 
-  LoadedResource copyWithLoadedResource({
-    String? initiatorType,
-    WebUri? url,
-    double? startTime,
-    double? duration,
-  }) {
-    return copyWith(
-      initiatorType: initiatorType,
-      url: url,
-      startTime: startTime,
-      duration: duration,
-    );
-  }
+  static const String urlWirePointer = '/url';
 
-  LoadedResource patchWithLoadedResource([LoadedResourcePatch? patchInput]) {
-    final _patcher = patchInput ?? LoadedResourcePatch();
-    final _patchMap = _patcher.patchMap;
-    return LoadedResource(
-      initiatorType: _patchMap.containsKey(LoadedResource$.initiatorType)
-          ? ((_patchMap[LoadedResource$.initiatorType] is Function)
-                    ? _patchMap[LoadedResource$.initiatorType](
-                        this.initiatorType,
-                      )
-                    : (_patchMap[LoadedResource$.initiatorType] is Patch)
-                    ? _patchMap[LoadedResource$.initiatorType].applyTo(
-                        this.initiatorType,
-                      )
-                    : _patchMap[LoadedResource$.initiatorType])
-                as String?
-          : this.initiatorType,
-      url: _patchMap.containsKey(LoadedResource$.url)
-          ? ((_patchMap[LoadedResource$.url] is Function)
-                    ? _patchMap[LoadedResource$.url](this.url)
-                    : (_patchMap[LoadedResource$.url] is Patch)
-                    ? _patchMap[LoadedResource$.url].applyTo(this.url)
-                    : _patchMap[LoadedResource$.url])
-                as WebUri?
-          : this.url,
-      startTime: _patchMap.containsKey(LoadedResource$.startTime)
-          ? ((_patchMap[LoadedResource$.startTime] is Function)
-                    ? _patchMap[LoadedResource$.startTime](this.startTime)
-                    : (_patchMap[LoadedResource$.startTime] is Patch)
-                    ? _patchMap[LoadedResource$.startTime].applyTo(
-                        this.startTime,
-                      )
-                    : _patchMap[LoadedResource$.startTime])
-                as double?
-          : this.startTime,
-      duration: _patchMap.containsKey(LoadedResource$.duration)
-          ? ((_patchMap[LoadedResource$.duration] is Function)
-                    ? _patchMap[LoadedResource$.duration](this.duration)
-                    : (_patchMap[LoadedResource$.duration] is Patch)
-                    ? _patchMap[LoadedResource$.duration].applyTo(this.duration)
-                    : _patchMap[LoadedResource$.duration])
-                as double?
-          : this.duration,
-    );
-  }
+  static const String startTimePointer = '/startTime';
+
+  static const String durationPointer = '/duration';
+
+  LoadedResourceCopyWith get copyWith => _LoadedResourceCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is LoadedResource &&
-        initiatorType == other.initiatorType &&
-        url == other.url &&
-        startTime == other.startTime &&
-        duration == other.duration;
+        this.initiatorType == other.initiatorType &&
+        this.urlWire == other.urlWire &&
+        this.startTime == other.startTime &&
+        this.duration == other.duration;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.initiatorType,
-      this.url,
-      this.startTime,
-      this.duration,
+  int get hashCode =>
+      Object.hashAll([initiatorType, urlWire, startTime, duration]);
+
+  @override
+  String toString() =>
+      'LoadedResource(initiatorType: ${initiatorType}, urlWire: ${urlWire}, startTime: ${startTime}, duration: ${duration})';
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  static ZorphyBoundaryResult<LoadedResource> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<LoadedResource>(
+        targetType: 'LoadedResource',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'initiatorType',
+          'url',
+          'startTime',
+          'duration',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_initiatorType = rawMap['initiatorType'];
+    String? _initiatorType;
+    if (raw_initiatorType != null) {
+      _initiatorType = _boundaryAs<String>(
+        raw_initiatorType,
+        initiatorTypePointer,
+        violations,
+      );
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_startTime = rawMap['startTime'];
+    double? _startTime;
+    if (raw_startTime != null) {
+      _startTime = _boundaryDouble(raw_startTime, startTimePointer, violations);
+    }
+    final Object? raw_duration = rawMap['duration'];
+    double? _duration;
+    if (raw_duration != null) {
+      _duration = _boundaryDouble(raw_duration, durationPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<LoadedResource>(
+        targetType: 'LoadedResource',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<LoadedResource>(
+      LoadedResource.fromTrusted(
+        initiatorType: _initiatorType,
+        urlWire: _urlWire,
+        startTime: _startTime,
+        duration: _duration,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'LoadedResource(' +
-        'initiatorType: ${initiatorType}' +
-        ', ' +
-        'url: ${url}' +
-        ', ' +
-        'startTime: ${startTime}' +
-        ', ' +
-        'duration: ${duration})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$LoadedResourceToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding LoadedResource',
+      );
     }
-    return json;
-  }
-}
-
-extension LoadedResourcePropertyHelpers on LoadedResource {
-  bool get hasInitiatorType {
-    return this.initiatorType?.isNotEmpty == true;
-  }
-
-  bool get noInitiatorType {
-    return this.initiatorType?.isEmpty ?? true;
-  }
-
-  String get initiatorTypeRequired {
-    return this.initiatorType ??
-        (throw StateError('initiatorType is required but was null'));
-  }
-
-  bool get hasUrl {
-    return this.url != null;
+    final map = <String, Object?>{};
+    final _initiatorType = this.initiatorType;
+    if (_initiatorType != null) {
+      map['initiatorType'] = _initiatorType;
+    }
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _startTime = this.startTime;
+    if (_startTime != null) {
+      map['startTime'] = _startTime;
+    }
+    final _duration = this.duration;
+    if (_duration != null) {
+      map['duration'] = _duration;
+    }
+    return map;
   }
 
-  bool get noUrl {
-    return this.url == null;
+  static ZorphyBoundaryResult<LoadedResource> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return LoadedResource.fromWire(json);
   }
 
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasStartTime {
-    return this.startTime != null;
-  }
-
-  bool get noStartTime {
-    return this.startTime == null;
-  }
-
-  double get startTimeRequired {
-    return this.startTime ??
-        (throw StateError('startTime is required but was null'));
-  }
-
-  bool get hasDuration {
-    return this.duration != null;
-  }
-
-  bool get noDuration {
-    return this.duration == null;
-  }
-
-  double get durationRequired {
-    return this.duration ??
-        (throw StateError('duration is required but was null'));
-  }
-}
-
-extension LoadedResourceSerialization on LoadedResource {
   Map<String, dynamic> toJson() {
-    return _$LoadedResourceToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [LoadedResource].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<LoadedResource, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      initiatorTypePointer => ZorphyLens<LoadedResource, Object?>(
+        path: initiatorTypePointer,
+        get: (root) => root.initiatorType,
+        set: (root, value) => root.copyWith(initiatorType: value as String?),
+      ),
+      urlWirePointer => ZorphyLens<LoadedResource, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      startTimePointer => ZorphyLens<LoadedResource, Object?>(
+        path: startTimePointer,
+        get: (root) => root.startTime,
+        set: (root, value) => root.copyWith(startTime: value as double?),
+      ),
+      durationPointer => ZorphyLens<LoadedResource, Object?>(
+        path: durationPointer,
+        get: (root) => root.duration,
+        set: (root, value) => root.copyWith(duration: value as double?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum LoadedResource$ { initiatorType, url, startTime, duration }
+abstract interface class LoadedResourceCopyWith {
+  LoadedResource call({
+    String? initiatorType,
+    Object? urlWire,
+    double? startTime,
+    double? duration,
+  });
+}
 
-class LoadedResourcePatch extends PatchBase<LoadedResource, LoadedResource$> {
-  LoadedResource applyTo(LoadedResource entity) {
-    return entity.patchWithLoadedResource(this);
-  }
+final class _LoadedResourceCopyWith implements LoadedResourceCopyWith {
+  const _LoadedResourceCopyWith(this._value);
 
-  LoadedResourcePatch withInitiatorType(String? value) {
-    patchMap[LoadedResource$.initiatorType] = value;
-    return this;
-  }
+  final LoadedResource _value;
 
-  LoadedResourcePatch withUrl(WebUri? value) {
-    patchMap[LoadedResource$.url] = value;
-    return this;
-  }
-
-  LoadedResourcePatch withStartTime(double? value) {
-    patchMap[LoadedResource$.startTime] = value;
-    return this;
-  }
-
-  LoadedResourcePatch withDuration(double? value) {
-    patchMap[LoadedResource$.duration] = value;
-    return this;
+  @override
+  LoadedResource call({
+    Object? initiatorType = _sentinel,
+    Object? urlWire = _sentinel,
+    Object? startTime = _sentinel,
+    Object? duration = _sentinel,
+  }) {
+    _value;
+    return LoadedResource.fromTrusted(
+      initiatorType: _zorphyCopyWithIdentical(initiatorType, _sentinel)
+          ? _value.initiatorType
+          : initiatorType as String?,
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      startTime: _zorphyCopyWithIdentical(startTime, _sentinel)
+          ? _value.startTime
+          : startTime as double?,
+      duration: _zorphyCopyWithIdentical(duration, _sentinel)
+          ? _value.duration
+          : duration as double?,
+    );
   }
 }
 
-/// Field descriptors for [LoadedResource] query construction
+class LoadedResourceMockData {
+  LoadedResourceMockData._();
+
+  static LoadedResource single({int seed = 0, int depth = 0}) {
+    return LoadedResource.fromTrusted(
+      initiatorType: 'initiatortype-${seed}',
+      startTime: (seed % 97 + 127).toDouble() + 0.5,
+      duration: (seed % 97 + 740).toDouble() + 0.5,
+    );
+  }
+
+  static LoadedResource? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<LoadedResource> list({int count = 10}) {
+    return List<LoadedResource>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [LoadedResource] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `LoadedResource.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class LoadedResourceLenses {
+  const LoadedResourceLenses();
+
+  ZorphyLens<LoadedResource, String?> get initiatorType =>
+      const ZorphyLens<LoadedResource, String?>(
+        path: LoadedResource.initiatorTypePointer,
+        get: _getInitiatorType,
+        set: _setInitiatorType,
+      );
+
+  static String? _getInitiatorType(LoadedResource root) => root.initiatorType;
+
+  static LoadedResource _setInitiatorType(LoadedResource root, String? value) =>
+      root.copyWith(initiatorType: value);
+
+  ZorphyLens<LoadedResource, Object?> get urlWire =>
+      const ZorphyLens<LoadedResource, Object?>(
+        path: LoadedResource.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(LoadedResource root) => root.urlWire;
+
+  static LoadedResource _setUrlWire(LoadedResource root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<LoadedResource, double?> get startTime =>
+      const ZorphyLens<LoadedResource, double?>(
+        path: LoadedResource.startTimePointer,
+        get: _getStartTime,
+        set: _setStartTime,
+      );
+
+  static double? _getStartTime(LoadedResource root) => root.startTime;
+
+  static LoadedResource _setStartTime(LoadedResource root, double? value) =>
+      root.copyWith(startTime: value);
+
+  ZorphyLens<LoadedResource, double?> get duration =>
+      const ZorphyLens<LoadedResource, double?>(
+        path: LoadedResource.durationPointer,
+        get: _getDuration,
+        set: _setDuration,
+      );
+
+  static double? _getDuration(LoadedResource root) => root.duration;
+
+  static LoadedResource _setDuration(LoadedResource root, double? value) =>
+      root.copyWith(duration: value);
+}
+
+/// Typed field descriptors over [LoadedResource] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `LoadedResourceFields.all`.
 abstract final class LoadedResourceFields {
-  static const initiatorType = Field<LoadedResource, String?>(
-    'initiatorType',
-    _$initiatorType,
-  );
+  static const ZorphyField<LoadedResource, String?> initiatorType =
+      ZorphyField<LoadedResource, String?>(
+        name: 'initiatorType',
+        jsonKey: 'initiatorType',
+        pointer: LoadedResource.initiatorTypePointer,
+        get: _getInitiatorType,
+        set: _setInitiatorType,
+      );
 
-  static const url = Field<LoadedResource, WebUri?>('url', _$url);
+  static const ZorphyField<LoadedResource, Object?> urlWire =
+      ZorphyField<LoadedResource, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: LoadedResource.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-  static const startTime = Field<LoadedResource, double?>(
-    'startTime',
-    _$startTime,
-  );
+  static const ZorphyField<LoadedResource, double?> startTime =
+      ZorphyField<LoadedResource, double?>(
+        name: 'startTime',
+        jsonKey: 'startTime',
+        pointer: LoadedResource.startTimePointer,
+        get: _getStartTime,
+        set: _setStartTime,
+      );
 
-  static const duration = Field<LoadedResource, double?>(
-    'duration',
-    _$duration,
-  );
+  static const ZorphyField<LoadedResource, double?> duration =
+      ZorphyField<LoadedResource, double?>(
+        name: 'duration',
+        jsonKey: 'duration',
+        pointer: LoadedResource.durationPointer,
+        get: _getDuration,
+        set: _setDuration,
+      );
 
-  static String? _$initiatorType(LoadedResource e) {
-    return e.initiatorType;
-  }
+  static final List<ZorphyField<LoadedResource, Object?>> all =
+      List.unmodifiable([
+        initiatorType.asObject,
+        urlWire.asObject,
+        startTime.asObject,
+        duration.asObject,
+      ]);
 
-  static WebUri? _$url(LoadedResource e) {
-    return e.url;
-  }
+  static String? _getInitiatorType(LoadedResource root) => root.initiatorType;
 
-  static double? _$startTime(LoadedResource e) {
-    return e.startTime;
-  }
+  static LoadedResource _setInitiatorType(LoadedResource root, String? value) =>
+      root.copyWith(initiatorType: value);
 
-  static double? _$duration(LoadedResource e) {
-    return e.duration;
-  }
-}
+  static Object? _getUrlWire(LoadedResource root) => root.urlWire;
 
-extension LoadedResourceCompareE on LoadedResource {
-  Map<String, dynamic> compareToLoadedResource(LoadedResource other) {
-    final Map<String, dynamic> diff = {};
+  static LoadedResource _setUrlWire(LoadedResource root, Object? value) =>
+      root.copyWith(urlWire: value);
 
-    if (initiatorType != other.initiatorType) {
-      diff['initiatorType'] = () => other.initiatorType;
-    }
+  static double? _getStartTime(LoadedResource root) => root.startTime;
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static LoadedResource _setStartTime(LoadedResource root, double? value) =>
+      root.copyWith(startTime: value);
 
-    if (startTime != other.startTime) {
-      diff['startTime'] = () => other.startTime;
-    }
+  static double? _getDuration(LoadedResource root) => root.duration;
 
-    if (duration != other.duration) {
-      diff['duration'] = () => other.duration;
-    }
-    return diff;
-  }
+  static LoadedResource _setDuration(LoadedResource root, double? value) =>
+      root.copyWith(duration: value);
 }

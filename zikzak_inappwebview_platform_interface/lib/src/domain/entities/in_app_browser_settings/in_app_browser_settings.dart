@@ -13,7 +13,6 @@ import '../../../util.dart';
 import '../in_app_webview_settings/in_app_webview_settings.dart';
 
 part 'in_app_browser_settings.zorphy.dart';
-part 'in_app_browser_settings.g.dart';
 
 ///Class that represents the settings that can be used for an [InAppBrowser] instance.
 class InAppBrowserClassSettings {
@@ -27,15 +26,15 @@ class InAppBrowserClassSettings {
     InAppBrowserSettings? browserSettings,
     InAppWebViewSettings? webViewSettings,
   }) {
-    this.browserSettings = browserSettings ?? InAppBrowserSettings();
-    this.webViewSettings = webViewSettings ?? InAppWebViewSettings();
+    this.browserSettings = browserSettings ?? InAppBrowserSettings.fromTrusted();
+    this.webViewSettings = webViewSettings ?? InAppWebViewSettings.fromTrusted();
   }
 
   Map<String, dynamic> toMap() {
     Map<String, dynamic> settings = {};
 
-    settings.addAll(browserSettings.toJson());
-    settings.addAll(webViewSettings.toJson());
+    settings.addAll(browserSettings.toWire());
+    settings.addAll(webViewSettings.toWire());
 
     return settings;
   }
@@ -54,8 +53,10 @@ class InAppBrowserClassSettings {
     InAppBrowserClassSettings? instance,
   }) {
     instance ??= InAppBrowserClassSettings();
-    instance.browserSettings = InAppBrowserSettings.fromJson(settings);
-    instance.webViewSettings = InAppWebViewSettings.fromJson(settings);
+    // TODO(trust-boundary): handle BoundaryErr
+    instance.browserSettings = InAppBrowserSettings.fromWire(settings).getOrThrow();
+    // TODO(trust-boundary): handle BoundaryErr
+    instance.webViewSettings = InAppWebViewSettings.fromWire(settings).getOrThrow();
     return instance;
   }
 
@@ -65,140 +66,169 @@ class InAppBrowserClassSettings {
 }
 
 ///This class represents all [InAppBrowser] settings available.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $InAppBrowserSettings {
+abstract interface class _$InAppBrowserSettingsRich {
+  Color? get toolbarTopBackgroundColor;
+  Color? get toolbarTopBarTintColor;
+  Color? get toolbarTopTintColor;
+  Color? get toolbarBottomBackgroundColor;
+  Color? get toolbarBottomTintColor;
+  Color? get closeButtonColor;
+  Color? get menuButtonColor;
+  WindowType? get windowType;
+  WindowStyleMask? get windowStyleMask;
+  InAppWebViewRect? get windowFrame;
+  ModalPresentationStyle? get presentationStyle;
+  ModalTransitionStyle? get transitionStyle;
+  WindowTitlebarSeparatorStyle? get windowTitlebarSeparatorStyle;
+}
+
+
+@ZorphyValue()
+abstract class $InAppBrowserSettings implements _$InAppBrowserSettingsRich {
+  const $InAppBrowserSettings({this.hidden = false, this.hideToolbarTop = false, this.hideUrlBar = false, this.hideProgressBar = false, this.hideDefaultMenuItems = false, this.toolbarTopTranslucent = true, this.hideToolbarBottom = false, this.toolbarBottomTranslucent = true, this.hideCloseButton = false, this.hideTitleBar = false, this.closeOnCannotGoBack = true, this.allowGoBackWithBackButton = true, this.shouldCloseOnBackButtonPressed = false, this.windowAlphaValue = 1.0});
+
   ///Set to `true` to create the browser and load the page, but not show it. Omit or set to `false` to have the browser open and load normally.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hidden;
+  final bool? hidden;
 
   ///Set to `true` to hide the toolbar at the top of the WebView. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideToolbarTop;
+  final bool? hideToolbarTop;
 
   ///Set the custom background color of the toolbar at the top.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get toolbarTopBackgroundColor;
+  @ZorphyField(wireName: 'toolbarTopBackgroundColor')
+  Object? get toolbarTopBackgroundColorWire;
+
+  @override
+  Color? get toolbarTopBackgroundColor => _colorFromJson(toolbarTopBackgroundColorWire);
 
   ///Set to `true` to hide the url bar on the toolbar at the top. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideUrlBar;
+  final bool? hideUrlBar;
 
   ///Set to `true` to hide the progress bar when the WebView is loading a page. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideProgressBar;
+  final bool? hideProgressBar;
 
   ///Set to `true` to hide the default menu items. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideDefaultMenuItems;
+  final bool? hideDefaultMenuItems;
 
   ///Set to `true` to set the toolbar at the top translucent. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get toolbarTopTranslucent;
+  final bool? toolbarTopTranslucent;
 
   ///Set the tint color to apply to the navigation bar background.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get toolbarTopBarTintColor;
+  @ZorphyField(wireName: 'toolbarTopBarTintColor')
+  Object? get toolbarTopBarTintColorWire;
+
+  @override
+  Color? get toolbarTopBarTintColor => _colorFromJson(toolbarTopBarTintColorWire);
 
   ///Set the tint color to apply to the navigation items and bar button items.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get toolbarTopTintColor;
+  @ZorphyField(wireName: 'toolbarTopTintColor')
+  Object? get toolbarTopTintColorWire;
+
+  @override
+  Color? get toolbarTopTintColor => _colorFromJson(toolbarTopTintColorWire);
 
   ///Set to `true` to hide the toolbar at the bottom of the WebView. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideToolbarBottom;
+  final bool? hideToolbarBottom;
 
   ///Set the custom background color of the toolbar at the bottom.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get toolbarBottomBackgroundColor;
+  @ZorphyField(wireName: 'toolbarBottomBackgroundColor')
+  Object? get toolbarBottomBackgroundColorWire;
+
+  @override
+  Color? get toolbarBottomBackgroundColor => _colorFromJson(toolbarBottomBackgroundColorWire);
 
   ///Set the tint color to apply to the bar button items.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get toolbarBottomTintColor;
+  @ZorphyField(wireName: 'toolbarBottomTintColor')
+  Object? get toolbarBottomTintColorWire;
+
+  @override
+  Color? get toolbarBottomTintColor => _colorFromJson(toolbarBottomTintColorWire);
 
   ///Set to `true` to set the toolbar at the bottom translucent. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get toolbarBottomTranslucent;
+  final bool? toolbarBottomTranslucent;
 
   ///Set the custom text for the close button.
   String? get closeButtonCaption;
 
   ///Set the custom color for the close button.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get closeButtonColor;
+  @ZorphyField(wireName: 'closeButtonColor')
+  Object? get closeButtonColorWire;
+
+  @override
+  Color? get closeButtonColor => _colorFromJson(closeButtonColorWire);
 
   ///Set to `true` to hide the close button. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideCloseButton;
+  final bool? hideCloseButton;
 
   ///Set the custom color for the menu button.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get menuButtonColor;
+  @ZorphyField(wireName: 'menuButtonColor')
+  Object? get menuButtonColorWire;
+
+  @override
+  Color? get menuButtonColor => _colorFromJson(menuButtonColorWire);
 
   ///Set the custom modal presentation style when presenting the WebView. The default value is [ModalPresentationStyle.FULL_SCREEN].
-  @JsonKey(
-    defaultValue: ModalPresentationStyle.FULL_SCREEN,
-    fromJson: _presentationStyleFromJson,
-    toJson: _presentationStyleToJson,
-  )
-  ModalPresentationStyle? get presentationStyle;
+  @ZorphyField(wireName: 'presentationStyle')
+  Object? get presentationStyleWire;
+
+  @override
+  ModalPresentationStyle? get presentationStyle => presentationStyleWire == null ? ModalPresentationStyle.FULL_SCREEN : _presentationStyleFromJson(presentationStyleWire);
 
   ///Set to the custom transition style when presenting the WebView. The default value is [ModalTransitionStyle.COVER_VERTICAL].
-  @JsonKey(
-    defaultValue: ModalTransitionStyle.COVER_VERTICAL,
-    fromJson: _transitionStyleFromJson,
-    toJson: _transitionStyleToJson,
-  )
-  ModalTransitionStyle? get transitionStyle;
+  @ZorphyField(wireName: 'transitionStyle')
+  Object? get transitionStyleWire;
+
+  @override
+  ModalTransitionStyle? get transitionStyle => transitionStyleWire == null ? ModalTransitionStyle.COVER_VERTICAL : _transitionStyleFromJson(transitionStyleWire);
 
   ///Set to `true` if you want the title should be displayed. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get hideTitleBar;
+  final bool? hideTitleBar;
 
   ///Set the action bar's title.
   String? get toolbarTopFixedTitle;
 
   ///Set to `false` to not close the InAppBrowser when the user click on the Android back button and the WebView cannot go back to the history. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get closeOnCannotGoBack;
+  final bool? closeOnCannotGoBack;
 
   ///Set to `false` to block the InAppBrowser WebView going back when the user click on the Android back button. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowGoBackWithBackButton;
+  final bool? allowGoBackWithBackButton;
 
   ///Set to `true` to close the InAppBrowser when the user click on the Android back button. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get shouldCloseOnBackButtonPressed;
+  final bool? shouldCloseOnBackButtonPressed;
 
   ///How the browser window should be added to the main window.
   ///The default value is [WindowType.WINDOW].
-  @JsonKey(fromJson: _windowTypeFromJson, toJson: _windowTypeToJson)
-  WindowType? get windowType;
+  @ZorphyField(wireName: 'windowType')
+  Object? get windowTypeWire;
+
+  @override
+  WindowType? get windowType => _windowTypeFromJson(windowTypeWire);
 
   ///The window’s alpha value.
   ///The default value is `1.0`.
-  @JsonKey(defaultValue: 1.0)
-  double? get windowAlphaValue;
+  final double? windowAlphaValue;
 
   ///Flags that describe the window’s current style, such as if it’s resizable or in full-screen mode.
-  @JsonKey(fromJson: _windowStyleMaskFromJson, toJson: _windowStyleMaskToJson)
-  WindowStyleMask? get windowStyleMask;
+  @ZorphyField(wireName: 'windowStyleMask')
+  Object? get windowStyleMaskWire;
+
+  @override
+  WindowStyleMask? get windowStyleMask => _windowStyleMaskFromJson(windowStyleMaskWire);
 
   ///The type of separator that the app displays between the title bar and content of a window.
-  @JsonKey(
-    fromJson: _windowTitlebarSeparatorStyleFromJson,
-    toJson: _windowTitlebarSeparatorStyleToJson,
-  )
-  WindowTitlebarSeparatorStyle? get windowTitlebarSeparatorStyle;
+  @ZorphyField(wireName: 'windowTitlebarSeparatorStyle')
+  Object? get windowTitlebarSeparatorStyleWire;
+
+  @override
+  WindowTitlebarSeparatorStyle? get windowTitlebarSeparatorStyle => _windowTitlebarSeparatorStyleFromJson(windowTitlebarSeparatorStyleWire);
 
   ///Sets the origin and size of the window’s frame rectangle according to a given frame rectangle,
   ///thereby setting its position and size onscreen.
-  @JsonKey(fromJson: _windowFrameFromJson, toJson: _windowFrameToJson)
-  InAppWebViewRect? get windowFrame;
+  @ZorphyField(wireName: 'windowFrame')
+  Object? get windowFrameWire;
+
+  @override
+  InAppWebViewRect? get windowFrame => _windowFrameFromJson(windowFrameWire);
 }
 
 Color? _colorFromJson(Object? value) {
@@ -207,40 +237,23 @@ Color? _colorFromJson(Object? value) {
   return color == null ? null : Color_(color.value);
 }
 
-Object? _colorToJson(Color? color) => color?.toHex();
-
 ModalPresentationStyle? _presentationStyleFromJson(Object? value) =>
     modalPresentationStyleFromWire(value);
-
-Object? _presentationStyleToJson(ModalPresentationStyle? value) =>
-    modalPresentationStyleToWire(value);
 
 ModalTransitionStyle? _transitionStyleFromJson(Object? value) =>
     modalTransitionStyleFromWire(value);
 
-Object? _transitionStyleToJson(ModalTransitionStyle? value) =>
-    modalTransitionStyleToWire(value);
-
 WindowType? _windowTypeFromJson(Object? value) => windowTypeFromWire(value);
-
-Object? _windowTypeToJson(WindowType? value) => windowTypeToWire(value);
 
 WindowStyleMask? _windowStyleMaskFromJson(Object? value) =>
     windowStyleMaskFromWire(value);
-
-Object? _windowStyleMaskToJson(WindowStyleMask? value) =>
-    windowStyleMaskToWire(value);
 
 WindowTitlebarSeparatorStyle? _windowTitlebarSeparatorStyleFromJson(
   Object? value,
 ) => windowTitlebarSeparatorStyleFromWire(value);
 
-Object? _windowTitlebarSeparatorStyleToJson(
-  WindowTitlebarSeparatorStyle? value,
-) => windowTitlebarSeparatorStyleToWire(value);
-
 InAppWebViewRect? _windowFrameFromJson(Object? value) => value == null
     ? null
-    : InAppWebViewRect.fromJson((value as Map).cast<String, dynamic>());
+    // TODO(trust-boundary): handle BoundaryErr
+    : InAppWebViewRect.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
-Object? _windowFrameToJson(InAppWebViewRect? value) => value?.toJson();

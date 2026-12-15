@@ -1,223 +1,341 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'website_data_record.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebsiteDataRecord {
-  WebsiteDataRecord({
-    String? this.displayName,
-    Set<WebsiteDataType>? this.dataTypes,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory WebsiteDataRecord.fromJson(Map<String, dynamic> json) =>
-      _$WebsiteDataRecordFromJson(json);
+final class WebsiteDataRecord
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebsiteDataRecordRich {
+  const WebsiteDataRecord.fromTrusted({this.displayName, this.dataTypesWire});
 
   final String? displayName;
 
-  @JsonKey(toJson: _dataTypesToJson, fromJson: _dataTypesFromJson)
-  final Set<WebsiteDataType>? dataTypes;
+  final Object? dataTypesWire;
 
-  WebsiteDataRecord copyWith({
-    String? displayName,
-    Set<WebsiteDataType>? dataTypes,
-  }) {
-    return WebsiteDataRecord(
-      displayName: displayName ?? this.displayName,
-      dataTypes: dataTypes ?? this.dataTypes,
-    );
-  }
+  static const WebsiteDataRecordLenses lenses = WebsiteDataRecordLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebsiteDataRecord copyWithField<T>(
-    Field<WebsiteDataRecord, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'displayName':
-        return copyWith(displayName: value as String?);
-      case 'dataTypes':
-        return copyWith(dataTypes: value as Set<WebsiteDataType>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebsiteDataRecord has no settable field with this name',
-        );
-    }
-  }
+  static const String displayNamePointer = '/displayName';
 
-  WebsiteDataRecord copyWithWebsiteDataRecord({
-    String? displayName,
-    Set<WebsiteDataType>? dataTypes,
-  }) {
-    return copyWith(displayName: displayName, dataTypes: dataTypes);
-  }
+  static const String dataTypesWirePointer = '/dataTypes';
 
-  WebsiteDataRecord patchWithWebsiteDataRecord([
-    WebsiteDataRecordPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? WebsiteDataRecordPatch();
-    final _patchMap = _patcher.patchMap;
-    return WebsiteDataRecord(
-      displayName: _patchMap.containsKey(WebsiteDataRecord$.displayName)
-          ? ((_patchMap[WebsiteDataRecord$.displayName] is Function)
-                    ? _patchMap[WebsiteDataRecord$.displayName](
-                        this.displayName,
-                      )
-                    : (_patchMap[WebsiteDataRecord$.displayName] is Patch)
-                    ? _patchMap[WebsiteDataRecord$.displayName].applyTo(
-                        this.displayName,
-                      )
-                    : _patchMap[WebsiteDataRecord$.displayName])
-                as String?
-          : this.displayName,
-      dataTypes: _patchMap.containsKey(WebsiteDataRecord$.dataTypes)
-          ? ((_patchMap[WebsiteDataRecord$.dataTypes] is Function)
-                    ? _patchMap[WebsiteDataRecord$.dataTypes](this.dataTypes)
-                    : (_patchMap[WebsiteDataRecord$.dataTypes] is Patch)
-                    ? _patchMap[WebsiteDataRecord$.dataTypes].applyTo(
-                        this.dataTypes,
-                      )
-                    : _patchMap[WebsiteDataRecord$.dataTypes])
-                as Set<WebsiteDataType>?
-          : this.dataTypes,
-    );
-  }
+  WebsiteDataRecordCopyWith get copyWith => _WebsiteDataRecordCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebsiteDataRecord &&
-        displayName == other.displayName &&
-        dataTypes == other.dataTypes;
+        this.displayName == other.displayName &&
+        this.dataTypesWire == other.dataTypesWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.displayName, this.dataTypes);
-  }
+  int get hashCode => Object.hashAll([displayName, dataTypesWire]);
 
   @override
-  String toString() {
-    return 'WebsiteDataRecord(' +
-        'displayName: ${displayName}' +
-        ', ' +
-        'dataTypes: ${dataTypes})';
-  }
+  String toString() =>
+      'WebsiteDataRecord(displayName: ${displayName}, dataTypesWire: ${dataTypesWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebsiteDataRecordToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  Set<WebsiteDataType>? get dataTypes => _dataTypesFromJson(dataTypesWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<WebsiteDataRecord> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebsiteDataRecord>(
+        targetType: 'WebsiteDataRecord',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'displayName', 'dataTypes'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_displayName = rawMap['displayName'];
+    String? _displayName;
+    if (raw_displayName != null) {
+      _displayName = _boundaryAs<String>(
+        raw_displayName,
+        displayNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_dataTypesWire = rawMap['dataTypes'];
+    Object? _dataTypesWire;
+    if (raw_dataTypesWire != null) {
+      _dataTypesWire = _boundaryAs<Object>(
+        raw_dataTypesWire,
+        dataTypesWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebsiteDataRecord>(
+        targetType: 'WebsiteDataRecord',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebsiteDataRecord>(
+      WebsiteDataRecord.fromTrusted(
+        displayName: _displayName,
+        dataTypesWire: _dataTypesWire,
+      ),
+    );
   }
-}
 
-extension WebsiteDataRecordPropertyHelpers on WebsiteDataRecord {
-  bool get hasDisplayName {
-    return this.displayName?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebsiteDataRecord',
+      );
+    }
+    final map = <String, Object?>{};
+    final _displayName = this.displayName;
+    if (_displayName != null) {
+      map['displayName'] = _displayName;
+    }
+    final _dataTypesWire = this.dataTypesWire;
+    if (_dataTypesWire != null) {
+      map['dataTypes'] = _dataTypesWire;
+    }
+    return map;
   }
 
-  bool get noDisplayName {
-    return this.displayName?.isEmpty ?? true;
+  static ZorphyBoundaryResult<WebsiteDataRecord> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebsiteDataRecord.fromWire(json);
   }
 
-  String get displayNameRequired {
-    return this.displayName ??
-        (throw StateError('displayName is required but was null'));
-  }
-
-  Set<WebsiteDataType> get dataTypesRequired {
-    return this.dataTypes ??
-        (throw StateError('dataTypes is required but was null'));
-  }
-
-  bool get hasDataTypes {
-    return this.dataTypes?.isNotEmpty ?? false;
-  }
-
-  bool get noDataTypes {
-    return this.dataTypes?.isEmpty ?? true;
-  }
-}
-
-extension WebsiteDataRecordSerialization on WebsiteDataRecord {
   Map<String, dynamic> toJson() {
-    return _$WebsiteDataRecordToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebsiteDataRecord].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebsiteDataRecord, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      displayNamePointer => ZorphyLens<WebsiteDataRecord, Object?>(
+        path: displayNamePointer,
+        get: (root) => root.displayName,
+        set: (root, value) => root.copyWith(displayName: value as String?),
+      ),
+      dataTypesWirePointer => ZorphyLens<WebsiteDataRecord, Object?>(
+        path: dataTypesWirePointer,
+        get: (root) => root.dataTypesWire,
+        set: (root, value) => root.copyWith(dataTypesWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebsiteDataRecord$ { displayName, dataTypes }
+abstract interface class WebsiteDataRecordCopyWith {
+  WebsiteDataRecord call({String? displayName, Object? dataTypesWire});
+}
 
-class WebsiteDataRecordPatch
-    extends PatchBase<WebsiteDataRecord, WebsiteDataRecord$> {
-  WebsiteDataRecord applyTo(WebsiteDataRecord entity) {
-    return entity.patchWithWebsiteDataRecord(this);
-  }
+final class _WebsiteDataRecordCopyWith implements WebsiteDataRecordCopyWith {
+  const _WebsiteDataRecordCopyWith(this._value);
 
-  WebsiteDataRecordPatch withDisplayName(String? value) {
-    patchMap[WebsiteDataRecord$.displayName] = value;
-    return this;
-  }
+  final WebsiteDataRecord _value;
 
-  WebsiteDataRecordPatch withDataTypes(Set<WebsiteDataType>? value) {
-    patchMap[WebsiteDataRecord$.dataTypes] = value;
-    return this;
+  @override
+  WebsiteDataRecord call({
+    Object? displayName = _sentinel,
+    Object? dataTypesWire = _sentinel,
+  }) {
+    _value;
+    return WebsiteDataRecord.fromTrusted(
+      displayName: _zorphyCopyWithIdentical(displayName, _sentinel)
+          ? _value.displayName
+          : displayName as String?,
+      dataTypesWire: _zorphyCopyWithIdentical(dataTypesWire, _sentinel)
+          ? _value.dataTypesWire
+          : dataTypesWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [WebsiteDataRecord] query construction
+class WebsiteDataRecordMockData {
+  WebsiteDataRecordMockData._();
+
+  static WebsiteDataRecord single({int seed = 0, int depth = 0}) {
+    return WebsiteDataRecord.fromTrusted(displayName: 'displayname-${seed}');
+  }
+
+  static WebsiteDataRecord? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebsiteDataRecord> list({int count = 10}) {
+    return List<WebsiteDataRecord>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [WebsiteDataRecord] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebsiteDataRecord.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebsiteDataRecordLenses {
+  const WebsiteDataRecordLenses();
+
+  ZorphyLens<WebsiteDataRecord, String?> get displayName =>
+      const ZorphyLens<WebsiteDataRecord, String?>(
+        path: WebsiteDataRecord.displayNamePointer,
+        get: _getDisplayName,
+        set: _setDisplayName,
+      );
+
+  static String? _getDisplayName(WebsiteDataRecord root) => root.displayName;
+
+  static WebsiteDataRecord _setDisplayName(
+    WebsiteDataRecord root,
+    String? value,
+  ) => root.copyWith(displayName: value);
+
+  ZorphyLens<WebsiteDataRecord, Object?> get dataTypesWire =>
+      const ZorphyLens<WebsiteDataRecord, Object?>(
+        path: WebsiteDataRecord.dataTypesWirePointer,
+        get: _getDataTypesWire,
+        set: _setDataTypesWire,
+      );
+
+  static Object? _getDataTypesWire(WebsiteDataRecord root) =>
+      root.dataTypesWire;
+
+  static WebsiteDataRecord _setDataTypesWire(
+    WebsiteDataRecord root,
+    Object? value,
+  ) => root.copyWith(dataTypesWire: value);
+}
+
+/// Typed field descriptors over [WebsiteDataRecord] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebsiteDataRecordFields.all`.
 abstract final class WebsiteDataRecordFields {
-  static const displayName = Field<WebsiteDataRecord, String?>(
-    'displayName',
-    _$displayName,
-  );
+  static const ZorphyField<WebsiteDataRecord, String?> displayName =
+      ZorphyField<WebsiteDataRecord, String?>(
+        name: 'displayName',
+        jsonKey: 'displayName',
+        pointer: WebsiteDataRecord.displayNamePointer,
+        get: _getDisplayName,
+        set: _setDisplayName,
+      );
 
-  static const dataTypes = Field<WebsiteDataRecord, Set<WebsiteDataType>?>(
-    'dataTypes',
-    _$dataTypes,
-  );
+  static const ZorphyField<WebsiteDataRecord, Object?> dataTypesWire =
+      ZorphyField<WebsiteDataRecord, Object?>(
+        name: 'dataTypesWire',
+        jsonKey: 'dataTypes',
+        pointer: WebsiteDataRecord.dataTypesWirePointer,
+        wireName: 'dataTypes',
+        get: _getDataTypesWire,
+        set: _setDataTypesWire,
+      );
 
-  static String? _$displayName(WebsiteDataRecord e) {
-    return e.displayName;
-  }
+  static final List<ZorphyField<WebsiteDataRecord, Object?>> all =
+      List.unmodifiable([displayName.asObject, dataTypesWire.asObject]);
 
-  static Set<WebsiteDataType>? _$dataTypes(WebsiteDataRecord e) {
-    return e.dataTypes;
-  }
-}
+  static String? _getDisplayName(WebsiteDataRecord root) => root.displayName;
 
-extension WebsiteDataRecordCompareE on WebsiteDataRecord {
-  Map<String, dynamic> compareToWebsiteDataRecord(WebsiteDataRecord other) {
-    final Map<String, dynamic> diff = {};
+  static WebsiteDataRecord _setDisplayName(
+    WebsiteDataRecord root,
+    String? value,
+  ) => root.copyWith(displayName: value);
 
-    if (displayName != other.displayName) {
-      diff['displayName'] = () => other.displayName;
-    }
+  static Object? _getDataTypesWire(WebsiteDataRecord root) =>
+      root.dataTypesWire;
 
-    if (dataTypes != other.dataTypes) {
-      diff['dataTypes'] = () => other.dataTypes;
-    }
-    return diff;
-  }
+  static WebsiteDataRecord _setDataTypesWire(
+    WebsiteDataRecord root,
+    Object? value,
+  ) => root.copyWith(dataTypesWire: value);
 }

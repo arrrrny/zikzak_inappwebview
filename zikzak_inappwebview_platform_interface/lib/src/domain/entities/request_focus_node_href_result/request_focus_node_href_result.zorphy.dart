@@ -1,268 +1,404 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'request_focus_node_href_result.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class RequestFocusNodeHrefResult {
-  RequestFocusNodeHrefResult({
-    WebUri? this.url,
-    String? this.title,
-    String? this.src,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class RequestFocusNodeHrefResult
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$RequestFocusNodeHrefResultRich {
+  const RequestFocusNodeHrefResult.fromTrusted({
+    this.urlWire,
+    this.title,
+    this.src,
   });
 
-  factory RequestFocusNodeHrefResult.fromJson(Map<String, dynamic> json) =>
-      _$RequestFocusNodeHrefResultFromJson(json);
-
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? title;
 
   final String? src;
 
-  RequestFocusNodeHrefResult copyWith({
-    WebUri? url,
-    String? title,
-    String? src,
-  }) {
-    return RequestFocusNodeHrefResult(
-      url: url ?? this.url,
-      title: title ?? this.title,
-      src: src ?? this.src,
-    );
-  }
+  static const RequestFocusNodeHrefResultLenses lenses =
+      RequestFocusNodeHrefResultLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  RequestFocusNodeHrefResult copyWithField<T>(
-    Field<RequestFocusNodeHrefResult, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'title':
-        return copyWith(title: value as String?);
-      case 'src':
-        return copyWith(src: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'RequestFocusNodeHrefResult has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  RequestFocusNodeHrefResult copyWithRequestFocusNodeHrefResult({
-    WebUri? url,
-    String? title,
-    String? src,
-  }) {
-    return copyWith(url: url, title: title, src: src);
-  }
+  static const String titlePointer = '/title';
 
-  RequestFocusNodeHrefResult patchWithRequestFocusNodeHrefResult([
-    RequestFocusNodeHrefResultPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? RequestFocusNodeHrefResultPatch();
-    final _patchMap = _patcher.patchMap;
-    return RequestFocusNodeHrefResult(
-      url: _patchMap.containsKey(RequestFocusNodeHrefResult$.url)
-          ? ((_patchMap[RequestFocusNodeHrefResult$.url] is Function)
-                    ? _patchMap[RequestFocusNodeHrefResult$.url](this.url)
-                    : (_patchMap[RequestFocusNodeHrefResult$.url] is Patch)
-                    ? _patchMap[RequestFocusNodeHrefResult$.url].applyTo(
-                        this.url,
-                      )
-                    : _patchMap[RequestFocusNodeHrefResult$.url])
-                as WebUri?
-          : this.url,
-      title: _patchMap.containsKey(RequestFocusNodeHrefResult$.title)
-          ? ((_patchMap[RequestFocusNodeHrefResult$.title] is Function)
-                    ? _patchMap[RequestFocusNodeHrefResult$.title](this.title)
-                    : (_patchMap[RequestFocusNodeHrefResult$.title] is Patch)
-                    ? _patchMap[RequestFocusNodeHrefResult$.title].applyTo(
-                        this.title,
-                      )
-                    : _patchMap[RequestFocusNodeHrefResult$.title])
-                as String?
-          : this.title,
-      src: _patchMap.containsKey(RequestFocusNodeHrefResult$.src)
-          ? ((_patchMap[RequestFocusNodeHrefResult$.src] is Function)
-                    ? _patchMap[RequestFocusNodeHrefResult$.src](this.src)
-                    : (_patchMap[RequestFocusNodeHrefResult$.src] is Patch)
-                    ? _patchMap[RequestFocusNodeHrefResult$.src].applyTo(
-                        this.src,
-                      )
-                    : _patchMap[RequestFocusNodeHrefResult$.src])
-                as String?
-          : this.src,
-    );
-  }
+  static const String srcPointer = '/src';
+
+  RequestFocusNodeHrefResultCopyWith get copyWith =>
+      _RequestFocusNodeHrefResultCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is RequestFocusNodeHrefResult &&
-        url == other.url &&
-        title == other.title &&
-        src == other.src;
+        this.urlWire == other.urlWire &&
+        this.title == other.title &&
+        this.src == other.src;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.url, this.title, this.src);
-  }
+  int get hashCode => Object.hashAll([urlWire, title, src]);
 
   @override
-  String toString() {
-    return 'RequestFocusNodeHrefResult(' +
-        'url: ${url}' +
-        ', ' +
-        'title: ${title}' +
-        ', ' +
-        'src: ${src})';
-  }
+  String toString() =>
+      'RequestFocusNodeHrefResult(urlWire: ${urlWire}, title: ${title}, src: ${src})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$RequestFocusNodeHrefResultToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get url => _urlFromJson(urlWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<RequestFocusNodeHrefResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension RequestFocusNodeHrefResultPropertyHelpers
-    on RequestFocusNodeHrefResult {
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasTitle {
-    return this.title?.isNotEmpty == true;
-  }
-
-  bool get noTitle {
-    return this.title?.isEmpty ?? true;
-  }
-
-  String get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
-  }
-
-  bool get hasSrc {
-    return this.src?.isNotEmpty == true;
-  }
-
-  bool get noSrc {
-    return this.src?.isEmpty ?? true;
-  }
-
-  String get srcRequired {
-    return this.src ?? (throw StateError('src is required but was null'));
-  }
-}
-
-extension RequestFocusNodeHrefResultSerialization
-    on RequestFocusNodeHrefResult {
-  Map<String, dynamic> toJson() {
-    return _$RequestFocusNodeHrefResultToJson(this);
-  }
-}
-
-enum RequestFocusNodeHrefResult$ { url, title, src }
-
-class RequestFocusNodeHrefResultPatch
-    extends PatchBase<RequestFocusNodeHrefResult, RequestFocusNodeHrefResult$> {
-  RequestFocusNodeHrefResult applyTo(RequestFocusNodeHrefResult entity) {
-    return entity.patchWithRequestFocusNodeHrefResult(this);
-  }
-
-  RequestFocusNodeHrefResultPatch withUrl(WebUri? value) {
-    patchMap[RequestFocusNodeHrefResult$.url] = value;
-    return this;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<RequestFocusNodeHrefResult>(
+        targetType: 'RequestFocusNodeHrefResult',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'url', 'title', 'src'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_title = rawMap['title'];
+    String? _title;
+    if (raw_title != null) {
+      _title = _boundaryAs<String>(raw_title, titlePointer, violations);
+    }
+    final Object? raw_src = rawMap['src'];
+    String? _src;
+    if (raw_src != null) {
+      _src = _boundaryAs<String>(raw_src, srcPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<RequestFocusNodeHrefResult>(
+        targetType: 'RequestFocusNodeHrefResult',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<RequestFocusNodeHrefResult>(
+      RequestFocusNodeHrefResult.fromTrusted(
+        urlWire: _urlWire,
+        title: _title,
+        src: _src,
+      ),
+    );
   }
 
-  RequestFocusNodeHrefResultPatch withTitle(String? value) {
-    patchMap[RequestFocusNodeHrefResult$.title] = value;
-    return this;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding RequestFocusNodeHrefResult',
+      );
+    }
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title;
+    }
+    final _src = this.src;
+    if (_src != null) {
+      map['src'] = _src;
+    }
+    return map;
   }
 
-  RequestFocusNodeHrefResultPatch withSrc(String? value) {
-    patchMap[RequestFocusNodeHrefResult$.src] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [RequestFocusNodeHrefResult] query construction
-abstract final class RequestFocusNodeHrefResultFields {
-  static const url = Field<RequestFocusNodeHrefResult, WebUri?>('url', _$url);
-
-  static const title = Field<RequestFocusNodeHrefResult, String?>(
-    'title',
-    _$title,
-  );
-
-  static const src = Field<RequestFocusNodeHrefResult, String?>('src', _$src);
-
-  static WebUri? _$url(RequestFocusNodeHrefResult e) {
-    return e.url;
-  }
-
-  static String? _$title(RequestFocusNodeHrefResult e) {
-    return e.title;
-  }
-
-  static String? _$src(RequestFocusNodeHrefResult e) {
-    return e.src;
-  }
-}
-
-extension RequestFocusNodeHrefResultCompareE on RequestFocusNodeHrefResult {
-  Map<String, dynamic> compareToRequestFocusNodeHrefResult(
-    RequestFocusNodeHrefResult other,
+  static ZorphyBoundaryResult<RequestFocusNodeHrefResult> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
-
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
-
-    if (src != other.src) {
-      diff['src'] = () => other.src;
-    }
-    return diff;
+    return RequestFocusNodeHrefResult.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [RequestFocusNodeHrefResult].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<RequestFocusNodeHrefResult, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<RequestFocusNodeHrefResult, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      titlePointer => ZorphyLens<RequestFocusNodeHrefResult, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String?),
+      ),
+      srcPointer => ZorphyLens<RequestFocusNodeHrefResult, Object?>(
+        path: srcPointer,
+        get: (root) => root.src,
+        set: (root, value) => root.copyWith(src: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class RequestFocusNodeHrefResultCopyWith {
+  RequestFocusNodeHrefResult call({
+    Object? urlWire,
+    String? title,
+    String? src,
+  });
+}
+
+final class _RequestFocusNodeHrefResultCopyWith
+    implements RequestFocusNodeHrefResultCopyWith {
+  const _RequestFocusNodeHrefResultCopyWith(this._value);
+
+  final RequestFocusNodeHrefResult _value;
+
+  @override
+  RequestFocusNodeHrefResult call({
+    Object? urlWire = _sentinel,
+    Object? title = _sentinel,
+    Object? src = _sentinel,
+  }) {
+    _value;
+    return RequestFocusNodeHrefResult.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as String?,
+      src: _zorphyCopyWithIdentical(src, _sentinel)
+          ? _value.src
+          : src as String?,
+    );
+  }
+}
+
+class RequestFocusNodeHrefResultMockData {
+  RequestFocusNodeHrefResultMockData._();
+
+  static RequestFocusNodeHrefResult single({int seed = 0, int depth = 0}) {
+    return RequestFocusNodeHrefResult.fromTrusted(
+      title: 'title-${seed}',
+      src: 'src-${seed}',
+    );
+  }
+
+  static RequestFocusNodeHrefResult? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<RequestFocusNodeHrefResult> list({int count = 10}) {
+    return List<RequestFocusNodeHrefResult>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [RequestFocusNodeHrefResult] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `RequestFocusNodeHrefResult.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RequestFocusNodeHrefResultLenses {
+  const RequestFocusNodeHrefResultLenses();
+
+  ZorphyLens<RequestFocusNodeHrefResult, Object?> get urlWire =>
+      const ZorphyLens<RequestFocusNodeHrefResult, Object?>(
+        path: RequestFocusNodeHrefResult.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(RequestFocusNodeHrefResult root) => root.urlWire;
+
+  static RequestFocusNodeHrefResult _setUrlWire(
+    RequestFocusNodeHrefResult root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  ZorphyLens<RequestFocusNodeHrefResult, String?> get title =>
+      const ZorphyLens<RequestFocusNodeHrefResult, String?>(
+        path: RequestFocusNodeHrefResult.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String? _getTitle(RequestFocusNodeHrefResult root) => root.title;
+
+  static RequestFocusNodeHrefResult _setTitle(
+    RequestFocusNodeHrefResult root,
+    String? value,
+  ) => root.copyWith(title: value);
+
+  ZorphyLens<RequestFocusNodeHrefResult, String?> get src =>
+      const ZorphyLens<RequestFocusNodeHrefResult, String?>(
+        path: RequestFocusNodeHrefResult.srcPointer,
+        get: _getSrc,
+        set: _setSrc,
+      );
+
+  static String? _getSrc(RequestFocusNodeHrefResult root) => root.src;
+
+  static RequestFocusNodeHrefResult _setSrc(
+    RequestFocusNodeHrefResult root,
+    String? value,
+  ) => root.copyWith(src: value);
+}
+
+/// Typed field descriptors over [RequestFocusNodeHrefResult] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `RequestFocusNodeHrefResultFields.all`.
+abstract final class RequestFocusNodeHrefResultFields {
+  static const ZorphyField<RequestFocusNodeHrefResult, Object?> urlWire =
+      ZorphyField<RequestFocusNodeHrefResult, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: RequestFocusNodeHrefResult.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<RequestFocusNodeHrefResult, String?> title =
+      ZorphyField<RequestFocusNodeHrefResult, String?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: RequestFocusNodeHrefResult.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static const ZorphyField<RequestFocusNodeHrefResult, String?> src =
+      ZorphyField<RequestFocusNodeHrefResult, String?>(
+        name: 'src',
+        jsonKey: 'src',
+        pointer: RequestFocusNodeHrefResult.srcPointer,
+        get: _getSrc,
+        set: _setSrc,
+      );
+
+  static final List<ZorphyField<RequestFocusNodeHrefResult, Object?>> all =
+      List.unmodifiable([urlWire.asObject, title.asObject, src.asObject]);
+
+  static Object? _getUrlWire(RequestFocusNodeHrefResult root) => root.urlWire;
+
+  static RequestFocusNodeHrefResult _setUrlWire(
+    RequestFocusNodeHrefResult root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  static String? _getTitle(RequestFocusNodeHrefResult root) => root.title;
+
+  static RequestFocusNodeHrefResult _setTitle(
+    RequestFocusNodeHrefResult root,
+    String? value,
+  ) => root.copyWith(title: value);
+
+  static String? _getSrc(RequestFocusNodeHrefResult root) => root.src;
+
+  static RequestFocusNodeHrefResult _setSrc(
+    RequestFocusNodeHrefResult root,
+    String? value,
+  ) => root.copyWith(src: value);
 }

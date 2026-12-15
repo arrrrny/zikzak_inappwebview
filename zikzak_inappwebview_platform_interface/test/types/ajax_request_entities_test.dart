@@ -14,7 +14,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('AjaxRequest', () {
     test('default constructor keeps the fork defaults', () {
-      final r = AjaxRequest();
+      final r = AjaxRequest.fromTrusted(dataWire: null, responseWire: null, );
       expect(r.action, AjaxRequestAction.PROCEED);
       expect(r.data, isNull);
       expect(r.method, isNull);
@@ -25,14 +25,14 @@ void main() {
     });
 
     test('toJson emits the fork wire format', () {
-      final r = AjaxRequest(
-        data: 'payload',
+      final r = AjaxRequest.fromTrusted(responseWire: null, 
+        dataWire: 'payload',
         method: 'GET',
-        url: WebUri('https://flutter.dev/api'),
-        readyState: AjaxRequestReadyState.DONE,
-        responseHeaders: {'x-a': 'b'},
-        event: AjaxRequestEvent(type: AjaxRequestEventType.LOADSTART),
-        action: AjaxRequestAction.ABORT,
+        urlWire:  WebUri('https://flutter.dev/api').toString(),
+        readyStateWire:  AjaxRequestReadyState.DONE.index,
+        responseHeadersWire:  {'x-a': 'b'},
+        eventWire:  AjaxRequestEvent.fromTrusted(typeWire: 'loadstart').toWire(),
+        actionWire: AjaxRequestAction.ABORT,
       );
       final map = r.toJson();
       expect(map['data'], 'payload');
@@ -50,7 +50,7 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant (same as old fromMap)', () {
-      final r = AjaxRequest.fromJson({});
+      final r = AjaxRequest.fromWire({}).getOrThrow();
       expect(r.action, AjaxRequestAction.PROCEED);
       expect(r.data, isNull);
       expect(r.url, isNull);
@@ -60,19 +60,19 @@ void main() {
     });
 
     test('fromJson(toJson) round-trips (WebUri + nested event)', () {
-      final r = AjaxRequest(
-        url: WebUri('https://flutter.dev'),
-        responseURL: WebUri('https://flutter.dev/redirected'),
-        readyState: AjaxRequestReadyState.LOADING,
-        event: AjaxRequestEvent(
-          type: AjaxRequestEventType.PROGRESS,
+      final r = AjaxRequest.fromTrusted(dataWire: null, responseWire: null, 
+        urlWire:  WebUri('https://flutter.dev').toString(),
+        responseURLWire:  WebUri('https://flutter.dev/redirected').toString(),
+        readyStateWire:  AjaxRequestReadyState.LOADING.index,
+        eventWire:  AjaxRequestEvent.fromTrusted(
+          typeWire: 'progress',
           lengthComputable: true,
           loaded: 10,
           total: 100,
-        ),
-        action: AjaxRequestAction.PROCEED,
+        ).toWire(),
+        actionWire: AjaxRequestAction.PROCEED,
       );
-      final back = AjaxRequest.fromJson(r.toJson());
+      final back = AjaxRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://flutter.dev');
       expect(back.responseURL?.toString(), 'https://flutter.dev/redirected');
       expect(back.readyState, AjaxRequestReadyState.LOADING);
@@ -93,7 +93,7 @@ void main() {
     );
 
     test('copyWith is available (zorphy addition)', () {
-      final r = AjaxRequest(method: 'GET');
+      final r = AjaxRequest.fromTrusted(dataWire: null, responseWire: null, method: 'GET');
       expect(r.copyWith(method: 'POST').method, 'POST');
       expect(r.copyWith().method, 'GET');
     });
@@ -101,8 +101,8 @@ void main() {
 
   group('AjaxRequestEvent', () {
     test('toJson uses the native string wire for type', () {
-      final e = AjaxRequestEvent(
-        type: AjaxRequestEventType.LOADEND,
+      final e = AjaxRequestEvent.fromTrusted(
+        typeWire: 'loadend',
         lengthComputable: true,
         loaded: 5,
         total: 5,
@@ -116,11 +116,11 @@ void main() {
     });
 
     test('fromJson maps native strings back to enum values', () {
-      final e = AjaxRequestEvent.fromJson({'type': 'timeout', 'loaded': 1});
+      final e = AjaxRequestEvent.fromWire({'type': 'timeout', 'loaded': 1}).getOrThrow();
       expect(e.type, AjaxRequestEventType.TIMEOUT);
       expect(e.loaded, 1);
       expect(e.lengthComputable, isNull);
-      expect(AjaxRequestEvent.fromJson({}).type, isNull);
+      expect(AjaxRequestEvent.fromWire({}).getOrThrow().type, isNull);
     });
   });
 
@@ -141,12 +141,12 @@ void main() {
 
   group('AjaxRequest.headers (nested, via fromMap glue)', () {
     test('headers round-trip through toJson/fromJson', () {
-      final r = AjaxRequest(headers: AjaxRequestHeaders({'a': '1'}));
+      final r = AjaxRequest.fromTrusted(dataWire: null, responseWire: null, headersWire:  AjaxRequestHeaders({'a': '1'}));
       // wire: toMap() returns the accumulated new headers (empty here)
       expect(r.toJson()['headers'], isEmpty);
-      final back = AjaxRequest.fromJson({
+      final back = AjaxRequest.fromWire({
         'headers': {'a': '1'},
-      });
+      }).getOrThrow();
       expect(back.headers?.getHeaders(), {'a': '1'});
     });
   });

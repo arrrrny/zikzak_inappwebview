@@ -1,201 +1,325 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'proxy_rule.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ProxyRule {
-  ProxyRule({required WebUri this.url, ProxySchemeFilter? this.schemeFilter});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ProxyRule.fromJson(Map<String, dynamic> json) =>
-      _$ProxyRuleFromJson(json);
+final class ProxyRule
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$ProxyRuleRich {
+  const ProxyRule.fromTrusted({this.urlWire, this.schemeFilterWire});
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri url;
+  final Object? urlWire;
 
-  @JsonKey(toJson: _schemeFilterToJson, fromJson: _schemeFilterFromJson)
-  final ProxySchemeFilter? schemeFilter;
+  final Object? schemeFilterWire;
 
-  ProxyRule copyWith({WebUri? url, ProxySchemeFilter? schemeFilter}) {
-    return ProxyRule(
-      url: url ?? this.url,
-      schemeFilter: schemeFilter ?? this.schemeFilter,
-    );
-  }
+  static const ProxyRuleLenses lenses = ProxyRuleLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ProxyRule copyWithField<T>(Field<ProxyRule, T> field, T value) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri);
-      case 'schemeFilter':
-        return copyWith(schemeFilter: value as ProxySchemeFilter?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ProxyRule has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  ProxyRule copyWithProxyRule({WebUri? url, ProxySchemeFilter? schemeFilter}) {
-    return copyWith(url: url, schemeFilter: schemeFilter);
-  }
+  static const String schemeFilterWirePointer = '/schemeFilter';
 
-  ProxyRule patchWithProxyRule([ProxyRulePatch? patchInput]) {
-    final _patcher = patchInput ?? ProxyRulePatch();
-    final _patchMap = _patcher.patchMap;
-    return ProxyRule(
-      url: _patchMap.containsKey(ProxyRule$.url)
-          ? ((_patchMap[ProxyRule$.url] is Function)
-                    ? _patchMap[ProxyRule$.url](this.url)
-                    : (_patchMap[ProxyRule$.url] is Patch)
-                    ? _patchMap[ProxyRule$.url].applyTo(this.url)
-                    : _patchMap[ProxyRule$.url])
-                as WebUri
-          : this.url,
-      schemeFilter: _patchMap.containsKey(ProxyRule$.schemeFilter)
-          ? ((_patchMap[ProxyRule$.schemeFilter] is Function)
-                    ? _patchMap[ProxyRule$.schemeFilter](this.schemeFilter)
-                    : (_patchMap[ProxyRule$.schemeFilter] is Patch)
-                    ? _patchMap[ProxyRule$.schemeFilter].applyTo(
-                        this.schemeFilter,
-                      )
-                    : _patchMap[ProxyRule$.schemeFilter])
-                as ProxySchemeFilter?
-          : this.schemeFilter,
-    );
-  }
+  ProxyRuleCopyWith get copyWith => _ProxyRuleCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ProxyRule &&
-        url == other.url &&
-        schemeFilter == other.schemeFilter;
+        this.urlWire == other.urlWire &&
+        this.schemeFilterWire == other.schemeFilterWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.url, this.schemeFilter);
-  }
+  int get hashCode => Object.hashAll([urlWire, schemeFilterWire]);
 
   @override
-  String toString() {
-    return 'ProxyRule(' +
-        'url: ${url}' +
-        ', ' +
-        'schemeFilter: ${schemeFilter})';
-  }
+  String toString() =>
+      'ProxyRule(urlWire: ${urlWire}, schemeFilterWire: ${schemeFilterWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ProxyRuleToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri get url => _urlFromJson(urlWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  ProxySchemeFilter? get schemeFilter =>
+      _schemeFilterFromJson(schemeFilterWire);
+
+  static ZorphyBoundaryResult<ProxyRule> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ProxyRule>(
+        targetType: 'ProxyRule',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'url', 'schemeFilter'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_schemeFilterWire = rawMap['schemeFilter'];
+    Object? _schemeFilterWire;
+    if (raw_schemeFilterWire != null) {
+      _schemeFilterWire = _boundaryAs<Object>(
+        raw_schemeFilterWire,
+        schemeFilterWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ProxyRule>(
+        targetType: 'ProxyRule',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ProxyRule>(
+      ProxyRule.fromTrusted(
+        urlWire: _urlWire,
+        schemeFilterWire: _schemeFilterWire,
+      ),
+    );
   }
-}
 
-extension ProxyRulePropertyHelpers on ProxyRule {
-  bool get hasSchemeFilter {
-    return this.schemeFilter != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ProxyRule',
+      );
+    }
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _schemeFilterWire = this.schemeFilterWire;
+    if (_schemeFilterWire != null) {
+      map['schemeFilter'] = _schemeFilterWire;
+    }
+    return map;
   }
 
-  bool get noSchemeFilter {
-    return this.schemeFilter == null;
+  static ZorphyBoundaryResult<ProxyRule> fromJson(Map<String, dynamic> json) {
+    return ProxyRule.fromWire(json);
   }
 
-  ProxySchemeFilter get schemeFilterRequired {
-    return this.schemeFilter ??
-        (throw StateError('schemeFilter is required but was null'));
-  }
-
-  bool get isSchemeFilterMATCH_ALL_SCHEMES {
-    return this.schemeFilter == ProxySchemeFilter.MATCH_ALL_SCHEMES;
-  }
-
-  bool get isSchemeFilterMATCH_HTTP {
-    return this.schemeFilter == ProxySchemeFilter.MATCH_HTTP;
-  }
-
-  bool get isSchemeFilterMATCH_HTTPS {
-    return this.schemeFilter == ProxySchemeFilter.MATCH_HTTPS;
-  }
-}
-
-extension ProxyRuleSerialization on ProxyRule {
   Map<String, dynamic> toJson() {
-    return _$ProxyRuleToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ProxyRule].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ProxyRule, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<ProxyRule, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      schemeFilterWirePointer => ZorphyLens<ProxyRule, Object?>(
+        path: schemeFilterWirePointer,
+        get: (root) => root.schemeFilterWire,
+        set: (root, value) => root.copyWith(schemeFilterWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum ProxyRule$ { url, schemeFilter }
+abstract interface class ProxyRuleCopyWith {
+  ProxyRule call({Object? urlWire, Object? schemeFilterWire});
+}
 
-class ProxyRulePatch extends PatchBase<ProxyRule, ProxyRule$> {
-  ProxyRule applyTo(ProxyRule entity) {
-    return entity.patchWithProxyRule(this);
-  }
+final class _ProxyRuleCopyWith implements ProxyRuleCopyWith {
+  const _ProxyRuleCopyWith(this._value);
 
-  ProxyRulePatch withUrl(WebUri? value) {
-    patchMap[ProxyRule$.url] = value;
-    return this;
-  }
+  final ProxyRule _value;
 
-  ProxyRulePatch withSchemeFilter(ProxySchemeFilter? value) {
-    patchMap[ProxyRule$.schemeFilter] = value;
-    return this;
+  @override
+  ProxyRule call({
+    Object? urlWire = _sentinel,
+    Object? schemeFilterWire = _sentinel,
+  }) {
+    _value;
+    return ProxyRule.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      schemeFilterWire: _zorphyCopyWithIdentical(schemeFilterWire, _sentinel)
+          ? _value.schemeFilterWire
+          : schemeFilterWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [ProxyRule] query construction
-abstract final class ProxyRuleFields {
-  static const url = Field<ProxyRule, WebUri>('url', _$url);
+class ProxyRuleMockData {
+  ProxyRuleMockData._();
 
-  static const schemeFilter = Field<ProxyRule, ProxySchemeFilter?>(
-    'schemeFilter',
-    _$schemeFilter,
+  static ProxyRule single({int seed = 0, int depth = 0}) {
+    return ProxyRule.fromTrusted();
+  }
+
+  static ProxyRule? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ProxyRule> list({int count = 10}) {
+    return List<ProxyRule>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static WebUri _$url(ProxyRule e) {
-    return e.url;
-  }
-
-  static ProxySchemeFilter? _$schemeFilter(ProxyRule e) {
-    return e.schemeFilter;
-  }
+  return null;
 }
 
-extension ProxyRuleCompareE on ProxyRule {
-  Map<String, dynamic> compareToProxyRule(ProxyRule other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [ProxyRule] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ProxyRule.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ProxyRuleLenses {
+  const ProxyRuleLenses();
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  ZorphyLens<ProxyRule, Object?> get urlWire =>
+      const ZorphyLens<ProxyRule, Object?>(
+        path: ProxyRule.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-    if (schemeFilter != other.schemeFilter) {
-      diff['schemeFilter'] = () => other.schemeFilter;
-    }
-    return diff;
-  }
+  static Object? _getUrlWire(ProxyRule root) => root.urlWire;
+
+  static ProxyRule _setUrlWire(ProxyRule root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<ProxyRule, Object?> get schemeFilterWire =>
+      const ZorphyLens<ProxyRule, Object?>(
+        path: ProxyRule.schemeFilterWirePointer,
+        get: _getSchemeFilterWire,
+        set: _setSchemeFilterWire,
+      );
+
+  static Object? _getSchemeFilterWire(ProxyRule root) => root.schemeFilterWire;
+
+  static ProxyRule _setSchemeFilterWire(ProxyRule root, Object? value) =>
+      root.copyWith(schemeFilterWire: value);
+}
+
+/// Typed field descriptors over [ProxyRule] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ProxyRuleFields.all`.
+abstract final class ProxyRuleFields {
+  static const ZorphyField<ProxyRule, Object?> urlWire =
+      ZorphyField<ProxyRule, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: ProxyRule.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<ProxyRule, Object?> schemeFilterWire =
+      ZorphyField<ProxyRule, Object?>(
+        name: 'schemeFilterWire',
+        jsonKey: 'schemeFilter',
+        pointer: ProxyRule.schemeFilterWirePointer,
+        wireName: 'schemeFilter',
+        get: _getSchemeFilterWire,
+        set: _setSchemeFilterWire,
+      );
+
+  static final List<ZorphyField<ProxyRule, Object?>> all = List.unmodifiable([
+    urlWire.asObject,
+    schemeFilterWire.asObject,
+  ]);
+
+  static Object? _getUrlWire(ProxyRule root) => root.urlWire;
+
+  static ProxyRule _setUrlWire(ProxyRule root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  static Object? _getSchemeFilterWire(ProxyRule root) => root.schemeFilterWire;
+
+  static ProxyRule _setSchemeFilterWire(ProxyRule root, Object? value) =>
+      root.copyWith(schemeFilterWire: value);
 }

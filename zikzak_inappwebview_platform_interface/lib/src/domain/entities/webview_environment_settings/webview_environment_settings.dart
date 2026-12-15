@@ -3,7 +3,6 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../webview_environment/platform_webview_environment.dart';
 
 part 'webview_environment_settings.zorphy.dart';
-part 'webview_environment_settings.g.dart';
 
 ///The access kind for resources mapped by [VirtualHostMapping].
 ///
@@ -24,39 +23,47 @@ enum HostResourceAccessKind {
 ///used to serve local content through the WebView.
 ///
 ///The WebView serves the [folderPath] content at `https://[hostName]/`.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $VirtualHostMapping {
-  ///The host name to map (e.g. `app.localhost`).
-  @JsonKey(fromJson: _hostNameFromJson, toJson: _hostNameToJson)
+abstract interface class _$VirtualHostMappingRich {
   String get hostName;
+  String get folderPath;
+  HostResourceAccessKind get accessKind;
+}
+
+
+@ZorphyValue()
+abstract class $VirtualHostMapping implements _$VirtualHostMappingRich {
+  ///The host name to map (e.g. `app.localhost`).
+  @ZorphyField(wireName: 'hostName')
+  Object? get hostNameWire;
+
+  @override
+  String get hostName => _hostNameFromJson(hostNameWire);
 
   ///The absolute folder path to map to the host name.
-  @JsonKey(fromJson: _folderPathFromJson, toJson: _folderPathToJson)
-  String get folderPath;
+  @ZorphyField(wireName: 'folderPath')
+  Object? get folderPathWire;
+
+  @override
+  String get folderPath => _folderPathFromJson(folderPathWire);
 
   ///The access kind for the mapped resources.
-  @JsonKey(
-    defaultValue: HostResourceAccessKind.allow,
-    fromJson: _accessKindFromJson,
-    toJson: _accessKindToJson,
-  )
-  HostResourceAccessKind get accessKind;
+  @ZorphyField(wireName: 'accessKind')
+  Object? get accessKindWire;
+
+  @override
+  HostResourceAccessKind get accessKind => accessKindWire == null ? HostResourceAccessKind.allow : _accessKindFromJson(accessKindWire);
 }
 
 ///This class represents all the [PlatformWebViewEnvironment] settings available.
 ///
 ///The [browserExecutableFolder], [userDataFolder] and [additionalBrowserArguments]
 ///may be overridden by values either specified in environment variables or in the registry.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebViewEnvironmentSettings {
+abstract interface class _$WebViewEnvironmentSettingsRich {
+  List<VirtualHostMapping>? get virtualHostMappings;
+}
+
+@ZorphyValue()
+abstract class $WebViewEnvironmentSettings implements _$WebViewEnvironmentSettingsRich {
   ///Use [browserExecutableFolder] to specify whether WebView2 controls use a fixed
   ///or installed version of the WebView2 Runtime that exists on a user machine.
   ///To use a fixed version of the WebView2 Runtime, pass the folder path that contains
@@ -112,20 +119,16 @@ abstract class $WebViewEnvironmentSettings {
   ///`https://[VirtualHostMapping.hostName]/`, which bypasses CORS for local
   ///resources (use [HostResourceAccessKind.allowCors] to allow cross-origin
   ///access). Currently honored by the Windows implementation.
-  @JsonKey(
-    fromJson: _virtualHostMappingsFromJson,
-    toJson: _virtualHostMappingsToJson,
-  )
-  List<VirtualHostMapping>? get virtualHostMappings;
+  @ZorphyField(wireName: 'virtualHostMappings')
+  Object? get virtualHostMappingsWire;
+
+  @override
+  List<VirtualHostMapping>? get virtualHostMappings => _virtualHostMappingsFromJson(virtualHostMappingsWire);
 }
 
 String _hostNameFromJson(Object? value) => value as String? ?? '';
 
-Object? _hostNameToJson(String value) => value;
-
 String _folderPathFromJson(Object? value) => value as String? ?? '';
-
-Object? _folderPathToJson(String value) => value;
 
 ///The old wire coerced a missing/invalid accessKind to
 ///[HostResourceAccessKind.allow].
@@ -136,17 +139,13 @@ HostResourceAccessKind _accessKindFromJson(Object? value) {
       : HostResourceAccessKind.allow;
 }
 
-Object? _accessKindToJson(HostResourceAccessKind accessKind) =>
-    accessKind.index;
-
 List<VirtualHostMapping>? _virtualHostMappingsFromJson(Object? value) {
   if (value is! List) return null;
   return value
       .map(
-        (e) => VirtualHostMapping.fromJson((e as Map).cast<String, dynamic>()),
+        // TODO(trust-boundary): handle BoundaryErr
+        (e) => VirtualHostMapping.fromWire((e as Map).cast<String, dynamic>()).getOrThrow(),
       )
       .toList();
 }
 
-Object? _virtualHostMappingsToJson(List<VirtualHostMapping>? mappings) =>
-    mappings?.map((e) => e.toJson()).toList();

@@ -12,13 +12,13 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('ContextMenuSettings', () {
     test('hideDefaultSystemContextMenuItems defaults to false', () {
-      final settings = ContextMenuSettings();
+      final settings = ContextMenuSettings.fromTrusted(hideDefaultSystemContextMenuItems: false, );
       expect(settings.hideDefaultSystemContextMenuItems, isFalse);
       expect(settings.toJson()['hideDefaultSystemContextMenuItems'], isFalse);
 
-      final restored = ContextMenuSettings.fromJson({
+      final restored = ContextMenuSettings.fromWire({
         'hideDefaultSystemContextMenuItems': true,
-      });
+      }).getOrThrow();
       expect(restored.hideDefaultSystemContextMenuItems, isTrue);
     });
   });
@@ -45,7 +45,7 @@ void main() {
           ContextMenuItem(id: 1, title: 'A'),
           ContextMenuItem(id: 'b', title: 'B'),
         ],
-        settings: ContextMenuSettings(hideDefaultSystemContextMenuItems: true),
+        settings: ContextMenuSettings.fromTrusted(hideDefaultSystemContextMenuItems: true),
         onHideContextMenu: () {},
       );
       final map = menu.toMap();

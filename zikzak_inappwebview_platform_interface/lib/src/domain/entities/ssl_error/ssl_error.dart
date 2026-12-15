@@ -7,19 +7,21 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/ssl_error_type.dart';
 
 part 'ssl_error.zorphy.dart';
-part 'ssl_error.g.dart';
 
 ///Class that represents an SSL Error.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $SslError {
+abstract interface class _$SslErrorRich {
+  SslErrorType? get code;
+}
+
+@ZorphyValue()
+abstract class $SslError implements _$SslErrorRich {
   ///Primary code error associated to the server SSL certificate.
   ///It represents the most severe SSL error.
-  @JsonKey(fromJson: _codeFromJson, toJson: _codeToJson)
-  SslErrorType? get code;
+  @ZorphyField(wireName: 'code')
+  Object? get codeWire;
+
+  @override
+  SslErrorType? get code => _codeFromJson(codeWire);
 
   ///The message associated to the [code].
   String? get message;
@@ -59,31 +61,3 @@ SslErrorType? _codeFromJson(Object? value) {
   }
 }
 
-Object? _codeToJson(SslErrorType? code) {
-  if (code == null) return null;
-  switch (defaultTargetPlatform) {
-    case TargetPlatform.iOS:
-    case TargetPlatform.macOS:
-      return switch (code) {
-        SslErrorType.INVALID => 0,
-        SslErrorType.DENY => 3,
-        SslErrorType.UNSPECIFIED => 4,
-        SslErrorType.RECOVERABLE_TRUST_FAILURE => 5,
-        SslErrorType.FATAL_TRUST_FAILURE => 6,
-        SslErrorType.OTHER_ERROR => 7,
-        _ => null,
-      };
-    case TargetPlatform.android:
-      return switch (code) {
-        SslErrorType.NOT_YET_VALID => 0,
-        SslErrorType.EXPIRED => 1,
-        SslErrorType.IDMISMATCH => 2,
-        SslErrorType.UNTRUSTED => 3,
-        SslErrorType.DATE_INVALID => 4,
-        SslErrorType.INVALID => 5,
-        _ => null,
-      };
-    default:
-      return null;
-  }
-}

@@ -14,24 +14,39 @@ import '../../../web_uri.dart';
 import '../enums/index.dart';
 
 part 'ajax_request.zorphy.dart';
-part 'ajax_request.g.dart';
 
 ///Class that represents a JavaScript [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) object.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $AjaxRequest {
-  ///Data passed as a parameter to the `XMLHttpRequest.send()` method.
+abstract interface class _$AjaxRequestRich {
+  WebUri? get url;
+  AjaxRequestHeaders? get headers;
+  AjaxRequestReadyState? get readyState;
+  WebUri? get responseURL;
+  Map<String, dynamic>? get responseHeaders;
+  AjaxRequestEvent? get event;
+  AjaxRequestAction? get action;
   dynamic get data;
+  dynamic get response;
+}
+
+
+@ZorphyValue()
+abstract class $AjaxRequest implements _$AjaxRequestRich {
+  ///Data passed as a parameter to the `XMLHttpRequest.send()` method.
+  @ZorphyField(wireName: 'data')
+  Object? get dataWire;
+
+  @override
+  dynamic get data => dataWire;
 
   ///The HTTP request method of the `XMLHttpRequest` request.
   String? get method;
 
   ///The URL of the `XMLHttpRequest` request.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
-  WebUri? get url;
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///An optional Boolean parameter, defaulting to true, indicating whether or not the request is performed asynchronously.
   bool? get isAsync;
@@ -49,12 +64,18 @@ abstract class $AjaxRequest {
   bool? get withCredentials;
 
   ///The HTTP request headers.
-  @JsonKey(fromJson: _headersFromJson, toJson: _headersToJson)
-  AjaxRequestHeaders? get headers;
+  @ZorphyField(wireName: 'headers')
+  Object? get headersWire;
+
+  @override
+  AjaxRequestHeaders? get headers => _headersFromJson(headersWire);
 
   ///The state of the `XMLHttpRequest` request.
-  @JsonKey(fromJson: _readyStateFromJson, toJson: _readyStateToJson)
-  AjaxRequestReadyState? get readyState;
+  @ZorphyField(wireName: 'readyState')
+  Object? get readyStateWire;
+
+  @override
+  AjaxRequestReadyState? get readyState => _readyStateFromJson(readyStateWire);
 
   ///The numerical HTTP [status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) of the `XMLHttpRequest`'s response.
   int? get status;
@@ -62,8 +83,11 @@ abstract class $AjaxRequest {
   ///The serialized URL of the response or the empty string if the URL is null.
   ///If the URL is returned, any URL fragment present in the URL will be stripped away.
   ///The value of responseURL will be the final URL obtained after any redirects.
-  @JsonKey(fromJson: _responseURLFromJson, toJson: _responseURLToJson)
-  WebUri? get responseURL;
+  @ZorphyField(wireName: 'responseURL')
+  Object? get responseURLWire;
+
+  @override
+  WebUri? get responseURL => _responseURLFromJson(responseURLWire);
 
   ///It is an enumerated string value specifying the type of data contained in the response.
   ///It also lets the author change the [response type](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/responseType).
@@ -71,7 +95,11 @@ abstract class $AjaxRequest {
   String? get responseType;
 
   ///The response's body content. The content-type depends on the [AjaxRequest.responseType].
-  dynamic get response;
+  @ZorphyField(wireName: 'response')
+  Object? get responseWire;
+
+  @override
+  dynamic get response => responseWire;
 
   ///The text received from a server following a request being sent.
   String? get responseText;
@@ -86,37 +114,36 @@ abstract class $AjaxRequest {
   String? get statusText;
 
   ///All the response headers or returns null if no response has been received. If a network error happened, an empty string is returned.
-  @JsonKey(fromJson: _responseHeadersFromJson, toJson: _responseHeadersToJson)
-  Map<String, dynamic>? get responseHeaders;
+  @ZorphyField(wireName: 'responseHeaders')
+  Object? get responseHeadersWire;
+
+  @override
+  Map<String, dynamic>? get responseHeaders => _responseHeadersFromJson(responseHeadersWire);
 
   ///Event type of the `XMLHttpRequest` request.
-  @JsonKey(fromJson: _eventFromJson, toJson: _eventToJson)
-  AjaxRequestEvent? get event;
+  @ZorphyField(wireName: 'event')
+  Object? get eventWire;
+
+  @override
+  AjaxRequestEvent? get event => _eventFromJson(eventWire);
 
   ///Indicates the [AjaxRequestAction] that can be used to control the `XMLHttpRequest` request.
-  @JsonKey(
-    defaultValue: AjaxRequestAction.PROCEED,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  AjaxRequestAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  AjaxRequestAction? get action => actionWire == null ? AjaxRequestAction.PROCEED : _actionFromJson(actionWire);
 }
 
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();
-
 WebUri? _responseURLFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
-
-Object? _responseURLToJson(WebUri? value) => value?.toString();
 
 AjaxRequestHeaders? _headersFromJson(Object? value) => value == null
     ? null
     : AjaxRequestHeaders.fromMap(value as Map<String, dynamic>);
-
-Object? _headersToJson(AjaxRequestHeaders? headers) => headers?.toMap();
 
 AjaxRequestReadyState? _readyStateFromJson(Object? value) {
   if (value is! int) return null;
@@ -126,19 +153,13 @@ AjaxRequestReadyState? _readyStateFromJson(Object? value) {
       : null;
 }
 
-Object? _readyStateToJson(AjaxRequestReadyState? readyState) =>
-    readyState?.index;
-
 Map<String, dynamic>? _responseHeadersFromJson(Object? value) =>
     value == null ? null : (value as Map).cast<String, dynamic>();
 
-Object? _responseHeadersToJson(Map<String, dynamic>? headers) => headers;
-
 AjaxRequestEvent? _eventFromJson(Object? value) => value == null
     ? null
-    : AjaxRequestEvent.fromJson(value as Map<String, dynamic>);
-
-Object? _eventToJson(AjaxRequestEvent? event) => event?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : AjaxRequestEvent.fromWire(value as Map<String, dynamic>).getOrThrow();
 
 AjaxRequestAction? _actionFromJson(Object? value) {
   if (value is! int) return null;
@@ -148,4 +169,3 @@ AjaxRequestAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(AjaxRequestAction? action) => action?.index;

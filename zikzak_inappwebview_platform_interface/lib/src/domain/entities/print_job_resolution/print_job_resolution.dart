@@ -1,18 +1,13 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'print_job_resolution.zorphy.dart';
-part 'print_job_resolution.g.dart';
 
 ///Class representing the supported resolution in DPI (dots per inch) for a [PlatformPrintJobController].
 ///Resolution defines how many points with different color can be placed
 ///on one inch in horizontal or vertical direction of the target media.
 ///For example, a printer with 600 DPI can produce higher quality images
 ///the one with 300 DPI resolution.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyEntity(principalKey: #id)
 abstract class $PrintJobResolution {
   ///The unique resolution id.
   ///

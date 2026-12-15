@@ -10,7 +10,6 @@ import '../platform_webview_feature/platform_webview_feature.dart';
 import '../../../types/disposable.dart';
 
 part 'platform_process_global_config.zorphy.dart';
-part 'platform_process_global_config.g.dart';
 
 /// Object specifying creation parameters for creating a [PlatformProcessGlobalConfig].
 ///
@@ -100,11 +99,7 @@ abstract class PlatformProcessGlobalConfig extends PlatformInterface
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///Android native WebView
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $ProcessGlobalConfigSettings {
   ///The directory name suffix to be used for the current process.
   ///Must not contain a path separator and should not be empty.
@@ -155,11 +150,7 @@ abstract class $ProcessGlobalConfigSettings {
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///Android native WebView ([Official API - ProxyConfig](https://developer.android.com/reference/androidx/webkit/ProxyConfig))
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $ProcessGlobalConfigDirectoryBasePaths {
   ///The absolute base path for the WebView data directory.
   String get dataDirectoryBasePath;

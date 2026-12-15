@@ -7,16 +7,21 @@ import '../enums/attributed_string_text_effect_style.dart';
 import '../../../util.dart';
 
 part 'attributed_string.zorphy.dart';
-part 'attributed_string.g.dart';
 
 ///Class that represents a string with associated attributes
 ///used by the [PlatformPullToRefreshController] and [PullToRefreshSettings] classes.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $AttributedString {
+abstract interface class _$AttributedStringRich {
+  Color? get backgroundColor;
+  Color? get foregroundColor;
+  Color? get strokeColor;
+  Color? get underlineColor;
+  Color? get strikethroughColor;
+  UnderlineStyle? get strikethroughStyle;
+}
+
+
+@ZorphyValue()
+abstract class $AttributedString implements _$AttributedStringRich {
   ///The characters for the new object.
   String get string;
 
@@ -25,8 +30,11 @@ abstract class $AttributedString {
   ///The value of this attribute is a [Color] object.
   ///Use this attribute to specify the color of the background area behind the text.
   ///If you do not specify this attribute, no background color is drawn.
-  @JsonKey(fromJson: _backgroundColorFromJson, toJson: _backgroundColorToJson)
-  Color? get backgroundColor;
+  @ZorphyField(wireName: 'backgroundColor')
+  Object? get backgroundColorWire;
+
+  @override
+  Color? get backgroundColor => _backgroundColorFromJson(backgroundColorWire);
 
   ///The vertical offset for the position of the text.
   ///
@@ -45,8 +53,11 @@ abstract class $AttributedString {
   ///The value of this attribute is a [Color] object.
   ///Use this attribute to specify the color of the text during rendering.
   ///If you do not specify this attribute, the text is rendered in black.
-  @JsonKey(fromJson: _foregroundColorFromJson, toJson: _foregroundColorToJson)
-  Color? get foregroundColor;
+  @ZorphyField(wireName: 'foregroundColor')
+  Object? get foregroundColorWire;
+
+  @override
+  Color? get foregroundColor => _foregroundColorFromJson(foregroundColorWire);
 
   ///The kerning of the text.
   ///
@@ -74,29 +85,32 @@ abstract class $AttributedString {
   ///The color of the strikethrough.
   ///
   ///The value of this attribute is a [Color] object. The default value is `null`, indicating same as foreground color.
-  @JsonKey(
-    fromJson: _strikethroughColorFromJson,
-    toJson: _strikethroughColorToJson,
-  )
-  Color? get strikethroughColor;
+  @ZorphyField(wireName: 'strikethroughColor')
+  Object? get strikethroughColorWire;
+
+  @override
+  Color? get strikethroughColor => _strikethroughColorFromJson(strikethroughColorWire);
 
   ///The strikethrough style of the text.
   ///
   ///This value indicates whether the text has a line through it and corresponds to one of the constants described in [UnderlineStyle].
   ///The default value for this attribute is [UnderlineStyle.STYLE_NONE].
-  @JsonKey(
-    fromJson: _strikethroughStyleFromJson,
-    toJson: _strikethroughStyleToJson,
-  )
-  UnderlineStyle? get strikethroughStyle;
+  @ZorphyField(wireName: 'strikethroughStyle')
+  Object? get strikethroughStyleWire;
+
+  @override
+  UnderlineStyle? get strikethroughStyle => _strikethroughStyleFromJson(strikethroughStyleWire);
 
   ///The color of the stroke.
   ///
   ///The value of this parameter is a [Color] object.
   ///If it is not defined (which is the case by default), it is assumed to be the same as the value of foregroundColor;
   ///otherwise, it describes the outline color.
-  @JsonKey(fromJson: _strokeColorFromJson, toJson: _strokeColorToJson)
-  Color? get strokeColor;
+  @ZorphyField(wireName: 'strokeColor')
+  Object? get strokeColorWire;
+
+  @override
+  Color? get strokeColor => _strokeColorFromJson(strokeColorWire);
 
   ///The width of the stroke.
   ///
@@ -118,8 +132,11 @@ abstract class $AttributedString {
   ///
   ///The value of this attribute is a [Color] object.
   ///The default value is `null`, indicating same as foreground color.
-  @JsonKey(fromJson: _underlineColorFromJson, toJson: _underlineColorToJson)
-  Color? get underlineColor;
+  @ZorphyField(wireName: 'underlineColor')
+  Object? get underlineColorWire;
+
+  @override
+  Color? get underlineColor => _underlineColorFromJson(underlineColorWire);
 
   ///The underline style of the text.
   ///
@@ -134,38 +151,30 @@ Color? _backgroundColorFromJson(Object? value) {
   return color == null ? null : Color_(color.value);
 }
 
-Object? _backgroundColorToJson(Color? value) => value?.toHex();
 Color? _foregroundColorFromJson(Object? value) {
   if (value == null) return null;
   final color = UtilColor.fromStringRepresentation(value as String);
   return color == null ? null : Color_(color.value);
 }
 
-Object? _foregroundColorToJson(Color? value) => value?.toHex();
 Color? _strikethroughColorFromJson(Object? value) {
   if (value == null) return null;
   final color = UtilColor.fromStringRepresentation(value as String);
   return color == null ? null : Color_(color.value);
 }
 
-Object? _strikethroughColorToJson(Color? value) => value?.toHex();
 Color? _strokeColorFromJson(Object? value) {
   if (value == null) return null;
   final color = UtilColor.fromStringRepresentation(value as String);
   return color == null ? null : Color_(color.value);
 }
 
-Object? _strokeColorToJson(Color? value) => value?.toHex();
 Color? _underlineColorFromJson(Object? value) {
   if (value == null) return null;
   final color = UtilColor.fromStringRepresentation(value as String);
   return color == null ? null : Color_(color.value);
 }
 
-Object? _underlineColorToJson(Color? value) => value?.toHex();
-
 UnderlineStyle? _strikethroughStyleFromJson(Object? value) =>
     underlineStyleFromWire(value);
 
-Object? _strikethroughStyleToJson(UnderlineStyle? value) =>
-    underlineStyleToWire(value);

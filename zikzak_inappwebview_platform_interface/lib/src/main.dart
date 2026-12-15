@@ -24,7 +24,7 @@ export 'domain/entities/platform_proxy_controller/platform_proxy_controller.dart
 export 'domain/entities/platform_webview_asset_loader/platform_webview_asset_loader.dart';
 export 'platform_tracing_controller.dart';
 export 'domain/entities/tracing_settings/tracing_settings.dart'
-    show TracingSettings, TracingSettingsSerialization;
+    show TracingSettings;
 export 'domain/entities/platform_process_global_config/platform_process_global_config.dart';
 export 'platform_in_app_localhost_server.dart';
 export 'in_app_localhost_server.dart';

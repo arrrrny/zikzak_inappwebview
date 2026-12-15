@@ -14,43 +14,43 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('WebMessage', () {
     test('type defaults to STRING + int wire', () {
-      final message = WebMessage(data: 'hello');
+      final message = WebMessage.fromTrusted(typeWire: 0, dataWire: 'hello');
       expect(message.type, WebMessageType.STRING);
       final map = message.toJson();
       expect(map['data'], 'hello');
       expect(map['type'], 0);
 
-      final array = WebMessage(data: [1, 2], type: WebMessageType.ARRAY_BUFFER);
+      final array = WebMessage.fromTrusted(dataWire: [1, 2], typeWire: 1);
       expect(array.toJson()['type'], 1);
 
-      final restored = WebMessage.fromJson(map);
+      final restored = WebMessage.fromWire(map).getOrThrow();
       expect(restored.type, WebMessageType.STRING);
       expect(restored.data, 'hello');
     });
 
     test('fromJson tolerates missing type (defaults to STRING)', () {
-      final restored = WebMessage.fromJson({'data': 'x'});
+      final restored = WebMessage.fromWire({'data': 'x'}).getOrThrow();
       expect(restored.type, WebMessageType.STRING);
     });
   });
 
   group('WebAuthenticationSessionSettings', () {
     test('prefersEphemeralWebBrowserSession defaults to false', () {
-      final settings = WebAuthenticationSessionSettings();
+      final settings = WebAuthenticationSessionSettings.fromTrusted();
       expect(settings.prefersEphemeralWebBrowserSession, isFalse);
       expect(settings.toJson()['prefersEphemeralWebBrowserSession'], isFalse);
     });
 
     test('additionalHeaderFields round-trip', () {
-      final settings = WebAuthenticationSessionSettings(
+      final settings = WebAuthenticationSessionSettings.fromTrusted(
         prefersEphemeralWebBrowserSession: true,
-        additionalHeaderFields: {'X-Test': '1'},
+        additionalHeaderFieldsWire: {'X-Test': '1'},
       );
       final map = settings.toJson();
       expect(map['prefersEphemeralWebBrowserSession'], true);
       expect(map['additionalHeaderFields'], {'X-Test': '1'});
 
-      final restored = WebAuthenticationSessionSettings.fromJson(map);
+      final restored = WebAuthenticationSessionSettings.fromWire(map).getOrThrow();
       expect(restored.prefersEphemeralWebBrowserSession, isTrue);
       expect(restored.additionalHeaderFields, {'X-Test': '1'});
     });

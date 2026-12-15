@@ -42,16 +42,16 @@ void main() {
 
   group('InAppWebViewSettings.insetsForWebContentToIgnore', () {
     test('defaults to null', () {
-      expect(InAppWebViewSettings().insetsForWebContentToIgnore, isNull);
+      expect(InAppWebViewSettings.fromTrusted().insetsForWebContentToIgnore, isNull);
     });
 
     test('toMap/fromMap round-trips the list as native strings', () {
-      final settings = InAppWebViewSettings(
-        insetsForWebContentToIgnore: [
+      final settings = InAppWebViewSettings.fromTrusted(
+        insetsForWebContentToIgnoreWire:  [
           AndroidWebViewInsets.systemBars,
           AndroidWebViewInsets.ime,
           AndroidWebViewInsets.displayCutout,
-        ],
+        ].map((e) => e.toNativeValue()).toList(),
       );
       final map = settings.toJson();
       expect(map['insetsForWebContentToIgnore'], [
@@ -59,9 +59,9 @@ void main() {
         'ime',
         'displayCutout',
       ]);
-      final back = InAppWebViewSettings.fromJson(
+      final back = InAppWebViewSettings.fromWire(
         Map<String, dynamic>.from(map),
-      );
+      ).getOrThrow();
       expect(back.insetsForWebContentToIgnore, [
         AndroidWebViewInsets.systemBars,
         AndroidWebViewInsets.ime,
@@ -70,12 +70,12 @@ void main() {
     });
 
     test('toMap serializes null as absent (null)', () {
-      final map = InAppWebViewSettings().toJson();
+      final map = InAppWebViewSettings.fromTrusted().toJson();
       expect(map['insetsForWebContentToIgnore'], isNull);
     });
 
     test('fromMap handles absent key as null', () {
-      final back = InAppWebViewSettings.fromJson(<String, dynamic>{});
+      final back = InAppWebViewSettings.fromWire(<String, dynamic>{}).getOrThrow();
       expect(back.insetsForWebContentToIgnore, isNull);
     });
   });

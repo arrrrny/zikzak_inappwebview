@@ -15,15 +15,19 @@ import '../ssl_error/ssl_error.dart';
 import '../ssl_certificate/ssl_certificate.dart';
 
 part 'url_protection_space.zorphy.dart';
-part 'url_protection_space.g.dart';
 
 ///Class that represents the physical properties of a server.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $URLProtectionSpace {
+abstract interface class _$URLProtectionSpaceRich {
+  SslCertificate? get sslCertificate;
+  SslError? get sslError;
+  URLProtectionSpaceProxyType? get proxyType;
+  List<X509Certificate>? get distinguishedNames;
+  URLProtectionSpaceAuthenticationMethod? get authenticationMethod;
+}
+
+
+@ZorphyValue()
+abstract class $URLProtectionSpace implements _$URLProtectionSpaceRich {
   ///The hostname of the server.
   String get host;
 
@@ -39,32 +43,41 @@ abstract class $URLProtectionSpace {
   int? get port;
 
   ///The SSL certificate used.
-  @JsonKey(fromJson: _sslCertificateFromJson, toJson: _sslCertificateToJson)
-  SslCertificate? get sslCertificate;
+  @ZorphyField(wireName: 'sslCertificate')
+  Object? get sslCertificateWire;
+
+  @override
+  SslCertificate? get sslCertificate => _sslCertificateFromJson(sslCertificateWire);
 
   ///The SSL Error associated.
-  @JsonKey(fromJson: _sslErrorFromJson, toJson: _sslErrorToJson)
-  SslError? get sslError;
+  @ZorphyField(wireName: 'sslError')
+  Object? get sslErrorWire;
+
+  @override
+  SslError? get sslError => _sslErrorFromJson(sslErrorWire);
 
   ///The authentication method used by the receiver.
-  @JsonKey(
-    fromJson: _authenticationMethodFromJson,
-    toJson: _authenticationMethodToJson,
-  )
-  URLProtectionSpaceAuthenticationMethod? get authenticationMethod;
+  @ZorphyField(wireName: 'authenticationMethod')
+  Object? get authenticationMethodWire;
+
+  URLProtectionSpaceAuthenticationMethod? get authenticationMethod =>
+      _authenticationMethodFromJson(authenticationMethodWire);
 
   ///The acceptable certificate-issuing authorities for client certificate authentication.
   ///This value is `null` if the authentication method of the protection space is not client certificate.
   ///The returned issuing authorities are encoded with Distinguished Encoding Rules (DER).
-  @JsonKey(
-    fromJson: _distinguishedNamesFromJson,
-    toJson: _distinguishedNamesToJson,
-  )
-  List<X509Certificate>? get distinguishedNames;
+  @ZorphyField(wireName: 'distinguishedNames')
+  Object? get distinguishedNamesWire;
+
+  @override
+  List<X509Certificate>? get distinguishedNames => _distinguishedNamesFromJson(distinguishedNamesWire);
 
   ///The proxy type of this protection space.
-  @JsonKey(fromJson: _proxyTypeFromJson, toJson: _proxyTypeToJson)
-  URLProtectionSpaceProxyType? get proxyType;
+  @ZorphyField(wireName: 'proxyType')
+  Object? get proxyTypeWire;
+
+  @override
+  URLProtectionSpaceProxyType? get proxyType => _proxyTypeFromJson(proxyTypeWire);
 
   ///A Boolean value indicating whether the credentials must be sent securely.
   bool? get receivesCredentialSecurely;
@@ -74,45 +87,30 @@ SslCertificate? _sslCertificateFromJson(Object? value) => value == null
     ? null
     : SslCertificate.fromMap((value as Map).cast<String, dynamic>());
 
-Object? _sslCertificateToJson(SslCertificate? certificate) =>
-    certificate?.toMap();
-
 SslError? _sslErrorFromJson(Object? value) => value == null
     ? null
-    : SslError.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _sslErrorToJson(SslError? error) => error?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : SslError.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///URLProtectionSpaceAuthenticationMethod wire values are the NSURL strings
 ///(the old `_value`), which differ from the member names — lookup by value.
+URLProtectionSpaceAuthenticationMethod? _authenticationMethodFromJson(
+    Object? value) {
+  if (value is! String) return null;
+  return _authenticationMethodWire[value];
+}
+
 const _authenticationMethodWire =
     <String, URLProtectionSpaceAuthenticationMethod>{
       'NSURLAuthenticationMethodClientCertificate':
-          URLProtectionSpaceAuthenticationMethod
               .NSURL_AUTHENTICATION_METHOD_CLIENT_CERTIFICATE,
       'NSURLAuthenticationMethodNegotiate':
-          URLProtectionSpaceAuthenticationMethod
               .NSURL_AUTHENTICATION_METHOD_NEGOTIATE,
       'NSURLAuthenticationMethodNTLM': URLProtectionSpaceAuthenticationMethod
           .NSURL_AUTHENTICATION_METHOD_NTLM,
       'NSURLAuthenticationMethodServerTrust':
-          URLProtectionSpaceAuthenticationMethod
               .NSURL_AUTHENTICATION_METHOD_SERVER_TRUST,
     };
-
-URLProtectionSpaceAuthenticationMethod? _authenticationMethodFromJson(
-  Object? value,
-) => value is String ? _authenticationMethodWire[value] : null;
-
-Object? _authenticationMethodToJson(
-  URLProtectionSpaceAuthenticationMethod? authenticationMethod,
-) {
-  if (authenticationMethod == null) return null;
-  for (final entry in _authenticationMethodWire.entries) {
-    if (entry.value == authenticationMethod) return entry.key;
-  }
-  return null;
-}
 
 List<X509Certificate>? _distinguishedNamesFromJson(Object? value) {
   if (value is! List) return null;
@@ -127,9 +125,6 @@ List<X509Certificate>? _distinguishedNamesFromJson(Object? value) {
   }
   return distinguishedNames;
 }
-
-Object? _distinguishedNamesToJson(List<X509Certificate>? distinguishedNames) =>
-    distinguishedNames?.map((e) => e.toMap()).toList();
 
 ///URLProtectionSpaceProxyType wire values are the NSURL strings (the old
 ///`_nativeValue`), which differ from the member names — lookup by value.
@@ -147,10 +142,3 @@ const _proxyTypeWire = <String, URLProtectionSpaceProxyType>{
 URLProtectionSpaceProxyType? _proxyTypeFromJson(Object? value) =>
     value is String ? _proxyTypeWire[value] : null;
 
-Object? _proxyTypeToJson(URLProtectionSpaceProxyType? proxyType) {
-  if (proxyType == null) return null;
-  for (final entry in _proxyTypeWire.entries) {
-    if (entry.value == proxyType) return entry.key;
-  }
-  return null;
-}

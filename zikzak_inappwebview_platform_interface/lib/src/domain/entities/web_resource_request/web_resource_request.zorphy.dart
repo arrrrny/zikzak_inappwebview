@@ -1,32 +1,34 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'web_resource_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebResourceRequest {
-  WebResourceRequest({
-    WebUri? this.url,
-    Map<String, String>? this.headers,
-    String? this.method,
-    bool? this.hasGesture,
-    bool? this.isForMainFrame,
-    bool? this.isRedirect,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class WebResourceRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebResourceRequestRich {
+  const WebResourceRequest.fromTrusted({
+    this.urlWire,
+    this.headersWire,
+    this.method,
+    this.hasGesture,
+    this.isForMainFrame,
+    this.isRedirect,
   });
 
-  factory WebResourceRequest.fromJson(Map<String, dynamic> json) =>
-      _$WebResourceRequestFromJson(json);
+  final Object? urlWire;
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
-
-  @JsonKey(toJson: _headersToJson, fromJson: _headersFromJson)
-  final Map<String, String>? headers;
+  final Object? headersWire;
 
   final String? method;
 
@@ -36,406 +38,571 @@ class WebResourceRequest {
 
   final bool? isRedirect;
 
-  WebResourceRequest copyWith({
-    WebUri? url,
-    Map<String, String>? headers,
-    String? method,
-    bool? hasGesture,
-    bool? isForMainFrame,
-    bool? isRedirect,
-  }) {
-    return WebResourceRequest(
-      url: url ?? this.url,
-      headers: headers ?? this.headers,
-      method: method ?? this.method,
-      hasGesture: hasGesture ?? this.hasGesture,
-      isForMainFrame: isForMainFrame ?? this.isForMainFrame,
-      isRedirect: isRedirect ?? this.isRedirect,
-    );
-  }
+  static const WebResourceRequestLenses lenses = WebResourceRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebResourceRequest copyWithField<T>(
-    Field<WebResourceRequest, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'headers':
-        return copyWith(headers: value as Map<String, String>?);
-      case 'method':
-        return copyWith(method: value as String?);
-      case 'hasGesture':
-        return copyWith(hasGesture: value as bool?);
-      case 'isForMainFrame':
-        return copyWith(isForMainFrame: value as bool?);
-      case 'isRedirect':
-        return copyWith(isRedirect: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebResourceRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  WebResourceRequest copyWithWebResourceRequest({
-    WebUri? url,
-    Map<String, String>? headers,
-    String? method,
-    bool? hasGesture,
-    bool? isForMainFrame,
-    bool? isRedirect,
-  }) {
-    return copyWith(
-      url: url,
-      headers: headers,
-      method: method,
-      hasGesture: hasGesture,
-      isForMainFrame: isForMainFrame,
-      isRedirect: isRedirect,
-    );
-  }
+  static const String headersWirePointer = '/headers';
 
-  WebResourceRequest patchWithWebResourceRequest([
-    WebResourceRequestPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? WebResourceRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return WebResourceRequest(
-      url: _patchMap.containsKey(WebResourceRequest$.url)
-          ? ((_patchMap[WebResourceRequest$.url] is Function)
-                    ? _patchMap[WebResourceRequest$.url](this.url)
-                    : (_patchMap[WebResourceRequest$.url] is Patch)
-                    ? _patchMap[WebResourceRequest$.url].applyTo(this.url)
-                    : _patchMap[WebResourceRequest$.url])
-                as WebUri?
-          : this.url,
-      headers: _patchMap.containsKey(WebResourceRequest$.headers)
-          ? ((_patchMap[WebResourceRequest$.headers] is Function)
-                    ? _patchMap[WebResourceRequest$.headers](this.headers)
-                    : (_patchMap[WebResourceRequest$.headers] is Patch)
-                    ? _patchMap[WebResourceRequest$.headers].applyTo(
-                        this.headers,
-                      )
-                    : _patchMap[WebResourceRequest$.headers])
-                as Map<String, String>?
-          : this.headers,
-      method: _patchMap.containsKey(WebResourceRequest$.method)
-          ? ((_patchMap[WebResourceRequest$.method] is Function)
-                    ? _patchMap[WebResourceRequest$.method](this.method)
-                    : (_patchMap[WebResourceRequest$.method] is Patch)
-                    ? _patchMap[WebResourceRequest$.method].applyTo(this.method)
-                    : _patchMap[WebResourceRequest$.method])
-                as String?
-          : this.method,
-      hasGesture: _patchMap.containsKey(WebResourceRequest$.hasGesture)
-          ? ((_patchMap[WebResourceRequest$.hasGesture] is Function)
-                    ? _patchMap[WebResourceRequest$.hasGesture](this.hasGesture)
-                    : (_patchMap[WebResourceRequest$.hasGesture] is Patch)
-                    ? _patchMap[WebResourceRequest$.hasGesture].applyTo(
-                        this.hasGesture,
-                      )
-                    : _patchMap[WebResourceRequest$.hasGesture])
-                as bool?
-          : this.hasGesture,
-      isForMainFrame: _patchMap.containsKey(WebResourceRequest$.isForMainFrame)
-          ? ((_patchMap[WebResourceRequest$.isForMainFrame] is Function)
-                    ? _patchMap[WebResourceRequest$.isForMainFrame](
-                        this.isForMainFrame,
-                      )
-                    : (_patchMap[WebResourceRequest$.isForMainFrame] is Patch)
-                    ? _patchMap[WebResourceRequest$.isForMainFrame].applyTo(
-                        this.isForMainFrame,
-                      )
-                    : _patchMap[WebResourceRequest$.isForMainFrame])
-                as bool?
-          : this.isForMainFrame,
-      isRedirect: _patchMap.containsKey(WebResourceRequest$.isRedirect)
-          ? ((_patchMap[WebResourceRequest$.isRedirect] is Function)
-                    ? _patchMap[WebResourceRequest$.isRedirect](this.isRedirect)
-                    : (_patchMap[WebResourceRequest$.isRedirect] is Patch)
-                    ? _patchMap[WebResourceRequest$.isRedirect].applyTo(
-                        this.isRedirect,
-                      )
-                    : _patchMap[WebResourceRequest$.isRedirect])
-                as bool?
-          : this.isRedirect,
-    );
-  }
+  static const String methodPointer = '/method';
+
+  static const String hasGesturePointer = '/hasGesture';
+
+  static const String isForMainFramePointer = '/isForMainFrame';
+
+  static const String isRedirectPointer = '/isRedirect';
+
+  WebResourceRequestCopyWith get copyWith => _WebResourceRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebResourceRequest &&
-        url == other.url &&
-        headers == other.headers &&
-        method == other.method &&
-        hasGesture == other.hasGesture &&
-        isForMainFrame == other.isForMainFrame &&
-        isRedirect == other.isRedirect;
+        this.urlWire == other.urlWire &&
+        this.headersWire == other.headersWire &&
+        this.method == other.method &&
+        this.hasGesture == other.hasGesture &&
+        this.isForMainFrame == other.isForMainFrame &&
+        this.isRedirect == other.isRedirect;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.url,
-      this.headers,
-      this.method,
-      this.hasGesture,
-      this.isForMainFrame,
-      this.isRedirect,
+  int get hashCode => Object.hashAll([
+    urlWire,
+    headersWire,
+    method,
+    hasGesture,
+    isForMainFrame,
+    isRedirect,
+  ]);
+
+  @override
+  String toString() =>
+      'WebResourceRequest(urlWire: ${urlWire}, headersWire: ${headersWire}, method: ${method}, hasGesture: ${hasGesture}, isForMainFrame: ${isForMainFrame}, isRedirect: ${isRedirect})';
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  Map<String, String>? get headers => _headersFromJson(headersWire);
+
+  static ZorphyBoundaryResult<WebResourceRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebResourceRequest>(
+        targetType: 'WebResourceRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'url',
+          'headers',
+          'method',
+          'hasGesture',
+          'isForMainFrame',
+          'isRedirect',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_headersWire = rawMap['headers'];
+    Object? _headersWire;
+    if (raw_headersWire != null) {
+      _headersWire = _boundaryAs<Object>(
+        raw_headersWire,
+        headersWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_method = rawMap['method'];
+    String? _method;
+    if (raw_method != null) {
+      _method = _boundaryAs<String>(raw_method, methodPointer, violations);
+    }
+    final Object? raw_hasGesture = rawMap['hasGesture'];
+    bool? _hasGesture;
+    if (raw_hasGesture != null) {
+      _hasGesture = _boundaryAs<bool>(
+        raw_hasGesture,
+        hasGesturePointer,
+        violations,
+      );
+    }
+    final Object? raw_isForMainFrame = rawMap['isForMainFrame'];
+    bool? _isForMainFrame;
+    if (raw_isForMainFrame != null) {
+      _isForMainFrame = _boundaryAs<bool>(
+        raw_isForMainFrame,
+        isForMainFramePointer,
+        violations,
+      );
+    }
+    final Object? raw_isRedirect = rawMap['isRedirect'];
+    bool? _isRedirect;
+    if (raw_isRedirect != null) {
+      _isRedirect = _boundaryAs<bool>(
+        raw_isRedirect,
+        isRedirectPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebResourceRequest>(
+        targetType: 'WebResourceRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebResourceRequest>(
+      WebResourceRequest.fromTrusted(
+        urlWire: _urlWire,
+        headersWire: _headersWire,
+        method: _method,
+        hasGesture: _hasGesture,
+        isForMainFrame: _isForMainFrame,
+        isRedirect: _isRedirect,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'WebResourceRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'headers: ${headers}' +
-        ', ' +
-        'method: ${method}' +
-        ', ' +
-        'hasGesture: ${hasGesture}' +
-        ', ' +
-        'isForMainFrame: ${isForMainFrame}' +
-        ', ' +
-        'isRedirect: ${isRedirect})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebResourceRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebResourceRequest',
+      );
     }
-    return json;
-  }
-}
-
-extension WebResourceRequestPropertyHelpers on WebResourceRequest {
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  Map<String, String> get headersRequired {
-    return this.headers ??
-        (throw StateError('headers is required but was null'));
-  }
-
-  bool get hasHeaders {
-    return this.headers?.isNotEmpty ?? false;
-  }
-
-  bool get noHeaders {
-    return this.headers?.isEmpty ?? true;
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _headersWire = this.headersWire;
+    if (_headersWire != null) {
+      map['headers'] = _headersWire;
+    }
+    final _method = this.method;
+    if (_method != null) {
+      map['method'] = _method;
+    }
+    final _hasGesture = this.hasGesture;
+    if (_hasGesture != null) {
+      map['hasGesture'] = _hasGesture;
+    }
+    final _isForMainFrame = this.isForMainFrame;
+    if (_isForMainFrame != null) {
+      map['isForMainFrame'] = _isForMainFrame;
+    }
+    final _isRedirect = this.isRedirect;
+    if (_isRedirect != null) {
+      map['isRedirect'] = _isRedirect;
+    }
+    return map;
   }
 
-  bool get hasMethod {
-    return this.method?.isNotEmpty == true;
+  static ZorphyBoundaryResult<WebResourceRequest> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebResourceRequest.fromWire(json);
   }
 
-  bool get noMethod {
-    return this.method?.isEmpty ?? true;
-  }
-
-  String get methodRequired {
-    return this.method ?? (throw StateError('method is required but was null'));
-  }
-
-  bool get hasHasGesture {
-    return this.hasGesture != null;
-  }
-
-  bool get noHasGesture {
-    return this.hasGesture == null;
-  }
-
-  bool get hasGestureRequired {
-    return this.hasGesture ??
-        (throw StateError('hasGesture is required but was null'));
-  }
-
-  bool get hasIsForMainFrame {
-    return this.isForMainFrame != null;
-  }
-
-  bool get noIsForMainFrame {
-    return this.isForMainFrame == null;
-  }
-
-  bool get isForMainFrameRequired {
-    return this.isForMainFrame ??
-        (throw StateError('isForMainFrame is required but was null'));
-  }
-
-  bool get hasIsRedirect {
-    return this.isRedirect != null;
-  }
-
-  bool get noIsRedirect {
-    return this.isRedirect == null;
-  }
-
-  bool get isRedirectRequired {
-    return this.isRedirect ??
-        (throw StateError('isRedirect is required but was null'));
-  }
-}
-
-extension WebResourceRequestSerialization on WebResourceRequest {
   Map<String, dynamic> toJson() {
-    return _$WebResourceRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebResourceRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebResourceRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<WebResourceRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      headersWirePointer => ZorphyLens<WebResourceRequest, Object?>(
+        path: headersWirePointer,
+        get: (root) => root.headersWire,
+        set: (root, value) => root.copyWith(headersWire: value as Object?),
+      ),
+      methodPointer => ZorphyLens<WebResourceRequest, Object?>(
+        path: methodPointer,
+        get: (root) => root.method,
+        set: (root, value) => root.copyWith(method: value as String?),
+      ),
+      hasGesturePointer => ZorphyLens<WebResourceRequest, Object?>(
+        path: hasGesturePointer,
+        get: (root) => root.hasGesture,
+        set: (root, value) => root.copyWith(hasGesture: value as bool?),
+      ),
+      isForMainFramePointer => ZorphyLens<WebResourceRequest, Object?>(
+        path: isForMainFramePointer,
+        get: (root) => root.isForMainFrame,
+        set: (root, value) => root.copyWith(isForMainFrame: value as bool?),
+      ),
+      isRedirectPointer => ZorphyLens<WebResourceRequest, Object?>(
+        path: isRedirectPointer,
+        get: (root) => root.isRedirect,
+        set: (root, value) => root.copyWith(isRedirect: value as bool?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebResourceRequest$ {
-  url,
-  headers,
-  method,
-  hasGesture,
-  isForMainFrame,
-  isRedirect,
+abstract interface class WebResourceRequestCopyWith {
+  WebResourceRequest call({
+    Object? urlWire,
+    Object? headersWire,
+    String? method,
+    bool? hasGesture,
+    bool? isForMainFrame,
+    bool? isRedirect,
+  });
 }
 
-class WebResourceRequestPatch
-    extends PatchBase<WebResourceRequest, WebResourceRequest$> {
-  WebResourceRequest applyTo(WebResourceRequest entity) {
-    return entity.patchWithWebResourceRequest(this);
-  }
+final class _WebResourceRequestCopyWith implements WebResourceRequestCopyWith {
+  const _WebResourceRequestCopyWith(this._value);
 
-  WebResourceRequestPatch withUrl(WebUri? value) {
-    patchMap[WebResourceRequest$.url] = value;
-    return this;
-  }
+  final WebResourceRequest _value;
 
-  WebResourceRequestPatch withHeaders(Map<String, String>? value) {
-    patchMap[WebResourceRequest$.headers] = value;
-    return this;
-  }
-
-  WebResourceRequestPatch withMethod(String? value) {
-    patchMap[WebResourceRequest$.method] = value;
-    return this;
-  }
-
-  WebResourceRequestPatch withHasGesture(bool? value) {
-    patchMap[WebResourceRequest$.hasGesture] = value;
-    return this;
-  }
-
-  WebResourceRequestPatch withIsForMainFrame(bool? value) {
-    patchMap[WebResourceRequest$.isForMainFrame] = value;
-    return this;
-  }
-
-  WebResourceRequestPatch withIsRedirect(bool? value) {
-    patchMap[WebResourceRequest$.isRedirect] = value;
-    return this;
+  @override
+  WebResourceRequest call({
+    Object? urlWire = _sentinel,
+    Object? headersWire = _sentinel,
+    Object? method = _sentinel,
+    Object? hasGesture = _sentinel,
+    Object? isForMainFrame = _sentinel,
+    Object? isRedirect = _sentinel,
+  }) {
+    _value;
+    return WebResourceRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      headersWire: _zorphyCopyWithIdentical(headersWire, _sentinel)
+          ? _value.headersWire
+          : headersWire as Object?,
+      method: _zorphyCopyWithIdentical(method, _sentinel)
+          ? _value.method
+          : method as String?,
+      hasGesture: _zorphyCopyWithIdentical(hasGesture, _sentinel)
+          ? _value.hasGesture
+          : hasGesture as bool?,
+      isForMainFrame: _zorphyCopyWithIdentical(isForMainFrame, _sentinel)
+          ? _value.isForMainFrame
+          : isForMainFrame as bool?,
+      isRedirect: _zorphyCopyWithIdentical(isRedirect, _sentinel)
+          ? _value.isRedirect
+          : isRedirect as bool?,
+    );
   }
 }
 
-/// Field descriptors for [WebResourceRequest] query construction
+class WebResourceRequestMockData {
+  WebResourceRequestMockData._();
+
+  static WebResourceRequest single({int seed = 0, int depth = 0}) {
+    return WebResourceRequest.fromTrusted(
+      method: 'method-${seed}',
+      hasGesture: (seed + 671) % 2 == 0,
+      isForMainFrame: (seed + 325) % 2 == 0,
+      isRedirect: seed.isEven,
+    );
+  }
+
+  static WebResourceRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebResourceRequest> list({int count = 10}) {
+    return List<WebResourceRequest>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [WebResourceRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebResourceRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebResourceRequestLenses {
+  const WebResourceRequestLenses();
+
+  ZorphyLens<WebResourceRequest, Object?> get urlWire =>
+      const ZorphyLens<WebResourceRequest, Object?>(
+        path: WebResourceRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(WebResourceRequest root) => root.urlWire;
+
+  static WebResourceRequest _setUrlWire(
+    WebResourceRequest root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  ZorphyLens<WebResourceRequest, Object?> get headersWire =>
+      const ZorphyLens<WebResourceRequest, Object?>(
+        path: WebResourceRequest.headersWirePointer,
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
+
+  static Object? _getHeadersWire(WebResourceRequest root) => root.headersWire;
+
+  static WebResourceRequest _setHeadersWire(
+    WebResourceRequest root,
+    Object? value,
+  ) => root.copyWith(headersWire: value);
+
+  ZorphyLens<WebResourceRequest, String?> get method =>
+      const ZorphyLens<WebResourceRequest, String?>(
+        path: WebResourceRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
+
+  static String? _getMethod(WebResourceRequest root) => root.method;
+
+  static WebResourceRequest _setMethod(
+    WebResourceRequest root,
+    String? value,
+  ) => root.copyWith(method: value);
+
+  ZorphyLens<WebResourceRequest, bool?> get hasGesture =>
+      const ZorphyLens<WebResourceRequest, bool?>(
+        path: WebResourceRequest.hasGesturePointer,
+        get: _getHasGesture,
+        set: _setHasGesture,
+      );
+
+  static bool? _getHasGesture(WebResourceRequest root) => root.hasGesture;
+
+  static WebResourceRequest _setHasGesture(
+    WebResourceRequest root,
+    bool? value,
+  ) => root.copyWith(hasGesture: value);
+
+  ZorphyLens<WebResourceRequest, bool?> get isForMainFrame =>
+      const ZorphyLens<WebResourceRequest, bool?>(
+        path: WebResourceRequest.isForMainFramePointer,
+        get: _getIsForMainFrame,
+        set: _setIsForMainFrame,
+      );
+
+  static bool? _getIsForMainFrame(WebResourceRequest root) =>
+      root.isForMainFrame;
+
+  static WebResourceRequest _setIsForMainFrame(
+    WebResourceRequest root,
+    bool? value,
+  ) => root.copyWith(isForMainFrame: value);
+
+  ZorphyLens<WebResourceRequest, bool?> get isRedirect =>
+      const ZorphyLens<WebResourceRequest, bool?>(
+        path: WebResourceRequest.isRedirectPointer,
+        get: _getIsRedirect,
+        set: _setIsRedirect,
+      );
+
+  static bool? _getIsRedirect(WebResourceRequest root) => root.isRedirect;
+
+  static WebResourceRequest _setIsRedirect(
+    WebResourceRequest root,
+    bool? value,
+  ) => root.copyWith(isRedirect: value);
+}
+
+/// Typed field descriptors over [WebResourceRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebResourceRequestFields.all`.
 abstract final class WebResourceRequestFields {
-  static const url = Field<WebResourceRequest, WebUri?>('url', _$url);
+  static const ZorphyField<WebResourceRequest, Object?> urlWire =
+      ZorphyField<WebResourceRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: WebResourceRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-  static const headers = Field<WebResourceRequest, Map<String, String>?>(
-    'headers',
-    _$headers,
-  );
+  static const ZorphyField<WebResourceRequest, Object?> headersWire =
+      ZorphyField<WebResourceRequest, Object?>(
+        name: 'headersWire',
+        jsonKey: 'headers',
+        pointer: WebResourceRequest.headersWirePointer,
+        wireName: 'headers',
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
 
-  static const method = Field<WebResourceRequest, String?>('method', _$method);
+  static const ZorphyField<WebResourceRequest, String?> method =
+      ZorphyField<WebResourceRequest, String?>(
+        name: 'method',
+        jsonKey: 'method',
+        pointer: WebResourceRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
 
-  static const hasGesture = Field<WebResourceRequest, bool?>(
-    'hasGesture',
-    _$hasGesture,
-  );
+  static const ZorphyField<WebResourceRequest, bool?> hasGesture =
+      ZorphyField<WebResourceRequest, bool?>(
+        name: 'hasGesture',
+        jsonKey: 'hasGesture',
+        pointer: WebResourceRequest.hasGesturePointer,
+        get: _getHasGesture,
+        set: _setHasGesture,
+      );
 
-  static const isForMainFrame = Field<WebResourceRequest, bool?>(
-    'isForMainFrame',
-    _$isForMainFrame,
-  );
+  static const ZorphyField<WebResourceRequest, bool?> isForMainFrame =
+      ZorphyField<WebResourceRequest, bool?>(
+        name: 'isForMainFrame',
+        jsonKey: 'isForMainFrame',
+        pointer: WebResourceRequest.isForMainFramePointer,
+        get: _getIsForMainFrame,
+        set: _setIsForMainFrame,
+      );
 
-  static const isRedirect = Field<WebResourceRequest, bool?>(
-    'isRedirect',
-    _$isRedirect,
-  );
+  static const ZorphyField<WebResourceRequest, bool?> isRedirect =
+      ZorphyField<WebResourceRequest, bool?>(
+        name: 'isRedirect',
+        jsonKey: 'isRedirect',
+        pointer: WebResourceRequest.isRedirectPointer,
+        get: _getIsRedirect,
+        set: _setIsRedirect,
+      );
 
-  static WebUri? _$url(WebResourceRequest e) {
-    return e.url;
-  }
+  static final List<ZorphyField<WebResourceRequest, Object?>> all =
+      List.unmodifiable([
+        urlWire.asObject,
+        headersWire.asObject,
+        method.asObject,
+        hasGesture.asObject,
+        isForMainFrame.asObject,
+        isRedirect.asObject,
+      ]);
 
-  static Map<String, String>? _$headers(WebResourceRequest e) {
-    return e.headers;
-  }
+  static Object? _getUrlWire(WebResourceRequest root) => root.urlWire;
 
-  static String? _$method(WebResourceRequest e) {
-    return e.method;
-  }
+  static WebResourceRequest _setUrlWire(
+    WebResourceRequest root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
 
-  static bool? _$hasGesture(WebResourceRequest e) {
-    return e.hasGesture;
-  }
+  static Object? _getHeadersWire(WebResourceRequest root) => root.headersWire;
 
-  static bool? _$isForMainFrame(WebResourceRequest e) {
-    return e.isForMainFrame;
-  }
+  static WebResourceRequest _setHeadersWire(
+    WebResourceRequest root,
+    Object? value,
+  ) => root.copyWith(headersWire: value);
 
-  static bool? _$isRedirect(WebResourceRequest e) {
-    return e.isRedirect;
-  }
-}
+  static String? _getMethod(WebResourceRequest root) => root.method;
 
-extension WebResourceRequestCompareE on WebResourceRequest {
-  Map<String, dynamic> compareToWebResourceRequest(WebResourceRequest other) {
-    final Map<String, dynamic> diff = {};
+  static WebResourceRequest _setMethod(
+    WebResourceRequest root,
+    String? value,
+  ) => root.copyWith(method: value);
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static bool? _getHasGesture(WebResourceRequest root) => root.hasGesture;
 
-    if (headers != other.headers) {
-      diff['headers'] = () => other.headers;
-    }
+  static WebResourceRequest _setHasGesture(
+    WebResourceRequest root,
+    bool? value,
+  ) => root.copyWith(hasGesture: value);
 
-    if (method != other.method) {
-      diff['method'] = () => other.method;
-    }
+  static bool? _getIsForMainFrame(WebResourceRequest root) =>
+      root.isForMainFrame;
 
-    if (hasGesture != other.hasGesture) {
-      diff['hasGesture'] = () => other.hasGesture;
-    }
+  static WebResourceRequest _setIsForMainFrame(
+    WebResourceRequest root,
+    bool? value,
+  ) => root.copyWith(isForMainFrame: value);
 
-    if (isForMainFrame != other.isForMainFrame) {
-      diff['isForMainFrame'] = () => other.isForMainFrame;
-    }
+  static bool? _getIsRedirect(WebResourceRequest root) => root.isRedirect;
 
-    if (isRedirect != other.isRedirect) {
-      diff['isRedirect'] = () => other.isRedirect;
-    }
-    return diff;
-  }
+  static WebResourceRequest _setIsRedirect(
+    WebResourceRequest root,
+    bool? value,
+  ) => root.copyWith(isRedirect: value);
 }

@@ -1,360 +1,496 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'client_cert_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ClientCertResponse {
-  ClientCertResponse({
-    required String this.certificatePath,
-    String? certificatePassword,
-    String? keyStoreType,
-    ClientCertResponseAction? action,
-  }) : this.certificatePassword = certificatePassword ?? "",
-       this.keyStoreType = keyStoreType ?? "PKCS12",
-       this.action = action ?? ClientCertResponseAction.CANCEL;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory ClientCertResponse.fromJson(Map<String, dynamic> json) =>
-      _$ClientCertResponseFromJson(json);
+final class ClientCertResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$ClientCertResponseRich {
+  const ClientCertResponse.fromTrusted({
+    required this.certificatePath,
+    this.certificatePassword = "",
+    this.keyStoreType = "PKCS12",
+    this.actionWire,
+  });
 
   final String certificatePath;
 
-  @JsonKey(defaultValue: "")
   final String? certificatePassword;
 
-  @JsonKey(defaultValue: "PKCS12")
   final String? keyStoreType;
 
-  @JsonKey(
-    defaultValue: ClientCertResponseAction.CANCEL,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final ClientCertResponseAction? action;
+  final Object? actionWire;
 
-  ClientCertResponse copyWith({
-    String? certificatePath,
-    String? certificatePassword,
-    String? keyStoreType,
-    ClientCertResponseAction? action,
-  }) {
-    return ClientCertResponse(
-      certificatePath: certificatePath ?? this.certificatePath,
-      certificatePassword: certificatePassword ?? this.certificatePassword,
-      keyStoreType: keyStoreType ?? this.keyStoreType,
-      action: action ?? this.action,
-    );
-  }
+  static const ClientCertResponseLenses lenses = ClientCertResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ClientCertResponse copyWithField<T>(
-    Field<ClientCertResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'certificatePath':
-        return copyWith(certificatePath: value as String);
-      case 'certificatePassword':
-        return copyWith(certificatePassword: value as String?);
-      case 'keyStoreType':
-        return copyWith(keyStoreType: value as String?);
-      case 'action':
-        return copyWith(action: value as ClientCertResponseAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ClientCertResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String certificatePathPointer = '/certificatePath';
 
-  ClientCertResponse copyWithClientCertResponse({
-    String? certificatePath,
-    String? certificatePassword,
-    String? keyStoreType,
-    ClientCertResponseAction? action,
-  }) {
-    return copyWith(
-      certificatePath: certificatePath,
-      certificatePassword: certificatePassword,
-      keyStoreType: keyStoreType,
-      action: action,
-    );
-  }
+  static const String certificatePasswordPointer = '/certificatePassword';
 
-  ClientCertResponse patchWithClientCertResponse([
-    ClientCertResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? ClientCertResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return ClientCertResponse(
-      certificatePath:
-          _patchMap.containsKey(ClientCertResponse$.certificatePath)
-          ? ((_patchMap[ClientCertResponse$.certificatePath] is Function)
-                    ? _patchMap[ClientCertResponse$.certificatePath](
-                        this.certificatePath,
-                      )
-                    : (_patchMap[ClientCertResponse$.certificatePath] is Patch)
-                    ? _patchMap[ClientCertResponse$.certificatePath].applyTo(
-                        this.certificatePath,
-                      )
-                    : _patchMap[ClientCertResponse$.certificatePath])
-                as String
-          : this.certificatePath,
-      certificatePassword:
-          _patchMap.containsKey(ClientCertResponse$.certificatePassword)
-          ? ((_patchMap[ClientCertResponse$.certificatePassword] is Function)
-                    ? _patchMap[ClientCertResponse$.certificatePassword](
-                        this.certificatePassword,
-                      )
-                    : (_patchMap[ClientCertResponse$.certificatePassword]
-                          is Patch)
-                    ? _patchMap[ClientCertResponse$.certificatePassword]
-                          .applyTo(this.certificatePassword)
-                    : _patchMap[ClientCertResponse$.certificatePassword])
-                as String?
-          : this.certificatePassword,
-      keyStoreType: _patchMap.containsKey(ClientCertResponse$.keyStoreType)
-          ? ((_patchMap[ClientCertResponse$.keyStoreType] is Function)
-                    ? _patchMap[ClientCertResponse$.keyStoreType](
-                        this.keyStoreType,
-                      )
-                    : (_patchMap[ClientCertResponse$.keyStoreType] is Patch)
-                    ? _patchMap[ClientCertResponse$.keyStoreType].applyTo(
-                        this.keyStoreType,
-                      )
-                    : _patchMap[ClientCertResponse$.keyStoreType])
-                as String?
-          : this.keyStoreType,
-      action: _patchMap.containsKey(ClientCertResponse$.action)
-          ? ((_patchMap[ClientCertResponse$.action] is Function)
-                    ? _patchMap[ClientCertResponse$.action](this.action)
-                    : (_patchMap[ClientCertResponse$.action] is Patch)
-                    ? _patchMap[ClientCertResponse$.action].applyTo(this.action)
-                    : _patchMap[ClientCertResponse$.action])
-                as ClientCertResponseAction?
-          : this.action,
-    );
-  }
+  static const String keyStoreTypePointer = '/keyStoreType';
+
+  static const String actionWirePointer = '/action';
+
+  ClientCertResponseCopyWith get copyWith => _ClientCertResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ClientCertResponse &&
-        certificatePath == other.certificatePath &&
-        certificatePassword == other.certificatePassword &&
-        keyStoreType == other.keyStoreType &&
-        action == other.action;
+        this.certificatePath == other.certificatePath &&
+        this.certificatePassword == other.certificatePassword &&
+        this.keyStoreType == other.keyStoreType &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.certificatePath,
-      this.certificatePassword,
-      this.keyStoreType,
-      this.action,
+  int get hashCode => Object.hashAll([
+    certificatePath,
+    certificatePassword,
+    keyStoreType,
+    actionWire,
+  ]);
+
+  @override
+  String toString() =>
+      'ClientCertResponse(certificatePath: ${certificatePath}, certificatePassword: ${certificatePassword}, keyStoreType: ${keyStoreType}, actionWire: ${actionWire})';
+
+  ClientCertResponseAction? get action => actionWire == null
+      ? ClientCertResponseAction.CANCEL
+      : _actionFromJson(actionWire);
+
+  static ZorphyBoundaryResult<ClientCertResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ClientCertResponse>(
+        targetType: 'ClientCertResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'certificatePath',
+          'certificatePassword',
+          'keyStoreType',
+          'action',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_certificatePath = rawMap['certificatePath'];
+    final String? _certificatePath = _boundaryAs<String>(
+      raw_certificatePath,
+      certificatePathPointer,
+      violations,
+    );
+    final Object? raw_certificatePassword = rawMap['certificatePassword'];
+    String? _certificatePassword;
+    if (raw_certificatePassword != null) {
+      _certificatePassword = _boundaryAs<String>(
+        raw_certificatePassword,
+        certificatePasswordPointer,
+        violations,
+      );
+    }
+    final Object? raw_keyStoreType = rawMap['keyStoreType'];
+    String? _keyStoreType;
+    if (raw_keyStoreType != null) {
+      _keyStoreType = _boundaryAs<String>(
+        raw_keyStoreType,
+        keyStoreTypePointer,
+        violations,
+      );
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ClientCertResponse>(
+        targetType: 'ClientCertResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ClientCertResponse>(
+      ClientCertResponse.fromTrusted(
+        certificatePath: _certificatePath!,
+        certificatePassword: rawMap.containsKey('certificatePassword')
+            ? _certificatePassword
+            : _zorphyDefault_certificatePassword(),
+        keyStoreType: rawMap.containsKey('keyStoreType')
+            ? _keyStoreType
+            : _zorphyDefault_keyStoreType(),
+        actionWire: _actionWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'ClientCertResponse(' +
-        'certificatePath: ${certificatePath}' +
-        ', ' +
-        'certificatePassword: ${certificatePassword}' +
-        ', ' +
-        'keyStoreType: ${keyStoreType}' +
-        ', ' +
-        'action: ${action})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ClientCertResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ClientCertResponse',
+      );
     }
-    return json;
-  }
-}
-
-extension ClientCertResponsePropertyHelpers on ClientCertResponse {
-  bool get hasCertificatePath {
-    return this.certificatePath.isNotEmpty;
-  }
-
-  bool get noCertificatePath {
-    return this.certificatePath.isEmpty;
-  }
-
-  bool get hasCertificatePassword {
-    return this.certificatePassword?.isNotEmpty == true;
+    final map = <String, Object?>{};
+    map['certificatePath'] = this.certificatePath;
+    final _certificatePassword = this.certificatePassword;
+    map['certificatePassword'] = _certificatePassword == null
+        ? null
+        : _certificatePassword;
+    final _keyStoreType = this.keyStoreType;
+    map['keyStoreType'] = _keyStoreType == null ? null : _keyStoreType;
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get noCertificatePassword {
-    return this.certificatePassword?.isEmpty ?? true;
+  static String? _zorphyDefault_certificatePassword() {
+    return "";
   }
 
-  String get certificatePasswordRequired {
-    return this.certificatePassword ??
-        (throw StateError('certificatePassword is required but was null'));
+  static String? _zorphyDefault_keyStoreType() {
+    return "PKCS12";
   }
 
-  bool get hasKeyStoreType {
-    return this.keyStoreType?.isNotEmpty == true;
+  static ZorphyBoundaryResult<ClientCertResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return ClientCertResponse.fromWire(json);
   }
 
-  bool get noKeyStoreType {
-    return this.keyStoreType?.isEmpty ?? true;
-  }
-
-  String get keyStoreTypeRequired {
-    return this.keyStoreType ??
-        (throw StateError('keyStoreType is required but was null'));
-  }
-
-  bool get hasAction {
-    return this.action != null;
-  }
-
-  bool get noAction {
-    return this.action == null;
-  }
-
-  ClientCertResponseAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionCANCEL {
-    return this.action == ClientCertResponseAction.CANCEL;
-  }
-
-  bool get isActionPROCEED {
-    return this.action == ClientCertResponseAction.PROCEED;
-  }
-
-  bool get isActionIGNORE {
-    return this.action == ClientCertResponseAction.IGNORE;
-  }
-}
-
-extension ClientCertResponseSerialization on ClientCertResponse {
   Map<String, dynamic> toJson() {
-    return _$ClientCertResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ClientCertResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ClientCertResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      certificatePathPointer => ZorphyLens<ClientCertResponse, Object?>(
+        path: certificatePathPointer,
+        get: (root) => root.certificatePath,
+        set: (root, value) => root.copyWith(certificatePath: value as String),
+      ),
+      certificatePasswordPointer => ZorphyLens<ClientCertResponse, Object?>(
+        path: certificatePasswordPointer,
+        get: (root) => root.certificatePassword,
+        set: (root, value) =>
+            root.copyWith(certificatePassword: value as String?),
+      ),
+      keyStoreTypePointer => ZorphyLens<ClientCertResponse, Object?>(
+        path: keyStoreTypePointer,
+        get: (root) => root.keyStoreType,
+        set: (root, value) => root.copyWith(keyStoreType: value as String?),
+      ),
+      actionWirePointer => ZorphyLens<ClientCertResponse, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum ClientCertResponse$ {
-  certificatePath,
-  certificatePassword,
-  keyStoreType,
-  action,
+abstract interface class ClientCertResponseCopyWith {
+  ClientCertResponse call({
+    String? certificatePath,
+    String? certificatePassword,
+    String? keyStoreType,
+    Object? actionWire,
+  });
 }
 
-class ClientCertResponsePatch
-    extends PatchBase<ClientCertResponse, ClientCertResponse$> {
-  ClientCertResponse applyTo(ClientCertResponse entity) {
-    return entity.patchWithClientCertResponse(this);
-  }
+final class _ClientCertResponseCopyWith implements ClientCertResponseCopyWith {
+  const _ClientCertResponseCopyWith(this._value);
 
-  ClientCertResponsePatch withCertificatePath(String? value) {
-    patchMap[ClientCertResponse$.certificatePath] = value;
-    return this;
-  }
+  final ClientCertResponse _value;
 
-  ClientCertResponsePatch withCertificatePassword(String? value) {
-    patchMap[ClientCertResponse$.certificatePassword] = value;
-    return this;
-  }
-
-  ClientCertResponsePatch withKeyStoreType(String? value) {
-    patchMap[ClientCertResponse$.keyStoreType] = value;
-    return this;
-  }
-
-  ClientCertResponsePatch withAction(ClientCertResponseAction? value) {
-    patchMap[ClientCertResponse$.action] = value;
-    return this;
+  @override
+  ClientCertResponse call({
+    Object? certificatePath,
+    Object? certificatePassword = _sentinel,
+    Object? keyStoreType = _sentinel,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return ClientCertResponse.fromTrusted(
+      certificatePath: certificatePath == null
+          ? _value.certificatePath
+          : certificatePath as String,
+      certificatePassword:
+          _zorphyCopyWithIdentical(certificatePassword, _sentinel)
+          ? _value.certificatePassword
+          : certificatePassword as String?,
+      keyStoreType: _zorphyCopyWithIdentical(keyStoreType, _sentinel)
+          ? _value.keyStoreType
+          : keyStoreType as String?,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [ClientCertResponse] query construction
+class ClientCertResponseMockData {
+  ClientCertResponseMockData._();
+
+  static ClientCertResponse single({int seed = 0, int depth = 0}) {
+    return ClientCertResponse.fromTrusted(
+      certificatePath: 'certificatepath-${seed}',
+      certificatePassword: 'certificatepassword-${seed}',
+      keyStoreType: 'keystoretype-${seed}',
+    );
+  }
+
+  static ClientCertResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ClientCertResponse> list({int count = 10}) {
+    return List<ClientCertResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ClientCertResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ClientCertResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ClientCertResponseLenses {
+  const ClientCertResponseLenses();
+
+  ZorphyLens<ClientCertResponse, String> get certificatePath =>
+      const ZorphyLens<ClientCertResponse, String>(
+        path: ClientCertResponse.certificatePathPointer,
+        get: _getCertificatePath,
+        set: _setCertificatePath,
+      );
+
+  static String _getCertificatePath(ClientCertResponse root) =>
+      root.certificatePath;
+
+  static ClientCertResponse _setCertificatePath(
+    ClientCertResponse root,
+    String value,
+  ) => root.copyWith(certificatePath: value);
+
+  ZorphyLens<ClientCertResponse, String?> get certificatePassword =>
+      const ZorphyLens<ClientCertResponse, String?>(
+        path: ClientCertResponse.certificatePasswordPointer,
+        get: _getCertificatePassword,
+        set: _setCertificatePassword,
+      );
+
+  static String? _getCertificatePassword(ClientCertResponse root) =>
+      root.certificatePassword;
+
+  static ClientCertResponse _setCertificatePassword(
+    ClientCertResponse root,
+    String? value,
+  ) => root.copyWith(certificatePassword: value);
+
+  ZorphyLens<ClientCertResponse, String?> get keyStoreType =>
+      const ZorphyLens<ClientCertResponse, String?>(
+        path: ClientCertResponse.keyStoreTypePointer,
+        get: _getKeyStoreType,
+        set: _setKeyStoreType,
+      );
+
+  static String? _getKeyStoreType(ClientCertResponse root) => root.keyStoreType;
+
+  static ClientCertResponse _setKeyStoreType(
+    ClientCertResponse root,
+    String? value,
+  ) => root.copyWith(keyStoreType: value);
+
+  ZorphyLens<ClientCertResponse, Object?> get actionWire =>
+      const ZorphyLens<ClientCertResponse, Object?>(
+        path: ClientCertResponse.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(ClientCertResponse root) => root.actionWire;
+
+  static ClientCertResponse _setActionWire(
+    ClientCertResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
+}
+
+/// Typed field descriptors over [ClientCertResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ClientCertResponseFields.all`.
 abstract final class ClientCertResponseFields {
-  static const certificatePath = Field<ClientCertResponse, String>(
-    'certificatePath',
-    _$certificatePath,
-  );
+  static const ZorphyField<ClientCertResponse, String> certificatePath =
+      ZorphyField<ClientCertResponse, String>(
+        name: 'certificatePath',
+        jsonKey: 'certificatePath',
+        pointer: ClientCertResponse.certificatePathPointer,
+        get: _getCertificatePath,
+        set: _setCertificatePath,
+      );
 
-  static const certificatePassword = Field<ClientCertResponse, String?>(
-    'certificatePassword',
-    _$certificatePassword,
-  );
+  static const ZorphyField<ClientCertResponse, String?> certificatePassword =
+      ZorphyField<ClientCertResponse, String?>(
+        name: 'certificatePassword',
+        jsonKey: 'certificatePassword',
+        pointer: ClientCertResponse.certificatePasswordPointer,
+        get: _getCertificatePassword,
+        set: _setCertificatePassword,
+      );
 
-  static const keyStoreType = Field<ClientCertResponse, String?>(
-    'keyStoreType',
-    _$keyStoreType,
-  );
+  static const ZorphyField<ClientCertResponse, String?> keyStoreType =
+      ZorphyField<ClientCertResponse, String?>(
+        name: 'keyStoreType',
+        jsonKey: 'keyStoreType',
+        pointer: ClientCertResponse.keyStoreTypePointer,
+        get: _getKeyStoreType,
+        set: _setKeyStoreType,
+      );
 
-  static const action = Field<ClientCertResponse, ClientCertResponseAction?>(
-    'action',
-    _$action,
-  );
+  static const ZorphyField<ClientCertResponse, Object?> actionWire =
+      ZorphyField<ClientCertResponse, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: ClientCertResponse.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
 
-  static String _$certificatePath(ClientCertResponse e) {
-    return e.certificatePath;
-  }
+  static final List<ZorphyField<ClientCertResponse, Object?>> all =
+      List.unmodifiable([
+        certificatePath.asObject,
+        certificatePassword.asObject,
+        keyStoreType.asObject,
+        actionWire.asObject,
+      ]);
 
-  static String? _$certificatePassword(ClientCertResponse e) {
-    return e.certificatePassword;
-  }
+  static String _getCertificatePath(ClientCertResponse root) =>
+      root.certificatePath;
 
-  static String? _$keyStoreType(ClientCertResponse e) {
-    return e.keyStoreType;
-  }
+  static ClientCertResponse _setCertificatePath(
+    ClientCertResponse root,
+    String value,
+  ) => root.copyWith(certificatePath: value);
 
-  static ClientCertResponseAction? _$action(ClientCertResponse e) {
-    return e.action;
-  }
-}
+  static String? _getCertificatePassword(ClientCertResponse root) =>
+      root.certificatePassword;
 
-extension ClientCertResponseCompareE on ClientCertResponse {
-  Map<String, dynamic> compareToClientCertResponse(ClientCertResponse other) {
-    final Map<String, dynamic> diff = {};
+  static ClientCertResponse _setCertificatePassword(
+    ClientCertResponse root,
+    String? value,
+  ) => root.copyWith(certificatePassword: value);
 
-    if (certificatePath != other.certificatePath) {
-      diff['certificatePath'] = () => other.certificatePath;
-    }
+  static String? _getKeyStoreType(ClientCertResponse root) => root.keyStoreType;
 
-    if (certificatePassword != other.certificatePassword) {
-      diff['certificatePassword'] = () => other.certificatePassword;
-    }
+  static ClientCertResponse _setKeyStoreType(
+    ClientCertResponse root,
+    String? value,
+  ) => root.copyWith(keyStoreType: value);
 
-    if (keyStoreType != other.keyStoreType) {
-      diff['keyStoreType'] = () => other.keyStoreType;
-    }
+  static Object? _getActionWire(ClientCertResponse root) => root.actionWire;
 
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static ClientCertResponse _setActionWire(
+    ClientCertResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }

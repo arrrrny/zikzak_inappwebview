@@ -1,275 +1,409 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'navigation_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class NavigationResponse {
-  NavigationResponse({
-    URLResponse? this.response,
-    required bool this.isForMainFrame,
-    required bool this.canShowMIMEType,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class NavigationResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$NavigationResponseRich {
+  const NavigationResponse.fromTrusted({
+    this.responseWire,
+    required this.isForMainFrame,
+    required this.canShowMIMEType,
   });
 
-  factory NavigationResponse.fromJson(Map<String, dynamic> json) =>
-      _$NavigationResponseFromJson(json);
-
-  @JsonKey(toJson: _responseToJson, fromJson: _responseFromJson)
-  final URLResponse? response;
+  final Object? responseWire;
 
   final bool isForMainFrame;
 
   final bool canShowMIMEType;
 
-  NavigationResponse copyWith({
-    URLResponse? response,
-    bool? isForMainFrame,
-    bool? canShowMIMEType,
-  }) {
-    return NavigationResponse(
-      response: response ?? this.response,
-      isForMainFrame: isForMainFrame ?? this.isForMainFrame,
-      canShowMIMEType: canShowMIMEType ?? this.canShowMIMEType,
-    );
-  }
+  static const NavigationResponseLenses lenses = NavigationResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  NavigationResponse copyWithField<T>(
-    Field<NavigationResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'response':
-        return copyWith(response: value as URLResponse?);
-      case 'isForMainFrame':
-        return copyWith(isForMainFrame: value as bool);
-      case 'canShowMIMEType':
-        return copyWith(canShowMIMEType: value as bool);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'NavigationResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String responseWirePointer = '/response';
 
-  NavigationResponse copyWithNavigationResponse({
-    URLResponse? response,
-    bool? isForMainFrame,
-    bool? canShowMIMEType,
-  }) {
-    return copyWith(
-      response: response,
-      isForMainFrame: isForMainFrame,
-      canShowMIMEType: canShowMIMEType,
-    );
-  }
+  static const String isForMainFramePointer = '/isForMainFrame';
 
-  NavigationResponse patchWithNavigationResponse([
-    NavigationResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? NavigationResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return NavigationResponse(
-      response: _patchMap.containsKey(NavigationResponse$.response)
-          ? ((_patchMap[NavigationResponse$.response] is Function)
-                    ? _patchMap[NavigationResponse$.response](this.response)
-                    : (_patchMap[NavigationResponse$.response] is Patch)
-                    ? _patchMap[NavigationResponse$.response].applyTo(
-                        this.response,
-                      )
-                    : _patchMap[NavigationResponse$.response])
-                as URLResponse?
-          : this.response,
-      isForMainFrame: _patchMap.containsKey(NavigationResponse$.isForMainFrame)
-          ? ((_patchMap[NavigationResponse$.isForMainFrame] is Function)
-                    ? _patchMap[NavigationResponse$.isForMainFrame](
-                        this.isForMainFrame,
-                      )
-                    : (_patchMap[NavigationResponse$.isForMainFrame] is Patch)
-                    ? _patchMap[NavigationResponse$.isForMainFrame].applyTo(
-                        this.isForMainFrame,
-                      )
-                    : _patchMap[NavigationResponse$.isForMainFrame])
-                as bool
-          : this.isForMainFrame,
-      canShowMIMEType:
-          _patchMap.containsKey(NavigationResponse$.canShowMIMEType)
-          ? ((_patchMap[NavigationResponse$.canShowMIMEType] is Function)
-                    ? _patchMap[NavigationResponse$.canShowMIMEType](
-                        this.canShowMIMEType,
-                      )
-                    : (_patchMap[NavigationResponse$.canShowMIMEType] is Patch)
-                    ? _patchMap[NavigationResponse$.canShowMIMEType].applyTo(
-                        this.canShowMIMEType,
-                      )
-                    : _patchMap[NavigationResponse$.canShowMIMEType])
-                as bool
-          : this.canShowMIMEType,
-    );
-  }
+  static const String canShowMIMETypePointer = '/canShowMIMEType';
+
+  NavigationResponseCopyWith get copyWith => _NavigationResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is NavigationResponse &&
-        response == other.response &&
-        isForMainFrame == other.isForMainFrame &&
-        canShowMIMEType == other.canShowMIMEType;
+        this.responseWire == other.responseWire &&
+        this.isForMainFrame == other.isForMainFrame &&
+        this.canShowMIMEType == other.canShowMIMEType;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.response,
-      this.isForMainFrame,
-      this.canShowMIMEType,
+  int get hashCode =>
+      Object.hashAll([responseWire, isForMainFrame, canShowMIMEType]);
+
+  @override
+  String toString() =>
+      'NavigationResponse(responseWire: ${responseWire}, isForMainFrame: ${isForMainFrame}, canShowMIMEType: ${canShowMIMEType})';
+
+  URLResponse? get response => _responseFromJson(responseWire);
+
+  static ZorphyBoundaryResult<NavigationResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<NavigationResponse>(
+        targetType: 'NavigationResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'response',
+          'isForMainFrame',
+          'canShowMIMEType',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_responseWire = rawMap['response'];
+    Object? _responseWire;
+    if (raw_responseWire != null) {
+      _responseWire = _boundaryAs<Object>(
+        raw_responseWire,
+        responseWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_isForMainFrame = rawMap['isForMainFrame'];
+    final bool? _isForMainFrame = _boundaryAs<bool>(
+      raw_isForMainFrame,
+      isForMainFramePointer,
+      violations,
+    );
+    final Object? raw_canShowMIMEType = rawMap['canShowMIMEType'];
+    final bool? _canShowMIMEType = _boundaryAs<bool>(
+      raw_canShowMIMEType,
+      canShowMIMETypePointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<NavigationResponse>(
+        targetType: 'NavigationResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<NavigationResponse>(
+      NavigationResponse.fromTrusted(
+        responseWire: _responseWire,
+        isForMainFrame: _isForMainFrame!,
+        canShowMIMEType: _canShowMIMEType!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'NavigationResponse(' +
-        'response: ${response}' +
-        ', ' +
-        'isForMainFrame: ${isForMainFrame}' +
-        ', ' +
-        'canShowMIMEType: ${canShowMIMEType})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$NavigationResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding NavigationResponse',
+      );
     }
-    return json;
-  }
-}
-
-extension NavigationResponsePropertyHelpers on NavigationResponse {
-  bool get hasResponse {
-    return this.response != null;
-  }
-
-  bool get noResponse {
-    return this.response == null;
+    final map = <String, Object?>{};
+    final _responseWire = this.responseWire;
+    if (_responseWire != null) {
+      map['response'] = _responseWire;
+    }
+    map['isForMainFrame'] = this.isForMainFrame;
+    map['canShowMIMEType'] = this.canShowMIMEType;
+    return map;
   }
 
-  URLResponse get responseRequired {
-    return this.response ??
-        (throw StateError('response is required but was null'));
-  }
-}
-
-extension NavigationResponseSerialization on NavigationResponse {
-  Map<String, dynamic> toJson() {
-    return _$NavigationResponseToJson(this);
-  }
-}
-
-enum NavigationResponse$ { response, isForMainFrame, canShowMIMEType }
-
-class NavigationResponsePatch
-    extends PatchBase<NavigationResponse, NavigationResponse$> {
-  NavigationResponse applyTo(NavigationResponse entity) {
-    return entity.patchWithNavigationResponse(this);
-  }
-
-  NavigationResponsePatch withResponse(URLResponse? value) {
-    patchMap[NavigationResponse$.response] = value;
-    return this;
-  }
-
-  NavigationResponsePatch withResponsePatch(URLResponsePatch patch) {
-    patchMap[NavigationResponse$.response] = patch;
-    return this;
-  }
-
-  NavigationResponsePatch withResponsePatchFunc(
-    URLResponsePatch Function(URLResponsePatch) patch,
+  static ZorphyBoundaryResult<NavigationResponse> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[NavigationResponse$.response] = (dynamic current) {
-      var currentPatch = URLResponsePatch();
-      return patch(currentPatch).applyTo(current as URLResponse);
+    return NavigationResponse.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [NavigationResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<NavigationResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      responseWirePointer => ZorphyLens<NavigationResponse, Object?>(
+        path: responseWirePointer,
+        get: (root) => root.responseWire,
+        set: (root, value) => root.copyWith(responseWire: value as Object?),
+      ),
+      isForMainFramePointer => ZorphyLens<NavigationResponse, Object?>(
+        path: isForMainFramePointer,
+        get: (root) => root.isForMainFrame,
+        set: (root, value) => root.copyWith(isForMainFrame: value as bool),
+      ),
+      canShowMIMETypePointer => ZorphyLens<NavigationResponse, Object?>(
+        path: canShowMIMETypePointer,
+        get: (root) => root.canShowMIMEType,
+        set: (root, value) => root.copyWith(canShowMIMEType: value as bool),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  NavigationResponsePatch withIsForMainFrame(bool? value) {
-    patchMap[NavigationResponse$.isForMainFrame] = value;
-    return this;
-  }
-
-  NavigationResponsePatch withCanShowMIMEType(bool? value) {
-    patchMap[NavigationResponse$.canShowMIMEType] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [NavigationResponse] query construction
+abstract interface class NavigationResponseCopyWith {
+  NavigationResponse call({
+    Object? responseWire,
+    bool? isForMainFrame,
+    bool? canShowMIMEType,
+  });
+}
+
+final class _NavigationResponseCopyWith implements NavigationResponseCopyWith {
+  const _NavigationResponseCopyWith(this._value);
+
+  final NavigationResponse _value;
+
+  @override
+  NavigationResponse call({
+    Object? responseWire = _sentinel,
+    Object? isForMainFrame,
+    Object? canShowMIMEType,
+  }) {
+    _value;
+    return NavigationResponse.fromTrusted(
+      responseWire: _zorphyCopyWithIdentical(responseWire, _sentinel)
+          ? _value.responseWire
+          : responseWire as Object?,
+      isForMainFrame: isForMainFrame == null
+          ? _value.isForMainFrame
+          : isForMainFrame as bool,
+      canShowMIMEType: canShowMIMEType == null
+          ? _value.canShowMIMEType
+          : canShowMIMEType as bool,
+    );
+  }
+}
+
+class NavigationResponseMockData {
+  NavigationResponseMockData._();
+
+  static NavigationResponse single({int seed = 0, int depth = 0}) {
+    return NavigationResponse.fromTrusted(
+      isForMainFrame: (seed + 325) % 2 == 0,
+      canShowMIMEType: (seed + 187) % 2 == 0,
+    );
+  }
+
+  static NavigationResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<NavigationResponse> list({int count = 10}) {
+    return List<NavigationResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [NavigationResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `NavigationResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class NavigationResponseLenses {
+  const NavigationResponseLenses();
+
+  ZorphyLens<NavigationResponse, Object?> get responseWire =>
+      const ZorphyLens<NavigationResponse, Object?>(
+        path: NavigationResponse.responseWirePointer,
+        get: _getResponseWire,
+        set: _setResponseWire,
+      );
+
+  static Object? _getResponseWire(NavigationResponse root) => root.responseWire;
+
+  static NavigationResponse _setResponseWire(
+    NavigationResponse root,
+    Object? value,
+  ) => root.copyWith(responseWire: value);
+
+  ZorphyLens<NavigationResponse, bool> get isForMainFrame =>
+      const ZorphyLens<NavigationResponse, bool>(
+        path: NavigationResponse.isForMainFramePointer,
+        get: _getIsForMainFrame,
+        set: _setIsForMainFrame,
+      );
+
+  static bool _getIsForMainFrame(NavigationResponse root) =>
+      root.isForMainFrame;
+
+  static NavigationResponse _setIsForMainFrame(
+    NavigationResponse root,
+    bool value,
+  ) => root.copyWith(isForMainFrame: value);
+
+  ZorphyLens<NavigationResponse, bool> get canShowMIMEType =>
+      const ZorphyLens<NavigationResponse, bool>(
+        path: NavigationResponse.canShowMIMETypePointer,
+        get: _getCanShowMIMEType,
+        set: _setCanShowMIMEType,
+      );
+
+  static bool _getCanShowMIMEType(NavigationResponse root) =>
+      root.canShowMIMEType;
+
+  static NavigationResponse _setCanShowMIMEType(
+    NavigationResponse root,
+    bool value,
+  ) => root.copyWith(canShowMIMEType: value);
+}
+
+/// Typed field descriptors over [NavigationResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `NavigationResponseFields.all`.
 abstract final class NavigationResponseFields {
-  static const response = Field<NavigationResponse, URLResponse?>(
-    'response',
-    _$response,
-  );
+  static const ZorphyField<NavigationResponse, Object?> responseWire =
+      ZorphyField<NavigationResponse, Object?>(
+        name: 'responseWire',
+        jsonKey: 'response',
+        pointer: NavigationResponse.responseWirePointer,
+        wireName: 'response',
+        get: _getResponseWire,
+        set: _setResponseWire,
+      );
 
-  static const isForMainFrame = Field<NavigationResponse, bool>(
-    'isForMainFrame',
-    _$isForMainFrame,
-  );
+  static const ZorphyField<NavigationResponse, bool> isForMainFrame =
+      ZorphyField<NavigationResponse, bool>(
+        name: 'isForMainFrame',
+        jsonKey: 'isForMainFrame',
+        pointer: NavigationResponse.isForMainFramePointer,
+        get: _getIsForMainFrame,
+        set: _setIsForMainFrame,
+      );
 
-  static const canShowMIMEType = Field<NavigationResponse, bool>(
-    'canShowMIMEType',
-    _$canShowMIMEType,
-  );
+  static const ZorphyField<NavigationResponse, bool> canShowMIMEType =
+      ZorphyField<NavigationResponse, bool>(
+        name: 'canShowMIMEType',
+        jsonKey: 'canShowMIMEType',
+        pointer: NavigationResponse.canShowMIMETypePointer,
+        get: _getCanShowMIMEType,
+        set: _setCanShowMIMEType,
+      );
 
-  static URLResponse? _$response(NavigationResponse e) {
-    return e.response;
-  }
+  static final List<ZorphyField<NavigationResponse, Object?>> all =
+      List.unmodifiable([
+        responseWire.asObject,
+        isForMainFrame.asObject,
+        canShowMIMEType.asObject,
+      ]);
 
-  static bool _$isForMainFrame(NavigationResponse e) {
-    return e.isForMainFrame;
-  }
+  static Object? _getResponseWire(NavigationResponse root) => root.responseWire;
 
-  static bool _$canShowMIMEType(NavigationResponse e) {
-    return e.canShowMIMEType;
-  }
-}
+  static NavigationResponse _setResponseWire(
+    NavigationResponse root,
+    Object? value,
+  ) => root.copyWith(responseWire: value);
 
-extension NavigationResponseCompareE on NavigationResponse {
-  Map<String, dynamic> compareToNavigationResponse(NavigationResponse other) {
-    final Map<String, dynamic> diff = {};
+  static bool _getIsForMainFrame(NavigationResponse root) =>
+      root.isForMainFrame;
 
-    if (response != other.response) {
-      diff['response'] = () => other.response;
-    }
+  static NavigationResponse _setIsForMainFrame(
+    NavigationResponse root,
+    bool value,
+  ) => root.copyWith(isForMainFrame: value);
 
-    if (isForMainFrame != other.isForMainFrame) {
-      diff['isForMainFrame'] = () => other.isForMainFrame;
-    }
+  static bool _getCanShowMIMEType(NavigationResponse root) =>
+      root.canShowMIMEType;
 
-    if (canShowMIMEType != other.canShowMIMEType) {
-      diff['canShowMIMEType'] = () => other.canShowMIMEType;
-    }
-    return diff;
-  }
+  static NavigationResponse _setCanShowMIMEType(
+    NavigationResponse root,
+    bool value,
+  ) => root.copyWith(canShowMIMEType: value);
 }

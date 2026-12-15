@@ -7,15 +7,16 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_authentication_session/platform_web_authenticate_session.dart';
 
 part 'web_authenticate_session_settings.zorphy.dart';
-part 'web_authenticate_session_settings.g.dart';
 
 ///Class that contains the settings for a Web Authentication session.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebAuthenticationSessionSettings {
+abstract interface class _$WebAuthenticationSessionSettingsRich {
+  Map<String, String>? get additionalHeaderFields;
+}
+
+@ZorphyValue()
+abstract class $WebAuthenticationSessionSettings implements _$WebAuthenticationSessionSettingsRich {
+  const $WebAuthenticationSessionSettings({this.prefersEphemeralWebBrowserSession = false});
+
   ///A Boolean value that indicates whether the session should ask the browser for a private authentication session.
   ///
   ///Set [prefersEphemeralWebBrowserSession] to `true` to request that the browser
@@ -33,19 +34,16 @@ abstract class $WebAuthenticationSessionSettings {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- iOS
-  @JsonKey(defaultValue: false)
-  bool? get prefersEphemeralWebBrowserSession;
+  final bool? prefersEphemeralWebBrowserSession;
 
   ///Additional header fields to send with the authentication request.
-  @JsonKey(
-    fromJson: _additionalHeaderFieldsFromJson,
-    toJson: _additionalHeaderFieldsToJson,
-  )
-  Map<String, String>? get additionalHeaderFields;
+  @ZorphyField(wireName: 'additionalHeaderFields')
+  Object? get additionalHeaderFieldsWire;
+
+  @override
+  Map<String, String>? get additionalHeaderFields => _additionalHeaderFieldsFromJson(additionalHeaderFieldsWire);
 }
 
 Map<String, String>? _additionalHeaderFieldsFromJson(Object? value) =>
     value == null ? null : (value as Map).cast<String, String>();
 
-Object? _additionalHeaderFieldsToJson(Map<String, String>? headerFields) =>
-    headerFields;

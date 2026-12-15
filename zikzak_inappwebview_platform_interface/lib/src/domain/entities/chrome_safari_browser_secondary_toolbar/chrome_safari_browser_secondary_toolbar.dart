@@ -28,7 +28,8 @@ class ChromeSafariBrowserSecondaryToolbar {
       return null;
     }
     return ChromeSafariBrowserSecondaryToolbar(
-      layout: AndroidResource.fromJson(map['layout']?.cast<String, dynamic>()),
+      // TODO(trust-boundary): handle BoundaryErr
+      layout: AndroidResource.fromWire(map['layout']?.cast<String, dynamic>()).getOrThrow(),
       clickableIDs: (map['clickableIDs'] as List? ?? [])
           .map(
             (e) => ChromeSafariBrowserSecondaryToolbarClickableID.fromMap(
@@ -42,7 +43,7 @@ class ChromeSafariBrowserSecondaryToolbar {
   ///Converts instance to a map.
   Map<String, dynamic> toMap() {
     return {
-      "layout": layout.toJson(),
+      "layout": layout.toWire(),
       "clickableIDs": clickableIDs.map((e) => e.toJson()).toList(),
     };
   }
@@ -79,13 +80,14 @@ class ChromeSafariBrowserSecondaryToolbarClickableID {
       return null;
     }
     return ChromeSafariBrowserSecondaryToolbarClickableID(
-      id: AndroidResource.fromJson(map['id']?.cast<String, dynamic>()),
+      // TODO(trust-boundary): handle BoundaryErr
+      id: AndroidResource.fromWire(map['id']?.cast<String, dynamic>()).getOrThrow(),
     );
   }
 
   ///Converts instance to a map.
   Map<String, dynamic> toMap() {
-    return {"id": id.toJson()};
+    return {"id": id.toWire()};
   }
 
   ///Gets a possible [ChromeSafariBrowserSecondaryToolbarClickableID] instance from a [Map] value.

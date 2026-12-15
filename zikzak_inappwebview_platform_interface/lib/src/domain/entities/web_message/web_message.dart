@@ -8,30 +8,38 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_message/platform_web_message_port.dart';
 
 part 'web_message.zorphy.dart';
-part 'web_message.g.dart';
 
 ///The Dart representation of the HTML5 PostMessage event.
 ///See https://html.spec.whatwg.org/multipage/comms.html#the-messageevent-interfaces for definition of a MessageEvent in HTML5.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebMessage {
-  ///The data of the message.
+abstract interface class _$WebMessageRich {
+  List<IWebMessagePort>? get ports;
+  WebMessageType get type;
   dynamic get data;
+}
+
+
+@ZorphyValue()
+abstract class $WebMessage implements _$WebMessageRich {
+  ///The data of the message.
+  @ZorphyField(wireName: 'data')
+  Object? get dataWire;
+
+  @override
+  dynamic get data => dataWire;
 
   ///The payload type of the message.
-  @JsonKey(
-    defaultValue: WebMessageType.STRING,
-    fromJson: _typeFromJson,
-    toJson: _typeToJson,
-  )
-  WebMessageType get type;
+  @ZorphyField(wireName: 'type')
+  Object? get typeWire;
+
+  @override
+  WebMessageType get type => typeWire == null ? WebMessageType.STRING : _typeFromJson(typeWire);
 
   ///The ports that are sent with the message.
-  @JsonKey(fromJson: _portsFromJson, toJson: _portsToJson)
-  List<IWebMessagePort>? get ports;
+  @ZorphyField(wireName: 'ports')
+  Object? get portsWire;
+
+  @override
+  List<IWebMessagePort>? get ports => _portsFromJson(portsWire);
 }
 
 WebMessageType _typeFromJson(Object? value) {
@@ -41,13 +49,8 @@ WebMessageType _typeFromJson(Object? value) {
       : WebMessageType.STRING;
 }
 
-Object? _typeToJson(WebMessageType type) => type.index;
-
 List<IWebMessagePort>? _portsFromJson(Object? value) =>
     value is List ? List<IWebMessagePort>.from(value.map((e) => e)) : null;
-
-Object? _portsToJson(List<IWebMessagePort>? ports) =>
-    ports?.map((e) => e.toMap()).toList();
 
 ///The type corresponding to the [WebMessage].
 enum WebMessageType {

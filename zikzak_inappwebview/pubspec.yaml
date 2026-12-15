@@ -27,19 +27,18 @@ dependencies:
   zikzak_inappwebview_windows: ^6.7.1
   zikzak_inappwebview_linux: ^6.7.1
   synchronized: ^3.4.1
-  # Rides the unified zuraffa family line at 7.5.0, the current release of
-  # both `zuraffa` and `zuraffa_session`. The SessionPort/PortableSession
-  # contract this package codes against is unchanged across the 1.x → 7.x
-  # jump (the family's version-line unification, not an API break), so the
+  # Rides the zuraffa 8 pre-release line: `zuraffa_session` 8.0.0-dev.2 is the
+  # current pre-release of the family, and it resolves `zuraffa` on the same
+  # 8.0.0-dev.N line. The SessionPort/PortableSession contract this package
+  # codes against is unchanged across the 7.x → 8.x-dev jump, so the
   # constraint tracks the family rather than pinning one patch line. History:
   # the original "<1.2.0" cap (6.2.1) existed because zuraffa 7.x's CLI
   # subtree used 64-bit integer literals that fail dart2js in every Flutter
   # Web build (arrrrny/zuraffa#1729); the fix shipped in zuraffa 7.2.0
   # (BigInt digest helper) and the dart2js consumer build over
   # `package:zuraffa/zuraffa.dart` + `package:zuraffa_session/zuraffa_session.dart`
-  # was re-verified — refresh that check against zuraffa_session 7.5.0 when
-  # touching Web builds.
-  zuraffa_session: ^7.5.0
+  # was re-verified.
+  zuraffa_session: ^8.0.0-dev.2
 
 dev_dependencies:
   flutter_test:

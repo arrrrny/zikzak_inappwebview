@@ -22,57 +22,93 @@ import '../print_job_media_size/print_job_media_size.dart';
 import '../print_job_resolution/print_job_resolution.dart';
 
 part 'print_job_settings.zorphy.dart';
-part 'print_job_settings.g.dart';
 
 ///Class that represents the settings of a print job.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $PrintJobSettings {
+abstract interface class _$PrintJobSettingsRich {
+  WebUri? get jobSavingURL;
+  PrintJobDisposition? get jobDisposition;
+  EdgeInsets? get margins;
+  PrintJobOrientation? get orientation;
+  PrintJobColorMode? get colorMode;
+  PrintJobDuplexMode? get duplexMode;
+  PrintJobMediaSize? get mediaSize;
+  PrintJobResolution? get resolution;
+  PrintJobOutputType? get outputType;
+  PrintJobPageOrder? get pageOrder;
+  PrintJobPaginationMode? get horizontalPagination;
+  PrintJobPaginationMode? get verticalPagination;
+  PrintJobRenderingQuality? get forceRenderingQuality;
+}
+
+
+@ZorphyValue()
+abstract class $PrintJobSettings implements _$PrintJobSettingsRich {
   bool? get handledByClient;
   String? get jobName;
   bool? get detailedErrorReporting;
   bool? get showsPrintPanel;
   bool? get showsProgressPanel;
-  @JsonKey(fromJson: _jobSavingURLFromJson, toJson: _jobSavingURLToJson)
-  WebUri? get jobSavingURL;
-  @JsonKey(fromJson: _jobDispositionFromJson, toJson: _jobDispositionToJson)
-  PrintJobDisposition? get jobDisposition;
+  @ZorphyField(wireName: 'jobSavingURL')
+  Object? get jobSavingURLWire;
+
+  @override
+  WebUri? get jobSavingURL => _jobSavingURLFromJson(jobSavingURLWire);
+  @ZorphyField(wireName: 'jobDisposition')
+  Object? get jobDispositionWire;
+
+  @override
+  PrintJobDisposition? get jobDisposition => _jobDispositionFromJson(jobDispositionWire);
   String? get paperName;
-  @JsonKey(
-    fromJson: _horizontalPaginationFromJson,
-    toJson: _horizontalPaginationToJson,
-  )
-  PrintJobPaginationMode? get horizontalPagination;
-  @JsonKey(
-    fromJson: _verticalPaginationFromJson,
-    toJson: _verticalPaginationToJson,
-  )
-  PrintJobPaginationMode? get verticalPagination;
+  @ZorphyField(wireName: 'horizontalPagination')
+  Object? get horizontalPaginationWire;
+
+  @override
+  PrintJobPaginationMode? get horizontalPagination => _horizontalPaginationFromJson(horizontalPaginationWire);
+  @ZorphyField(wireName: 'verticalPagination')
+  Object? get verticalPaginationWire;
+
+  @override
+  PrintJobPaginationMode? get verticalPagination => _verticalPaginationFromJson(verticalPaginationWire);
   bool? get isHorizontallyCentered;
   bool? get isVerticallyCentered;
   double? get maximumContentHeight;
   double? get maximumContentWidth;
-  @JsonKey(fromJson: _marginsFromJson, toJson: _marginsToJson)
-  EdgeInsets? get margins;
+  @ZorphyField(wireName: 'margins')
+  Object? get marginsWire;
+
+  @override
+  EdgeInsets? get margins => _marginsFromJson(marginsWire);
   int? get firstPage;
   int? get lastPage;
   bool? get headerAndFooter;
   double? get headerHeight;
   double? get footerHeight;
   int? get time;
-  @JsonKey(fromJson: _orientationFromJson, toJson: _orientationToJson)
-  PrintJobOrientation? get orientation;
-  @JsonKey(fromJson: _colorModeFromJson, toJson: _colorModeToJson)
-  PrintJobColorMode? get colorMode;
-  @JsonKey(fromJson: _duplexModeFromJson, toJson: _duplexModeToJson)
-  PrintJobDuplexMode? get duplexMode;
-  @JsonKey(fromJson: _mediaSizeFromJson, toJson: _mediaSizeToJson)
-  PrintJobMediaSize? get mediaSize;
-  @JsonKey(fromJson: _resolutionFromJson, toJson: _resolutionToJson)
-  PrintJobResolution? get resolution;
+  @ZorphyField(wireName: 'orientation')
+  Object? get orientationWire;
+
+  @override
+  PrintJobOrientation? get orientation => _orientationFromJson(orientationWire);
+  @ZorphyField(wireName: 'colorMode')
+  Object? get colorModeWire;
+
+  @override
+  PrintJobColorMode? get colorMode => _colorModeFromJson(colorModeWire);
+  @ZorphyField(wireName: 'duplexMode')
+  Object? get duplexModeWire;
+
+  @override
+  PrintJobDuplexMode? get duplexMode => _duplexModeFromJson(duplexModeWire);
+  @ZorphyField(wireName: 'mediaSize')
+  Object? get mediaSizeWire;
+
+  @override
+  PrintJobMediaSize? get mediaSize => _mediaSizeFromJson(mediaSizeWire);
+  @ZorphyField(wireName: 'resolution')
+  Object? get resolutionWire;
+
+  @override
+  PrintJobResolution? get resolution => _resolutionFromJson(resolutionWire);
   String? get faxNumber;
   int? get copies;
   int? get numberOfPages;
@@ -89,23 +125,27 @@ abstract class $PrintJobSettings {
   bool? get showsScaling;
   bool? get showsPageSetupAccessory;
   double? get scalingFactor;
-  @JsonKey(
-    fromJson: _forceRenderingQualityFromJson,
-    toJson: _forceRenderingQualityToJson,
-  )
-  PrintJobRenderingQuality? get forceRenderingQuality;
+  @ZorphyField(wireName: 'forceRenderingQuality')
+  Object? get forceRenderingQualityWire;
+
+  @override
+  PrintJobRenderingQuality? get forceRenderingQuality => _forceRenderingQualityFromJson(forceRenderingQualityWire);
   bool? get animated;
   bool? get canSpawnSeparateThread;
-  @JsonKey(fromJson: _outputTypeFromJson, toJson: _outputTypeToJson)
-  PrintJobOutputType? get outputType;
-  @JsonKey(fromJson: _pageOrderFromJson, toJson: _pageOrderToJson)
-  PrintJobPageOrder? get pageOrder;
+  @ZorphyField(wireName: 'outputType')
+  Object? get outputTypeWire;
+
+  @override
+  PrintJobOutputType? get outputType => _outputTypeFromJson(outputTypeWire);
+  @ZorphyField(wireName: 'pageOrder')
+  Object? get pageOrderWire;
+
+  @override
+  PrintJobPageOrder? get pageOrder => _pageOrderFromJson(pageOrderWire);
 }
 
 WebUri? _jobSavingURLFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
-
-Object? _jobSavingURLToJson(WebUri? url) => url?.toString();
 
 PrintJobDisposition? _jobDispositionFromJson(Object? value) {
   if (value is! int) return null;
@@ -114,18 +154,12 @@ PrintJobDisposition? _jobDispositionFromJson(Object? value) {
       : null;
 }
 
-Object? _jobDispositionToJson(PrintJobDisposition? disposition) =>
-    disposition?.index;
-
 PrintJobPaginationMode? _horizontalPaginationFromJson(Object? value) {
   if (value is! int) return null;
   return value >= 0 && value < PrintJobPaginationMode.values.length
       ? PrintJobPaginationMode.values[value]
       : null;
 }
-
-Object? _horizontalPaginationToJson(PrintJobPaginationMode? pagination) =>
-    pagination?.index;
 
 PrintJobPaginationMode? _verticalPaginationFromJson(Object? value) {
   if (value is! int) return null;
@@ -134,14 +168,9 @@ PrintJobPaginationMode? _verticalPaginationFromJson(Object? value) {
       : null;
 }
 
-Object? _verticalPaginationToJson(PrintJobPaginationMode? pagination) =>
-    pagination?.index;
-
 EdgeInsets? _marginsFromJson(Object? value) => value == null
     ? null
     : MapEdgeInsets.fromMap((value as Map).cast<String, dynamic>());
-
-Object? _marginsToJson(EdgeInsets? margins) => margins?.toMap();
 
 PrintJobOrientation? _orientationFromJson(Object? value) {
   if (value is! int) return null;
@@ -150,14 +179,8 @@ PrintJobOrientation? _orientationFromJson(Object? value) {
       : null;
 }
 
-Object? _orientationToJson(PrintJobOrientation? orientation) =>
-    orientation?.index;
-
 PrintJobColorMode? _colorModeFromJson(Object? value) =>
     printJobColorModeFromWire(value as int?);
-
-Object? _colorModeToJson(PrintJobColorMode? colorMode) =>
-    printJobColorModeToWire(colorMode);
 
 PrintJobDuplexMode? _duplexModeFromJson(Object? value) {
   if (value is! int) return null;
@@ -166,20 +189,15 @@ PrintJobDuplexMode? _duplexModeFromJson(Object? value) {
       : null;
 }
 
-Object? _duplexModeToJson(PrintJobDuplexMode? duplexMode) => duplexMode?.index;
-
 PrintJobMediaSize? _mediaSizeFromJson(Object? value) => value == null
     ? null
-    : PrintJobMediaSize.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _mediaSizeToJson(PrintJobMediaSize? mediaSize) => mediaSize?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : PrintJobMediaSize.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobResolution? _resolutionFromJson(Object? value) => value == null
     ? null
-    : PrintJobResolution.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _resolutionToJson(PrintJobResolution? resolution) =>
-    resolution?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : PrintJobResolution.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobRenderingQuality? _forceRenderingQualityFromJson(Object? value) {
   if (value is! int) return null;
@@ -188,9 +206,6 @@ PrintJobRenderingQuality? _forceRenderingQualityFromJson(Object? value) {
       : null;
 }
 
-Object? _forceRenderingQualityToJson(PrintJobRenderingQuality? quality) =>
-    quality?.index;
-
 PrintJobOutputType? _outputTypeFromJson(Object? value) {
   if (value is! int) return null;
   return value >= 0 && value < PrintJobOutputType.values.length
@@ -198,10 +213,6 @@ PrintJobOutputType? _outputTypeFromJson(Object? value) {
       : null;
 }
 
-Object? _outputTypeToJson(PrintJobOutputType? outputType) => outputType?.index;
-
 PrintJobPageOrder? _pageOrderFromJson(Object? value) =>
     printJobPageOrderFromWire(value as int?);
 
-Object? _pageOrderToJson(PrintJobPageOrder? pageOrder) =>
-    printJobPageOrderToWire(pageOrder);

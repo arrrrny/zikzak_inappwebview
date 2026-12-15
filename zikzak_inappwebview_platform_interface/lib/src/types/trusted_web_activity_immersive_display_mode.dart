@@ -31,12 +31,16 @@ class TrustedWebActivityImmersiveDisplayMode
     if (map == null) {
       return null;
     }
-    final instance = TrustedWebActivityImmersiveDisplayMode(
-      isSticky: map['isSticky'],
+    final cutout = map['displayCutoutMode'];
+    final cutoutIndex = cutout is int &&
+            cutout >= 0 &&
+            cutout < LayoutInDisplayCutoutMode.values.length
+        ? cutout
+        : LayoutInDisplayCutoutMode.DEFAULT.index;
+    return TrustedWebActivityImmersiveDisplayMode(
+      isSticky: map['isSticky'] is bool ? map['isSticky'] as bool : false,
+      displayCutoutMode: LayoutInDisplayCutoutMode.values[cutoutIndex],
     );
-    instance.displayCutoutMode =
-        LayoutInDisplayCutoutMode.values[map['displayCutoutMode'] as int];
-    return instance;
   }
 
   Map<String, dynamic> _toMapMergeWith() {
@@ -58,6 +62,11 @@ class TrustedWebActivityImmersiveDisplayMode
   }
 
   @override
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    return toMap();
+  }
+
+  @override
   TrustedWebActivityImmersiveDisplayMode copyWith() {
     return TrustedWebActivityImmersiveDisplayMode(
       isSticky: isSticky,
@@ -66,7 +75,6 @@ class TrustedWebActivityImmersiveDisplayMode
   }
 
   @override
-  TrustedWebActivityImmersiveDisplayMode
   copyWithTrustedWebActivityDisplayMode() {
     return copyWith();
   }

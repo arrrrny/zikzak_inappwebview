@@ -9,38 +9,41 @@ import '../url_credential/url_credential.dart';
 import '../../../platform_http_auth_credentials_database.dart';
 
 part 'url_protection_space_http_auth_credentials.zorphy.dart';
-part 'url_protection_space_http_auth_credentials.g.dart';
 
 ///Class that represents a [URLProtectionSpace] with all of its [URLCredential]s.
 ///It used by [PlatformHttpAuthCredentialDatabase.getAllAuthCredentials].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $URLProtectionSpaceHttpAuthCredentials {
-  ///The protection space.
-  @JsonKey(fromJson: _protectionSpaceFromJson, toJson: _protectionSpaceToJson)
+abstract interface class _$URLProtectionSpaceHttpAuthCredentialsRich {
   URLProtectionSpace? get protectionSpace;
+  List<URLCredential>? get credentials;
+}
+
+@ZorphyValue()
+abstract class $URLProtectionSpaceHttpAuthCredentials implements _$URLProtectionSpaceHttpAuthCredentialsRich {
+  ///The protection space.
+  @ZorphyField(wireName: 'protectionSpace')
+  Object? get protectionSpaceWire;
+
+  @override
+  URLProtectionSpace? get protectionSpace => _protectionSpaceFromJson(protectionSpaceWire);
 
   ///The list of all its http authentication credentials.
-  @JsonKey(fromJson: _credentialsFromJson, toJson: _credentialsToJson)
-  List<URLCredential>? get credentials;
+  @ZorphyField(wireName: 'credentials')
+  Object? get credentialsWire;
+
+  @override
+  List<URLCredential>? get credentials => _credentialsFromJson(credentialsWire);
 }
 
 URLProtectionSpace? _protectionSpaceFromJson(Object? value) => value == null
     ? null
-    : URLProtectionSpace.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _protectionSpaceToJson(URLProtectionSpace? protectionSpace) =>
-    protectionSpace?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : URLProtectionSpace.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 List<URLCredential>? _credentialsFromJson(Object? value) {
   if (value is! List) return null;
   return value
-      .map((e) => URLCredential.fromJson((e as Map).cast<String, dynamic>()))
+      // TODO(trust-boundary): handle BoundaryErr
+      .map((e) => URLCredential.fromWire((e as Map).cast<String, dynamic>()).getOrThrow())
       .toList();
 }
 
-Object? _credentialsToJson(List<URLCredential>? credentials) =>
-    credentials?.map((e) => e.toJson()).toList();

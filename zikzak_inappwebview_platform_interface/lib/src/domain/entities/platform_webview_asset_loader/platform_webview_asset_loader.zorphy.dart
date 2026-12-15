@@ -1,276 +1,411 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'platform_webview_asset_loader.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebViewAssetLoader {
-  WebViewAssetLoader({
-    String? this.domain,
-    bool? this.httpAllowed,
-    List<PlatformPathHandler>? this.pathHandlers,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class WebViewAssetLoader
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebViewAssetLoaderRich {
+  const WebViewAssetLoader.fromTrusted({
+    this.domain,
+    this.httpAllowed,
+    this.pathHandlersWire,
   });
-
-  factory WebViewAssetLoader.fromJson(Map<String, dynamic> json) =>
-      _$WebViewAssetLoaderFromJson(json);
 
   final String? domain;
 
   final bool? httpAllowed;
 
-  @JsonKey(toJson: _pathHandlersToJson, fromJson: _pathHandlersFromJson)
-  final List<PlatformPathHandler>? pathHandlers;
+  final Object? pathHandlersWire;
 
-  WebViewAssetLoader copyWith({
-    String? domain,
-    bool? httpAllowed,
-    List<PlatformPathHandler>? pathHandlers,
-  }) {
-    return WebViewAssetLoader(
-      domain: domain ?? this.domain,
-      httpAllowed: httpAllowed ?? this.httpAllowed,
-      pathHandlers: pathHandlers ?? this.pathHandlers,
-    );
-  }
+  static const WebViewAssetLoaderLenses lenses = WebViewAssetLoaderLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebViewAssetLoader copyWithField<T>(
-    Field<WebViewAssetLoader, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'domain':
-        return copyWith(domain: value as String?);
-      case 'httpAllowed':
-        return copyWith(httpAllowed: value as bool?);
-      case 'pathHandlers':
-        return copyWith(pathHandlers: value as List<PlatformPathHandler>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebViewAssetLoader has no settable field with this name',
-        );
-    }
-  }
+  static const String domainPointer = '/domain';
 
-  WebViewAssetLoader copyWithWebViewAssetLoader({
-    String? domain,
-    bool? httpAllowed,
-    List<PlatformPathHandler>? pathHandlers,
-  }) {
-    return copyWith(
-      domain: domain,
-      httpAllowed: httpAllowed,
-      pathHandlers: pathHandlers,
-    );
-  }
+  static const String httpAllowedPointer = '/httpAllowed';
 
-  WebViewAssetLoader patchWithWebViewAssetLoader([
-    WebViewAssetLoaderPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? WebViewAssetLoaderPatch();
-    final _patchMap = _patcher.patchMap;
-    return WebViewAssetLoader(
-      domain: _patchMap.containsKey(WebViewAssetLoader$.domain)
-          ? ((_patchMap[WebViewAssetLoader$.domain] is Function)
-                    ? _patchMap[WebViewAssetLoader$.domain](this.domain)
-                    : (_patchMap[WebViewAssetLoader$.domain] is Patch)
-                    ? _patchMap[WebViewAssetLoader$.domain].applyTo(this.domain)
-                    : _patchMap[WebViewAssetLoader$.domain])
-                as String?
-          : this.domain,
-      httpAllowed: _patchMap.containsKey(WebViewAssetLoader$.httpAllowed)
-          ? ((_patchMap[WebViewAssetLoader$.httpAllowed] is Function)
-                    ? _patchMap[WebViewAssetLoader$.httpAllowed](
-                        this.httpAllowed,
-                      )
-                    : (_patchMap[WebViewAssetLoader$.httpAllowed] is Patch)
-                    ? _patchMap[WebViewAssetLoader$.httpAllowed].applyTo(
-                        this.httpAllowed,
-                      )
-                    : _patchMap[WebViewAssetLoader$.httpAllowed])
-                as bool?
-          : this.httpAllowed,
-      pathHandlers: _patchMap.containsKey(WebViewAssetLoader$.pathHandlers)
-          ? ((_patchMap[WebViewAssetLoader$.pathHandlers] is Function)
-                    ? _patchMap[WebViewAssetLoader$.pathHandlers](
-                        this.pathHandlers,
-                      )
-                    : (_patchMap[WebViewAssetLoader$.pathHandlers] is Patch)
-                    ? _patchMap[WebViewAssetLoader$.pathHandlers].applyTo(
-                        this.pathHandlers,
-                      )
-                    : _patchMap[WebViewAssetLoader$.pathHandlers])
-                as List<PlatformPathHandler>?
-          : this.pathHandlers,
-    );
-  }
+  static const String pathHandlersWirePointer = '/pathHandlers';
+
+  WebViewAssetLoaderCopyWith get copyWith => _WebViewAssetLoaderCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebViewAssetLoader &&
-        domain == other.domain &&
-        httpAllowed == other.httpAllowed &&
-        pathHandlers == other.pathHandlers;
+        this.domain == other.domain &&
+        this.httpAllowed == other.httpAllowed &&
+        this.pathHandlersWire == other.pathHandlersWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.domain, this.httpAllowed, this.pathHandlers);
-  }
+  int get hashCode => Object.hashAll([domain, httpAllowed, pathHandlersWire]);
 
   @override
-  String toString() {
-    return 'WebViewAssetLoader(' +
-        'domain: ${domain}' +
-        ', ' +
-        'httpAllowed: ${httpAllowed}' +
-        ', ' +
-        'pathHandlers: ${pathHandlers})';
-  }
+  String toString() =>
+      'WebViewAssetLoader(domain: ${domain}, httpAllowed: ${httpAllowed}, pathHandlersWire: ${pathHandlersWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebViewAssetLoaderToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  List<PlatformPathHandler>? get pathHandlers =>
+      _pathHandlersFromJson(pathHandlersWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<WebViewAssetLoader> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebViewAssetLoader>(
+        targetType: 'WebViewAssetLoader',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'domain', 'httpAllowed', 'pathHandlers'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_domain = rawMap['domain'];
+    String? _domain;
+    if (raw_domain != null) {
+      _domain = _boundaryAs<String>(raw_domain, domainPointer, violations);
+    }
+    final Object? raw_httpAllowed = rawMap['httpAllowed'];
+    bool? _httpAllowed;
+    if (raw_httpAllowed != null) {
+      _httpAllowed = _boundaryAs<bool>(
+        raw_httpAllowed,
+        httpAllowedPointer,
+        violations,
+      );
+    }
+    final Object? raw_pathHandlersWire = rawMap['pathHandlers'];
+    Object? _pathHandlersWire;
+    if (raw_pathHandlersWire != null) {
+      _pathHandlersWire = _boundaryAs<Object>(
+        raw_pathHandlersWire,
+        pathHandlersWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebViewAssetLoader>(
+        targetType: 'WebViewAssetLoader',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebViewAssetLoader>(
+      WebViewAssetLoader.fromTrusted(
+        domain: _domain,
+        httpAllowed: _httpAllowed,
+        pathHandlersWire: _pathHandlersWire,
+      ),
+    );
   }
-}
 
-extension WebViewAssetLoaderPropertyHelpers on WebViewAssetLoader {
-  bool get hasDomain {
-    return this.domain?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebViewAssetLoader',
+      );
+    }
+    final map = <String, Object?>{};
+    final _domain = this.domain;
+    if (_domain != null) {
+      map['domain'] = _domain;
+    }
+    final _httpAllowed = this.httpAllowed;
+    if (_httpAllowed != null) {
+      map['httpAllowed'] = _httpAllowed;
+    }
+    final _pathHandlersWire = this.pathHandlersWire;
+    if (_pathHandlersWire != null) {
+      map['pathHandlers'] = _pathHandlersWire;
+    }
+    return map;
   }
 
-  bool get noDomain {
-    return this.domain?.isEmpty ?? true;
+  static ZorphyBoundaryResult<WebViewAssetLoader> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebViewAssetLoader.fromWire(json);
   }
 
-  String get domainRequired {
-    return this.domain ?? (throw StateError('domain is required but was null'));
-  }
-
-  bool get hasHttpAllowed {
-    return this.httpAllowed != null;
-  }
-
-  bool get noHttpAllowed {
-    return this.httpAllowed == null;
-  }
-
-  bool get httpAllowedRequired {
-    return this.httpAllowed ??
-        (throw StateError('httpAllowed is required but was null'));
-  }
-
-  List<PlatformPathHandler> get pathHandlersRequired {
-    return this.pathHandlers ??
-        (throw StateError('pathHandlers is required but was null'));
-  }
-
-  bool get hasPathHandlers {
-    return this.pathHandlers?.isNotEmpty ?? false;
-  }
-
-  bool get noPathHandlers {
-    return this.pathHandlers?.isEmpty ?? true;
-  }
-}
-
-extension WebViewAssetLoaderSerialization on WebViewAssetLoader {
   Map<String, dynamic> toJson() {
-    return _$WebViewAssetLoaderToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebViewAssetLoader].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebViewAssetLoader, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      domainPointer => ZorphyLens<WebViewAssetLoader, Object?>(
+        path: domainPointer,
+        get: (root) => root.domain,
+        set: (root, value) => root.copyWith(domain: value as String?),
+      ),
+      httpAllowedPointer => ZorphyLens<WebViewAssetLoader, Object?>(
+        path: httpAllowedPointer,
+        get: (root) => root.httpAllowed,
+        set: (root, value) => root.copyWith(httpAllowed: value as bool?),
+      ),
+      pathHandlersWirePointer => ZorphyLens<WebViewAssetLoader, Object?>(
+        path: pathHandlersWirePointer,
+        get: (root) => root.pathHandlersWire,
+        set: (root, value) => root.copyWith(pathHandlersWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebViewAssetLoader$ { domain, httpAllowed, pathHandlers }
+abstract interface class WebViewAssetLoaderCopyWith {
+  WebViewAssetLoader call({
+    String? domain,
+    bool? httpAllowed,
+    Object? pathHandlersWire,
+  });
+}
 
-class WebViewAssetLoaderPatch
-    extends PatchBase<WebViewAssetLoader, WebViewAssetLoader$> {
-  WebViewAssetLoader applyTo(WebViewAssetLoader entity) {
-    return entity.patchWithWebViewAssetLoader(this);
-  }
+final class _WebViewAssetLoaderCopyWith implements WebViewAssetLoaderCopyWith {
+  const _WebViewAssetLoaderCopyWith(this._value);
 
-  WebViewAssetLoaderPatch withDomain(String? value) {
-    patchMap[WebViewAssetLoader$.domain] = value;
-    return this;
-  }
+  final WebViewAssetLoader _value;
 
-  WebViewAssetLoaderPatch withHttpAllowed(bool? value) {
-    patchMap[WebViewAssetLoader$.httpAllowed] = value;
-    return this;
-  }
-
-  WebViewAssetLoaderPatch withPathHandlers(List<PlatformPathHandler>? value) {
-    patchMap[WebViewAssetLoader$.pathHandlers] = value;
-    return this;
+  @override
+  WebViewAssetLoader call({
+    Object? domain = _sentinel,
+    Object? httpAllowed = _sentinel,
+    Object? pathHandlersWire = _sentinel,
+  }) {
+    _value;
+    return WebViewAssetLoader.fromTrusted(
+      domain: _zorphyCopyWithIdentical(domain, _sentinel)
+          ? _value.domain
+          : domain as String?,
+      httpAllowed: _zorphyCopyWithIdentical(httpAllowed, _sentinel)
+          ? _value.httpAllowed
+          : httpAllowed as bool?,
+      pathHandlersWire: _zorphyCopyWithIdentical(pathHandlersWire, _sentinel)
+          ? _value.pathHandlersWire
+          : pathHandlersWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [WebViewAssetLoader] query construction
-abstract final class WebViewAssetLoaderFields {
-  static const domain = Field<WebViewAssetLoader, String?>('domain', _$domain);
+class WebViewAssetLoaderMockData {
+  WebViewAssetLoaderMockData._();
 
-  static const httpAllowed = Field<WebViewAssetLoader, bool?>(
-    'httpAllowed',
-    _$httpAllowed,
+  static WebViewAssetLoader single({int seed = 0, int depth = 0}) {
+    return WebViewAssetLoader.fromTrusted(
+      domain: 'domain-${seed}',
+      httpAllowed: seed.isEven,
+    );
+  }
+
+  static WebViewAssetLoader? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebViewAssetLoader> list({int count = 10}) {
+    return List<WebViewAssetLoader>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const pathHandlers =
-      Field<WebViewAssetLoader, List<PlatformPathHandler>?>(
-        'pathHandlers',
-        _$pathHandlers,
+/// Typed lenses over [WebViewAssetLoader] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebViewAssetLoader.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebViewAssetLoaderLenses {
+  const WebViewAssetLoaderLenses();
+
+  ZorphyLens<WebViewAssetLoader, String?> get domain =>
+      const ZorphyLens<WebViewAssetLoader, String?>(
+        path: WebViewAssetLoader.domainPointer,
+        get: _getDomain,
+        set: _setDomain,
       );
 
-  static String? _$domain(WebViewAssetLoader e) {
-    return e.domain;
-  }
+  static String? _getDomain(WebViewAssetLoader root) => root.domain;
 
-  static bool? _$httpAllowed(WebViewAssetLoader e) {
-    return e.httpAllowed;
-  }
+  static WebViewAssetLoader _setDomain(
+    WebViewAssetLoader root,
+    String? value,
+  ) => root.copyWith(domain: value);
 
-  static List<PlatformPathHandler>? _$pathHandlers(WebViewAssetLoader e) {
-    return e.pathHandlers;
-  }
+  ZorphyLens<WebViewAssetLoader, bool?> get httpAllowed =>
+      const ZorphyLens<WebViewAssetLoader, bool?>(
+        path: WebViewAssetLoader.httpAllowedPointer,
+        get: _getHttpAllowed,
+        set: _setHttpAllowed,
+      );
+
+  static bool? _getHttpAllowed(WebViewAssetLoader root) => root.httpAllowed;
+
+  static WebViewAssetLoader _setHttpAllowed(
+    WebViewAssetLoader root,
+    bool? value,
+  ) => root.copyWith(httpAllowed: value);
+
+  ZorphyLens<WebViewAssetLoader, Object?> get pathHandlersWire =>
+      const ZorphyLens<WebViewAssetLoader, Object?>(
+        path: WebViewAssetLoader.pathHandlersWirePointer,
+        get: _getPathHandlersWire,
+        set: _setPathHandlersWire,
+      );
+
+  static Object? _getPathHandlersWire(WebViewAssetLoader root) =>
+      root.pathHandlersWire;
+
+  static WebViewAssetLoader _setPathHandlersWire(
+    WebViewAssetLoader root,
+    Object? value,
+  ) => root.copyWith(pathHandlersWire: value);
 }
 
-extension WebViewAssetLoaderCompareE on WebViewAssetLoader {
-  Map<String, dynamic> compareToWebViewAssetLoader(WebViewAssetLoader other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [WebViewAssetLoader] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebViewAssetLoaderFields.all`.
+abstract final class WebViewAssetLoaderFields {
+  static const ZorphyField<WebViewAssetLoader, String?> domain =
+      ZorphyField<WebViewAssetLoader, String?>(
+        name: 'domain',
+        jsonKey: 'domain',
+        pointer: WebViewAssetLoader.domainPointer,
+        get: _getDomain,
+        set: _setDomain,
+      );
 
-    if (domain != other.domain) {
-      diff['domain'] = () => other.domain;
-    }
+  static const ZorphyField<WebViewAssetLoader, bool?> httpAllowed =
+      ZorphyField<WebViewAssetLoader, bool?>(
+        name: 'httpAllowed',
+        jsonKey: 'httpAllowed',
+        pointer: WebViewAssetLoader.httpAllowedPointer,
+        get: _getHttpAllowed,
+        set: _setHttpAllowed,
+      );
 
-    if (httpAllowed != other.httpAllowed) {
-      diff['httpAllowed'] = () => other.httpAllowed;
-    }
+  static const ZorphyField<WebViewAssetLoader, Object?> pathHandlersWire =
+      ZorphyField<WebViewAssetLoader, Object?>(
+        name: 'pathHandlersWire',
+        jsonKey: 'pathHandlers',
+        pointer: WebViewAssetLoader.pathHandlersWirePointer,
+        wireName: 'pathHandlers',
+        get: _getPathHandlersWire,
+        set: _setPathHandlersWire,
+      );
 
-    if (pathHandlers != other.pathHandlers) {
-      diff['pathHandlers'] = () => other.pathHandlers;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<WebViewAssetLoader, Object?>> all =
+      List.unmodifiable([
+        domain.asObject,
+        httpAllowed.asObject,
+        pathHandlersWire.asObject,
+      ]);
+
+  static String? _getDomain(WebViewAssetLoader root) => root.domain;
+
+  static WebViewAssetLoader _setDomain(
+    WebViewAssetLoader root,
+    String? value,
+  ) => root.copyWith(domain: value);
+
+  static bool? _getHttpAllowed(WebViewAssetLoader root) => root.httpAllowed;
+
+  static WebViewAssetLoader _setHttpAllowed(
+    WebViewAssetLoader root,
+    bool? value,
+  ) => root.copyWith(httpAllowed: value);
+
+  static Object? _getPathHandlersWire(WebViewAssetLoader root) =>
+      root.pathHandlersWire;
+
+  static WebViewAssetLoader _setPathHandlersWire(
+    WebViewAssetLoader root,
+    Object? value,
+  ) => root.copyWith(pathHandlersWire: value);
 }

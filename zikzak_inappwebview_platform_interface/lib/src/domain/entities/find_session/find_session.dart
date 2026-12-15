@@ -3,13 +3,8 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/search_result_display_style.dart';
 
 part 'find_session.zorphy.dart';
-part 'find_session.g.dart';
 
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $FindSession {
   ///Returns the total number of results.
   int get resultCount;

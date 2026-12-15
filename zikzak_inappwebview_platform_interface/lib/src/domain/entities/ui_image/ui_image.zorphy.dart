@@ -1,238 +1,378 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'ui_image.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class UIImage {
-  UIImage({String? this.name, String? this.systemName, Uint8List? this.data});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory UIImage.fromJson(Map<String, dynamic> json) =>
-      _$UIImageFromJson(json);
+final class UIImage
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$UIImageRich {
+  const UIImage.fromTrusted({this.name, this.systemName, this.dataWire});
 
   final String? name;
 
   final String? systemName;
 
-  @JsonKey(toJson: _dataToJson, fromJson: _dataFromJson)
-  final Uint8List? data;
+  final Object? dataWire;
 
-  UIImage copyWith({String? name, String? systemName, Uint8List? data}) {
-    return UIImage(
-      name: name ?? this.name,
-      systemName: systemName ?? this.systemName,
-      data: data ?? this.data,
-    );
-  }
+  static const UIImageLenses lenses = UIImageLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  UIImage copyWithField<T>(Field<UIImage, T> field, T value) {
-    switch (field.name) {
-      case 'name':
-        return copyWith(name: value as String?);
-      case 'systemName':
-        return copyWith(systemName: value as String?);
-      case 'data':
-        return copyWith(data: value as Uint8List?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'UIImage has no settable field with this name',
-        );
-    }
-  }
+  static const String namePointer = '/name';
 
-  UIImage copyWithUIImage({String? name, String? systemName, Uint8List? data}) {
-    return copyWith(name: name, systemName: systemName, data: data);
-  }
+  static const String systemNamePointer = '/systemName';
 
-  UIImage patchWithUIImage([UIImagePatch? patchInput]) {
-    final _patcher = patchInput ?? UIImagePatch();
-    final _patchMap = _patcher.patchMap;
-    return UIImage(
-      name: _patchMap.containsKey(UIImage$.name_)
-          ? ((_patchMap[UIImage$.name_] is Function)
-                    ? _patchMap[UIImage$.name_](this.name)
-                    : (_patchMap[UIImage$.name_] is Patch)
-                    ? _patchMap[UIImage$.name_].applyTo(this.name)
-                    : _patchMap[UIImage$.name_])
-                as String?
-          : this.name,
-      systemName: _patchMap.containsKey(UIImage$.systemName)
-          ? ((_patchMap[UIImage$.systemName] is Function)
-                    ? _patchMap[UIImage$.systemName](this.systemName)
-                    : (_patchMap[UIImage$.systemName] is Patch)
-                    ? _patchMap[UIImage$.systemName].applyTo(this.systemName)
-                    : _patchMap[UIImage$.systemName])
-                as String?
-          : this.systemName,
-      data: _patchMap.containsKey(UIImage$.data)
-          ? ((_patchMap[UIImage$.data] is Function)
-                    ? _patchMap[UIImage$.data](this.data)
-                    : (_patchMap[UIImage$.data] is Patch)
-                    ? _patchMap[UIImage$.data].applyTo(this.data)
-                    : _patchMap[UIImage$.data])
-                as Uint8List?
-          : this.data,
-    );
-  }
+  static const String dataWirePointer = '/data';
+
+  UIImageCopyWith get copyWith => _UIImageCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is UIImage &&
-        name == other.name &&
-        systemName == other.systemName &&
-        data == other.data;
+        this.name == other.name &&
+        this.systemName == other.systemName &&
+        this.dataWire == other.dataWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.name, this.systemName, this.data);
-  }
+  int get hashCode => Object.hashAll([name, systemName, dataWire]);
 
   @override
-  String toString() {
-    return 'UIImage(' +
-        'name: ${name}' +
-        ', ' +
-        'systemName: ${systemName}' +
-        ', ' +
-        'data: ${data})';
-  }
+  String toString() =>
+      'UIImage(name: ${name}, systemName: ${systemName}, dataWire: ${dataWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$UIImageToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  Uint8List? get data => _dataFromJson(dataWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<UIImage> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<UIImage>(
+        targetType: 'UIImage',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'name', 'systemName', 'data'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    String? _name;
+    if (raw_name != null) {
+      _name = _boundaryAs<String>(raw_name, namePointer, violations);
+    }
+    final Object? raw_systemName = rawMap['systemName'];
+    String? _systemName;
+    if (raw_systemName != null) {
+      _systemName = _boundaryAs<String>(
+        raw_systemName,
+        systemNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_dataWire = rawMap['data'];
+    Object? _dataWire;
+    if (raw_dataWire != null) {
+      _dataWire = _boundaryAs<Object>(
+        raw_dataWire,
+        dataWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<UIImage>(
+        targetType: 'UIImage',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<UIImage>(
+      UIImage.fromTrusted(
+        name: _name,
+        systemName: _systemName,
+        dataWire: _dataWire,
+      ),
+    );
   }
-}
 
-extension UIImagePropertyHelpers on UIImage {
-  bool get hasName {
-    return this.name?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding UIImage',
+      );
+    }
+    final map = <String, Object?>{};
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name;
+    }
+    final _systemName = this.systemName;
+    if (_systemName != null) {
+      map['systemName'] = _systemName;
+    }
+    final _dataWire = this.dataWire;
+    if (_dataWire != null) {
+      map['data'] = _dataWire;
+    }
+    return map;
   }
 
-  bool get noName {
-    return this.name?.isEmpty ?? true;
+  static ZorphyBoundaryResult<UIImage> fromJson(Map<String, dynamic> json) {
+    return UIImage.fromWire(json);
   }
 
-  String get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get hasSystemName {
-    return this.systemName?.isNotEmpty == true;
-  }
-
-  bool get noSystemName {
-    return this.systemName?.isEmpty ?? true;
-  }
-
-  String get systemNameRequired {
-    return this.systemName ??
-        (throw StateError('systemName is required but was null'));
-  }
-
-  bool get hasData {
-    return this.data != null;
-  }
-
-  bool get noData {
-    return this.data == null;
-  }
-
-  Uint8List get dataRequired {
-    return this.data ?? (throw StateError('data is required but was null'));
-  }
-}
-
-extension UIImageSerialization on UIImage {
   Map<String, dynamic> toJson() {
-    return _$UIImageToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [UIImage].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<UIImage, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<UIImage, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String?),
+      ),
+      systemNamePointer => ZorphyLens<UIImage, Object?>(
+        path: systemNamePointer,
+        get: (root) => root.systemName,
+        set: (root, value) => root.copyWith(systemName: value as String?),
+      ),
+      dataWirePointer => ZorphyLens<UIImage, Object?>(
+        path: dataWirePointer,
+        get: (root) => root.dataWire,
+        set: (root, value) => root.copyWith(dataWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum UIImage$ { name_, systemName, data }
+abstract interface class UIImageCopyWith {
+  UIImage call({String? name, String? systemName, Object? dataWire});
+}
 
-class UIImagePatch extends PatchBase<UIImage, UIImage$> {
-  UIImage applyTo(UIImage entity) {
-    return entity.patchWithUIImage(this);
-  }
+final class _UIImageCopyWith implements UIImageCopyWith {
+  const _UIImageCopyWith(this._value);
 
-  UIImagePatch withName(String? value) {
-    patchMap[UIImage$.name_] = value;
-    return this;
-  }
+  final UIImage _value;
 
-  UIImagePatch withSystemName(String? value) {
-    patchMap[UIImage$.systemName] = value;
-    return this;
-  }
-
-  UIImagePatch withData(Uint8List? value) {
-    patchMap[UIImage$.data] = value;
-    return this;
+  @override
+  UIImage call({
+    Object? name = _sentinel,
+    Object? systemName = _sentinel,
+    Object? dataWire = _sentinel,
+  }) {
+    _value;
+    return UIImage.fromTrusted(
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as String?,
+      systemName: _zorphyCopyWithIdentical(systemName, _sentinel)
+          ? _value.systemName
+          : systemName as String?,
+      dataWire: _zorphyCopyWithIdentical(dataWire, _sentinel)
+          ? _value.dataWire
+          : dataWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [UIImage] query construction
+class UIImageMockData {
+  UIImageMockData._();
+
+  static UIImage single({int seed = 0, int depth = 0}) {
+    return UIImage.fromTrusted(
+      name: 'name-${seed}',
+      systemName: 'systemname-${seed}',
+    );
+  }
+
+  static UIImage? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<UIImage> list({int count = 10}) {
+    return List<UIImage>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [UIImage] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `UIImage.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class UIImageLenses {
+  const UIImageLenses();
+
+  ZorphyLens<UIImage, String?> get name => const ZorphyLens<UIImage, String?>(
+    path: UIImage.namePointer,
+    get: _getName,
+    set: _setName,
+  );
+
+  static String? _getName(UIImage root) => root.name;
+
+  static UIImage _setName(UIImage root, String? value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<UIImage, String?> get systemName =>
+      const ZorphyLens<UIImage, String?>(
+        path: UIImage.systemNamePointer,
+        get: _getSystemName,
+        set: _setSystemName,
+      );
+
+  static String? _getSystemName(UIImage root) => root.systemName;
+
+  static UIImage _setSystemName(UIImage root, String? value) =>
+      root.copyWith(systemName: value);
+
+  ZorphyLens<UIImage, Object?> get dataWire =>
+      const ZorphyLens<UIImage, Object?>(
+        path: UIImage.dataWirePointer,
+        get: _getDataWire,
+        set: _setDataWire,
+      );
+
+  static Object? _getDataWire(UIImage root) => root.dataWire;
+
+  static UIImage _setDataWire(UIImage root, Object? value) =>
+      root.copyWith(dataWire: value);
+}
+
+/// Typed field descriptors over [UIImage] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `UIImageFields.all`.
 abstract final class UIImageFields {
-  static const name = Field<UIImage, String?>('name', _$name);
+  static const ZorphyField<UIImage, String?> name =
+      ZorphyField<UIImage, String?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: UIImage.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  static const systemName = Field<UIImage, String?>('systemName', _$systemName);
+  static const ZorphyField<UIImage, String?> systemName =
+      ZorphyField<UIImage, String?>(
+        name: 'systemName',
+        jsonKey: 'systemName',
+        pointer: UIImage.systemNamePointer,
+        get: _getSystemName,
+        set: _setSystemName,
+      );
 
-  static const data = Field<UIImage, Uint8List?>('data', _$data);
+  static const ZorphyField<UIImage, Object?> dataWire =
+      ZorphyField<UIImage, Object?>(
+        name: 'dataWire',
+        jsonKey: 'data',
+        pointer: UIImage.dataWirePointer,
+        wireName: 'data',
+        get: _getDataWire,
+        set: _setDataWire,
+      );
 
-  static String? _$name(UIImage e) {
-    return e.name;
-  }
+  static final List<ZorphyField<UIImage, Object?>> all = List.unmodifiable([
+    name.asObject,
+    systemName.asObject,
+    dataWire.asObject,
+  ]);
 
-  static String? _$systemName(UIImage e) {
-    return e.systemName;
-  }
+  static String? _getName(UIImage root) => root.name;
 
-  static Uint8List? _$data(UIImage e) {
-    return e.data;
-  }
-}
+  static UIImage _setName(UIImage root, String? value) =>
+      root.copyWith(name: value);
 
-extension UIImageCompareE on UIImage {
-  Map<String, dynamic> compareToUIImage(UIImage other) {
-    final Map<String, dynamic> diff = {};
+  static String? _getSystemName(UIImage root) => root.systemName;
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static UIImage _setSystemName(UIImage root, String? value) =>
+      root.copyWith(systemName: value);
 
-    if (systemName != other.systemName) {
-      diff['systemName'] = () => other.systemName;
-    }
+  static Object? _getDataWire(UIImage root) => root.dataWire;
 
-    if (data != other.data) {
-      diff['data'] = () => other.data;
-    }
-    return diff;
-  }
+  static UIImage _setDataWire(UIImage root, Object? value) =>
+      root.copyWith(dataWire: value);
 }

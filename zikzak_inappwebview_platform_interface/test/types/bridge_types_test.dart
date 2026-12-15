@@ -13,32 +13,32 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('InAppWebViewRect', () {
     test('toJson emits the 4 doubles', () {
-      final r = InAppWebViewRect(x: 1, y: 2.5, width: 3, height: 4);
+      final r = InAppWebViewRect.fromTrusted(x: 1, y: 2.5, width: 3, height: 4);
       expect(r.toJson(), {'x': 1.0, 'y': 2.5, 'width': 3.0, 'height': 4.0});
     });
 
     test('fromJson requires all fields; round-trips', () {
-      expect(() => InAppWebViewRect.fromJson({'x': 1}), throwsA(anything));
-      final r = InAppWebViewRect.fromJson({
+      expect(() => InAppWebViewRect.fromWire({'x': 1}).getOrThrow(), throwsA(anything));
+      final r = InAppWebViewRect.fromWire({
         'x': 1,
         'y': 2,
         'width': 3,
         'height': 4,
-      });
+      }).getOrThrow();
       expect(r.x, 1);
       expect(r.height, 4);
-      final back = InAppWebViewRect.fromJson(r.toJson());
+      final back = InAppWebViewRect.fromWire(r.toJson()).getOrThrow();
       expect(back.width, 3.0);
-      expect(r.copyWithInAppWebViewRect(x: 9).x, 9);
+      expect(r.copyWith(x: 9).x, 9);
     });
   });
 
   group('UIImage', () {
     test('toJson serializes data as int list', () {
-      final img = UIImage(
+      final img = UIImage.fromTrusted(
         name: 'a.png',
         systemName: 'photo',
-        data: Uint8List.fromList([1, 2, 3]),
+        dataWire:  Uint8List.fromList([1, 2, 3]),
       );
       expect(img.toJson(), {
         'name': 'a.png',
@@ -48,13 +48,13 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant + round-trip', () {
-      final img = UIImage.fromJson({});
+      final img = UIImage.fromWire({}).getOrThrow();
       expect(img.name, isNull);
       expect(img.systemName, isNull);
       expect(img.data, isNull);
 
-      final full = UIImage(data: Uint8List.fromList([9, 8]));
-      final back = UIImage.fromJson(full.toJson());
+      final full = UIImage.fromTrusted(dataWire:  Uint8List.fromList([9, 8]));
+      final back = UIImage.fromWire(full.toJson()).getOrThrow();
       expect(back.data, Uint8List.fromList([9, 8]));
     });
   });

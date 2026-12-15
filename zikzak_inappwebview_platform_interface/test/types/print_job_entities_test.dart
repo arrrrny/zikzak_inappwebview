@@ -33,18 +33,18 @@ void main() {
 
   group('PrintJobSettings', () {
     test('wire round-trip (nested mediaSize, WebUri, enum wires)', () {
-      final settings = PrintJobSettings(
+      final settings = PrintJobSettings.fromTrusted(
         handledByClient: true,
         jobName: 'job',
-        colorMode: PrintJobColorMode.COLOR,
-        pageOrder: PrintJobPageOrder.DESCENDING,
-        mediaSize: PrintJobMediaSize(
+        colorModeWire:  printJobColorModeToWire(PrintJobColorMode.COLOR),
+        pageOrderWire:  printJobPageOrderToWire(PrintJobPageOrder.DESCENDING),
+        mediaSizeWire:  PrintJobMediaSize.fromTrusted(
           id: 'A4',
           label: 'A4',
           widthMils: 827,
           heightMils: 1169,
-        ),
-        jobSavingURL: WebUri('https://example.com/job.pdf'),
+        ).toWire(),
+        jobSavingURLWire:  WebUri('https://example.com/job.pdf').toString(),
         firstPage: 1,
         lastPage: 10,
       );
@@ -54,7 +54,7 @@ void main() {
       expect((map['mediaSize'] as Map)['id'], 'A4');
       expect(map['jobSavingURL'], 'https://example.com/job.pdf');
 
-      final restored = PrintJobSettings.fromJson(map);
+      final restored = PrintJobSettings.fromWire(map).getOrThrow();
       expect(restored.colorMode, PrintJobColorMode.COLOR);
       expect(restored.pageOrder, PrintJobPageOrder.DESCENDING);
       expect(restored.mediaSize!.id, 'A4');
@@ -65,17 +65,17 @@ void main() {
 
   group('PrintJobInfo', () {
     test('nested printer + state wire round-trip', () {
-      final info = PrintJobInfo(
-        state: PrintJobState.COMPLETED,
+      final info = PrintJobInfo.fromTrusted(
+        stateWire:  printJobStateToWire(PrintJobState.COMPLETED),
         label: 'job',
         numberOfPages: 5,
-        printer: Printer(name: 'printer'),
+        printerWire:  Printer.fromTrusted(name: 'printer').toWire(),
       );
       final map = info.toJson();
       expect(map['state'], 5);
       expect((map['printer'] as Map)['name'], 'printer');
 
-      final restored = PrintJobInfo.fromJson(map);
+      final restored = PrintJobInfo.fromWire(map).getOrThrow();
       expect(restored.state, PrintJobState.COMPLETED);
       expect(restored.printer!.name, 'printer');
       expect(restored.numberOfPages, 5);

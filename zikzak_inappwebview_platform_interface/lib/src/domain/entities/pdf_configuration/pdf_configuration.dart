@@ -8,41 +8,54 @@ import '../enums/print_job_orientation.dart';
 import '../in_app_webview_rect/in_app_webview_rect.dart';
 
 part 'pdf_configuration.zorphy.dart';
-part 'pdf_configuration.g.dart';
 
 ///Class that represents the configuration data to use when generating a PDF representation of a web view’s contents.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $PDFConfiguration {
+abstract interface class _$PDFConfigurationRich {
+  InAppWebViewRect? get rect;
+  Size? get pageSize;
+  EdgeInsets? get margins;
+  PrintJobOrientation? get orientation;
+}
+
+@ZorphyValue()
+abstract class $PDFConfiguration implements _$PDFConfigurationRich {
   ///The portion of your web view to capture, specified as a rectangle in the view’s coordinate system.
   ///The default value of this property is `null`, which captures everything in the view’s bounds rectangle.
   ///If you specify a custom rectangle, it must lie within the bounds rectangle of the `WebView` object.
-  @JsonKey(fromJson: _rectFromJson, toJson: _rectToJson)
-  InAppWebViewRect? get rect;
+  @ZorphyField(wireName: 'rect')
+  Object? get rectWire;
+
+  @override
+  InAppWebViewRect? get rect => _rectFromJson(rectWire);
 
   ///The size of each PDF page, in points (1 point = 1/72 inch).
   ///When set, the generated PDF uses this page size and paginates the web
   ///content across pages. When `null`, the platform uses its default page size.
-  @JsonKey(fromJson: _pageSizeFromJson, toJson: _pageSizeToJson)
-  Size? get pageSize;
+  @ZorphyField(wireName: 'pageSize')
+  Object? get pageSizeWire;
+
+  @override
+  Size? get pageSize => _pageSizeFromJson(pageSizeWire);
 
   ///The margins to apply around the content on each page, in points.
-  @JsonKey(fromJson: _marginsFromJson, toJson: _marginsToJson)
-  EdgeInsets? get margins;
+  @ZorphyField(wireName: 'margins')
+  Object? get marginsWire;
+
+  @override
+  EdgeInsets? get margins => _marginsFromJson(marginsWire);
 
   ///The orientation of the generated PDF pages.
-  @JsonKey(fromJson: _orientationFromJson, toJson: _orientationToJson)
-  PrintJobOrientation? get orientation;
+  @ZorphyField(wireName: 'orientation')
+  Object? get orientationWire;
+
+  @override
+  PrintJobOrientation? get orientation => _orientationFromJson(orientationWire);
 }
 
 InAppWebViewRect? _rectFromJson(Object? value) => value == null
     ? null
-    : InAppWebViewRect.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _rectToJson(InAppWebViewRect? value) => value?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : InAppWebViewRect.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 Size? _pageSizeFromJson(Object? value) {
   if (value == null) return null;
@@ -53,14 +66,9 @@ Size? _pageSizeFromJson(Object? value) {
   return Size(width, height);
 }
 
-Object? _pageSizeToJson(Size? value) =>
-    value == null ? null : {'width': value.width, 'height': value.height};
-
 EdgeInsets? _marginsFromJson(Object? value) => value == null
     ? null
     : MapEdgeInsets.fromMap((value as Map).cast<String, dynamic>());
-
-Object? _marginsToJson(EdgeInsets? margins) => margins?.toMap();
 
 PrintJobOrientation? _orientationFromJson(Object? value) {
   if (value is! int) return null;
@@ -69,5 +77,3 @@ PrintJobOrientation? _orientationFromJson(Object? value) {
       : null;
 }
 
-Object? _orientationToJson(PrintJobOrientation? orientation) =>
-    orientation?.index;

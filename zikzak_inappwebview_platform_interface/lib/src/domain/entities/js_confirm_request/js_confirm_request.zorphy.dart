@@ -1,255 +1,388 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'js_confirm_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class JsConfirmRequest {
-  JsConfirmRequest({
-    WebUri? this.url,
-    String? this.message,
-    bool? this.isMainFrame,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class JsConfirmRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$JsConfirmRequestRich {
+  const JsConfirmRequest.fromTrusted({
+    this.urlWire,
+    this.message,
+    this.isMainFrame,
   });
 
-  factory JsConfirmRequest.fromJson(Map<String, dynamic> json) =>
-      _$JsConfirmRequestFromJson(json);
-
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? message;
 
   final bool? isMainFrame;
 
-  JsConfirmRequest copyWith({WebUri? url, String? message, bool? isMainFrame}) {
-    return JsConfirmRequest(
-      url: url ?? this.url,
-      message: message ?? this.message,
-      isMainFrame: isMainFrame ?? this.isMainFrame,
-    );
-  }
+  static const JsConfirmRequestLenses lenses = JsConfirmRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  JsConfirmRequest copyWithField<T>(Field<JsConfirmRequest, T> field, T value) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'message':
-        return copyWith(message: value as String?);
-      case 'isMainFrame':
-        return copyWith(isMainFrame: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'JsConfirmRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  JsConfirmRequest copyWithJsConfirmRequest({
-    WebUri? url,
-    String? message,
-    bool? isMainFrame,
-  }) {
-    return copyWith(url: url, message: message, isMainFrame: isMainFrame);
-  }
+  static const String messagePointer = '/message';
 
-  JsConfirmRequest patchWithJsConfirmRequest([
-    JsConfirmRequestPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? JsConfirmRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return JsConfirmRequest(
-      url: _patchMap.containsKey(JsConfirmRequest$.url)
-          ? ((_patchMap[JsConfirmRequest$.url] is Function)
-                    ? _patchMap[JsConfirmRequest$.url](this.url)
-                    : (_patchMap[JsConfirmRequest$.url] is Patch)
-                    ? _patchMap[JsConfirmRequest$.url].applyTo(this.url)
-                    : _patchMap[JsConfirmRequest$.url])
-                as WebUri?
-          : this.url,
-      message: _patchMap.containsKey(JsConfirmRequest$.message)
-          ? ((_patchMap[JsConfirmRequest$.message] is Function)
-                    ? _patchMap[JsConfirmRequest$.message](this.message)
-                    : (_patchMap[JsConfirmRequest$.message] is Patch)
-                    ? _patchMap[JsConfirmRequest$.message].applyTo(this.message)
-                    : _patchMap[JsConfirmRequest$.message])
-                as String?
-          : this.message,
-      isMainFrame: _patchMap.containsKey(JsConfirmRequest$.isMainFrame)
-          ? ((_patchMap[JsConfirmRequest$.isMainFrame] is Function)
-                    ? _patchMap[JsConfirmRequest$.isMainFrame](this.isMainFrame)
-                    : (_patchMap[JsConfirmRequest$.isMainFrame] is Patch)
-                    ? _patchMap[JsConfirmRequest$.isMainFrame].applyTo(
-                        this.isMainFrame,
-                      )
-                    : _patchMap[JsConfirmRequest$.isMainFrame])
-                as bool?
-          : this.isMainFrame,
-    );
-  }
+  static const String isMainFramePointer = '/isMainFrame';
+
+  JsConfirmRequestCopyWith get copyWith => _JsConfirmRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is JsConfirmRequest &&
-        url == other.url &&
-        message == other.message &&
-        isMainFrame == other.isMainFrame;
+        this.urlWire == other.urlWire &&
+        this.message == other.message &&
+        this.isMainFrame == other.isMainFrame;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.url, this.message, this.isMainFrame);
-  }
+  int get hashCode => Object.hashAll([urlWire, message, isMainFrame]);
 
   @override
-  String toString() {
-    return 'JsConfirmRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'message: ${message}' +
-        ', ' +
-        'isMainFrame: ${isMainFrame})';
-  }
+  String toString() =>
+      'JsConfirmRequest(urlWire: ${urlWire}, message: ${message}, isMainFrame: ${isMainFrame})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$JsConfirmRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get url => _urlFromJson(urlWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<JsConfirmRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<JsConfirmRequest>(
+        targetType: 'JsConfirmRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'url', 'message', 'isMainFrame'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (raw_message != null) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    final Object? raw_isMainFrame = rawMap['isMainFrame'];
+    bool? _isMainFrame;
+    if (raw_isMainFrame != null) {
+      _isMainFrame = _boundaryAs<bool>(
+        raw_isMainFrame,
+        isMainFramePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<JsConfirmRequest>(
+        targetType: 'JsConfirmRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<JsConfirmRequest>(
+      JsConfirmRequest.fromTrusted(
+        urlWire: _urlWire,
+        message: _message,
+        isMainFrame: _isMainFrame,
+      ),
+    );
   }
-}
 
-extension JsConfirmRequestPropertyHelpers on JsConfirmRequest {
-  bool get hasUrl {
-    return this.url != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding JsConfirmRequest',
+      );
+    }
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _message = this.message;
+    if (_message != null) {
+      map['message'] = _message;
+    }
+    final _isMainFrame = this.isMainFrame;
+    if (_isMainFrame != null) {
+      map['isMainFrame'] = _isMainFrame;
+    }
+    return map;
   }
 
-  bool get noUrl {
-    return this.url == null;
+  static ZorphyBoundaryResult<JsConfirmRequest> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return JsConfirmRequest.fromWire(json);
   }
 
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasMessage {
-    return this.message?.isNotEmpty == true;
-  }
-
-  bool get noMessage {
-    return this.message?.isEmpty ?? true;
-  }
-
-  String get messageRequired {
-    return this.message ??
-        (throw StateError('message is required but was null'));
-  }
-
-  bool get hasIsMainFrame {
-    return this.isMainFrame != null;
-  }
-
-  bool get noIsMainFrame {
-    return this.isMainFrame == null;
-  }
-
-  bool get isMainFrameRequired {
-    return this.isMainFrame ??
-        (throw StateError('isMainFrame is required but was null'));
-  }
-}
-
-extension JsConfirmRequestSerialization on JsConfirmRequest {
   Map<String, dynamic> toJson() {
-    return _$JsConfirmRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [JsConfirmRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<JsConfirmRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<JsConfirmRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      messagePointer => ZorphyLens<JsConfirmRequest, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String?),
+      ),
+      isMainFramePointer => ZorphyLens<JsConfirmRequest, Object?>(
+        path: isMainFramePointer,
+        get: (root) => root.isMainFrame,
+        set: (root, value) => root.copyWith(isMainFrame: value as bool?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum JsConfirmRequest$ { url, message, isMainFrame }
+abstract interface class JsConfirmRequestCopyWith {
+  JsConfirmRequest call({Object? urlWire, String? message, bool? isMainFrame});
+}
 
-class JsConfirmRequestPatch
-    extends PatchBase<JsConfirmRequest, JsConfirmRequest$> {
-  JsConfirmRequest applyTo(JsConfirmRequest entity) {
-    return entity.patchWithJsConfirmRequest(this);
-  }
+final class _JsConfirmRequestCopyWith implements JsConfirmRequestCopyWith {
+  const _JsConfirmRequestCopyWith(this._value);
 
-  JsConfirmRequestPatch withUrl(WebUri? value) {
-    patchMap[JsConfirmRequest$.url] = value;
-    return this;
-  }
+  final JsConfirmRequest _value;
 
-  JsConfirmRequestPatch withMessage(String? value) {
-    patchMap[JsConfirmRequest$.message] = value;
-    return this;
-  }
-
-  JsConfirmRequestPatch withIsMainFrame(bool? value) {
-    patchMap[JsConfirmRequest$.isMainFrame] = value;
-    return this;
+  @override
+  JsConfirmRequest call({
+    Object? urlWire = _sentinel,
+    Object? message = _sentinel,
+    Object? isMainFrame = _sentinel,
+  }) {
+    _value;
+    return JsConfirmRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      message: _zorphyCopyWithIdentical(message, _sentinel)
+          ? _value.message
+          : message as String?,
+      isMainFrame: _zorphyCopyWithIdentical(isMainFrame, _sentinel)
+          ? _value.isMainFrame
+          : isMainFrame as bool?,
+    );
   }
 }
 
-/// Field descriptors for [JsConfirmRequest] query construction
-abstract final class JsConfirmRequestFields {
-  static const url = Field<JsConfirmRequest, WebUri?>('url', _$url);
+class JsConfirmRequestMockData {
+  JsConfirmRequestMockData._();
 
-  static const message = Field<JsConfirmRequest, String?>('message', _$message);
+  static JsConfirmRequest single({int seed = 0, int depth = 0}) {
+    return JsConfirmRequest.fromTrusted(
+      message: 'message-${seed}',
+      isMainFrame: seed.isEven,
+    );
+  }
 
-  static const isMainFrame = Field<JsConfirmRequest, bool?>(
-    'isMainFrame',
-    _$isMainFrame,
+  static JsConfirmRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<JsConfirmRequest> list({int count = 10}) {
+    return List<JsConfirmRequest>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static WebUri? _$url(JsConfirmRequest e) {
-    return e.url;
-  }
-
-  static String? _$message(JsConfirmRequest e) {
-    return e.message;
-  }
-
-  static bool? _$isMainFrame(JsConfirmRequest e) {
-    return e.isMainFrame;
-  }
+  return null;
 }
 
-extension JsConfirmRequestCompareE on JsConfirmRequest {
-  Map<String, dynamic> compareToJsConfirmRequest(JsConfirmRequest other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [JsConfirmRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `JsConfirmRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class JsConfirmRequestLenses {
+  const JsConfirmRequestLenses();
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  ZorphyLens<JsConfirmRequest, Object?> get urlWire =>
+      const ZorphyLens<JsConfirmRequest, Object?>(
+        path: JsConfirmRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
+  static Object? _getUrlWire(JsConfirmRequest root) => root.urlWire;
 
-    if (isMainFrame != other.isMainFrame) {
-      diff['isMainFrame'] = () => other.isMainFrame;
-    }
-    return diff;
-  }
+  static JsConfirmRequest _setUrlWire(JsConfirmRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<JsConfirmRequest, String?> get message =>
+      const ZorphyLens<JsConfirmRequest, String?>(
+        path: JsConfirmRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String? _getMessage(JsConfirmRequest root) => root.message;
+
+  static JsConfirmRequest _setMessage(JsConfirmRequest root, String? value) =>
+      root.copyWith(message: value);
+
+  ZorphyLens<JsConfirmRequest, bool?> get isMainFrame =>
+      const ZorphyLens<JsConfirmRequest, bool?>(
+        path: JsConfirmRequest.isMainFramePointer,
+        get: _getIsMainFrame,
+        set: _setIsMainFrame,
+      );
+
+  static bool? _getIsMainFrame(JsConfirmRequest root) => root.isMainFrame;
+
+  static JsConfirmRequest _setIsMainFrame(JsConfirmRequest root, bool? value) =>
+      root.copyWith(isMainFrame: value);
+}
+
+/// Typed field descriptors over [JsConfirmRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `JsConfirmRequestFields.all`.
+abstract final class JsConfirmRequestFields {
+  static const ZorphyField<JsConfirmRequest, Object?> urlWire =
+      ZorphyField<JsConfirmRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: JsConfirmRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<JsConfirmRequest, String?> message =
+      ZorphyField<JsConfirmRequest, String?>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: JsConfirmRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static const ZorphyField<JsConfirmRequest, bool?> isMainFrame =
+      ZorphyField<JsConfirmRequest, bool?>(
+        name: 'isMainFrame',
+        jsonKey: 'isMainFrame',
+        pointer: JsConfirmRequest.isMainFramePointer,
+        get: _getIsMainFrame,
+        set: _setIsMainFrame,
+      );
+
+  static final List<ZorphyField<JsConfirmRequest, Object?>> all =
+      List.unmodifiable([
+        urlWire.asObject,
+        message.asObject,
+        isMainFrame.asObject,
+      ]);
+
+  static Object? _getUrlWire(JsConfirmRequest root) => root.urlWire;
+
+  static JsConfirmRequest _setUrlWire(JsConfirmRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  static String? _getMessage(JsConfirmRequest root) => root.message;
+
+  static JsConfirmRequest _setMessage(JsConfirmRequest root, String? value) =>
+      root.copyWith(message: value);
+
+  static bool? _getIsMainFrame(JsConfirmRequest root) => root.isMainFrame;
+
+  static JsConfirmRequest _setIsMainFrame(JsConfirmRequest root, bool? value) =>
+      root.copyWith(isMainFrame: value);
 }

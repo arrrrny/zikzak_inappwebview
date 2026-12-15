@@ -1,546 +1,703 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'pull_to_refresh_settings.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class PullToRefreshSettings {
-  PullToRefreshSettings({
-    bool? enabled,
-    Color? this.color,
-    Color? this.backgroundColor,
-    int? this.distanceToTriggerSync,
-    int? this.slingshotDistance,
-    PullToRefreshSize? this.size,
-    AttributedString? this.attributedTitle,
-  }) : this.enabled = enabled ?? true;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory PullToRefreshSettings.fromJson(Map<String, dynamic> json) =>
-      _$PullToRefreshSettingsFromJson(json);
+final class PullToRefreshSettings
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$PullToRefreshSettingsRich {
+  const PullToRefreshSettings.fromTrusted({
+    this.enabled = true,
+    this.colorWire,
+    this.backgroundColorWire,
+    this.distanceToTriggerSync,
+    this.slingshotDistance,
+    this.sizeWire,
+    this.attributedTitleWire,
+  });
 
-  @JsonKey(defaultValue: true)
   final bool? enabled;
 
-  @JsonKey(toJson: _colorToJson, fromJson: _colorFromJson)
-  final Color? color;
+  final Object? colorWire;
 
-  @JsonKey(toJson: _colorToJson, fromJson: _colorFromJson)
-  final Color? backgroundColor;
+  final Object? backgroundColorWire;
 
   final int? distanceToTriggerSync;
 
   final int? slingshotDistance;
 
-  @JsonKey(toJson: _sizeToJson, fromJson: _sizeFromJson)
-  final PullToRefreshSize? size;
+  final Object? sizeWire;
 
-  @JsonKey(toJson: _attributedTitleToJson, fromJson: _attributedTitleFromJson)
-  final AttributedString? attributedTitle;
+  final Object? attributedTitleWire;
 
-  PullToRefreshSettings copyWith({
-    bool? enabled,
-    Color? color,
-    Color? backgroundColor,
-    int? distanceToTriggerSync,
-    int? slingshotDistance,
-    PullToRefreshSize? size,
-    AttributedString? attributedTitle,
-  }) {
-    return PullToRefreshSettings(
-      enabled: enabled ?? this.enabled,
-      color: color ?? this.color,
-      backgroundColor: backgroundColor ?? this.backgroundColor,
-      distanceToTriggerSync:
-          distanceToTriggerSync ?? this.distanceToTriggerSync,
-      slingshotDistance: slingshotDistance ?? this.slingshotDistance,
-      size: size ?? this.size,
-      attributedTitle: attributedTitle ?? this.attributedTitle,
-    );
-  }
+  static const PullToRefreshSettingsLenses lenses =
+      PullToRefreshSettingsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PullToRefreshSettings copyWithField<T>(
-    Field<PullToRefreshSettings, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'enabled':
-        return copyWith(enabled: value as bool?);
-      case 'color':
-        return copyWith(color: value as Color?);
-      case 'backgroundColor':
-        return copyWith(backgroundColor: value as Color?);
-      case 'distanceToTriggerSync':
-        return copyWith(distanceToTriggerSync: value as int?);
-      case 'slingshotDistance':
-        return copyWith(slingshotDistance: value as int?);
-      case 'size':
-        return copyWith(size: value as PullToRefreshSize?);
-      case 'attributedTitle':
-        return copyWith(attributedTitle: value as AttributedString?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PullToRefreshSettings has no settable field with this name',
-        );
-    }
-  }
+  static const String enabledPointer = '/enabled';
 
-  PullToRefreshSettings copyWithPullToRefreshSettings({
-    bool? enabled,
-    Color? color,
-    Color? backgroundColor,
-    int? distanceToTriggerSync,
-    int? slingshotDistance,
-    PullToRefreshSize? size,
-    AttributedString? attributedTitle,
-  }) {
-    return copyWith(
-      enabled: enabled,
-      color: color,
-      backgroundColor: backgroundColor,
-      distanceToTriggerSync: distanceToTriggerSync,
-      slingshotDistance: slingshotDistance,
-      size: size,
-      attributedTitle: attributedTitle,
-    );
-  }
+  static const String colorWirePointer = '/color';
 
-  PullToRefreshSettings patchWithPullToRefreshSettings([
-    PullToRefreshSettingsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PullToRefreshSettingsPatch();
-    final _patchMap = _patcher.patchMap;
-    return PullToRefreshSettings(
-      enabled: _patchMap.containsKey(PullToRefreshSettings$.enabled)
-          ? ((_patchMap[PullToRefreshSettings$.enabled] is Function)
-                    ? _patchMap[PullToRefreshSettings$.enabled](this.enabled)
-                    : (_patchMap[PullToRefreshSettings$.enabled] is Patch)
-                    ? _patchMap[PullToRefreshSettings$.enabled].applyTo(
-                        this.enabled,
-                      )
-                    : _patchMap[PullToRefreshSettings$.enabled])
-                as bool?
-          : this.enabled,
-      color: _patchMap.containsKey(PullToRefreshSettings$.color)
-          ? ((_patchMap[PullToRefreshSettings$.color] is Function)
-                    ? _patchMap[PullToRefreshSettings$.color](this.color)
-                    : (_patchMap[PullToRefreshSettings$.color] is Patch)
-                    ? _patchMap[PullToRefreshSettings$.color].applyTo(
-                        this.color,
-                      )
-                    : _patchMap[PullToRefreshSettings$.color])
-                as Color?
-          : this.color,
-      backgroundColor:
-          _patchMap.containsKey(PullToRefreshSettings$.backgroundColor)
-          ? ((_patchMap[PullToRefreshSettings$.backgroundColor] is Function)
-                    ? _patchMap[PullToRefreshSettings$.backgroundColor](
-                        this.backgroundColor,
-                      )
-                    : (_patchMap[PullToRefreshSettings$.backgroundColor]
-                          is Patch)
-                    ? _patchMap[PullToRefreshSettings$.backgroundColor].applyTo(
-                        this.backgroundColor,
-                      )
-                    : _patchMap[PullToRefreshSettings$.backgroundColor])
-                as Color?
-          : this.backgroundColor,
-      distanceToTriggerSync:
-          _patchMap.containsKey(PullToRefreshSettings$.distanceToTriggerSync)
-          ? ((_patchMap[PullToRefreshSettings$.distanceToTriggerSync]
-                        is Function)
-                    ? _patchMap[PullToRefreshSettings$.distanceToTriggerSync](
-                        this.distanceToTriggerSync,
-                      )
-                    : (_patchMap[PullToRefreshSettings$.distanceToTriggerSync]
-                          is Patch)
-                    ? _patchMap[PullToRefreshSettings$.distanceToTriggerSync]
-                          .applyTo(this.distanceToTriggerSync)
-                    : _patchMap[PullToRefreshSettings$.distanceToTriggerSync])
-                as int?
-          : this.distanceToTriggerSync,
-      slingshotDistance:
-          _patchMap.containsKey(PullToRefreshSettings$.slingshotDistance)
-          ? ((_patchMap[PullToRefreshSettings$.slingshotDistance] is Function)
-                    ? _patchMap[PullToRefreshSettings$.slingshotDistance](
-                        this.slingshotDistance,
-                      )
-                    : (_patchMap[PullToRefreshSettings$.slingshotDistance]
-                          is Patch)
-                    ? _patchMap[PullToRefreshSettings$.slingshotDistance]
-                          .applyTo(this.slingshotDistance)
-                    : _patchMap[PullToRefreshSettings$.slingshotDistance])
-                as int?
-          : this.slingshotDistance,
-      size: _patchMap.containsKey(PullToRefreshSettings$.size)
-          ? ((_patchMap[PullToRefreshSettings$.size] is Function)
-                    ? _patchMap[PullToRefreshSettings$.size](this.size)
-                    : (_patchMap[PullToRefreshSettings$.size] is Patch)
-                    ? _patchMap[PullToRefreshSettings$.size].applyTo(this.size)
-                    : _patchMap[PullToRefreshSettings$.size])
-                as PullToRefreshSize?
-          : this.size,
-      attributedTitle:
-          _patchMap.containsKey(PullToRefreshSettings$.attributedTitle)
-          ? ((_patchMap[PullToRefreshSettings$.attributedTitle] is Function)
-                    ? _patchMap[PullToRefreshSettings$.attributedTitle](
-                        this.attributedTitle,
-                      )
-                    : (_patchMap[PullToRefreshSettings$.attributedTitle]
-                          is Patch)
-                    ? _patchMap[PullToRefreshSettings$.attributedTitle].applyTo(
-                        this.attributedTitle,
-                      )
-                    : _patchMap[PullToRefreshSettings$.attributedTitle])
-                as AttributedString?
-          : this.attributedTitle,
-    );
-  }
+  static const String backgroundColorWirePointer = '/backgroundColor';
+
+  static const String distanceToTriggerSyncPointer = '/distanceToTriggerSync';
+
+  static const String slingshotDistancePointer = '/slingshotDistance';
+
+  static const String sizeWirePointer = '/size';
+
+  static const String attributedTitleWirePointer = '/attributedTitle';
+
+  PullToRefreshSettingsCopyWith get copyWith =>
+      _PullToRefreshSettingsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PullToRefreshSettings &&
-        enabled == other.enabled &&
-        color == other.color &&
-        backgroundColor == other.backgroundColor &&
-        distanceToTriggerSync == other.distanceToTriggerSync &&
-        slingshotDistance == other.slingshotDistance &&
-        size == other.size &&
-        attributedTitle == other.attributedTitle;
+        this.enabled == other.enabled &&
+        this.colorWire == other.colorWire &&
+        this.backgroundColorWire == other.backgroundColorWire &&
+        this.distanceToTriggerSync == other.distanceToTriggerSync &&
+        this.slingshotDistance == other.slingshotDistance &&
+        this.sizeWire == other.sizeWire &&
+        this.attributedTitleWire == other.attributedTitleWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.enabled,
-      this.color,
-      this.backgroundColor,
-      this.distanceToTriggerSync,
-      this.slingshotDistance,
-      this.size,
-      this.attributedTitle,
+  int get hashCode => Object.hashAll([
+    enabled,
+    colorWire,
+    backgroundColorWire,
+    distanceToTriggerSync,
+    slingshotDistance,
+    sizeWire,
+    attributedTitleWire,
+  ]);
+
+  @override
+  String toString() =>
+      'PullToRefreshSettings(enabled: ${enabled}, colorWire: ${colorWire}, backgroundColorWire: ${backgroundColorWire}, distanceToTriggerSync: ${distanceToTriggerSync}, slingshotDistance: ${slingshotDistance}, sizeWire: ${sizeWire}, attributedTitleWire: ${attributedTitleWire})';
+
+  Color? get color => _colorFromJson(colorWire);
+
+  Color? get backgroundColor => _colorFromJson(backgroundColorWire);
+
+  PullToRefreshSize? get size => _sizeFromJson(sizeWire);
+
+  AttributedString? get attributedTitle =>
+      _attributedTitleFromJson(attributedTitleWire);
+
+  static ZorphyBoundaryResult<PullToRefreshSettings> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PullToRefreshSettings>(
+        targetType: 'PullToRefreshSettings',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'enabled',
+          'color',
+          'backgroundColor',
+          'distanceToTriggerSync',
+          'slingshotDistance',
+          'size',
+          'attributedTitle',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_enabled = rawMap['enabled'];
+    bool? _enabled;
+    if (raw_enabled != null) {
+      _enabled = _boundaryAs<bool>(raw_enabled, enabledPointer, violations);
+    }
+    final Object? raw_colorWire = rawMap['color'];
+    Object? _colorWire;
+    if (raw_colorWire != null) {
+      _colorWire = _boundaryAs<Object>(
+        raw_colorWire,
+        colorWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_backgroundColorWire = rawMap['backgroundColor'];
+    Object? _backgroundColorWire;
+    if (raw_backgroundColorWire != null) {
+      _backgroundColorWire = _boundaryAs<Object>(
+        raw_backgroundColorWire,
+        backgroundColorWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_distanceToTriggerSync = rawMap['distanceToTriggerSync'];
+    int? _distanceToTriggerSync;
+    if (raw_distanceToTriggerSync != null) {
+      _distanceToTriggerSync = _boundaryAs<int>(
+        raw_distanceToTriggerSync,
+        distanceToTriggerSyncPointer,
+        violations,
+      );
+    }
+    final Object? raw_slingshotDistance = rawMap['slingshotDistance'];
+    int? _slingshotDistance;
+    if (raw_slingshotDistance != null) {
+      _slingshotDistance = _boundaryAs<int>(
+        raw_slingshotDistance,
+        slingshotDistancePointer,
+        violations,
+      );
+    }
+    final Object? raw_sizeWire = rawMap['size'];
+    Object? _sizeWire;
+    if (raw_sizeWire != null) {
+      _sizeWire = _boundaryAs<Object>(
+        raw_sizeWire,
+        sizeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_attributedTitleWire = rawMap['attributedTitle'];
+    Object? _attributedTitleWire;
+    if (raw_attributedTitleWire != null) {
+      _attributedTitleWire = _boundaryAs<Object>(
+        raw_attributedTitleWire,
+        attributedTitleWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PullToRefreshSettings>(
+        targetType: 'PullToRefreshSettings',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PullToRefreshSettings>(
+      PullToRefreshSettings.fromTrusted(
+        enabled: rawMap.containsKey('enabled')
+            ? _enabled
+            : _zorphyDefault_enabled(),
+        colorWire: _colorWire,
+        backgroundColorWire: _backgroundColorWire,
+        distanceToTriggerSync: _distanceToTriggerSync,
+        slingshotDistance: _slingshotDistance,
+        sizeWire: _sizeWire,
+        attributedTitleWire: _attributedTitleWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'PullToRefreshSettings(' +
-        'enabled: ${enabled}' +
-        ', ' +
-        'color: ${color}' +
-        ', ' +
-        'backgroundColor: ${backgroundColor}' +
-        ', ' +
-        'distanceToTriggerSync: ${distanceToTriggerSync}' +
-        ', ' +
-        'slingshotDistance: ${slingshotDistance}' +
-        ', ' +
-        'size: ${size}' +
-        ', ' +
-        'attributedTitle: ${attributedTitle})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PullToRefreshSettingsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PullToRefreshSettings',
+      );
     }
-    return json;
-  }
-}
-
-extension PullToRefreshSettingsPropertyHelpers on PullToRefreshSettings {
-  bool get hasEnabled {
-    return this.enabled != null;
-  }
-
-  bool get noEnabled {
-    return this.enabled == null;
-  }
-
-  bool get enabledRequired {
-    return this.enabled ??
-        (throw StateError('enabled is required but was null'));
-  }
-
-  bool get hasColor {
-    return this.color != null;
-  }
-
-  bool get noColor {
-    return this.color == null;
-  }
-
-  Color get colorRequired {
-    return this.color ?? (throw StateError('color is required but was null'));
-  }
-
-  bool get hasBackgroundColor {
-    return this.backgroundColor != null;
+    final map = <String, Object?>{};
+    final _enabled = this.enabled;
+    map['enabled'] = _enabled == null ? null : _enabled;
+    final _colorWire = this.colorWire;
+    if (_colorWire != null) {
+      map['color'] = _colorWire;
+    }
+    final _backgroundColorWire = this.backgroundColorWire;
+    if (_backgroundColorWire != null) {
+      map['backgroundColor'] = _backgroundColorWire;
+    }
+    final _distanceToTriggerSync = this.distanceToTriggerSync;
+    if (_distanceToTriggerSync != null) {
+      map['distanceToTriggerSync'] = _distanceToTriggerSync;
+    }
+    final _slingshotDistance = this.slingshotDistance;
+    if (_slingshotDistance != null) {
+      map['slingshotDistance'] = _slingshotDistance;
+    }
+    final _sizeWire = this.sizeWire;
+    if (_sizeWire != null) {
+      map['size'] = _sizeWire;
+    }
+    final _attributedTitleWire = this.attributedTitleWire;
+    if (_attributedTitleWire != null) {
+      map['attributedTitle'] = _attributedTitleWire;
+    }
+    return map;
   }
 
-  bool get noBackgroundColor {
-    return this.backgroundColor == null;
+  static bool? _zorphyDefault_enabled() {
+    return true;
   }
 
-  Color get backgroundColorRequired {
-    return this.backgroundColor ??
-        (throw StateError('backgroundColor is required but was null'));
+  static ZorphyBoundaryResult<PullToRefreshSettings> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PullToRefreshSettings.fromWire(json);
   }
 
-  bool get hasDistanceToTriggerSync {
-    return this.distanceToTriggerSync != null;
-  }
-
-  bool get noDistanceToTriggerSync {
-    return this.distanceToTriggerSync == null;
-  }
-
-  int get distanceToTriggerSyncRequired {
-    return this.distanceToTriggerSync ??
-        (throw StateError('distanceToTriggerSync is required but was null'));
-  }
-
-  bool get hasSlingshotDistance {
-    return this.slingshotDistance != null;
-  }
-
-  bool get noSlingshotDistance {
-    return this.slingshotDistance == null;
-  }
-
-  int get slingshotDistanceRequired {
-    return this.slingshotDistance ??
-        (throw StateError('slingshotDistance is required but was null'));
-  }
-
-  bool get hasSize {
-    return this.size != null;
-  }
-
-  bool get noSize {
-    return this.size == null;
-  }
-
-  PullToRefreshSize get sizeRequired {
-    return this.size ?? (throw StateError('size is required but was null'));
-  }
-
-  bool get isSizeDEFAULT {
-    return this.size == PullToRefreshSize.DEFAULT;
-  }
-
-  bool get isSizeLARGE {
-    return this.size == PullToRefreshSize.LARGE;
-  }
-
-  bool get hasAttributedTitle {
-    return this.attributedTitle != null;
-  }
-
-  bool get noAttributedTitle {
-    return this.attributedTitle == null;
-  }
-
-  AttributedString get attributedTitleRequired {
-    return this.attributedTitle ??
-        (throw StateError('attributedTitle is required but was null'));
-  }
-}
-
-extension PullToRefreshSettingsSerialization on PullToRefreshSettings {
   Map<String, dynamic> toJson() {
-    return _$PullToRefreshSettingsToJson(this);
-  }
-}
-
-enum PullToRefreshSettings$ {
-  enabled,
-  color,
-  backgroundColor,
-  distanceToTriggerSync,
-  slingshotDistance,
-  size,
-  attributedTitle,
-}
-
-class PullToRefreshSettingsPatch
-    extends PatchBase<PullToRefreshSettings, PullToRefreshSettings$> {
-  PullToRefreshSettings applyTo(PullToRefreshSettings entity) {
-    return entity.patchWithPullToRefreshSettings(this);
+    return toWire();
   }
 
-  PullToRefreshSettingsPatch withEnabled(bool? value) {
-    patchMap[PullToRefreshSettings$.enabled] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withColor(Color? value) {
-    patchMap[PullToRefreshSettings$.color] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withBackgroundColor(Color? value) {
-    patchMap[PullToRefreshSettings$.backgroundColor] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withDistanceToTriggerSync(int? value) {
-    patchMap[PullToRefreshSettings$.distanceToTriggerSync] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withSlingshotDistance(int? value) {
-    patchMap[PullToRefreshSettings$.slingshotDistance] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withSize(PullToRefreshSize? value) {
-    patchMap[PullToRefreshSettings$.size] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withAttributedTitle(AttributedString? value) {
-    patchMap[PullToRefreshSettings$.attributedTitle] = value;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withAttributedTitlePatch(
-    AttributedStringPatch patch,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PullToRefreshSettings].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PullToRefreshSettings, Object?>? resolvePath(
+    String pointer,
   ) {
-    patchMap[PullToRefreshSettings$.attributedTitle] = patch;
-    return this;
-  }
-
-  PullToRefreshSettingsPatch withAttributedTitlePatchFunc(
-    AttributedStringPatch Function(AttributedStringPatch) patch,
-  ) {
-    patchMap[PullToRefreshSettings$.attributedTitle] = (dynamic current) {
-      var currentPatch = AttributedStringPatch();
-      return patch(currentPatch).applyTo(current as AttributedString);
+    return switch (pointer) {
+      enabledPointer => ZorphyLens<PullToRefreshSettings, Object?>(
+        path: enabledPointer,
+        get: (root) => root.enabled,
+        set: (root, value) => root.copyWith(enabled: value as bool?),
+      ),
+      colorWirePointer => ZorphyLens<PullToRefreshSettings, Object?>(
+        path: colorWirePointer,
+        get: (root) => root.colorWire,
+        set: (root, value) => root.copyWith(colorWire: value as Object?),
+      ),
+      backgroundColorWirePointer => ZorphyLens<PullToRefreshSettings, Object?>(
+        path: backgroundColorWirePointer,
+        get: (root) => root.backgroundColorWire,
+        set: (root, value) =>
+            root.copyWith(backgroundColorWire: value as Object?),
+      ),
+      distanceToTriggerSyncPointer =>
+        ZorphyLens<PullToRefreshSettings, Object?>(
+          path: distanceToTriggerSyncPointer,
+          get: (root) => root.distanceToTriggerSync,
+          set: (root, value) =>
+              root.copyWith(distanceToTriggerSync: value as int?),
+        ),
+      slingshotDistancePointer => ZorphyLens<PullToRefreshSettings, Object?>(
+        path: slingshotDistancePointer,
+        get: (root) => root.slingshotDistance,
+        set: (root, value) => root.copyWith(slingshotDistance: value as int?),
+      ),
+      sizeWirePointer => ZorphyLens<PullToRefreshSettings, Object?>(
+        path: sizeWirePointer,
+        get: (root) => root.sizeWire,
+        set: (root, value) => root.copyWith(sizeWire: value as Object?),
+      ),
+      attributedTitleWirePointer => ZorphyLens<PullToRefreshSettings, Object?>(
+        path: attributedTitleWirePointer,
+        get: (root) => root.attributedTitleWire,
+        set: (root, value) =>
+            root.copyWith(attributedTitleWire: value as Object?),
+      ),
+      _ => null,
     };
-    return this;
   }
 }
 
-/// Field descriptors for [PullToRefreshSettings] query construction
-abstract final class PullToRefreshSettingsFields {
-  static const enabled = Field<PullToRefreshSettings, bool?>(
-    'enabled',
-    _$enabled,
+abstract interface class PullToRefreshSettingsCopyWith {
+  PullToRefreshSettings call({
+    bool? enabled,
+    Object? colorWire,
+    Object? backgroundColorWire,
+    int? distanceToTriggerSync,
+    int? slingshotDistance,
+    Object? sizeWire,
+    Object? attributedTitleWire,
+  });
+}
+
+final class _PullToRefreshSettingsCopyWith
+    implements PullToRefreshSettingsCopyWith {
+  const _PullToRefreshSettingsCopyWith(this._value);
+
+  final PullToRefreshSettings _value;
+
+  @override
+  PullToRefreshSettings call({
+    Object? enabled = _sentinel,
+    Object? colorWire = _sentinel,
+    Object? backgroundColorWire = _sentinel,
+    Object? distanceToTriggerSync = _sentinel,
+    Object? slingshotDistance = _sentinel,
+    Object? sizeWire = _sentinel,
+    Object? attributedTitleWire = _sentinel,
+  }) {
+    _value;
+    return PullToRefreshSettings.fromTrusted(
+      enabled: _zorphyCopyWithIdentical(enabled, _sentinel)
+          ? _value.enabled
+          : enabled as bool?,
+      colorWire: _zorphyCopyWithIdentical(colorWire, _sentinel)
+          ? _value.colorWire
+          : colorWire as Object?,
+      backgroundColorWire:
+          _zorphyCopyWithIdentical(backgroundColorWire, _sentinel)
+          ? _value.backgroundColorWire
+          : backgroundColorWire as Object?,
+      distanceToTriggerSync:
+          _zorphyCopyWithIdentical(distanceToTriggerSync, _sentinel)
+          ? _value.distanceToTriggerSync
+          : distanceToTriggerSync as int?,
+      slingshotDistance: _zorphyCopyWithIdentical(slingshotDistance, _sentinel)
+          ? _value.slingshotDistance
+          : slingshotDistance as int?,
+      sizeWire: _zorphyCopyWithIdentical(sizeWire, _sentinel)
+          ? _value.sizeWire
+          : sizeWire as Object?,
+      attributedTitleWire:
+          _zorphyCopyWithIdentical(attributedTitleWire, _sentinel)
+          ? _value.attributedTitleWire
+          : attributedTitleWire as Object?,
+    );
+  }
+}
+
+class PullToRefreshSettingsMockData {
+  PullToRefreshSettingsMockData._();
+
+  static PullToRefreshSettings single({int seed = 0, int depth = 0}) {
+    return PullToRefreshSettings.fromTrusted(
+      enabled: (seed + 465) % 2 == 0,
+      distanceToTriggerSync: seed % 97 + 595,
+      slingshotDistance: seed % 97 + 88,
+    );
+  }
+
+  static PullToRefreshSettings? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PullToRefreshSettings> list({int count = 10}) {
+    return List<PullToRefreshSettings>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const color = Field<PullToRefreshSettings, Color?>('color', _$color);
+/// Typed lenses over [PullToRefreshSettings] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PullToRefreshSettings.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PullToRefreshSettingsLenses {
+  const PullToRefreshSettingsLenses();
 
-  static const backgroundColor = Field<PullToRefreshSettings, Color?>(
-    'backgroundColor',
-    _$backgroundColor,
-  );
-
-  static const distanceToTriggerSync = Field<PullToRefreshSettings, int?>(
-    'distanceToTriggerSync',
-    _$distanceToTriggerSync,
-  );
-
-  static const slingshotDistance = Field<PullToRefreshSettings, int?>(
-    'slingshotDistance',
-    _$slingshotDistance,
-  );
-
-  static const size = Field<PullToRefreshSettings, PullToRefreshSize?>(
-    'size',
-    _$size,
-  );
-
-  static const attributedTitle =
-      Field<PullToRefreshSettings, AttributedString?>(
-        'attributedTitle',
-        _$attributedTitle,
+  ZorphyLens<PullToRefreshSettings, bool?> get enabled =>
+      const ZorphyLens<PullToRefreshSettings, bool?>(
+        path: PullToRefreshSettings.enabledPointer,
+        get: _getEnabled,
+        set: _setEnabled,
       );
 
-  static bool? _$enabled(PullToRefreshSettings e) {
-    return e.enabled;
-  }
+  static bool? _getEnabled(PullToRefreshSettings root) => root.enabled;
 
-  static Color? _$color(PullToRefreshSettings e) {
-    return e.color;
-  }
+  static PullToRefreshSettings _setEnabled(
+    PullToRefreshSettings root,
+    bool? value,
+  ) => root.copyWith(enabled: value);
 
-  static Color? _$backgroundColor(PullToRefreshSettings e) {
-    return e.backgroundColor;
-  }
+  ZorphyLens<PullToRefreshSettings, Object?> get colorWire =>
+      const ZorphyLens<PullToRefreshSettings, Object?>(
+        path: PullToRefreshSettings.colorWirePointer,
+        get: _getColorWire,
+        set: _setColorWire,
+      );
 
-  static int? _$distanceToTriggerSync(PullToRefreshSettings e) {
-    return e.distanceToTriggerSync;
-  }
+  static Object? _getColorWire(PullToRefreshSettings root) => root.colorWire;
 
-  static int? _$slingshotDistance(PullToRefreshSettings e) {
-    return e.slingshotDistance;
-  }
+  static PullToRefreshSettings _setColorWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(colorWire: value);
 
-  static PullToRefreshSize? _$size(PullToRefreshSettings e) {
-    return e.size;
-  }
+  ZorphyLens<PullToRefreshSettings, Object?> get backgroundColorWire =>
+      const ZorphyLens<PullToRefreshSettings, Object?>(
+        path: PullToRefreshSettings.backgroundColorWirePointer,
+        get: _getBackgroundColorWire,
+        set: _setBackgroundColorWire,
+      );
 
-  static AttributedString? _$attributedTitle(PullToRefreshSettings e) {
-    return e.attributedTitle;
-  }
+  static Object? _getBackgroundColorWire(PullToRefreshSettings root) =>
+      root.backgroundColorWire;
+
+  static PullToRefreshSettings _setBackgroundColorWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(backgroundColorWire: value);
+
+  ZorphyLens<PullToRefreshSettings, int?> get distanceToTriggerSync =>
+      const ZorphyLens<PullToRefreshSettings, int?>(
+        path: PullToRefreshSettings.distanceToTriggerSyncPointer,
+        get: _getDistanceToTriggerSync,
+        set: _setDistanceToTriggerSync,
+      );
+
+  static int? _getDistanceToTriggerSync(PullToRefreshSettings root) =>
+      root.distanceToTriggerSync;
+
+  static PullToRefreshSettings _setDistanceToTriggerSync(
+    PullToRefreshSettings root,
+    int? value,
+  ) => root.copyWith(distanceToTriggerSync: value);
+
+  ZorphyLens<PullToRefreshSettings, int?> get slingshotDistance =>
+      const ZorphyLens<PullToRefreshSettings, int?>(
+        path: PullToRefreshSettings.slingshotDistancePointer,
+        get: _getSlingshotDistance,
+        set: _setSlingshotDistance,
+      );
+
+  static int? _getSlingshotDistance(PullToRefreshSettings root) =>
+      root.slingshotDistance;
+
+  static PullToRefreshSettings _setSlingshotDistance(
+    PullToRefreshSettings root,
+    int? value,
+  ) => root.copyWith(slingshotDistance: value);
+
+  ZorphyLens<PullToRefreshSettings, Object?> get sizeWire =>
+      const ZorphyLens<PullToRefreshSettings, Object?>(
+        path: PullToRefreshSettings.sizeWirePointer,
+        get: _getSizeWire,
+        set: _setSizeWire,
+      );
+
+  static Object? _getSizeWire(PullToRefreshSettings root) => root.sizeWire;
+
+  static PullToRefreshSettings _setSizeWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(sizeWire: value);
+
+  ZorphyLens<PullToRefreshSettings, Object?> get attributedTitleWire =>
+      const ZorphyLens<PullToRefreshSettings, Object?>(
+        path: PullToRefreshSettings.attributedTitleWirePointer,
+        get: _getAttributedTitleWire,
+        set: _setAttributedTitleWire,
+      );
+
+  static Object? _getAttributedTitleWire(PullToRefreshSettings root) =>
+      root.attributedTitleWire;
+
+  static PullToRefreshSettings _setAttributedTitleWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(attributedTitleWire: value);
 }
 
-extension PullToRefreshSettingsCompareE on PullToRefreshSettings {
-  Map<String, dynamic> compareToPullToRefreshSettings(
-    PullToRefreshSettings other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [PullToRefreshSettings] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PullToRefreshSettingsFields.all`.
+abstract final class PullToRefreshSettingsFields {
+  static const ZorphyField<PullToRefreshSettings, bool?> enabled =
+      ZorphyField<PullToRefreshSettings, bool?>(
+        name: 'enabled',
+        jsonKey: 'enabled',
+        pointer: PullToRefreshSettings.enabledPointer,
+        get: _getEnabled,
+        set: _setEnabled,
+      );
 
-    if (enabled != other.enabled) {
-      diff['enabled'] = () => other.enabled;
-    }
+  static const ZorphyField<PullToRefreshSettings, Object?> colorWire =
+      ZorphyField<PullToRefreshSettings, Object?>(
+        name: 'colorWire',
+        jsonKey: 'color',
+        pointer: PullToRefreshSettings.colorWirePointer,
+        wireName: 'color',
+        get: _getColorWire,
+        set: _setColorWire,
+      );
 
-    if (color != other.color) {
-      diff['color'] = () => other.color;
-    }
+  static const ZorphyField<PullToRefreshSettings, Object?> backgroundColorWire =
+      ZorphyField<PullToRefreshSettings, Object?>(
+        name: 'backgroundColorWire',
+        jsonKey: 'backgroundColor',
+        pointer: PullToRefreshSettings.backgroundColorWirePointer,
+        wireName: 'backgroundColor',
+        get: _getBackgroundColorWire,
+        set: _setBackgroundColorWire,
+      );
 
-    if (backgroundColor != other.backgroundColor) {
-      diff['backgroundColor'] = () => other.backgroundColor;
-    }
+  static const ZorphyField<PullToRefreshSettings, int?> distanceToTriggerSync =
+      ZorphyField<PullToRefreshSettings, int?>(
+        name: 'distanceToTriggerSync',
+        jsonKey: 'distanceToTriggerSync',
+        pointer: PullToRefreshSettings.distanceToTriggerSyncPointer,
+        get: _getDistanceToTriggerSync,
+        set: _setDistanceToTriggerSync,
+      );
 
-    if (distanceToTriggerSync != other.distanceToTriggerSync) {
-      diff['distanceToTriggerSync'] = () => other.distanceToTriggerSync;
-    }
+  static const ZorphyField<PullToRefreshSettings, int?> slingshotDistance =
+      ZorphyField<PullToRefreshSettings, int?>(
+        name: 'slingshotDistance',
+        jsonKey: 'slingshotDistance',
+        pointer: PullToRefreshSettings.slingshotDistancePointer,
+        get: _getSlingshotDistance,
+        set: _setSlingshotDistance,
+      );
 
-    if (slingshotDistance != other.slingshotDistance) {
-      diff['slingshotDistance'] = () => other.slingshotDistance;
-    }
+  static const ZorphyField<PullToRefreshSettings, Object?> sizeWire =
+      ZorphyField<PullToRefreshSettings, Object?>(
+        name: 'sizeWire',
+        jsonKey: 'size',
+        pointer: PullToRefreshSettings.sizeWirePointer,
+        wireName: 'size',
+        get: _getSizeWire,
+        set: _setSizeWire,
+      );
 
-    if (size != other.size) {
-      diff['size'] = () => other.size;
-    }
+  static const ZorphyField<PullToRefreshSettings, Object?> attributedTitleWire =
+      ZorphyField<PullToRefreshSettings, Object?>(
+        name: 'attributedTitleWire',
+        jsonKey: 'attributedTitle',
+        pointer: PullToRefreshSettings.attributedTitleWirePointer,
+        wireName: 'attributedTitle',
+        get: _getAttributedTitleWire,
+        set: _setAttributedTitleWire,
+      );
 
-    if (attributedTitle != other.attributedTitle) {
-      diff['attributedTitle'] = () => other.attributedTitle;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<PullToRefreshSettings, Object?>> all =
+      List.unmodifiable([
+        enabled.asObject,
+        colorWire.asObject,
+        backgroundColorWire.asObject,
+        distanceToTriggerSync.asObject,
+        slingshotDistance.asObject,
+        sizeWire.asObject,
+        attributedTitleWire.asObject,
+      ]);
+
+  static bool? _getEnabled(PullToRefreshSettings root) => root.enabled;
+
+  static PullToRefreshSettings _setEnabled(
+    PullToRefreshSettings root,
+    bool? value,
+  ) => root.copyWith(enabled: value);
+
+  static Object? _getColorWire(PullToRefreshSettings root) => root.colorWire;
+
+  static PullToRefreshSettings _setColorWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(colorWire: value);
+
+  static Object? _getBackgroundColorWire(PullToRefreshSettings root) =>
+      root.backgroundColorWire;
+
+  static PullToRefreshSettings _setBackgroundColorWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(backgroundColorWire: value);
+
+  static int? _getDistanceToTriggerSync(PullToRefreshSettings root) =>
+      root.distanceToTriggerSync;
+
+  static PullToRefreshSettings _setDistanceToTriggerSync(
+    PullToRefreshSettings root,
+    int? value,
+  ) => root.copyWith(distanceToTriggerSync: value);
+
+  static int? _getSlingshotDistance(PullToRefreshSettings root) =>
+      root.slingshotDistance;
+
+  static PullToRefreshSettings _setSlingshotDistance(
+    PullToRefreshSettings root,
+    int? value,
+  ) => root.copyWith(slingshotDistance: value);
+
+  static Object? _getSizeWire(PullToRefreshSettings root) => root.sizeWire;
+
+  static PullToRefreshSettings _setSizeWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(sizeWire: value);
+
+  static Object? _getAttributedTitleWire(PullToRefreshSettings root) =>
+      root.attributedTitleWire;
+
+  static PullToRefreshSettings _setAttributedTitleWire(
+    PullToRefreshSettings root,
+    Object? value,
+  ) => root.copyWith(attributedTitleWire: value);
 }

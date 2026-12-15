@@ -4,11 +4,11 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('VirtualHostMapping.fromJson', () {
     test('with null fields returns safe defaults', () {
-      final result = VirtualHostMapping.fromJson({
+      final result = VirtualHostMapping.fromWire({
         'hostName': null,
         'folderPath': null,
         'accessKind': null,
-      });
+      }).getOrThrow();
       expect(result, isNotNull);
       expect(result.hostName, '');
       expect(result.folderPath, '');
@@ -16,7 +16,7 @@ void main() {
     });
 
     test('with empty map returns safe defaults', () {
-      final result = VirtualHostMapping.fromJson(<String, dynamic>{});
+      final result = VirtualHostMapping.fromWire(<String, dynamic>{}).getOrThrow();
       expect(result, isNotNull);
       expect(result.hostName, '');
       expect(result.folderPath, '');
@@ -24,20 +24,20 @@ void main() {
     });
 
     test('fromJson tolerates unknown wire values', () {
-      final result = VirtualHostMapping.fromJson({
+      final result = VirtualHostMapping.fromWire({
         'hostName': 'app.localhost',
         'folderPath': 'C:/assets/web',
         'accessKind': 99,
-      });
+      }).getOrThrow();
       expect(result, isNotNull);
     });
 
     test('with valid values works correctly', () {
-      final result = VirtualHostMapping.fromJson({
+      final result = VirtualHostMapping.fromWire({
         'hostName': 'app.localhost',
         'folderPath': 'C:/assets/web',
         'accessKind': 2,
-      });
+      }).getOrThrow();
       expect(result, isNotNull);
       expect(result.hostName, 'app.localhost');
       expect(result.folderPath, 'C:/assets/web');
@@ -45,12 +45,12 @@ void main() {
     });
 
     test('toJson round-trip preserves all fields', () {
-      final mapping = VirtualHostMapping(
-        hostName: 'app.localhost',
-        folderPath: 'C:/assets/web',
-        accessKind: HostResourceAccessKind.allowCors,
+      final mapping = VirtualHostMapping.fromTrusted(
+        hostNameWire:  'app.localhost',
+        folderPathWire:  'C:/assets/web',
+        accessKindWire: HostResourceAccessKind.allowCors,
       );
-      final restored = VirtualHostMapping.fromJson(mapping.toJson());
+      final restored = VirtualHostMapping.fromWire(mapping.toJson()).getOrThrow();
       expect(restored, isNotNull);
       expect(restored.hostName, mapping.hostName);
       expect(restored.folderPath, mapping.folderPath);
@@ -68,12 +68,12 @@ void main() {
 
   group('WebViewEnvironmentSettings', () {
     test('toMap includes virtualHostMappings', () {
-      final settings = WebViewEnvironmentSettings(
-        virtualHostMappings: [
-          VirtualHostMapping(
-            hostName: 'app.localhost',
-            folderPath: 'C:/assets/web',
-            accessKind: HostResourceAccessKind.allowCors,
+      final settings = WebViewEnvironmentSettings.fromTrusted(
+        virtualHostMappingsWire: [
+          VirtualHostMapping.fromTrusted(
+            hostNameWire:  'app.localhost',
+            folderPathWire:  'C:/assets/web',
+            accessKindWire: HostResourceAccessKind.allowCors,
           ),
         ],
       );
@@ -85,16 +85,16 @@ void main() {
     });
 
     test('fromMap restores virtualHostMappings', () {
-      final settings = WebViewEnvironmentSettings(
-        virtualHostMappings: [
-          VirtualHostMapping(
-            hostName: 'app.localhost',
-            folderPath: 'C:/assets/web',
-            accessKind: HostResourceAccessKind.allowCors,
+      final settings = WebViewEnvironmentSettings.fromTrusted(
+        virtualHostMappingsWire: [
+          VirtualHostMapping.fromTrusted(
+            hostNameWire:  'app.localhost',
+            folderPathWire:  'C:/assets/web',
+            accessKindWire: HostResourceAccessKind.allowCors,
           ),
         ],
       );
-      final restored = WebViewEnvironmentSettings.fromJson(settings.toJson());
+      final restored = WebViewEnvironmentSettings.fromWire(settings.toJson()).getOrThrow();
       expect(restored, isNotNull);
       expect(restored.virtualHostMappings, hasLength(1));
       expect(restored.virtualHostMappings!.single.hostName, 'app.localhost');
@@ -105,9 +105,9 @@ void main() {
     });
 
     test('fromMap with null virtualHostMappings returns null list', () {
-      final restored = WebViewEnvironmentSettings.fromJson(<String, dynamic>{
+      final restored = WebViewEnvironmentSettings.fromWire(<String, dynamic>{
         'virtualHostMappings': null,
-      });
+      }).getOrThrow();
       expect(restored, isNotNull);
       expect(restored.virtualHostMappings, isNull);
     });

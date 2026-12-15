@@ -19,36 +19,36 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('ConsoleMessage', () {
     test('default constructor keeps the fork defaults', () {
-      final m = ConsoleMessage();
+      final m = ConsoleMessage.fromTrusted();
       expect(m.message, '');
       expect(m.messageLevel, ConsoleMessageLevel.LOG);
     });
 
     test('toJson emits the fork wire format', () {
-      final m = ConsoleMessage(
-        message: 'hello',
-        messageLevel: ConsoleMessageLevel.ERROR,
+      final m = ConsoleMessage.fromTrusted(
+        messageWire: 'hello',
+        messageLevelWire: ConsoleMessageLevel.ERROR.index,
       );
       expect(m.toJson(), {'message': 'hello', 'messageLevel': 3});
     });
 
     test('fromJson is null/missing-key tolerant', () {
-      final m = ConsoleMessage.fromJson({});
+      final m = ConsoleMessage.fromWire({}).getOrThrow();
       expect(m.message, '');
       expect(m.messageLevel, ConsoleMessageLevel.LOG);
-      expect(ConsoleMessage.fromJson({'message': 'x'}).message, 'x');
+      expect(ConsoleMessage.fromWire({'message': 'x'}).getOrThrow().message, 'x');
       expect(
-        ConsoleMessage.fromJson({'messageLevel': 4}).messageLevel,
+        ConsoleMessage.fromWire({'messageLevel': 4}).getOrThrow().messageLevel,
         ConsoleMessageLevel.DEBUG,
       );
     });
 
     test('round-trip', () {
-      final m = ConsoleMessage(
-        message: 'warn',
-        messageLevel: ConsoleMessageLevel.WARNING,
+      final m = ConsoleMessage.fromTrusted(
+        messageWire: 'warn',
+        messageLevelWire: ConsoleMessageLevel.WARNING.index,
       );
-      final back = ConsoleMessage.fromJson(m.toJson());
+      final back = ConsoleMessage.fromWire(m.toJson()).getOrThrow();
       expect(back.message, 'warn');
       expect(back.messageLevel, ConsoleMessageLevel.WARNING);
     });
@@ -69,30 +69,30 @@ void main() {
 
   group('WebResourceError', () {
     test('toJson uses the native string wire for type', () {
-      final e = WebResourceError(
-        type: WebResourceErrorType.BAD_URL,
+      final e = WebResourceError.fromTrusted(
+        typeWire: 'BAD_URL',
         description: 'bad url',
       );
       expect(e.toJson(), {'type': 'BAD_URL', 'description': 'bad url'});
     });
 
     test('fromJson maps native strings back to enum values', () {
-      final e = WebResourceError.fromJson({
+      final e = WebResourceError.fromWire({
         'type': 'TIMEOUT',
         'description': 't',
-      });
+      }).getOrThrow();
       expect(e.type, WebResourceErrorType.TIMEOUT);
       expect(e.description, 't');
-      expect(WebResourceError.fromJson({}).type, isNull);
-      expect(WebResourceError.fromJson({}).description, isNull);
+      expect(WebResourceError.fromWire({}).getOrThrow().type, isNull);
+      expect(WebResourceError.fromWire({}).getOrThrow().description, isNull);
     });
   });
 
   group('WebResourceRequest', () {
     test('toJson emits the fork wire format', () {
-      final r = WebResourceRequest(
-        url: WebUri('https://flutter.dev/res'),
-        headers: {'x-a': 'b'},
+      final r = WebResourceRequest.fromTrusted(
+        urlWire:  WebUri('https://flutter.dev/res').toString(),
+        headersWire:  {'x-a': 'b'},
         method: 'GET',
         hasGesture: true,
         isForMainFrame: true,
@@ -108,17 +108,17 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant + round-trip', () {
-      final r = WebResourceRequest.fromJson({});
+      final r = WebResourceRequest.fromWire({}).getOrThrow();
       expect(r.url, isNull);
       expect(r.headers, isNull);
       expect(r.method, isNull);
 
-      final full = WebResourceRequest(
-        url: WebUri('https://flutter.dev/a'),
-        headers: {'h': '1'},
+      final full = WebResourceRequest.fromTrusted(
+        urlWire:  WebUri('https://flutter.dev/a').toString(),
+        headersWire:  {'h': '1'},
         method: 'POST',
       );
-      final back = WebResourceRequest.fromJson(full.toJson());
+      final back = WebResourceRequest.fromWire(full.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://flutter.dev/a');
       expect(back.headers, {'h': '1'});
       expect(back.method, 'POST');
@@ -127,7 +127,7 @@ void main() {
 
   group('WebResourceResponse', () {
     test('default constructor keeps the fork defaults', () {
-      final r = WebResourceResponse();
+      final r = WebResourceResponse.fromTrusted();
       expect(r.contentType, '');
       expect(r.contentEncoding, 'utf-8');
       expect(r.data, isNull);
@@ -137,11 +137,11 @@ void main() {
     });
 
     test('toJson emits the fork wire format (Uint8List data)', () {
-      final r = WebResourceResponse(
+      final r = WebResourceResponse.fromTrusted(
         contentType: 'text/html',
         contentEncoding: 'utf-8',
-        data: Uint8List.fromList([1, 2, 3]),
-        headers: {'h': '1'},
+        dataWire:  Uint8List.fromList([1, 2, 3]),
+        headersWire:  {'h': '1'},
         statusCode: 200,
         reasonPhrase: 'OK',
       );
@@ -158,26 +158,26 @@ void main() {
     });
 
     test('fromJson accepts both Uint8List and List<int> data', () {
-      final viaList = WebResourceResponse.fromJson({
+      final viaList = WebResourceResponse.fromWire({
         'data': [4, 5],
-      });
+      }).getOrThrow();
       expect(viaList.data, Uint8List.fromList([4, 5]));
 
-      final viaTyped = WebResourceResponse.fromJson({
+      final viaTyped = WebResourceResponse.fromWire({
         'data': Uint8List.fromList([6]),
-      });
+      }).getOrThrow();
       expect(viaTyped.data, Uint8List.fromList([6]));
 
-      expect(WebResourceResponse.fromJson({}).data, isNull);
+      expect(WebResourceResponse.fromWire({}).getOrThrow().data, isNull);
     });
 
     test('round-trip keeps defaults + data', () {
-      final r = WebResourceResponse(
-        data: Uint8List.fromList([7, 8, 9]),
+      final r = WebResourceResponse.fromTrusted(
+        dataWire:  Uint8List.fromList([7, 8, 9]),
         statusCode: 404,
         reasonPhrase: 'Not Found',
       );
-      final back = WebResourceResponse.fromJson(r.toJson());
+      final back = WebResourceResponse.fromWire(r.toJson()).getOrThrow();
       expect(back.contentType, '');
       expect(back.contentEncoding, 'utf-8');
       expect(back.data, Uint8List.fromList([7, 8, 9]));

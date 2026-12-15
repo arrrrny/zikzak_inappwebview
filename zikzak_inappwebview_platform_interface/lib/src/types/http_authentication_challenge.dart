@@ -49,19 +49,22 @@ class HttpAuthenticationChallenge extends URLAuthenticationChallenge {
       return null;
     }
     return HttpAuthenticationChallenge(
-      protectionSpace: URLProtectionSpace.fromJson(
+      // TODO(trust-boundary): handle BoundaryErr
+      protectionSpace: URLProtectionSpace.fromWire(
         (map['protectionSpace'] as Map).cast<String, dynamic>(),
-      ),
+      ).getOrThrow(),
       previousFailureCount: map['previousFailureCount'],
       proposedCredential: map['proposedCredential'] != null
-          ? URLCredential.fromJson(
+          // TODO(trust-boundary): handle BoundaryErr
+          ? URLCredential.fromWire(
               (map['proposedCredential'] as Map).cast<String, dynamic>(),
-            )
+            ).getOrThrow()
           : null,
       failureResponse: map['failureResponse'] != null
-          ? URLResponse.fromJson(
+          // TODO(trust-boundary): handle BoundaryErr
+          ? URLResponse.fromWire(
               (map['failureResponse'] as Map).cast<String, dynamic>(),
-            )
+            ).getOrThrow()
           : null,
       error: map['error'],
     );
@@ -73,8 +76,8 @@ class HttpAuthenticationChallenge extends URLAuthenticationChallenge {
     return {
       "protectionSpace": protectionSpace.toJson(),
       "previousFailureCount": previousFailureCount,
-      "proposedCredential": proposedCredential?.toJson(),
-      "failureResponse": failureResponse?.toJson(),
+      "proposedCredential": proposedCredential?.toWire(),
+      "failureResponse": failureResponse?.toWire(),
       "error": error,
     };
   }

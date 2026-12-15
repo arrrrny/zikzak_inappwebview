@@ -4,20 +4,24 @@ import '../../../platform_cookie_manager.dart';
 import '../enums/http_cookie_same_site_policy.dart';
 
 part 'cookie.zorphy.dart';
-part 'cookie.g.dart';
 
 ///Class that represents a cookie returned by the [PlatformCookieManager].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $Cookie {
+abstract interface class _$CookieRich {
+  HTTPCookieSameSitePolicy? get sameSite;
+  dynamic get value;
+}
+
+@ZorphyValue()
+abstract class $Cookie implements _$CookieRich {
   ///The cookie name.
   String get name;
 
   ///The cookie value.
-  dynamic get value;
+  @ZorphyField(wireName: 'value')
+  Object? get valueWire;
+
+  @override
+  dynamic get value => valueWire;
 
   ///The cookie expiration date in milliseconds.
   int? get expiresDate;
@@ -29,8 +33,11 @@ abstract class $Cookie {
   String? get domain;
 
   ///The cookie same site policy.
-  @JsonKey(fromJson: _sameSiteFromJson, toJson: _sameSiteToJson)
-  HTTPCookieSameSitePolicy? get sameSite;
+  @ZorphyField(wireName: 'sameSite')
+  Object? get sameSiteWire;
+
+  @override
+  HTTPCookieSameSitePolicy? get sameSite => _sameSiteFromJson(sameSiteWire);
 
   ///Indicates if the cookie is secure or not.
   bool? get isSecure;
@@ -45,5 +52,3 @@ abstract class $Cookie {
 HTTPCookieSameSitePolicy? _sameSiteFromJson(Object? value) =>
     httpCookieSameSitePolicyFromWire(value);
 
-Object? _sameSiteToJson(HTTPCookieSameSitePolicy? value) =>
-    httpCookieSameSitePolicyToWire(value);

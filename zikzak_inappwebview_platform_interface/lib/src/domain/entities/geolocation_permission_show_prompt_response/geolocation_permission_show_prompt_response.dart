@@ -11,29 +11,31 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'geolocation_permission_show_prompt_response.zorphy.dart';
-part 'geolocation_permission_show_prompt_response.g.dart';
 
 ///Class used by the host application to set the Geolocation permission state for an origin during the [PlatformWebViewCreationParams.onGeolocationPermissionsShowPrompt] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $GeolocationPermissionShowPromptResponse {
-  ///The origin for which permissions are set.
-  @JsonKey(fromJson: _originFromJson, toJson: _originToJson)
+abstract interface class _$GeolocationPermissionShowPromptResponseRich {
   WebUri? get origin;
+}
+
+@ZorphyValue()
+abstract class $GeolocationPermissionShowPromptResponse implements _$GeolocationPermissionShowPromptResponseRich {
+  const $GeolocationPermissionShowPromptResponse({this.retain = false});
+
+  ///The origin for which permissions are set.
+  @ZorphyField(wireName: 'origin')
+  Object? get originWire;
+
+  @override
+  WebUri? get origin => _originFromJson(originWire);
 
   ///Whether or not the origin should be allowed to use the Geolocation API.
   bool? get allow;
 
   ///Whether the permission should be retained beyond the lifetime of a page currently being displayed by a WebView
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get retain;
+  final bool? retain;
 }
 
 WebUri? _originFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _originToJson(WebUri? value) => value?.toString();

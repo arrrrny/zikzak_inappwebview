@@ -8,12 +8,12 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('CSSLinkHtmlTagAttributes', () {
     test('wire + round-trip', () {
-      final a = CSSLinkHtmlTagAttributes(
+      final a = CSSLinkHtmlTagAttributes.fromTrusted(
         id: 'l1',
         media: 'screen',
-        crossOrigin: CrossOrigin.ANONYMOUS,
+        crossOriginWire: 'anonymous',
         integrity: 'sha256-x',
-        referrerPolicy: ReferrerPolicy.ORIGIN,
+        referrerPolicyWire: 'origin',
         disabled: true,
         alternate: false,
         title: 't',
@@ -27,7 +27,7 @@ void main() {
       expect(map['disabled'], true);
       expect(map['alternate'], false);
       expect(map['title'], 't');
-      final back = CSSLinkHtmlTagAttributes.fromJson(map);
+      final back = CSSLinkHtmlTagAttributes.fromWire(map).getOrThrow();
       expect(back.crossOrigin, CrossOrigin.ANONYMOUS);
       expect(back.referrerPolicy, ReferrerPolicy.ORIGIN);
       expect(back.id, 'l1');
@@ -36,12 +36,12 @@ void main() {
 
   group('JsBeforeUnloadRequest', () {
     test('wire + round-trip', () {
-      final r = JsBeforeUnloadRequest(
-        url: WebUri('https://a.dev/'),
+      final r = JsBeforeUnloadRequest.fromTrusted(
+        urlWire:  WebUri('https://a.dev/').toString(),
         message: 'leave?',
       );
       expect(r.toJson(), {'url': 'https://a.dev/', 'message': 'leave?'});
-      final back = JsBeforeUnloadRequest.fromJson(r.toJson());
+      final back = JsBeforeUnloadRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://a.dev/');
       expect(back.message, 'leave?');
     });
@@ -49,8 +49,8 @@ void main() {
 
   group('JsConfirmRequest', () {
     test('wire + round-trip', () {
-      final r = JsConfirmRequest(
-        url: WebUri('https://a.dev/'),
+      final r = JsConfirmRequest.fromTrusted(
+        urlWire:  WebUri('https://a.dev/').toString(),
         message: 'ok?',
         isMainFrame: true,
       );
@@ -59,7 +59,7 @@ void main() {
         'message': 'ok?',
         'isMainFrame': true,
       });
-      final back = JsConfirmRequest.fromJson(r.toJson());
+      final back = JsConfirmRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.isMainFrame, true);
       expect(back.message, 'ok?');
     });
@@ -67,8 +67,8 @@ void main() {
 
   group('JsPromptRequest', () {
     test('wire + round-trip', () {
-      final r = JsPromptRequest(
-        url: WebUri('https://a.dev/'),
+      final r = JsPromptRequest.fromTrusted(
+        urlWire:  WebUri('https://a.dev/').toString(),
         message: 'value?',
         defaultValue: 'd',
         isMainFrame: false,
@@ -79,7 +79,7 @@ void main() {
         'defaultValue': 'd',
         'isMainFrame': false,
       });
-      final back = JsPromptRequest.fromJson(r.toJson());
+      final back = JsPromptRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.defaultValue, 'd');
       expect(back.isMainFrame, false);
     });
@@ -87,8 +87,8 @@ void main() {
 
   group('PDFConfiguration', () {
     test('wire: rect as nested map', () {
-      final c = PDFConfiguration(
-        rect: InAppWebViewRect(x: 0, y: 1, width: 100, height: 50),
+      final c = PDFConfiguration.fromTrusted(
+        rectWire:  InAppWebViewRect.fromTrusted(x: 0, y: 1, width: 100, height: 50).toWire(),
       );
       expect(
         c.toJson(),
@@ -99,15 +99,15 @@ void main() {
           'height': 50.0,
         }),
       );
-      final back = PDFConfiguration.fromJson(c.toJson());
+      final back = PDFConfiguration.fromWire(c.toJson()).getOrThrow();
       expect(back.rect?.height, 50.0);
-      expect(PDFConfiguration.fromJson({}).rect, isNull);
+      expect(PDFConfiguration.fromWire({}).getOrThrow().rect, isNull);
     });
   });
 
   group('SslCertificateDName', () {
     test('wire + round-trip', () {
-      final d = SslCertificateDName(
+      final d = SslCertificateDName.fromTrusted(
         CName: 'c',
         DName: 'd',
         OName: 'o',
@@ -119,7 +119,7 @@ void main() {
         'OName': 'o',
         'UName': 'u',
       });
-      final back = SslCertificateDName.fromJson(d.toJson());
+      final back = SslCertificateDName.fromWire(d.toJson()).getOrThrow();
       expect(back.CName, 'c');
       expect(back.UName, 'u');
     });
@@ -127,27 +127,27 @@ void main() {
 
   group('URLProtectionSpaceHttpAuthCredentials', () {
     test('wire nests protectionSpace + credentials', () {
-      final c = URLProtectionSpaceHttpAuthCredentials(
-        protectionSpace: URLProtectionSpace(
+      final c = URLProtectionSpaceHttpAuthCredentials.fromTrusted(
+        protectionSpaceWire:  URLProtectionSpace.fromTrusted(
           host: 'a.dev',
           port: 443,
           protocol: 'https',
           realm: 'r',
-          authenticationMethod: URLProtectionSpaceAuthenticationMethod
+          authenticationMethodWire: URLProtectionSpaceAuthenticationMethod
               .NSURL_AUTHENTICATION_METHOD_SERVER_TRUST,
-        ),
-        credentials: [
-          URLCredential(
+        ).toWire(),
+        credentialsWire:  [
+          URLCredential.fromTrusted(
             username: 'u',
             password: 'p',
-            persistence: URLCredentialPersistence.FOR_SESSION,
+            persistenceWire:  URLCredentialPersistence.FOR_SESSION.index,
           ),
-        ],
+        ].map((e) => e.toJson()).toList(),
       );
       final map = c.toJson();
       expect(map['protectionSpace'], isA<Map<String, dynamic>>());
       expect(map['credentials'], isA<List<dynamic>>());
-      final back = URLProtectionSpaceHttpAuthCredentials.fromJson(map);
+      final back = URLProtectionSpaceHttpAuthCredentials.fromWire(map).getOrThrow();
       expect(back.protectionSpace?.host, 'a.dev');
       expect(back.credentials?.single.username, 'u');
       expect(

@@ -7,18 +7,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'web_resource_error.zorphy.dart';
-part 'web_resource_error.g.dart';
 
 ///Encapsulates information about errors occurred during loading of web resources.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebResourceError {
-  ///The type of the error.
-  @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)
+abstract interface class _$WebResourceErrorRich {
   WebResourceErrorType? get type;
+}
+
+@ZorphyValue()
+abstract class $WebResourceError implements _$WebResourceErrorRich {
+  ///The type of the error.
+  @ZorphyField(wireName: 'type')
+  Object? get typeWire;
+
+  @override
+  WebResourceErrorType? get type => _typeFromJson(typeWire);
 
   ///The string describing the error.
   String? get description;
@@ -32,4 +34,3 @@ WebResourceErrorType? _typeFromJson(Object? value) {
   return null;
 }
 
-Object? _typeToJson(WebResourceErrorType? type) => type?.name;

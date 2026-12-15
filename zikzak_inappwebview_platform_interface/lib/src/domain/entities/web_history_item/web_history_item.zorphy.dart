@@ -1,34 +1,36 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'web_history_item.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebHistoryItem {
-  WebHistoryItem({
-    WebUri? this.originalUrl,
-    String? this.title,
-    WebUri? this.url,
-    int? this.index,
-    int? this.offset,
-    int? this.entryId,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class WebHistoryItem
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebHistoryItemRich {
+  const WebHistoryItem.fromTrusted({
+    this.originalUrlWire,
+    this.title,
+    this.urlWire,
+    this.index,
+    this.offset,
+    this.entryId,
   });
 
-  factory WebHistoryItem.fromJson(Map<String, dynamic> json) =>
-      _$WebHistoryItemFromJson(json);
-
-  @JsonKey(toJson: _originalUrlToJson, fromJson: _originalUrlFromJson)
-  final WebUri? originalUrl;
+  final Object? originalUrlWire;
 
   final String? title;
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final int? index;
 
@@ -36,374 +38,530 @@ class WebHistoryItem {
 
   final int? entryId;
 
-  WebHistoryItem copyWith({
-    WebUri? originalUrl,
-    String? title,
-    WebUri? url,
-    int? index,
-    int? offset,
-    int? entryId,
-  }) {
-    return WebHistoryItem(
-      originalUrl: originalUrl ?? this.originalUrl,
-      title: title ?? this.title,
-      url: url ?? this.url,
-      index: index ?? this.index,
-      offset: offset ?? this.offset,
-      entryId: entryId ?? this.entryId,
-    );
-  }
+  static const WebHistoryItemLenses lenses = WebHistoryItemLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebHistoryItem copyWithField<T>(Field<WebHistoryItem, T> field, T value) {
-    switch (field.name) {
-      case 'originalUrl':
-        return copyWith(originalUrl: value as WebUri?);
-      case 'title':
-        return copyWith(title: value as String?);
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'index':
-        return copyWith(index: value as int?);
-      case 'offset':
-        return copyWith(offset: value as int?);
-      case 'entryId':
-        return copyWith(entryId: value as int?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebHistoryItem has no settable field with this name',
-        );
-    }
-  }
+  static const String originalUrlWirePointer = '/originalUrl';
 
-  WebHistoryItem copyWithWebHistoryItem({
-    WebUri? originalUrl,
-    String? title,
-    WebUri? url,
-    int? index,
-    int? offset,
-    int? entryId,
-  }) {
-    return copyWith(
-      originalUrl: originalUrl,
-      title: title,
-      url: url,
-      index: index,
-      offset: offset,
-      entryId: entryId,
-    );
-  }
+  static const String titlePointer = '/title';
 
-  WebHistoryItem patchWithWebHistoryItem([WebHistoryItemPatch? patchInput]) {
-    final _patcher = patchInput ?? WebHistoryItemPatch();
-    final _patchMap = _patcher.patchMap;
-    return WebHistoryItem(
-      originalUrl: _patchMap.containsKey(WebHistoryItem$.originalUrl)
-          ? ((_patchMap[WebHistoryItem$.originalUrl] is Function)
-                    ? _patchMap[WebHistoryItem$.originalUrl](this.originalUrl)
-                    : (_patchMap[WebHistoryItem$.originalUrl] is Patch)
-                    ? _patchMap[WebHistoryItem$.originalUrl].applyTo(
-                        this.originalUrl,
-                      )
-                    : _patchMap[WebHistoryItem$.originalUrl])
-                as WebUri?
-          : this.originalUrl,
-      title: _patchMap.containsKey(WebHistoryItem$.title)
-          ? ((_patchMap[WebHistoryItem$.title] is Function)
-                    ? _patchMap[WebHistoryItem$.title](this.title)
-                    : (_patchMap[WebHistoryItem$.title] is Patch)
-                    ? _patchMap[WebHistoryItem$.title].applyTo(this.title)
-                    : _patchMap[WebHistoryItem$.title])
-                as String?
-          : this.title,
-      url: _patchMap.containsKey(WebHistoryItem$.url)
-          ? ((_patchMap[WebHistoryItem$.url] is Function)
-                    ? _patchMap[WebHistoryItem$.url](this.url)
-                    : (_patchMap[WebHistoryItem$.url] is Patch)
-                    ? _patchMap[WebHistoryItem$.url].applyTo(this.url)
-                    : _patchMap[WebHistoryItem$.url])
-                as WebUri?
-          : this.url,
-      index: _patchMap.containsKey(WebHistoryItem$.index_)
-          ? ((_patchMap[WebHistoryItem$.index_] is Function)
-                    ? _patchMap[WebHistoryItem$.index_](this.index)
-                    : (_patchMap[WebHistoryItem$.index_] is Patch)
-                    ? _patchMap[WebHistoryItem$.index_].applyTo(this.index)
-                    : _patchMap[WebHistoryItem$.index_])
-                as int?
-          : this.index,
-      offset: _patchMap.containsKey(WebHistoryItem$.offset)
-          ? ((_patchMap[WebHistoryItem$.offset] is Function)
-                    ? _patchMap[WebHistoryItem$.offset](this.offset)
-                    : (_patchMap[WebHistoryItem$.offset] is Patch)
-                    ? _patchMap[WebHistoryItem$.offset].applyTo(this.offset)
-                    : _patchMap[WebHistoryItem$.offset])
-                as int?
-          : this.offset,
-      entryId: _patchMap.containsKey(WebHistoryItem$.entryId)
-          ? ((_patchMap[WebHistoryItem$.entryId] is Function)
-                    ? _patchMap[WebHistoryItem$.entryId](this.entryId)
-                    : (_patchMap[WebHistoryItem$.entryId] is Patch)
-                    ? _patchMap[WebHistoryItem$.entryId].applyTo(this.entryId)
-                    : _patchMap[WebHistoryItem$.entryId])
-                as int?
-          : this.entryId,
-    );
-  }
+  static const String urlWirePointer = '/url';
+
+  static const String indexPointer = '/index';
+
+  static const String offsetPointer = '/offset';
+
+  static const String entryIdPointer = '/entryId';
+
+  WebHistoryItemCopyWith get copyWith => _WebHistoryItemCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebHistoryItem &&
-        originalUrl == other.originalUrl &&
-        title == other.title &&
-        url == other.url &&
-        index == other.index &&
-        offset == other.offset &&
-        entryId == other.entryId;
+        this.originalUrlWire == other.originalUrlWire &&
+        this.title == other.title &&
+        this.urlWire == other.urlWire &&
+        this.index == other.index &&
+        this.offset == other.offset &&
+        this.entryId == other.entryId;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.originalUrl,
-      this.title,
-      this.url,
-      this.index,
-      this.offset,
-      this.entryId,
+  int get hashCode =>
+      Object.hashAll([originalUrlWire, title, urlWire, index, offset, entryId]);
+
+  @override
+  String toString() =>
+      'WebHistoryItem(originalUrlWire: ${originalUrlWire}, title: ${title}, urlWire: ${urlWire}, index: ${index}, offset: ${offset}, entryId: ${entryId})';
+
+  WebUri? get originalUrl => _originalUrlFromJson(originalUrlWire);
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  static ZorphyBoundaryResult<WebHistoryItem> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebHistoryItem>(
+        targetType: 'WebHistoryItem',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'originalUrl',
+          'title',
+          'url',
+          'index',
+          'offset',
+          'entryId',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_originalUrlWire = rawMap['originalUrl'];
+    Object? _originalUrlWire;
+    if (raw_originalUrlWire != null) {
+      _originalUrlWire = _boundaryAs<Object>(
+        raw_originalUrlWire,
+        originalUrlWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_title = rawMap['title'];
+    String? _title;
+    if (raw_title != null) {
+      _title = _boundaryAs<String>(raw_title, titlePointer, violations);
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_index = rawMap['index'];
+    int? _index;
+    if (raw_index != null) {
+      _index = _boundaryAs<int>(raw_index, indexPointer, violations);
+    }
+    final Object? raw_offset = rawMap['offset'];
+    int? _offset;
+    if (raw_offset != null) {
+      _offset = _boundaryAs<int>(raw_offset, offsetPointer, violations);
+    }
+    final Object? raw_entryId = rawMap['entryId'];
+    int? _entryId;
+    if (raw_entryId != null) {
+      _entryId = _boundaryAs<int>(raw_entryId, entryIdPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebHistoryItem>(
+        targetType: 'WebHistoryItem',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebHistoryItem>(
+      WebHistoryItem.fromTrusted(
+        originalUrlWire: _originalUrlWire,
+        title: _title,
+        urlWire: _urlWire,
+        index: _index,
+        offset: _offset,
+        entryId: _entryId,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'WebHistoryItem(' +
-        'originalUrl: ${originalUrl}' +
-        ', ' +
-        'title: ${title}' +
-        ', ' +
-        'url: ${url}' +
-        ', ' +
-        'index: ${index}' +
-        ', ' +
-        'offset: ${offset}' +
-        ', ' +
-        'entryId: ${entryId})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebHistoryItemToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebHistoryItem',
+      );
     }
-    return json;
-  }
-}
-
-extension WebHistoryItemPropertyHelpers on WebHistoryItem {
-  bool get hasOriginalUrl {
-    return this.originalUrl != null;
-  }
-
-  bool get noOriginalUrl {
-    return this.originalUrl == null;
-  }
-
-  WebUri get originalUrlRequired {
-    return this.originalUrl ??
-        (throw StateError('originalUrl is required but was null'));
-  }
-
-  bool get hasTitle {
-    return this.title?.isNotEmpty == true;
-  }
-
-  bool get noTitle {
-    return this.title?.isEmpty ?? true;
-  }
-
-  String get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
+    final map = <String, Object?>{};
+    final _originalUrlWire = this.originalUrlWire;
+    if (_originalUrlWire != null) {
+      map['originalUrl'] = _originalUrlWire;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title;
+    }
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _index = this.index;
+    if (_index != null) {
+      map['index'] = _index;
+    }
+    final _offset = this.offset;
+    if (_offset != null) {
+      map['offset'] = _offset;
+    }
+    final _entryId = this.entryId;
+    if (_entryId != null) {
+      map['entryId'] = _entryId;
+    }
+    return map;
   }
 
-  bool get hasUrl {
-    return this.url != null;
+  static ZorphyBoundaryResult<WebHistoryItem> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebHistoryItem.fromWire(json);
   }
 
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasIndex {
-    return this.index != null;
-  }
-
-  bool get noIndex {
-    return this.index == null;
-  }
-
-  int get indexRequired {
-    return this.index ?? (throw StateError('index is required but was null'));
-  }
-
-  bool get hasOffset {
-    return this.offset != null;
-  }
-
-  bool get noOffset {
-    return this.offset == null;
-  }
-
-  int get offsetRequired {
-    return this.offset ?? (throw StateError('offset is required but was null'));
-  }
-
-  bool get hasEntryId {
-    return this.entryId != null;
-  }
-
-  bool get noEntryId {
-    return this.entryId == null;
-  }
-
-  int get entryIdRequired {
-    return this.entryId ??
-        (throw StateError('entryId is required but was null'));
-  }
-}
-
-extension WebHistoryItemSerialization on WebHistoryItem {
   Map<String, dynamic> toJson() {
-    return _$WebHistoryItemToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebHistoryItem].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebHistoryItem, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      originalUrlWirePointer => ZorphyLens<WebHistoryItem, Object?>(
+        path: originalUrlWirePointer,
+        get: (root) => root.originalUrlWire,
+        set: (root, value) => root.copyWith(originalUrlWire: value as Object?),
+      ),
+      titlePointer => ZorphyLens<WebHistoryItem, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String?),
+      ),
+      urlWirePointer => ZorphyLens<WebHistoryItem, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      indexPointer => ZorphyLens<WebHistoryItem, Object?>(
+        path: indexPointer,
+        get: (root) => root.index,
+        set: (root, value) => root.copyWith(index: value as int?),
+      ),
+      offsetPointer => ZorphyLens<WebHistoryItem, Object?>(
+        path: offsetPointer,
+        get: (root) => root.offset,
+        set: (root, value) => root.copyWith(offset: value as int?),
+      ),
+      entryIdPointer => ZorphyLens<WebHistoryItem, Object?>(
+        path: entryIdPointer,
+        get: (root) => root.entryId,
+        set: (root, value) => root.copyWith(entryId: value as int?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebHistoryItem$ { originalUrl, title, url, index_, offset, entryId }
+abstract interface class WebHistoryItemCopyWith {
+  WebHistoryItem call({
+    Object? originalUrlWire,
+    String? title,
+    Object? urlWire,
+    int? index,
+    int? offset,
+    int? entryId,
+  });
+}
 
-class WebHistoryItemPatch extends PatchBase<WebHistoryItem, WebHistoryItem$> {
-  WebHistoryItem applyTo(WebHistoryItem entity) {
-    return entity.patchWithWebHistoryItem(this);
-  }
+final class _WebHistoryItemCopyWith implements WebHistoryItemCopyWith {
+  const _WebHistoryItemCopyWith(this._value);
 
-  WebHistoryItemPatch withOriginalUrl(WebUri? value) {
-    patchMap[WebHistoryItem$.originalUrl] = value;
-    return this;
-  }
+  final WebHistoryItem _value;
 
-  WebHistoryItemPatch withTitle(String? value) {
-    patchMap[WebHistoryItem$.title] = value;
-    return this;
-  }
-
-  WebHistoryItemPatch withUrl(WebUri? value) {
-    patchMap[WebHistoryItem$.url] = value;
-    return this;
-  }
-
-  WebHistoryItemPatch withIndex(int? value) {
-    patchMap[WebHistoryItem$.index_] = value;
-    return this;
-  }
-
-  WebHistoryItemPatch withOffset(int? value) {
-    patchMap[WebHistoryItem$.offset] = value;
-    return this;
-  }
-
-  WebHistoryItemPatch withEntryId(int? value) {
-    patchMap[WebHistoryItem$.entryId] = value;
-    return this;
+  @override
+  WebHistoryItem call({
+    Object? originalUrlWire = _sentinel,
+    Object? title = _sentinel,
+    Object? urlWire = _sentinel,
+    Object? index = _sentinel,
+    Object? offset = _sentinel,
+    Object? entryId = _sentinel,
+  }) {
+    _value;
+    return WebHistoryItem.fromTrusted(
+      originalUrlWire: _zorphyCopyWithIdentical(originalUrlWire, _sentinel)
+          ? _value.originalUrlWire
+          : originalUrlWire as Object?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as String?,
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      index: _zorphyCopyWithIdentical(index, _sentinel)
+          ? _value.index
+          : index as int?,
+      offset: _zorphyCopyWithIdentical(offset, _sentinel)
+          ? _value.offset
+          : offset as int?,
+      entryId: _zorphyCopyWithIdentical(entryId, _sentinel)
+          ? _value.entryId
+          : entryId as int?,
+    );
   }
 }
 
-/// Field descriptors for [WebHistoryItem] query construction
-abstract final class WebHistoryItemFields {
-  static const originalUrl = Field<WebHistoryItem, WebUri?>(
-    'originalUrl',
-    _$originalUrl,
+class WebHistoryItemMockData {
+  WebHistoryItemMockData._();
+
+  static WebHistoryItem single({int seed = 0, int depth = 0}) {
+    return WebHistoryItem.fromTrusted(
+      title: 'title-${seed}',
+      index: seed % 97 + 66,
+      offset: seed % 97 + 347,
+      entryId: seed % 97 + 645,
+    );
+  }
+
+  static WebHistoryItem? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebHistoryItem> list({int count = 10}) {
+    return List<WebHistoryItem>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static const title = Field<WebHistoryItem, String?>('title', _$title);
-
-  static const url = Field<WebHistoryItem, WebUri?>('url', _$url);
-
-  static const index = Field<WebHistoryItem, int?>('index', _$index);
-
-  static const offset = Field<WebHistoryItem, int?>('offset', _$offset);
-
-  static const entryId = Field<WebHistoryItem, int?>('entryId', _$entryId);
-
-  static WebUri? _$originalUrl(WebHistoryItem e) {
-    return e.originalUrl;
-  }
-
-  static String? _$title(WebHistoryItem e) {
-    return e.title;
-  }
-
-  static WebUri? _$url(WebHistoryItem e) {
-    return e.url;
-  }
-
-  static int? _$index(WebHistoryItem e) {
-    return e.index;
-  }
-
-  static int? _$offset(WebHistoryItem e) {
-    return e.offset;
-  }
-
-  static int? _$entryId(WebHistoryItem e) {
-    return e.entryId;
-  }
+  return null;
 }
 
-extension WebHistoryItemCompareE on WebHistoryItem {
-  Map<String, dynamic> compareToWebHistoryItem(WebHistoryItem other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [WebHistoryItem] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebHistoryItem.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebHistoryItemLenses {
+  const WebHistoryItemLenses();
 
-    if (originalUrl != other.originalUrl) {
-      diff['originalUrl'] = () => other.originalUrl;
-    }
+  ZorphyLens<WebHistoryItem, Object?> get originalUrlWire =>
+      const ZorphyLens<WebHistoryItem, Object?>(
+        path: WebHistoryItem.originalUrlWirePointer,
+        get: _getOriginalUrlWire,
+        set: _setOriginalUrlWire,
+      );
 
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
+  static Object? _getOriginalUrlWire(WebHistoryItem root) =>
+      root.originalUrlWire;
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static WebHistoryItem _setOriginalUrlWire(
+    WebHistoryItem root,
+    Object? value,
+  ) => root.copyWith(originalUrlWire: value);
 
-    if (index != other.index) {
-      diff['index'] = () => other.index;
-    }
+  ZorphyLens<WebHistoryItem, String?> get title =>
+      const ZorphyLens<WebHistoryItem, String?>(
+        path: WebHistoryItem.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
 
-    if (offset != other.offset) {
-      diff['offset'] = () => other.offset;
-    }
+  static String? _getTitle(WebHistoryItem root) => root.title;
 
-    if (entryId != other.entryId) {
-      diff['entryId'] = () => other.entryId;
-    }
-    return diff;
-  }
+  static WebHistoryItem _setTitle(WebHistoryItem root, String? value) =>
+      root.copyWith(title: value);
+
+  ZorphyLens<WebHistoryItem, Object?> get urlWire =>
+      const ZorphyLens<WebHistoryItem, Object?>(
+        path: WebHistoryItem.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(WebHistoryItem root) => root.urlWire;
+
+  static WebHistoryItem _setUrlWire(WebHistoryItem root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<WebHistoryItem, int?> get index =>
+      const ZorphyLens<WebHistoryItem, int?>(
+        path: WebHistoryItem.indexPointer,
+        get: _getIndex,
+        set: _setIndex,
+      );
+
+  static int? _getIndex(WebHistoryItem root) => root.index;
+
+  static WebHistoryItem _setIndex(WebHistoryItem root, int? value) =>
+      root.copyWith(index: value);
+
+  ZorphyLens<WebHistoryItem, int?> get offset =>
+      const ZorphyLens<WebHistoryItem, int?>(
+        path: WebHistoryItem.offsetPointer,
+        get: _getOffset,
+        set: _setOffset,
+      );
+
+  static int? _getOffset(WebHistoryItem root) => root.offset;
+
+  static WebHistoryItem _setOffset(WebHistoryItem root, int? value) =>
+      root.copyWith(offset: value);
+
+  ZorphyLens<WebHistoryItem, int?> get entryId =>
+      const ZorphyLens<WebHistoryItem, int?>(
+        path: WebHistoryItem.entryIdPointer,
+        get: _getEntryId,
+        set: _setEntryId,
+      );
+
+  static int? _getEntryId(WebHistoryItem root) => root.entryId;
+
+  static WebHistoryItem _setEntryId(WebHistoryItem root, int? value) =>
+      root.copyWith(entryId: value);
+}
+
+/// Typed field descriptors over [WebHistoryItem] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebHistoryItemFields.all`.
+abstract final class WebHistoryItemFields {
+  static const ZorphyField<WebHistoryItem, Object?> originalUrlWire =
+      ZorphyField<WebHistoryItem, Object?>(
+        name: 'originalUrlWire',
+        jsonKey: 'originalUrl',
+        pointer: WebHistoryItem.originalUrlWirePointer,
+        wireName: 'originalUrl',
+        get: _getOriginalUrlWire,
+        set: _setOriginalUrlWire,
+      );
+
+  static const ZorphyField<WebHistoryItem, String?> title =
+      ZorphyField<WebHistoryItem, String?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: WebHistoryItem.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static const ZorphyField<WebHistoryItem, Object?> urlWire =
+      ZorphyField<WebHistoryItem, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: WebHistoryItem.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<WebHistoryItem, int?> index =
+      ZorphyField<WebHistoryItem, int?>(
+        name: 'index',
+        jsonKey: 'index',
+        pointer: WebHistoryItem.indexPointer,
+        get: _getIndex,
+        set: _setIndex,
+      );
+
+  static const ZorphyField<WebHistoryItem, int?> offset =
+      ZorphyField<WebHistoryItem, int?>(
+        name: 'offset',
+        jsonKey: 'offset',
+        pointer: WebHistoryItem.offsetPointer,
+        get: _getOffset,
+        set: _setOffset,
+      );
+
+  static const ZorphyField<WebHistoryItem, int?> entryId =
+      ZorphyField<WebHistoryItem, int?>(
+        name: 'entryId',
+        jsonKey: 'entryId',
+        pointer: WebHistoryItem.entryIdPointer,
+        get: _getEntryId,
+        set: _setEntryId,
+      );
+
+  static final List<ZorphyField<WebHistoryItem, Object?>> all =
+      List.unmodifiable([
+        originalUrlWire.asObject,
+        title.asObject,
+        urlWire.asObject,
+        index.asObject,
+        offset.asObject,
+        entryId.asObject,
+      ]);
+
+  static Object? _getOriginalUrlWire(WebHistoryItem root) =>
+      root.originalUrlWire;
+
+  static WebHistoryItem _setOriginalUrlWire(
+    WebHistoryItem root,
+    Object? value,
+  ) => root.copyWith(originalUrlWire: value);
+
+  static String? _getTitle(WebHistoryItem root) => root.title;
+
+  static WebHistoryItem _setTitle(WebHistoryItem root, String? value) =>
+      root.copyWith(title: value);
+
+  static Object? _getUrlWire(WebHistoryItem root) => root.urlWire;
+
+  static WebHistoryItem _setUrlWire(WebHistoryItem root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  static int? _getIndex(WebHistoryItem root) => root.index;
+
+  static WebHistoryItem _setIndex(WebHistoryItem root, int? value) =>
+      root.copyWith(index: value);
+
+  static int? _getOffset(WebHistoryItem root) => root.offset;
+
+  static WebHistoryItem _setOffset(WebHistoryItem root, int? value) =>
+      root.copyWith(offset: value);
+
+  static int? _getEntryId(WebHistoryItem root) => root.entryId;
+
+  static WebHistoryItem _setEntryId(WebHistoryItem root, int? value) =>
+      root.copyWith(entryId: value);
 }

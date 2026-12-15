@@ -4,15 +4,15 @@ import '../enums/cross_origin.dart';
 import '../enums/referrer_policy.dart';
 
 part 'css_link_html_tag_attributes.zorphy.dart';
-part 'css_link_html_tag_attributes.g.dart';
 
 ///Class that represents the possible CSS stylesheet `<link>` HTML attributes to be set used by [PlatformInAppWebViewController.injectCSSFileFromUrl].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $CSSLinkHtmlTagAttributes {
+abstract interface class _$CSSLinkHtmlTagAttributesRich {
+  CrossOrigin? get crossOrigin;
+  ReferrerPolicy? get referrerPolicy;
+}
+
+@ZorphyValue()
+abstract class $CSSLinkHtmlTagAttributes implements _$CSSLinkHtmlTagAttributesRich {
   ///The HTML [id] attribute is used to specify a unique id for the `<link>` HTML element.
   String? get id;
 
@@ -22,15 +22,21 @@ abstract class $CSSLinkHtmlTagAttributes {
 
   ///Normal script elements pass minimal information to the `window.onerror` for scripts which do not pass the standard CORS checks.
   ///To allow error logging for sites which use a separate domain for static media, use this attribute.
-  @JsonKey(fromJson: _crossOriginFromJson, toJson: _crossOriginToJson)
-  CrossOrigin? get crossOrigin;
+  @ZorphyField(wireName: 'crossOrigin')
+  Object? get crossOriginWire;
+
+  @override
+  CrossOrigin? get crossOrigin => _crossOriginFromJson(crossOriginWire);
 
   ///This attribute contains inline metadata that a user agent can use to verify that a fetched resource has been delivered free of unexpected manipulation.
   String? get integrity;
 
   ///Indicates which referrer to send when fetching the script, or resources fetched by the script.
-  @JsonKey(fromJson: _referrerPolicyFromJson, toJson: _referrerPolicyToJson)
-  ReferrerPolicy? get referrerPolicy;
+  @ZorphyField(wireName: 'referrerPolicy')
+  Object? get referrerPolicyWire;
+
+  @override
+  ReferrerPolicy? get referrerPolicy => _referrerPolicyFromJson(referrerPolicyWire);
 
   ///The [disabled] Boolean attribute indicates whether or not the described stylesheet should be loaded and applied to the document.
   ///If [disabled] is specified in the HTML when it is loaded, the stylesheet will not be loaded during page load.
@@ -50,10 +56,6 @@ abstract class $CSSLinkHtmlTagAttributes {
 
 CrossOrigin? _crossOriginFromJson(Object? value) => crossOriginFromWire(value);
 
-Object? _crossOriginToJson(CrossOrigin? value) => crossOriginToWire(value);
-
 ReferrerPolicy? _referrerPolicyFromJson(Object? value) =>
     referrerPolicyFromWire(value);
 
-Object? _referrerPolicyToJson(ReferrerPolicy? value) =>
-    referrerPolicyToWire(value);

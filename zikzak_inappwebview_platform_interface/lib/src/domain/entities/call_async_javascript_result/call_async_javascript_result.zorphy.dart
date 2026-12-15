@@ -1,203 +1,342 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'call_async_javascript_result.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CallAsyncJavaScriptResult {
-  CallAsyncJavaScriptResult({dynamic this.value, String? this.error});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory CallAsyncJavaScriptResult.fromJson(Map<String, dynamic> json) =>
-      _$CallAsyncJavaScriptResultFromJson(json);
+final class CallAsyncJavaScriptResult
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$CallAsyncJavaScriptResultRich {
+  const CallAsyncJavaScriptResult.fromTrusted({this.valueWire, this.error});
 
-  final dynamic value;
+  final Object? valueWire;
 
   final String? error;
 
-  CallAsyncJavaScriptResult copyWith({dynamic value, String? error}) {
-    return CallAsyncJavaScriptResult(
-      value: value ?? this.value,
-      error: error ?? this.error,
-    );
-  }
+  static const CallAsyncJavaScriptResultLenses lenses =
+      CallAsyncJavaScriptResultLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CallAsyncJavaScriptResult copyWithField<T>(
-    Field<CallAsyncJavaScriptResult, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'value':
-        return copyWith(value: value as dynamic);
-      case 'error':
-        return copyWith(error: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CallAsyncJavaScriptResult has no settable field with this name',
-        );
-    }
-  }
+  static const String valueWirePointer = '/value';
 
-  CallAsyncJavaScriptResult copyWithCallAsyncJavaScriptResult({
-    dynamic value,
-    String? error,
-  }) {
-    return copyWith(value: value, error: error);
-  }
+  static const String errorPointer = '/error';
 
-  CallAsyncJavaScriptResult patchWithCallAsyncJavaScriptResult([
-    CallAsyncJavaScriptResultPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CallAsyncJavaScriptResultPatch();
-    final _patchMap = _patcher.patchMap;
-    return CallAsyncJavaScriptResult(
-      value: _patchMap.containsKey(CallAsyncJavaScriptResult$.value)
-          ? ((_patchMap[CallAsyncJavaScriptResult$.value] is Function)
-                    ? _patchMap[CallAsyncJavaScriptResult$.value](this.value)
-                    : (_patchMap[CallAsyncJavaScriptResult$.value] is Patch)
-                    ? _patchMap[CallAsyncJavaScriptResult$.value].applyTo(
-                        this.value,
-                      )
-                    : _patchMap[CallAsyncJavaScriptResult$.value])
-                as dynamic
-          : this.value,
-      error: _patchMap.containsKey(CallAsyncJavaScriptResult$.error)
-          ? ((_patchMap[CallAsyncJavaScriptResult$.error] is Function)
-                    ? _patchMap[CallAsyncJavaScriptResult$.error](this.error)
-                    : (_patchMap[CallAsyncJavaScriptResult$.error] is Patch)
-                    ? _patchMap[CallAsyncJavaScriptResult$.error].applyTo(
-                        this.error,
-                      )
-                    : _patchMap[CallAsyncJavaScriptResult$.error])
-                as String?
-          : this.error,
-    );
-  }
+  CallAsyncJavaScriptResultCopyWith get copyWith =>
+      _CallAsyncJavaScriptResultCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CallAsyncJavaScriptResult &&
-        value == other.value &&
-        error == other.error;
+        this.valueWire == other.valueWire &&
+        this.error == other.error;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.value, this.error);
-  }
+  int get hashCode => Object.hashAll([valueWire, error]);
 
   @override
-  String toString() {
-    return 'CallAsyncJavaScriptResult(' +
-        'value: ${value}' +
-        ', ' +
-        'error: ${error})';
-  }
+  String toString() =>
+      'CallAsyncJavaScriptResult(valueWire: ${valueWire}, error: ${error})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CallAsyncJavaScriptResultToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  dynamic get value => valueWire;
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<CallAsyncJavaScriptResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension CallAsyncJavaScriptResultPropertyHelpers
-    on CallAsyncJavaScriptResult {
-  bool get hasError {
-    return this.error?.isNotEmpty == true;
-  }
-
-  bool get noError {
-    return this.error?.isEmpty ?? true;
-  }
-
-  String get errorRequired {
-    return this.error ?? (throw StateError('error is required but was null'));
-  }
-}
-
-extension CallAsyncJavaScriptResultSerialization on CallAsyncJavaScriptResult {
-  Map<String, dynamic> toJson() {
-    return _$CallAsyncJavaScriptResultToJson(this);
-  }
-}
-
-enum CallAsyncJavaScriptResult$ { value, error }
-
-class CallAsyncJavaScriptResultPatch
-    extends PatchBase<CallAsyncJavaScriptResult, CallAsyncJavaScriptResult$> {
-  CallAsyncJavaScriptResult applyTo(CallAsyncJavaScriptResult entity) {
-    return entity.patchWithCallAsyncJavaScriptResult(this);
-  }
-
-  CallAsyncJavaScriptResultPatch withValue(dynamic value) {
-    patchMap[CallAsyncJavaScriptResult$.value] = value;
-    return this;
-  }
-
-  CallAsyncJavaScriptResultPatch withError(String? value) {
-    patchMap[CallAsyncJavaScriptResult$.error] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [CallAsyncJavaScriptResult] query construction
-abstract final class CallAsyncJavaScriptResultFields {
-  static const value = Field<CallAsyncJavaScriptResult, dynamic>(
-    'value',
-    _$value,
-  );
-
-  static const error = Field<CallAsyncJavaScriptResult, String?>(
-    'error',
-    _$error,
-  );
-
-  static dynamic _$value(CallAsyncJavaScriptResult e) {
-    return e.value;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CallAsyncJavaScriptResult>(
+        targetType: 'CallAsyncJavaScriptResult',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'value', 'error'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_valueWire = rawMap['value'];
+    Object? _valueWire;
+    if (raw_valueWire != null) {
+      _valueWire = _boundaryAs<Object>(
+        raw_valueWire,
+        valueWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_error = rawMap['error'];
+    String? _error;
+    if (raw_error != null) {
+      _error = _boundaryAs<String>(raw_error, errorPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CallAsyncJavaScriptResult>(
+        targetType: 'CallAsyncJavaScriptResult',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CallAsyncJavaScriptResult>(
+      CallAsyncJavaScriptResult.fromTrusted(
+        valueWire: _valueWire,
+        error: _error,
+      ),
+    );
   }
 
-  static String? _$error(CallAsyncJavaScriptResult e) {
-    return e.error;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CallAsyncJavaScriptResult',
+      );
+    }
+    final map = <String, Object?>{};
+    final _valueWire = this.valueWire;
+    if (_valueWire != null) {
+      map['value'] = _valueWire;
+    }
+    final _error = this.error;
+    if (_error != null) {
+      map['error'] = _error;
+    }
+    return map;
   }
-}
 
-extension CallAsyncJavaScriptResultCompareE on CallAsyncJavaScriptResult {
-  Map<String, dynamic> compareToCallAsyncJavaScriptResult(
-    CallAsyncJavaScriptResult other,
+  static ZorphyBoundaryResult<CallAsyncJavaScriptResult> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (value != other.value) {
-      diff['value'] = () => other.value;
-    }
-
-    if (error != other.error) {
-      diff['error'] = () => other.error;
-    }
-    return diff;
+    return CallAsyncJavaScriptResult.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CallAsyncJavaScriptResult].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CallAsyncJavaScriptResult, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      valueWirePointer => ZorphyLens<CallAsyncJavaScriptResult, Object?>(
+        path: valueWirePointer,
+        get: (root) => root.valueWire,
+        set: (root, value) => root.copyWith(valueWire: value as Object?),
+      ),
+      errorPointer => ZorphyLens<CallAsyncJavaScriptResult, Object?>(
+        path: errorPointer,
+        get: (root) => root.error,
+        set: (root, value) => root.copyWith(error: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class CallAsyncJavaScriptResultCopyWith {
+  CallAsyncJavaScriptResult call({Object? valueWire, String? error});
+}
+
+final class _CallAsyncJavaScriptResultCopyWith
+    implements CallAsyncJavaScriptResultCopyWith {
+  const _CallAsyncJavaScriptResultCopyWith(this._value);
+
+  final CallAsyncJavaScriptResult _value;
+
+  @override
+  CallAsyncJavaScriptResult call({
+    Object? valueWire = _sentinel,
+    Object? error = _sentinel,
+  }) {
+    _value;
+    return CallAsyncJavaScriptResult.fromTrusted(
+      valueWire: _zorphyCopyWithIdentical(valueWire, _sentinel)
+          ? _value.valueWire
+          : valueWire as Object?,
+      error: _zorphyCopyWithIdentical(error, _sentinel)
+          ? _value.error
+          : error as String?,
+    );
+  }
+}
+
+class CallAsyncJavaScriptResultMockData {
+  CallAsyncJavaScriptResultMockData._();
+
+  static CallAsyncJavaScriptResult single({int seed = 0, int depth = 0}) {
+    return CallAsyncJavaScriptResult.fromTrusted(error: 'error-${seed}');
+  }
+
+  static CallAsyncJavaScriptResult? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CallAsyncJavaScriptResult> list({int count = 10}) {
+    return List<CallAsyncJavaScriptResult>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CallAsyncJavaScriptResult] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CallAsyncJavaScriptResult.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CallAsyncJavaScriptResultLenses {
+  const CallAsyncJavaScriptResultLenses();
+
+  ZorphyLens<CallAsyncJavaScriptResult, Object?> get valueWire =>
+      const ZorphyLens<CallAsyncJavaScriptResult, Object?>(
+        path: CallAsyncJavaScriptResult.valueWirePointer,
+        get: _getValueWire,
+        set: _setValueWire,
+      );
+
+  static Object? _getValueWire(CallAsyncJavaScriptResult root) =>
+      root.valueWire;
+
+  static CallAsyncJavaScriptResult _setValueWire(
+    CallAsyncJavaScriptResult root,
+    Object? value,
+  ) => root.copyWith(valueWire: value);
+
+  ZorphyLens<CallAsyncJavaScriptResult, String?> get error =>
+      const ZorphyLens<CallAsyncJavaScriptResult, String?>(
+        path: CallAsyncJavaScriptResult.errorPointer,
+        get: _getError,
+        set: _setError,
+      );
+
+  static String? _getError(CallAsyncJavaScriptResult root) => root.error;
+
+  static CallAsyncJavaScriptResult _setError(
+    CallAsyncJavaScriptResult root,
+    String? value,
+  ) => root.copyWith(error: value);
+}
+
+/// Typed field descriptors over [CallAsyncJavaScriptResult] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CallAsyncJavaScriptResultFields.all`.
+abstract final class CallAsyncJavaScriptResultFields {
+  static const ZorphyField<CallAsyncJavaScriptResult, Object?> valueWire =
+      ZorphyField<CallAsyncJavaScriptResult, Object?>(
+        name: 'valueWire',
+        jsonKey: 'value',
+        pointer: CallAsyncJavaScriptResult.valueWirePointer,
+        wireName: 'value',
+        get: _getValueWire,
+        set: _setValueWire,
+      );
+
+  static const ZorphyField<CallAsyncJavaScriptResult, String?> error =
+      ZorphyField<CallAsyncJavaScriptResult, String?>(
+        name: 'error',
+        jsonKey: 'error',
+        pointer: CallAsyncJavaScriptResult.errorPointer,
+        get: _getError,
+        set: _setError,
+      );
+
+  static final List<ZorphyField<CallAsyncJavaScriptResult, Object?>> all =
+      List.unmodifiable([valueWire.asObject, error.asObject]);
+
+  static Object? _getValueWire(CallAsyncJavaScriptResult root) =>
+      root.valueWire;
+
+  static CallAsyncJavaScriptResult _setValueWire(
+    CallAsyncJavaScriptResult root,
+    Object? value,
+  ) => root.copyWith(valueWire: value);
+
+  static String? _getError(CallAsyncJavaScriptResult root) => root.error;
+
+  static CallAsyncJavaScriptResult _setError(
+    CallAsyncJavaScriptResult root,
+    String? value,
+  ) => root.copyWith(error: value);
 }

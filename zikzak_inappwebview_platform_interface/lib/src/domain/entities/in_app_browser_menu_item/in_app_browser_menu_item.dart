@@ -20,10 +20,12 @@ dynamic _deserializeIcon(dynamic icon) {
   if (icon is Map<String, dynamic>) {
     final iconMap = icon as Map<String, dynamic>;
     if (iconMap.containsKey('defType')) {
-      return AndroidResource.fromJson(iconMap);
+      // TODO(trust-boundary): handle BoundaryErr
+      return AndroidResource.fromWire(iconMap).getOrThrow();
     }
     if (iconMap.containsKey('systemName')) {
-      return UIImage.fromJson(iconMap);
+      // TODO(trust-boundary): handle BoundaryErr
+      return UIImage.fromWire(iconMap).getOrThrow();
     }
   }
   return null;

@@ -9,33 +9,31 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/client_cert_response_action.dart';
 
 part 'client_cert_response.zorphy.dart';
-part 'client_cert_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onReceivedClientCertRequest] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $ClientCertResponse {
+abstract interface class _$ClientCertResponseRich {
+  ClientCertResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $ClientCertResponse implements _$ClientCertResponseRich {
+  const $ClientCertResponse({this.certificatePassword = "", this.keyStoreType = "PKCS12"});
+
   ///The file path of the certificate to use.
   String get certificatePath;
 
   ///The certificate password.
-  @JsonKey(defaultValue: "")
-  String? get certificatePassword;
+  final String? certificatePassword;
 
   ///An Android-specific property used by Java [KeyStore](https://developer.android.com/reference/java/security/KeyStore) class to get the instance.
-  @JsonKey(defaultValue: "PKCS12")
-  String? get keyStoreType;
+  final String? keyStoreType;
 
   ///Indicate the [ClientCertResponseAction] to take in response of the client certificate challenge.
-  @JsonKey(
-    defaultValue: ClientCertResponseAction.CANCEL,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  ClientCertResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  ClientCertResponseAction? get action => actionWire == null ? ClientCertResponseAction.CANCEL : _actionFromJson(actionWire);
 }
 
 ClientCertResponseAction? _actionFromJson(Object? value) {
@@ -45,4 +43,3 @@ ClientCertResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(ClientCertResponseAction? action) => action?.index;

@@ -1,48 +1,46 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'fetch_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class FetchRequest {
-  FetchRequest({
-    WebUri? this.url,
-    String? this.method,
-    Map<String, dynamic>? this.headers,
-    dynamic this.body,
-    String? this.mode,
-    FetchRequestCredential? this.credentials,
-    String? this.cache,
-    String? this.redirect,
-    String? this.referrer,
-    ReferrerPolicy? this.referrerPolicy,
-    String? this.integrity,
-    bool? this.keepalive,
-    FetchRequestAction? action,
-  }) : this.action = action ?? FetchRequestAction.PROCEED;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory FetchRequest.fromJson(Map<String, dynamic> json) =>
-      _$FetchRequestFromJson(json);
+final class FetchRequest
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$FetchRequestRich {
+  const FetchRequest.fromTrusted({
+    this.urlWire,
+    this.method,
+    this.headersWire,
+    this.bodyWire,
+    this.mode,
+    this.credentialsWire,
+    this.cache,
+    this.redirect,
+    this.referrer,
+    this.referrerPolicyWire,
+    this.integrity,
+    this.keepalive,
+    this.actionWire,
+  });
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? method;
 
-  @JsonKey(toJson: _headersToJson, fromJson: _headersFromJson)
-  final Map<String, dynamic>? headers;
+  final Object? headersWire;
 
-  final dynamic body;
+  final Object? bodyWire;
 
   final String? mode;
 
-  @JsonKey(toJson: _credentialsToJson, fromJson: _credentialsFromJson)
-  final FetchRequestCredential? credentials;
+  final Object? credentialsWire;
 
   final String? cache;
 
@@ -50,767 +48,962 @@ class FetchRequest {
 
   final String? referrer;
 
-  @JsonKey(toJson: _referrerPolicyToJson, fromJson: _referrerPolicyFromJson)
-  final ReferrerPolicy? referrerPolicy;
+  final Object? referrerPolicyWire;
 
   final String? integrity;
 
   final bool? keepalive;
 
-  @JsonKey(
-    defaultValue: FetchRequestAction.PROCEED,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final FetchRequestAction? action;
+  final Object? actionWire;
 
-  FetchRequest copyWith({
-    WebUri? url,
-    String? method,
-    Map<String, dynamic>? headers,
-    dynamic body,
-    String? mode,
-    FetchRequestCredential? credentials,
-    String? cache,
-    String? redirect,
-    String? referrer,
-    ReferrerPolicy? referrerPolicy,
-    String? integrity,
-    bool? keepalive,
-    FetchRequestAction? action,
-  }) {
-    return FetchRequest(
-      url: url ?? this.url,
-      method: method ?? this.method,
-      headers: headers ?? this.headers,
-      body: body ?? this.body,
-      mode: mode ?? this.mode,
-      credentials: credentials ?? this.credentials,
-      cache: cache ?? this.cache,
-      redirect: redirect ?? this.redirect,
-      referrer: referrer ?? this.referrer,
-      referrerPolicy: referrerPolicy ?? this.referrerPolicy,
-      integrity: integrity ?? this.integrity,
-      keepalive: keepalive ?? this.keepalive,
-      action: action ?? this.action,
-    );
-  }
+  static const FetchRequestLenses lenses = FetchRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  FetchRequest copyWithField<T>(Field<FetchRequest, T> field, T value) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'method':
-        return copyWith(method: value as String?);
-      case 'headers':
-        return copyWith(headers: value as Map<String, dynamic>?);
-      case 'body':
-        return copyWith(body: value as dynamic);
-      case 'mode':
-        return copyWith(mode: value as String?);
-      case 'credentials':
-        return copyWith(credentials: value as FetchRequestCredential?);
-      case 'cache':
-        return copyWith(cache: value as String?);
-      case 'redirect':
-        return copyWith(redirect: value as String?);
-      case 'referrer':
-        return copyWith(referrer: value as String?);
-      case 'referrerPolicy':
-        return copyWith(referrerPolicy: value as ReferrerPolicy?);
-      case 'integrity':
-        return copyWith(integrity: value as String?);
-      case 'keepalive':
-        return copyWith(keepalive: value as bool?);
-      case 'action':
-        return copyWith(action: value as FetchRequestAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'FetchRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  FetchRequest copyWithFetchRequest({
-    WebUri? url,
-    String? method,
-    Map<String, dynamic>? headers,
-    dynamic body,
-    String? mode,
-    FetchRequestCredential? credentials,
-    String? cache,
-    String? redirect,
-    String? referrer,
-    ReferrerPolicy? referrerPolicy,
-    String? integrity,
-    bool? keepalive,
-    FetchRequestAction? action,
-  }) {
-    return copyWith(
-      url: url,
-      method: method,
-      headers: headers,
-      body: body,
-      mode: mode,
-      credentials: credentials,
-      cache: cache,
-      redirect: redirect,
-      referrer: referrer,
-      referrerPolicy: referrerPolicy,
-      integrity: integrity,
-      keepalive: keepalive,
-      action: action,
-    );
-  }
+  static const String methodPointer = '/method';
 
-  FetchRequest patchWithFetchRequest([FetchRequestPatch? patchInput]) {
-    final _patcher = patchInput ?? FetchRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return FetchRequest(
-      url: _patchMap.containsKey(FetchRequest$.url)
-          ? ((_patchMap[FetchRequest$.url] is Function)
-                    ? _patchMap[FetchRequest$.url](this.url)
-                    : (_patchMap[FetchRequest$.url] is Patch)
-                    ? _patchMap[FetchRequest$.url].applyTo(this.url)
-                    : _patchMap[FetchRequest$.url])
-                as WebUri?
-          : this.url,
-      method: _patchMap.containsKey(FetchRequest$.method)
-          ? ((_patchMap[FetchRequest$.method] is Function)
-                    ? _patchMap[FetchRequest$.method](this.method)
-                    : (_patchMap[FetchRequest$.method] is Patch)
-                    ? _patchMap[FetchRequest$.method].applyTo(this.method)
-                    : _patchMap[FetchRequest$.method])
-                as String?
-          : this.method,
-      headers: _patchMap.containsKey(FetchRequest$.headers)
-          ? ((_patchMap[FetchRequest$.headers] is Function)
-                    ? _patchMap[FetchRequest$.headers](this.headers)
-                    : (_patchMap[FetchRequest$.headers] is Patch)
-                    ? _patchMap[FetchRequest$.headers].applyTo(this.headers)
-                    : _patchMap[FetchRequest$.headers])
-                as Map<String, dynamic>?
-          : this.headers,
-      body: _patchMap.containsKey(FetchRequest$.body)
-          ? ((_patchMap[FetchRequest$.body] is Function)
-                    ? _patchMap[FetchRequest$.body](this.body)
-                    : (_patchMap[FetchRequest$.body] is Patch)
-                    ? _patchMap[FetchRequest$.body].applyTo(this.body)
-                    : _patchMap[FetchRequest$.body])
-                as dynamic
-          : this.body,
-      mode: _patchMap.containsKey(FetchRequest$.mode)
-          ? ((_patchMap[FetchRequest$.mode] is Function)
-                    ? _patchMap[FetchRequest$.mode](this.mode)
-                    : (_patchMap[FetchRequest$.mode] is Patch)
-                    ? _patchMap[FetchRequest$.mode].applyTo(this.mode)
-                    : _patchMap[FetchRequest$.mode])
-                as String?
-          : this.mode,
-      credentials: _patchMap.containsKey(FetchRequest$.credentials)
-          ? ((_patchMap[FetchRequest$.credentials] is Function)
-                    ? _patchMap[FetchRequest$.credentials](this.credentials)
-                    : (_patchMap[FetchRequest$.credentials] is Patch)
-                    ? _patchMap[FetchRequest$.credentials].applyTo(
-                        this.credentials,
-                      )
-                    : _patchMap[FetchRequest$.credentials])
-                as FetchRequestCredential?
-          : this.credentials,
-      cache: _patchMap.containsKey(FetchRequest$.cache)
-          ? ((_patchMap[FetchRequest$.cache] is Function)
-                    ? _patchMap[FetchRequest$.cache](this.cache)
-                    : (_patchMap[FetchRequest$.cache] is Patch)
-                    ? _patchMap[FetchRequest$.cache].applyTo(this.cache)
-                    : _patchMap[FetchRequest$.cache])
-                as String?
-          : this.cache,
-      redirect: _patchMap.containsKey(FetchRequest$.redirect)
-          ? ((_patchMap[FetchRequest$.redirect] is Function)
-                    ? _patchMap[FetchRequest$.redirect](this.redirect)
-                    : (_patchMap[FetchRequest$.redirect] is Patch)
-                    ? _patchMap[FetchRequest$.redirect].applyTo(this.redirect)
-                    : _patchMap[FetchRequest$.redirect])
-                as String?
-          : this.redirect,
-      referrer: _patchMap.containsKey(FetchRequest$.referrer)
-          ? ((_patchMap[FetchRequest$.referrer] is Function)
-                    ? _patchMap[FetchRequest$.referrer](this.referrer)
-                    : (_patchMap[FetchRequest$.referrer] is Patch)
-                    ? _patchMap[FetchRequest$.referrer].applyTo(this.referrer)
-                    : _patchMap[FetchRequest$.referrer])
-                as String?
-          : this.referrer,
-      referrerPolicy: _patchMap.containsKey(FetchRequest$.referrerPolicy)
-          ? ((_patchMap[FetchRequest$.referrerPolicy] is Function)
-                    ? _patchMap[FetchRequest$.referrerPolicy](
-                        this.referrerPolicy,
-                      )
-                    : (_patchMap[FetchRequest$.referrerPolicy] is Patch)
-                    ? _patchMap[FetchRequest$.referrerPolicy].applyTo(
-                        this.referrerPolicy,
-                      )
-                    : _patchMap[FetchRequest$.referrerPolicy])
-                as ReferrerPolicy?
-          : this.referrerPolicy,
-      integrity: _patchMap.containsKey(FetchRequest$.integrity)
-          ? ((_patchMap[FetchRequest$.integrity] is Function)
-                    ? _patchMap[FetchRequest$.integrity](this.integrity)
-                    : (_patchMap[FetchRequest$.integrity] is Patch)
-                    ? _patchMap[FetchRequest$.integrity].applyTo(this.integrity)
-                    : _patchMap[FetchRequest$.integrity])
-                as String?
-          : this.integrity,
-      keepalive: _patchMap.containsKey(FetchRequest$.keepalive)
-          ? ((_patchMap[FetchRequest$.keepalive] is Function)
-                    ? _patchMap[FetchRequest$.keepalive](this.keepalive)
-                    : (_patchMap[FetchRequest$.keepalive] is Patch)
-                    ? _patchMap[FetchRequest$.keepalive].applyTo(this.keepalive)
-                    : _patchMap[FetchRequest$.keepalive])
-                as bool?
-          : this.keepalive,
-      action: _patchMap.containsKey(FetchRequest$.action)
-          ? ((_patchMap[FetchRequest$.action] is Function)
-                    ? _patchMap[FetchRequest$.action](this.action)
-                    : (_patchMap[FetchRequest$.action] is Patch)
-                    ? _patchMap[FetchRequest$.action].applyTo(this.action)
-                    : _patchMap[FetchRequest$.action])
-                as FetchRequestAction?
-          : this.action,
-    );
-  }
+  static const String headersWirePointer = '/headers';
+
+  static const String bodyWirePointer = '/body';
+
+  static const String modePointer = '/mode';
+
+  static const String credentialsWirePointer = '/credentials';
+
+  static const String cachePointer = '/cache';
+
+  static const String redirectPointer = '/redirect';
+
+  static const String referrerPointer = '/referrer';
+
+  static const String referrerPolicyWirePointer = '/referrerPolicy';
+
+  static const String integrityPointer = '/integrity';
+
+  static const String keepalivePointer = '/keepalive';
+
+  static const String actionWirePointer = '/action';
+
+  FetchRequestCopyWith get copyWith => _FetchRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is FetchRequest &&
-        url == other.url &&
-        method == other.method &&
-        headers == other.headers &&
-        body == other.body &&
-        mode == other.mode &&
-        credentials == other.credentials &&
-        cache == other.cache &&
-        redirect == other.redirect &&
-        referrer == other.referrer &&
-        referrerPolicy == other.referrerPolicy &&
-        integrity == other.integrity &&
-        keepalive == other.keepalive &&
-        action == other.action;
+        this.urlWire == other.urlWire &&
+        this.method == other.method &&
+        this.headersWire == other.headersWire &&
+        this.bodyWire == other.bodyWire &&
+        this.mode == other.mode &&
+        this.credentialsWire == other.credentialsWire &&
+        this.cache == other.cache &&
+        this.redirect == other.redirect &&
+        this.referrer == other.referrer &&
+        this.referrerPolicyWire == other.referrerPolicyWire &&
+        this.integrity == other.integrity &&
+        this.keepalive == other.keepalive &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.url,
-      this.method,
-      this.headers,
-      this.body,
-      this.mode,
-      this.credentials,
-      this.cache,
-      this.redirect,
-      this.referrer,
-      this.referrerPolicy,
-      this.integrity,
-      this.keepalive,
-      this.action,
+  int get hashCode => Object.hashAll([
+    urlWire,
+    method,
+    headersWire,
+    bodyWire,
+    mode,
+    credentialsWire,
+    cache,
+    redirect,
+    referrer,
+    referrerPolicyWire,
+    integrity,
+    keepalive,
+    actionWire,
+  ]);
+
+  @override
+  String toString() =>
+      'FetchRequest(urlWire: ${urlWire}, method: ${method}, headersWire: ${headersWire}, bodyWire: ${bodyWire}, mode: ${mode}, credentialsWire: ${credentialsWire}, cache: ${cache}, redirect: ${redirect}, referrer: ${referrer}, referrerPolicyWire: ${referrerPolicyWire}, integrity: ${integrity}, keepalive: ${keepalive}, actionWire: ${actionWire})';
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  Map<String, dynamic>? get headers => _headersFromJson(headersWire);
+
+  dynamic get body => bodyWire;
+
+  FetchRequestCredential? get credentials =>
+      _credentialsFromJson(credentialsWire);
+
+  ReferrerPolicy? get referrerPolicy =>
+      _referrerPolicyFromJson(referrerPolicyWire);
+
+  FetchRequestAction? get action => actionWire == null
+      ? FetchRequestAction.PROCEED
+      : _actionFromJson(actionWire);
+
+  static ZorphyBoundaryResult<FetchRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<FetchRequest>(
+        targetType: 'FetchRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'url',
+          'method',
+          'headers',
+          'body',
+          'mode',
+          'credentials',
+          'cache',
+          'redirect',
+          'referrer',
+          'referrerPolicy',
+          'integrity',
+          'keepalive',
+          'action',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_method = rawMap['method'];
+    String? _method;
+    if (raw_method != null) {
+      _method = _boundaryAs<String>(raw_method, methodPointer, violations);
+    }
+    final Object? raw_headersWire = rawMap['headers'];
+    Object? _headersWire;
+    if (raw_headersWire != null) {
+      _headersWire = _boundaryAs<Object>(
+        raw_headersWire,
+        headersWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_bodyWire = rawMap['body'];
+    Object? _bodyWire;
+    if (raw_bodyWire != null) {
+      _bodyWire = _boundaryAs<Object>(
+        raw_bodyWire,
+        bodyWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_mode = rawMap['mode'];
+    String? _mode;
+    if (raw_mode != null) {
+      _mode = _boundaryAs<String>(raw_mode, modePointer, violations);
+    }
+    final Object? raw_credentialsWire = rawMap['credentials'];
+    Object? _credentialsWire;
+    if (raw_credentialsWire != null) {
+      _credentialsWire = _boundaryAs<Object>(
+        raw_credentialsWire,
+        credentialsWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_cache = rawMap['cache'];
+    String? _cache;
+    if (raw_cache != null) {
+      _cache = _boundaryAs<String>(raw_cache, cachePointer, violations);
+    }
+    final Object? raw_redirect = rawMap['redirect'];
+    String? _redirect;
+    if (raw_redirect != null) {
+      _redirect = _boundaryAs<String>(
+        raw_redirect,
+        redirectPointer,
+        violations,
+      );
+    }
+    final Object? raw_referrer = rawMap['referrer'];
+    String? _referrer;
+    if (raw_referrer != null) {
+      _referrer = _boundaryAs<String>(
+        raw_referrer,
+        referrerPointer,
+        violations,
+      );
+    }
+    final Object? raw_referrerPolicyWire = rawMap['referrerPolicy'];
+    Object? _referrerPolicyWire;
+    if (raw_referrerPolicyWire != null) {
+      _referrerPolicyWire = _boundaryAs<Object>(
+        raw_referrerPolicyWire,
+        referrerPolicyWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_integrity = rawMap['integrity'];
+    String? _integrity;
+    if (raw_integrity != null) {
+      _integrity = _boundaryAs<String>(
+        raw_integrity,
+        integrityPointer,
+        violations,
+      );
+    }
+    final Object? raw_keepalive = rawMap['keepalive'];
+    bool? _keepalive;
+    if (raw_keepalive != null) {
+      _keepalive = _boundaryAs<bool>(
+        raw_keepalive,
+        keepalivePointer,
+        violations,
+      );
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<FetchRequest>(
+        targetType: 'FetchRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<FetchRequest>(
+      FetchRequest.fromTrusted(
+        urlWire: _urlWire,
+        method: _method,
+        headersWire: _headersWire,
+        bodyWire: _bodyWire,
+        mode: _mode,
+        credentialsWire: _credentialsWire,
+        cache: _cache,
+        redirect: _redirect,
+        referrer: _referrer,
+        referrerPolicyWire: _referrerPolicyWire,
+        integrity: _integrity,
+        keepalive: _keepalive,
+        actionWire: _actionWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'FetchRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'method: ${method}' +
-        ', ' +
-        'headers: ${headers}' +
-        ', ' +
-        'body: ${body}' +
-        ', ' +
-        'mode: ${mode}' +
-        ', ' +
-        'credentials: ${credentials}' +
-        ', ' +
-        'cache: ${cache}' +
-        ', ' +
-        'redirect: ${redirect}' +
-        ', ' +
-        'referrer: ${referrer}' +
-        ', ' +
-        'referrerPolicy: ${referrerPolicy}' +
-        ', ' +
-        'integrity: ${integrity}' +
-        ', ' +
-        'keepalive: ${keepalive}' +
-        ', ' +
-        'action: ${action})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$FetchRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding FetchRequest',
+      );
     }
-    return json;
-  }
-}
-
-extension FetchRequestPropertyHelpers on FetchRequest {
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasMethod {
-    return this.method?.isNotEmpty == true;
-  }
-
-  bool get noMethod {
-    return this.method?.isEmpty ?? true;
-  }
-
-  String get methodRequired {
-    return this.method ?? (throw StateError('method is required but was null'));
-  }
-
-  Map<String, dynamic> get headersRequired {
-    return this.headers ??
-        (throw StateError('headers is required but was null'));
-  }
-
-  bool get hasHeaders {
-    return this.headers?.isNotEmpty ?? false;
-  }
-
-  bool get noHeaders {
-    return this.headers?.isEmpty ?? true;
-  }
-
-  bool get hasMode {
-    return this.mode?.isNotEmpty == true;
-  }
-
-  bool get noMode {
-    return this.mode?.isEmpty ?? true;
-  }
-
-  String get modeRequired {
-    return this.mode ?? (throw StateError('mode is required but was null'));
-  }
-
-  bool get hasCredentials {
-    return this.credentials != null;
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _method = this.method;
+    if (_method != null) {
+      map['method'] = _method;
+    }
+    final _headersWire = this.headersWire;
+    if (_headersWire != null) {
+      map['headers'] = _headersWire;
+    }
+    final _bodyWire = this.bodyWire;
+    if (_bodyWire != null) {
+      map['body'] = _bodyWire;
+    }
+    final _mode = this.mode;
+    if (_mode != null) {
+      map['mode'] = _mode;
+    }
+    final _credentialsWire = this.credentialsWire;
+    if (_credentialsWire != null) {
+      map['credentials'] = _credentialsWire;
+    }
+    final _cache = this.cache;
+    if (_cache != null) {
+      map['cache'] = _cache;
+    }
+    final _redirect = this.redirect;
+    if (_redirect != null) {
+      map['redirect'] = _redirect;
+    }
+    final _referrer = this.referrer;
+    if (_referrer != null) {
+      map['referrer'] = _referrer;
+    }
+    final _referrerPolicyWire = this.referrerPolicyWire;
+    if (_referrerPolicyWire != null) {
+      map['referrerPolicy'] = _referrerPolicyWire;
+    }
+    final _integrity = this.integrity;
+    if (_integrity != null) {
+      map['integrity'] = _integrity;
+    }
+    final _keepalive = this.keepalive;
+    if (_keepalive != null) {
+      map['keepalive'] = _keepalive;
+    }
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get noCredentials {
-    return this.credentials == null;
+  static ZorphyBoundaryResult<FetchRequest> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return FetchRequest.fromWire(json);
   }
 
-  FetchRequestCredential get credentialsRequired {
-    return this.credentials ??
-        (throw StateError('credentials is required but was null'));
-  }
-
-  bool get hasCache {
-    return this.cache?.isNotEmpty == true;
-  }
-
-  bool get noCache {
-    return this.cache?.isEmpty ?? true;
-  }
-
-  String get cacheRequired {
-    return this.cache ?? (throw StateError('cache is required but was null'));
-  }
-
-  bool get hasRedirect {
-    return this.redirect?.isNotEmpty == true;
-  }
-
-  bool get noRedirect {
-    return this.redirect?.isEmpty ?? true;
-  }
-
-  String get redirectRequired {
-    return this.redirect ??
-        (throw StateError('redirect is required but was null'));
-  }
-
-  bool get hasReferrer {
-    return this.referrer?.isNotEmpty == true;
-  }
-
-  bool get noReferrer {
-    return this.referrer?.isEmpty ?? true;
-  }
-
-  String get referrerRequired {
-    return this.referrer ??
-        (throw StateError('referrer is required but was null'));
-  }
-
-  bool get hasReferrerPolicy {
-    return this.referrerPolicy != null;
-  }
-
-  bool get noReferrerPolicy {
-    return this.referrerPolicy == null;
-  }
-
-  ReferrerPolicy get referrerPolicyRequired {
-    return this.referrerPolicy ??
-        (throw StateError('referrerPolicy is required but was null'));
-  }
-
-  bool get isReferrerPolicyNO_REFERRER {
-    return this.referrerPolicy == ReferrerPolicy.NO_REFERRER;
-  }
-
-  bool get isReferrerPolicyNO_REFERRER_WHEN_DOWNGRADE {
-    return this.referrerPolicy == ReferrerPolicy.NO_REFERRER_WHEN_DOWNGRADE;
-  }
-
-  bool get isReferrerPolicyORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.ORIGIN;
-  }
-
-  bool get isReferrerPolicyORIGIN_WHEN_CROSS_ORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.ORIGIN_WHEN_CROSS_ORIGIN;
-  }
-
-  bool get isReferrerPolicySAME_ORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.SAME_ORIGIN;
-  }
-
-  bool get isReferrerPolicySTRICT_ORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.STRICT_ORIGIN;
-  }
-
-  bool get isReferrerPolicySTRICT_ORIGIN_WHEN_CROSS_ORIGIN {
-    return this.referrerPolicy ==
-        ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN;
-  }
-
-  bool get isReferrerPolicyUNSAFE_URL {
-    return this.referrerPolicy == ReferrerPolicy.UNSAFE_URL;
-  }
-
-  bool get hasIntegrity {
-    return this.integrity?.isNotEmpty == true;
-  }
-
-  bool get noIntegrity {
-    return this.integrity?.isEmpty ?? true;
-  }
-
-  String get integrityRequired {
-    return this.integrity ??
-        (throw StateError('integrity is required but was null'));
-  }
-
-  bool get hasKeepalive {
-    return this.keepalive != null;
-  }
-
-  bool get noKeepalive {
-    return this.keepalive == null;
-  }
-
-  bool get keepaliveRequired {
-    return this.keepalive ??
-        (throw StateError('keepalive is required but was null'));
-  }
-
-  bool get hasAction {
-    return this.action != null;
-  }
-
-  bool get noAction {
-    return this.action == null;
-  }
-
-  FetchRequestAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionABORT {
-    return this.action == FetchRequestAction.ABORT;
-  }
-
-  bool get isActionPROCEED {
-    return this.action == FetchRequestAction.PROCEED;
-  }
-}
-
-extension FetchRequestSerialization on FetchRequest {
   Map<String, dynamic> toJson() {
-    return _$FetchRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [FetchRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<FetchRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<FetchRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      methodPointer => ZorphyLens<FetchRequest, Object?>(
+        path: methodPointer,
+        get: (root) => root.method,
+        set: (root, value) => root.copyWith(method: value as String?),
+      ),
+      headersWirePointer => ZorphyLens<FetchRequest, Object?>(
+        path: headersWirePointer,
+        get: (root) => root.headersWire,
+        set: (root, value) => root.copyWith(headersWire: value as Object?),
+      ),
+      bodyWirePointer => ZorphyLens<FetchRequest, Object?>(
+        path: bodyWirePointer,
+        get: (root) => root.bodyWire,
+        set: (root, value) => root.copyWith(bodyWire: value as Object?),
+      ),
+      modePointer => ZorphyLens<FetchRequest, Object?>(
+        path: modePointer,
+        get: (root) => root.mode,
+        set: (root, value) => root.copyWith(mode: value as String?),
+      ),
+      credentialsWirePointer => ZorphyLens<FetchRequest, Object?>(
+        path: credentialsWirePointer,
+        get: (root) => root.credentialsWire,
+        set: (root, value) => root.copyWith(credentialsWire: value as Object?),
+      ),
+      cachePointer => ZorphyLens<FetchRequest, Object?>(
+        path: cachePointer,
+        get: (root) => root.cache,
+        set: (root, value) => root.copyWith(cache: value as String?),
+      ),
+      redirectPointer => ZorphyLens<FetchRequest, Object?>(
+        path: redirectPointer,
+        get: (root) => root.redirect,
+        set: (root, value) => root.copyWith(redirect: value as String?),
+      ),
+      referrerPointer => ZorphyLens<FetchRequest, Object?>(
+        path: referrerPointer,
+        get: (root) => root.referrer,
+        set: (root, value) => root.copyWith(referrer: value as String?),
+      ),
+      referrerPolicyWirePointer => ZorphyLens<FetchRequest, Object?>(
+        path: referrerPolicyWirePointer,
+        get: (root) => root.referrerPolicyWire,
+        set: (root, value) =>
+            root.copyWith(referrerPolicyWire: value as Object?),
+      ),
+      integrityPointer => ZorphyLens<FetchRequest, Object?>(
+        path: integrityPointer,
+        get: (root) => root.integrity,
+        set: (root, value) => root.copyWith(integrity: value as String?),
+      ),
+      keepalivePointer => ZorphyLens<FetchRequest, Object?>(
+        path: keepalivePointer,
+        get: (root) => root.keepalive,
+        set: (root, value) => root.copyWith(keepalive: value as bool?),
+      ),
+      actionWirePointer => ZorphyLens<FetchRequest, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum FetchRequest$ {
-  url,
-  method,
-  headers,
-  body,
-  mode,
-  credentials,
-  cache,
-  redirect,
-  referrer,
-  referrerPolicy,
-  integrity,
-  keepalive,
-  action,
+abstract interface class FetchRequestCopyWith {
+  FetchRequest call({
+    Object? urlWire,
+    String? method,
+    Object? headersWire,
+    Object? bodyWire,
+    String? mode,
+    Object? credentialsWire,
+    String? cache,
+    String? redirect,
+    String? referrer,
+    Object? referrerPolicyWire,
+    String? integrity,
+    bool? keepalive,
+    Object? actionWire,
+  });
 }
 
-class FetchRequestPatch extends PatchBase<FetchRequest, FetchRequest$> {
-  FetchRequest applyTo(FetchRequest entity) {
-    return entity.patchWithFetchRequest(this);
-  }
+final class _FetchRequestCopyWith implements FetchRequestCopyWith {
+  const _FetchRequestCopyWith(this._value);
 
-  FetchRequestPatch withUrl(WebUri? value) {
-    patchMap[FetchRequest$.url] = value;
-    return this;
-  }
+  final FetchRequest _value;
 
-  FetchRequestPatch withMethod(String? value) {
-    patchMap[FetchRequest$.method] = value;
-    return this;
-  }
-
-  FetchRequestPatch withHeaders(Map<String, dynamic>? value) {
-    patchMap[FetchRequest$.headers] = value;
-    return this;
-  }
-
-  FetchRequestPatch withBody(dynamic value) {
-    patchMap[FetchRequest$.body] = value;
-    return this;
-  }
-
-  FetchRequestPatch withMode(String? value) {
-    patchMap[FetchRequest$.mode] = value;
-    return this;
-  }
-
-  FetchRequestPatch withCredentials(FetchRequestCredential? value) {
-    patchMap[FetchRequest$.credentials] = value;
-    return this;
-  }
-
-  FetchRequestPatch withCache(String? value) {
-    patchMap[FetchRequest$.cache] = value;
-    return this;
-  }
-
-  FetchRequestPatch withRedirect(String? value) {
-    patchMap[FetchRequest$.redirect] = value;
-    return this;
-  }
-
-  FetchRequestPatch withReferrer(String? value) {
-    patchMap[FetchRequest$.referrer] = value;
-    return this;
-  }
-
-  FetchRequestPatch withReferrerPolicy(ReferrerPolicy? value) {
-    patchMap[FetchRequest$.referrerPolicy] = value;
-    return this;
-  }
-
-  FetchRequestPatch withIntegrity(String? value) {
-    patchMap[FetchRequest$.integrity] = value;
-    return this;
-  }
-
-  FetchRequestPatch withKeepalive(bool? value) {
-    patchMap[FetchRequest$.keepalive] = value;
-    return this;
-  }
-
-  FetchRequestPatch withAction(FetchRequestAction? value) {
-    patchMap[FetchRequest$.action] = value;
-    return this;
+  @override
+  FetchRequest call({
+    Object? urlWire = _sentinel,
+    Object? method = _sentinel,
+    Object? headersWire = _sentinel,
+    Object? bodyWire = _sentinel,
+    Object? mode = _sentinel,
+    Object? credentialsWire = _sentinel,
+    Object? cache = _sentinel,
+    Object? redirect = _sentinel,
+    Object? referrer = _sentinel,
+    Object? referrerPolicyWire = _sentinel,
+    Object? integrity = _sentinel,
+    Object? keepalive = _sentinel,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return FetchRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      method: _zorphyCopyWithIdentical(method, _sentinel)
+          ? _value.method
+          : method as String?,
+      headersWire: _zorphyCopyWithIdentical(headersWire, _sentinel)
+          ? _value.headersWire
+          : headersWire as Object?,
+      bodyWire: _zorphyCopyWithIdentical(bodyWire, _sentinel)
+          ? _value.bodyWire
+          : bodyWire as Object?,
+      mode: _zorphyCopyWithIdentical(mode, _sentinel)
+          ? _value.mode
+          : mode as String?,
+      credentialsWire: _zorphyCopyWithIdentical(credentialsWire, _sentinel)
+          ? _value.credentialsWire
+          : credentialsWire as Object?,
+      cache: _zorphyCopyWithIdentical(cache, _sentinel)
+          ? _value.cache
+          : cache as String?,
+      redirect: _zorphyCopyWithIdentical(redirect, _sentinel)
+          ? _value.redirect
+          : redirect as String?,
+      referrer: _zorphyCopyWithIdentical(referrer, _sentinel)
+          ? _value.referrer
+          : referrer as String?,
+      referrerPolicyWire:
+          _zorphyCopyWithIdentical(referrerPolicyWire, _sentinel)
+          ? _value.referrerPolicyWire
+          : referrerPolicyWire as Object?,
+      integrity: _zorphyCopyWithIdentical(integrity, _sentinel)
+          ? _value.integrity
+          : integrity as String?,
+      keepalive: _zorphyCopyWithIdentical(keepalive, _sentinel)
+          ? _value.keepalive
+          : keepalive as bool?,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [FetchRequest] query construction
+class FetchRequestMockData {
+  FetchRequestMockData._();
+
+  static FetchRequest single({int seed = 0, int depth = 0}) {
+    return FetchRequest.fromTrusted(
+      method: 'method-${seed}',
+      mode: 'mode-${seed}',
+      cache: 'cache-${seed}',
+      redirect: 'redirect-${seed}',
+      referrer: 'referrer-${seed}',
+      integrity: 'integrity-${seed}',
+      keepalive: seed.isEven,
+    );
+  }
+
+  static FetchRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<FetchRequest> list({int count = 10}) {
+    return List<FetchRequest>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [FetchRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `FetchRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class FetchRequestLenses {
+  const FetchRequestLenses();
+
+  ZorphyLens<FetchRequest, Object?> get urlWire =>
+      const ZorphyLens<FetchRequest, Object?>(
+        path: FetchRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(FetchRequest root) => root.urlWire;
+
+  static FetchRequest _setUrlWire(FetchRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<FetchRequest, String?> get method =>
+      const ZorphyLens<FetchRequest, String?>(
+        path: FetchRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
+
+  static String? _getMethod(FetchRequest root) => root.method;
+
+  static FetchRequest _setMethod(FetchRequest root, String? value) =>
+      root.copyWith(method: value);
+
+  ZorphyLens<FetchRequest, Object?> get headersWire =>
+      const ZorphyLens<FetchRequest, Object?>(
+        path: FetchRequest.headersWirePointer,
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
+
+  static Object? _getHeadersWire(FetchRequest root) => root.headersWire;
+
+  static FetchRequest _setHeadersWire(FetchRequest root, Object? value) =>
+      root.copyWith(headersWire: value);
+
+  ZorphyLens<FetchRequest, Object?> get bodyWire =>
+      const ZorphyLens<FetchRequest, Object?>(
+        path: FetchRequest.bodyWirePointer,
+        get: _getBodyWire,
+        set: _setBodyWire,
+      );
+
+  static Object? _getBodyWire(FetchRequest root) => root.bodyWire;
+
+  static FetchRequest _setBodyWire(FetchRequest root, Object? value) =>
+      root.copyWith(bodyWire: value);
+
+  ZorphyLens<FetchRequest, String?> get mode =>
+      const ZorphyLens<FetchRequest, String?>(
+        path: FetchRequest.modePointer,
+        get: _getMode,
+        set: _setMode,
+      );
+
+  static String? _getMode(FetchRequest root) => root.mode;
+
+  static FetchRequest _setMode(FetchRequest root, String? value) =>
+      root.copyWith(mode: value);
+
+  ZorphyLens<FetchRequest, Object?> get credentialsWire =>
+      const ZorphyLens<FetchRequest, Object?>(
+        path: FetchRequest.credentialsWirePointer,
+        get: _getCredentialsWire,
+        set: _setCredentialsWire,
+      );
+
+  static Object? _getCredentialsWire(FetchRequest root) => root.credentialsWire;
+
+  static FetchRequest _setCredentialsWire(FetchRequest root, Object? value) =>
+      root.copyWith(credentialsWire: value);
+
+  ZorphyLens<FetchRequest, String?> get cache =>
+      const ZorphyLens<FetchRequest, String?>(
+        path: FetchRequest.cachePointer,
+        get: _getCache,
+        set: _setCache,
+      );
+
+  static String? _getCache(FetchRequest root) => root.cache;
+
+  static FetchRequest _setCache(FetchRequest root, String? value) =>
+      root.copyWith(cache: value);
+
+  ZorphyLens<FetchRequest, String?> get redirect =>
+      const ZorphyLens<FetchRequest, String?>(
+        path: FetchRequest.redirectPointer,
+        get: _getRedirect,
+        set: _setRedirect,
+      );
+
+  static String? _getRedirect(FetchRequest root) => root.redirect;
+
+  static FetchRequest _setRedirect(FetchRequest root, String? value) =>
+      root.copyWith(redirect: value);
+
+  ZorphyLens<FetchRequest, String?> get referrer =>
+      const ZorphyLens<FetchRequest, String?>(
+        path: FetchRequest.referrerPointer,
+        get: _getReferrer,
+        set: _setReferrer,
+      );
+
+  static String? _getReferrer(FetchRequest root) => root.referrer;
+
+  static FetchRequest _setReferrer(FetchRequest root, String? value) =>
+      root.copyWith(referrer: value);
+
+  ZorphyLens<FetchRequest, Object?> get referrerPolicyWire =>
+      const ZorphyLens<FetchRequest, Object?>(
+        path: FetchRequest.referrerPolicyWirePointer,
+        get: _getReferrerPolicyWire,
+        set: _setReferrerPolicyWire,
+      );
+
+  static Object? _getReferrerPolicyWire(FetchRequest root) =>
+      root.referrerPolicyWire;
+
+  static FetchRequest _setReferrerPolicyWire(
+    FetchRequest root,
+    Object? value,
+  ) => root.copyWith(referrerPolicyWire: value);
+
+  ZorphyLens<FetchRequest, String?> get integrity =>
+      const ZorphyLens<FetchRequest, String?>(
+        path: FetchRequest.integrityPointer,
+        get: _getIntegrity,
+        set: _setIntegrity,
+      );
+
+  static String? _getIntegrity(FetchRequest root) => root.integrity;
+
+  static FetchRequest _setIntegrity(FetchRequest root, String? value) =>
+      root.copyWith(integrity: value);
+
+  ZorphyLens<FetchRequest, bool?> get keepalive =>
+      const ZorphyLens<FetchRequest, bool?>(
+        path: FetchRequest.keepalivePointer,
+        get: _getKeepalive,
+        set: _setKeepalive,
+      );
+
+  static bool? _getKeepalive(FetchRequest root) => root.keepalive;
+
+  static FetchRequest _setKeepalive(FetchRequest root, bool? value) =>
+      root.copyWith(keepalive: value);
+
+  ZorphyLens<FetchRequest, Object?> get actionWire =>
+      const ZorphyLens<FetchRequest, Object?>(
+        path: FetchRequest.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(FetchRequest root) => root.actionWire;
+
+  static FetchRequest _setActionWire(FetchRequest root, Object? value) =>
+      root.copyWith(actionWire: value);
+}
+
+/// Typed field descriptors over [FetchRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `FetchRequestFields.all`.
 abstract final class FetchRequestFields {
-  static const url = Field<FetchRequest, WebUri?>('url', _$url);
+  static const ZorphyField<FetchRequest, Object?> urlWire =
+      ZorphyField<FetchRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: FetchRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-  static const method = Field<FetchRequest, String?>('method', _$method);
+  static const ZorphyField<FetchRequest, String?> method =
+      ZorphyField<FetchRequest, String?>(
+        name: 'method',
+        jsonKey: 'method',
+        pointer: FetchRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
 
-  static const headers = Field<FetchRequest, Map<String, dynamic>?>(
-    'headers',
-    _$headers,
+  static const ZorphyField<FetchRequest, Object?> headersWire =
+      ZorphyField<FetchRequest, Object?>(
+        name: 'headersWire',
+        jsonKey: 'headers',
+        pointer: FetchRequest.headersWirePointer,
+        wireName: 'headers',
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
+
+  static const ZorphyField<FetchRequest, Object?> bodyWire =
+      ZorphyField<FetchRequest, Object?>(
+        name: 'bodyWire',
+        jsonKey: 'body',
+        pointer: FetchRequest.bodyWirePointer,
+        wireName: 'body',
+        get: _getBodyWire,
+        set: _setBodyWire,
+      );
+
+  static const ZorphyField<FetchRequest, String?> mode =
+      ZorphyField<FetchRequest, String?>(
+        name: 'mode',
+        jsonKey: 'mode',
+        pointer: FetchRequest.modePointer,
+        get: _getMode,
+        set: _setMode,
+      );
+
+  static const ZorphyField<FetchRequest, Object?> credentialsWire =
+      ZorphyField<FetchRequest, Object?>(
+        name: 'credentialsWire',
+        jsonKey: 'credentials',
+        pointer: FetchRequest.credentialsWirePointer,
+        wireName: 'credentials',
+        get: _getCredentialsWire,
+        set: _setCredentialsWire,
+      );
+
+  static const ZorphyField<FetchRequest, String?> cache =
+      ZorphyField<FetchRequest, String?>(
+        name: 'cache',
+        jsonKey: 'cache',
+        pointer: FetchRequest.cachePointer,
+        get: _getCache,
+        set: _setCache,
+      );
+
+  static const ZorphyField<FetchRequest, String?> redirect =
+      ZorphyField<FetchRequest, String?>(
+        name: 'redirect',
+        jsonKey: 'redirect',
+        pointer: FetchRequest.redirectPointer,
+        get: _getRedirect,
+        set: _setRedirect,
+      );
+
+  static const ZorphyField<FetchRequest, String?> referrer =
+      ZorphyField<FetchRequest, String?>(
+        name: 'referrer',
+        jsonKey: 'referrer',
+        pointer: FetchRequest.referrerPointer,
+        get: _getReferrer,
+        set: _setReferrer,
+      );
+
+  static const ZorphyField<FetchRequest, Object?> referrerPolicyWire =
+      ZorphyField<FetchRequest, Object?>(
+        name: 'referrerPolicyWire',
+        jsonKey: 'referrerPolicy',
+        pointer: FetchRequest.referrerPolicyWirePointer,
+        wireName: 'referrerPolicy',
+        get: _getReferrerPolicyWire,
+        set: _setReferrerPolicyWire,
+      );
+
+  static const ZorphyField<FetchRequest, String?> integrity =
+      ZorphyField<FetchRequest, String?>(
+        name: 'integrity',
+        jsonKey: 'integrity',
+        pointer: FetchRequest.integrityPointer,
+        get: _getIntegrity,
+        set: _setIntegrity,
+      );
+
+  static const ZorphyField<FetchRequest, bool?> keepalive =
+      ZorphyField<FetchRequest, bool?>(
+        name: 'keepalive',
+        jsonKey: 'keepalive',
+        pointer: FetchRequest.keepalivePointer,
+        get: _getKeepalive,
+        set: _setKeepalive,
+      );
+
+  static const ZorphyField<FetchRequest, Object?> actionWire =
+      ZorphyField<FetchRequest, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: FetchRequest.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static final List<ZorphyField<FetchRequest, Object?>> all = List.unmodifiable(
+    [
+      urlWire.asObject,
+      method.asObject,
+      headersWire.asObject,
+      bodyWire.asObject,
+      mode.asObject,
+      credentialsWire.asObject,
+      cache.asObject,
+      redirect.asObject,
+      referrer.asObject,
+      referrerPolicyWire.asObject,
+      integrity.asObject,
+      keepalive.asObject,
+      actionWire.asObject,
+    ],
   );
 
-  static const body = Field<FetchRequest, dynamic>('body', _$body);
+  static Object? _getUrlWire(FetchRequest root) => root.urlWire;
 
-  static const mode = Field<FetchRequest, String?>('mode', _$mode);
+  static FetchRequest _setUrlWire(FetchRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
 
-  static const credentials = Field<FetchRequest, FetchRequestCredential?>(
-    'credentials',
-    _$credentials,
-  );
+  static String? _getMethod(FetchRequest root) => root.method;
 
-  static const cache = Field<FetchRequest, String?>('cache', _$cache);
+  static FetchRequest _setMethod(FetchRequest root, String? value) =>
+      root.copyWith(method: value);
 
-  static const redirect = Field<FetchRequest, String?>('redirect', _$redirect);
+  static Object? _getHeadersWire(FetchRequest root) => root.headersWire;
 
-  static const referrer = Field<FetchRequest, String?>('referrer', _$referrer);
+  static FetchRequest _setHeadersWire(FetchRequest root, Object? value) =>
+      root.copyWith(headersWire: value);
 
-  static const referrerPolicy = Field<FetchRequest, ReferrerPolicy?>(
-    'referrerPolicy',
-    _$referrerPolicy,
-  );
+  static Object? _getBodyWire(FetchRequest root) => root.bodyWire;
 
-  static const integrity = Field<FetchRequest, String?>(
-    'integrity',
-    _$integrity,
-  );
+  static FetchRequest _setBodyWire(FetchRequest root, Object? value) =>
+      root.copyWith(bodyWire: value);
 
-  static const keepalive = Field<FetchRequest, bool?>('keepalive', _$keepalive);
+  static String? _getMode(FetchRequest root) => root.mode;
 
-  static const action = Field<FetchRequest, FetchRequestAction?>(
-    'action',
-    _$action,
-  );
+  static FetchRequest _setMode(FetchRequest root, String? value) =>
+      root.copyWith(mode: value);
 
-  static WebUri? _$url(FetchRequest e) {
-    return e.url;
-  }
+  static Object? _getCredentialsWire(FetchRequest root) => root.credentialsWire;
 
-  static String? _$method(FetchRequest e) {
-    return e.method;
-  }
+  static FetchRequest _setCredentialsWire(FetchRequest root, Object? value) =>
+      root.copyWith(credentialsWire: value);
 
-  static Map<String, dynamic>? _$headers(FetchRequest e) {
-    return e.headers;
-  }
+  static String? _getCache(FetchRequest root) => root.cache;
 
-  static dynamic _$body(FetchRequest e) {
-    return e.body;
-  }
+  static FetchRequest _setCache(FetchRequest root, String? value) =>
+      root.copyWith(cache: value);
 
-  static String? _$mode(FetchRequest e) {
-    return e.mode;
-  }
+  static String? _getRedirect(FetchRequest root) => root.redirect;
 
-  static FetchRequestCredential? _$credentials(FetchRequest e) {
-    return e.credentials;
-  }
+  static FetchRequest _setRedirect(FetchRequest root, String? value) =>
+      root.copyWith(redirect: value);
 
-  static String? _$cache(FetchRequest e) {
-    return e.cache;
-  }
+  static String? _getReferrer(FetchRequest root) => root.referrer;
 
-  static String? _$redirect(FetchRequest e) {
-    return e.redirect;
-  }
+  static FetchRequest _setReferrer(FetchRequest root, String? value) =>
+      root.copyWith(referrer: value);
 
-  static String? _$referrer(FetchRequest e) {
-    return e.referrer;
-  }
+  static Object? _getReferrerPolicyWire(FetchRequest root) =>
+      root.referrerPolicyWire;
 
-  static ReferrerPolicy? _$referrerPolicy(FetchRequest e) {
-    return e.referrerPolicy;
-  }
+  static FetchRequest _setReferrerPolicyWire(
+    FetchRequest root,
+    Object? value,
+  ) => root.copyWith(referrerPolicyWire: value);
 
-  static String? _$integrity(FetchRequest e) {
-    return e.integrity;
-  }
+  static String? _getIntegrity(FetchRequest root) => root.integrity;
 
-  static bool? _$keepalive(FetchRequest e) {
-    return e.keepalive;
-  }
+  static FetchRequest _setIntegrity(FetchRequest root, String? value) =>
+      root.copyWith(integrity: value);
 
-  static FetchRequestAction? _$action(FetchRequest e) {
-    return e.action;
-  }
-}
+  static bool? _getKeepalive(FetchRequest root) => root.keepalive;
 
-extension FetchRequestCompareE on FetchRequest {
-  Map<String, dynamic> compareToFetchRequest(FetchRequest other) {
-    final Map<String, dynamic> diff = {};
+  static FetchRequest _setKeepalive(FetchRequest root, bool? value) =>
+      root.copyWith(keepalive: value);
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static Object? _getActionWire(FetchRequest root) => root.actionWire;
 
-    if (method != other.method) {
-      diff['method'] = () => other.method;
-    }
-
-    if (headers != other.headers) {
-      diff['headers'] = () => other.headers;
-    }
-
-    if (body != other.body) {
-      diff['body'] = () => other.body;
-    }
-
-    if (mode != other.mode) {
-      diff['mode'] = () => other.mode;
-    }
-
-    if (credentials != other.credentials) {
-      diff['credentials'] = () => other.credentials;
-    }
-
-    if (cache != other.cache) {
-      diff['cache'] = () => other.cache;
-    }
-
-    if (redirect != other.redirect) {
-      diff['redirect'] = () => other.redirect;
-    }
-
-    if (referrer != other.referrer) {
-      diff['referrer'] = () => other.referrer;
-    }
-
-    if (referrerPolicy != other.referrerPolicy) {
-      diff['referrerPolicy'] = () => other.referrerPolicy;
-    }
-
-    if (integrity != other.integrity) {
-      diff['integrity'] = () => other.integrity;
-    }
-
-    if (keepalive != other.keepalive) {
-      diff['keepalive'] = () => other.keepalive;
-    }
-
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static FetchRequest _setActionWire(FetchRequest root, Object? value) =>
+      root.copyWith(actionWire: value);
 }

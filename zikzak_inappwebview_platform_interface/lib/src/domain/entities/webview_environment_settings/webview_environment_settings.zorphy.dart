@@ -1,290 +1,300 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'webview_environment_settings.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class VirtualHostMapping {
-  VirtualHostMapping({
-    required String this.hostName,
-    required String this.folderPath,
-    HostResourceAccessKind? accessKind,
-  }) : this.accessKind = accessKind ?? HostResourceAccessKind.allow;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory VirtualHostMapping.fromJson(Map<String, dynamic> json) =>
-      _$VirtualHostMappingFromJson(json);
+final class VirtualHostMapping
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$VirtualHostMappingRich {
+  const VirtualHostMapping.fromTrusted({
+    this.hostNameWire,
+    this.folderPathWire,
+    this.accessKindWire,
+  });
 
-  @JsonKey(toJson: _hostNameToJson, fromJson: _hostNameFromJson)
-  final String hostName;
+  final Object? hostNameWire;
 
-  @JsonKey(toJson: _folderPathToJson, fromJson: _folderPathFromJson)
-  final String folderPath;
+  final Object? folderPathWire;
 
-  @JsonKey(
-    defaultValue: HostResourceAccessKind.allow,
-    toJson: _accessKindToJson,
-    fromJson: _accessKindFromJson,
-  )
-  final HostResourceAccessKind accessKind;
+  final Object? accessKindWire;
 
-  VirtualHostMapping copyWith({
-    String? hostName,
-    String? folderPath,
-    HostResourceAccessKind? accessKind,
-  }) {
-    return VirtualHostMapping(
-      hostName: hostName ?? this.hostName,
-      folderPath: folderPath ?? this.folderPath,
-      accessKind: accessKind ?? this.accessKind,
-    );
-  }
+  static const VirtualHostMappingLenses lenses = VirtualHostMappingLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  VirtualHostMapping copyWithField<T>(
-    Field<VirtualHostMapping, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'hostName':
-        return copyWith(hostName: value as String);
-      case 'folderPath':
-        return copyWith(folderPath: value as String);
-      case 'accessKind':
-        return copyWith(accessKind: value as HostResourceAccessKind);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'VirtualHostMapping has no settable field with this name',
-        );
-    }
-  }
+  static const String hostNameWirePointer = '/hostName';
 
-  VirtualHostMapping copyWithVirtualHostMapping({
-    String? hostName,
-    String? folderPath,
-    HostResourceAccessKind? accessKind,
-  }) {
-    return copyWith(
-      hostName: hostName,
-      folderPath: folderPath,
-      accessKind: accessKind,
-    );
-  }
+  static const String folderPathWirePointer = '/folderPath';
 
-  VirtualHostMapping patchWithVirtualHostMapping([
-    VirtualHostMappingPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? VirtualHostMappingPatch();
-    final _patchMap = _patcher.patchMap;
-    return VirtualHostMapping(
-      hostName: _patchMap.containsKey(VirtualHostMapping$.hostName)
-          ? ((_patchMap[VirtualHostMapping$.hostName] is Function)
-                    ? _patchMap[VirtualHostMapping$.hostName](this.hostName)
-                    : (_patchMap[VirtualHostMapping$.hostName] is Patch)
-                    ? _patchMap[VirtualHostMapping$.hostName].applyTo(
-                        this.hostName,
-                      )
-                    : _patchMap[VirtualHostMapping$.hostName])
-                as String
-          : this.hostName,
-      folderPath: _patchMap.containsKey(VirtualHostMapping$.folderPath)
-          ? ((_patchMap[VirtualHostMapping$.folderPath] is Function)
-                    ? _patchMap[VirtualHostMapping$.folderPath](this.folderPath)
-                    : (_patchMap[VirtualHostMapping$.folderPath] is Patch)
-                    ? _patchMap[VirtualHostMapping$.folderPath].applyTo(
-                        this.folderPath,
-                      )
-                    : _patchMap[VirtualHostMapping$.folderPath])
-                as String
-          : this.folderPath,
-      accessKind: _patchMap.containsKey(VirtualHostMapping$.accessKind)
-          ? ((_patchMap[VirtualHostMapping$.accessKind] is Function)
-                    ? _patchMap[VirtualHostMapping$.accessKind](this.accessKind)
-                    : (_patchMap[VirtualHostMapping$.accessKind] is Patch)
-                    ? _patchMap[VirtualHostMapping$.accessKind].applyTo(
-                        this.accessKind,
-                      )
-                    : _patchMap[VirtualHostMapping$.accessKind])
-                as HostResourceAccessKind
-          : this.accessKind,
-    );
-  }
+  static const String accessKindWirePointer = '/accessKind';
+
+  VirtualHostMappingCopyWith get copyWith => _VirtualHostMappingCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is VirtualHostMapping &&
-        hostName == other.hostName &&
-        folderPath == other.folderPath &&
-        accessKind == other.accessKind;
+        this.hostNameWire == other.hostNameWire &&
+        this.folderPathWire == other.folderPathWire &&
+        this.accessKindWire == other.accessKindWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.hostName, this.folderPath, this.accessKind);
-  }
+  int get hashCode =>
+      Object.hashAll([hostNameWire, folderPathWire, accessKindWire]);
 
   @override
-  String toString() {
-    return 'VirtualHostMapping(' +
-        'hostName: ${hostName}' +
-        ', ' +
-        'folderPath: ${folderPath}' +
-        ', ' +
-        'accessKind: ${accessKind})';
-  }
+  String toString() =>
+      'VirtualHostMapping(hostNameWire: ${hostNameWire}, folderPathWire: ${folderPathWire}, accessKindWire: ${accessKindWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$VirtualHostMappingToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  String get hostName => _hostNameFromJson(hostNameWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  String get folderPath => _folderPathFromJson(folderPathWire);
+
+  HostResourceAccessKind get accessKind => accessKindWire == null
+      ? HostResourceAccessKind.allow
+      : _accessKindFromJson(accessKindWire);
+
+  static ZorphyBoundaryResult<VirtualHostMapping> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<VirtualHostMapping>(
+        targetType: 'VirtualHostMapping',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'hostName', 'folderPath', 'accessKind'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_hostNameWire = rawMap['hostName'];
+    Object? _hostNameWire;
+    if (raw_hostNameWire != null) {
+      _hostNameWire = _boundaryAs<Object>(
+        raw_hostNameWire,
+        hostNameWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_folderPathWire = rawMap['folderPath'];
+    Object? _folderPathWire;
+    if (raw_folderPathWire != null) {
+      _folderPathWire = _boundaryAs<Object>(
+        raw_folderPathWire,
+        folderPathWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_accessKindWire = rawMap['accessKind'];
+    Object? _accessKindWire;
+    if (raw_accessKindWire != null) {
+      _accessKindWire = _boundaryAs<Object>(
+        raw_accessKindWire,
+        accessKindWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<VirtualHostMapping>(
+        targetType: 'VirtualHostMapping',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<VirtualHostMapping>(
+      VirtualHostMapping.fromTrusted(
+        hostNameWire: _hostNameWire,
+        folderPathWire: _folderPathWire,
+        accessKindWire: _accessKindWire,
+      ),
+    );
   }
-}
 
-extension VirtualHostMappingPropertyHelpers on VirtualHostMapping {
-  bool get hasHostName {
-    return this.hostName.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding VirtualHostMapping',
+      );
+    }
+    final map = <String, Object?>{};
+    final _hostNameWire = this.hostNameWire;
+    if (_hostNameWire != null) {
+      map['hostName'] = _hostNameWire;
+    }
+    final _folderPathWire = this.folderPathWire;
+    if (_folderPathWire != null) {
+      map['folderPath'] = _folderPathWire;
+    }
+    final _accessKindWire = this.accessKindWire;
+    if (_accessKindWire != null) {
+      map['accessKind'] = _accessKindWire;
+    }
+    return map;
   }
 
-  bool get noHostName {
-    return this.hostName.isEmpty;
+  static ZorphyBoundaryResult<VirtualHostMapping> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return VirtualHostMapping.fromWire(json);
   }
 
-  bool get hasFolderPath {
-    return this.folderPath.isNotEmpty;
-  }
-
-  bool get noFolderPath {
-    return this.folderPath.isEmpty;
-  }
-
-  bool get isAccessKindDeny {
-    return this.accessKind == HostResourceAccessKind.deny;
-  }
-
-  bool get isAccessKindAllow {
-    return this.accessKind == HostResourceAccessKind.allow;
-  }
-
-  bool get isAccessKindAllowCors {
-    return this.accessKind == HostResourceAccessKind.allowCors;
-  }
-}
-
-extension VirtualHostMappingSerialization on VirtualHostMapping {
   Map<String, dynamic> toJson() {
-    return _$VirtualHostMappingToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [VirtualHostMapping].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<VirtualHostMapping, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      hostNameWirePointer => ZorphyLens<VirtualHostMapping, Object?>(
+        path: hostNameWirePointer,
+        get: (root) => root.hostNameWire,
+        set: (root, value) => root.copyWith(hostNameWire: value as Object?),
+      ),
+      folderPathWirePointer => ZorphyLens<VirtualHostMapping, Object?>(
+        path: folderPathWirePointer,
+        get: (root) => root.folderPathWire,
+        set: (root, value) => root.copyWith(folderPathWire: value as Object?),
+      ),
+      accessKindWirePointer => ZorphyLens<VirtualHostMapping, Object?>(
+        path: accessKindWirePointer,
+        get: (root) => root.accessKindWire,
+        set: (root, value) => root.copyWith(accessKindWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum VirtualHostMapping$ { hostName, folderPath, accessKind }
-
-class VirtualHostMappingPatch
-    extends PatchBase<VirtualHostMapping, VirtualHostMapping$> {
-  VirtualHostMapping applyTo(VirtualHostMapping entity) {
-    return entity.patchWithVirtualHostMapping(this);
-  }
-
-  VirtualHostMappingPatch withHostName(String? value) {
-    patchMap[VirtualHostMapping$.hostName] = value;
-    return this;
-  }
-
-  VirtualHostMappingPatch withFolderPath(String? value) {
-    patchMap[VirtualHostMapping$.folderPath] = value;
-    return this;
-  }
-
-  VirtualHostMappingPatch withAccessKind(HostResourceAccessKind? value) {
-    patchMap[VirtualHostMapping$.accessKind] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [VirtualHostMapping] query construction
-abstract final class VirtualHostMappingFields {
-  static const hostName = Field<VirtualHostMapping, String>(
-    'hostName',
-    _$hostName,
-  );
-
-  static const folderPath = Field<VirtualHostMapping, String>(
-    'folderPath',
-    _$folderPath,
-  );
-
-  static const accessKind = Field<VirtualHostMapping, HostResourceAccessKind>(
-    'accessKind',
-    _$accessKind,
-  );
-
-  static String _$hostName(VirtualHostMapping e) {
-    return e.hostName;
-  }
-
-  static String _$folderPath(VirtualHostMapping e) {
-    return e.folderPath;
-  }
-
-  static HostResourceAccessKind _$accessKind(VirtualHostMapping e) {
-    return e.accessKind;
-  }
-}
-
-extension VirtualHostMappingCompareE on VirtualHostMapping {
-  Map<String, dynamic> compareToVirtualHostMapping(VirtualHostMapping other) {
-    final Map<String, dynamic> diff = {};
-
-    if (hostName != other.hostName) {
-      diff['hostName'] = () => other.hostName;
-    }
-
-    if (folderPath != other.folderPath) {
-      diff['folderPath'] = () => other.folderPath;
-    }
-
-    if (accessKind != other.accessKind) {
-      diff['accessKind'] = () => other.accessKind;
-    }
-    return diff;
-  }
-}
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebViewEnvironmentSettings {
-  WebViewEnvironmentSettings({
-    String? this.browserExecutableFolder,
-    String? this.userDataFolder,
-    String? this.additionalBrowserArguments,
-    bool? this.allowSingleSignOnUsingOSPrimaryAccount,
-    String? this.language,
-    String? this.targetCompatibleBrowserVersion,
-    List<VirtualHostMapping>? this.virtualHostMappings,
+abstract interface class VirtualHostMappingCopyWith {
+  VirtualHostMapping call({
+    Object? hostNameWire,
+    Object? folderPathWire,
+    Object? accessKindWire,
   });
+}
 
-  factory WebViewEnvironmentSettings.fromJson(Map<String, dynamic> json) =>
-      _$WebViewEnvironmentSettingsFromJson(json);
+final class _VirtualHostMappingCopyWith implements VirtualHostMappingCopyWith {
+  const _VirtualHostMappingCopyWith(this._value);
+
+  final VirtualHostMapping _value;
+
+  @override
+  VirtualHostMapping call({
+    Object? hostNameWire = _sentinel,
+    Object? folderPathWire = _sentinel,
+    Object? accessKindWire = _sentinel,
+  }) {
+    _value;
+    return VirtualHostMapping.fromTrusted(
+      hostNameWire: _zorphyCopyWithIdentical(hostNameWire, _sentinel)
+          ? _value.hostNameWire
+          : hostNameWire as Object?,
+      folderPathWire: _zorphyCopyWithIdentical(folderPathWire, _sentinel)
+          ? _value.folderPathWire
+          : folderPathWire as Object?,
+      accessKindWire: _zorphyCopyWithIdentical(accessKindWire, _sentinel)
+          ? _value.accessKindWire
+          : accessKindWire as Object?,
+    );
+  }
+}
+
+class VirtualHostMappingMockData {
+  VirtualHostMappingMockData._();
+
+  static VirtualHostMapping single({int seed = 0, int depth = 0}) {
+    return VirtualHostMapping.fromTrusted();
+  }
+
+  static VirtualHostMapping? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<VirtualHostMapping> list({int count = 10}) {
+    return List<VirtualHostMapping>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+final class WebViewEnvironmentSettings
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$WebViewEnvironmentSettingsRich {
+  const WebViewEnvironmentSettings.fromTrusted({
+    this.browserExecutableFolder,
+    this.userDataFolder,
+    this.additionalBrowserArguments,
+    this.allowSingleSignOnUsingOSPrimaryAccount,
+    this.language,
+    this.targetCompatibleBrowserVersion,
+    this.virtualHostMappingsWire,
+  });
 
   final String? browserExecutableFolder;
 
@@ -298,589 +308,826 @@ class WebViewEnvironmentSettings {
 
   final String? targetCompatibleBrowserVersion;
 
-  @JsonKey(
-    toJson: _virtualHostMappingsToJson,
-    fromJson: _virtualHostMappingsFromJson,
-  )
-  final List<VirtualHostMapping>? virtualHostMappings;
+  final Object? virtualHostMappingsWire;
 
-  WebViewEnvironmentSettings copyWith({
-    String? browserExecutableFolder,
-    String? userDataFolder,
-    String? additionalBrowserArguments,
-    bool? allowSingleSignOnUsingOSPrimaryAccount,
-    String? language,
-    String? targetCompatibleBrowserVersion,
-    List<VirtualHostMapping>? virtualHostMappings,
-  }) {
-    return WebViewEnvironmentSettings(
-      browserExecutableFolder:
-          browserExecutableFolder ?? this.browserExecutableFolder,
-      userDataFolder: userDataFolder ?? this.userDataFolder,
-      additionalBrowserArguments:
-          additionalBrowserArguments ?? this.additionalBrowserArguments,
-      allowSingleSignOnUsingOSPrimaryAccount:
-          allowSingleSignOnUsingOSPrimaryAccount ??
-          this.allowSingleSignOnUsingOSPrimaryAccount,
-      language: language ?? this.language,
-      targetCompatibleBrowserVersion:
-          targetCompatibleBrowserVersion ?? this.targetCompatibleBrowserVersion,
-      virtualHostMappings: virtualHostMappings ?? this.virtualHostMappings,
-    );
-  }
+  static const WebViewEnvironmentSettingsLenses lenses =
+      WebViewEnvironmentSettingsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebViewEnvironmentSettings copyWithField<T>(
-    Field<WebViewEnvironmentSettings, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'browserExecutableFolder':
-        return copyWith(browserExecutableFolder: value as String?);
-      case 'userDataFolder':
-        return copyWith(userDataFolder: value as String?);
-      case 'additionalBrowserArguments':
-        return copyWith(additionalBrowserArguments: value as String?);
-      case 'allowSingleSignOnUsingOSPrimaryAccount':
-        return copyWith(allowSingleSignOnUsingOSPrimaryAccount: value as bool?);
-      case 'language':
-        return copyWith(language: value as String?);
-      case 'targetCompatibleBrowserVersion':
-        return copyWith(targetCompatibleBrowserVersion: value as String?);
-      case 'virtualHostMappings':
-        return copyWith(
-          virtualHostMappings: value as List<VirtualHostMapping>?,
-        );
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebViewEnvironmentSettings has no settable field with this name',
-        );
-    }
-  }
+  static const String browserExecutableFolderPointer =
+      '/browserExecutableFolder';
 
-  WebViewEnvironmentSettings copyWithWebViewEnvironmentSettings({
-    String? browserExecutableFolder,
-    String? userDataFolder,
-    String? additionalBrowserArguments,
-    bool? allowSingleSignOnUsingOSPrimaryAccount,
-    String? language,
-    String? targetCompatibleBrowserVersion,
-    List<VirtualHostMapping>? virtualHostMappings,
-  }) {
-    return copyWith(
-      browserExecutableFolder: browserExecutableFolder,
-      userDataFolder: userDataFolder,
-      additionalBrowserArguments: additionalBrowserArguments,
-      allowSingleSignOnUsingOSPrimaryAccount:
-          allowSingleSignOnUsingOSPrimaryAccount,
-      language: language,
-      targetCompatibleBrowserVersion: targetCompatibleBrowserVersion,
-      virtualHostMappings: virtualHostMappings,
-    );
-  }
+  static const String userDataFolderPointer = '/userDataFolder';
 
-  WebViewEnvironmentSettings patchWithWebViewEnvironmentSettings([
-    WebViewEnvironmentSettingsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? WebViewEnvironmentSettingsPatch();
-    final _patchMap = _patcher.patchMap;
-    return WebViewEnvironmentSettings(
-      browserExecutableFolder:
-          _patchMap.containsKey(
-            WebViewEnvironmentSettings$.browserExecutableFolder,
-          )
-          ? ((_patchMap[WebViewEnvironmentSettings$.browserExecutableFolder]
-                        is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                          .browserExecutableFolder](
-                        this.browserExecutableFolder,
-                      )
-                    : (_patchMap[WebViewEnvironmentSettings$
-                              .browserExecutableFolder]
-                          is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                              .browserExecutableFolder]
-                          .applyTo(this.browserExecutableFolder)
-                    : _patchMap[WebViewEnvironmentSettings$
-                          .browserExecutableFolder])
-                as String?
-          : this.browserExecutableFolder,
-      userDataFolder:
-          _patchMap.containsKey(WebViewEnvironmentSettings$.userDataFolder)
-          ? ((_patchMap[WebViewEnvironmentSettings$.userDataFolder] is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$.userDataFolder](
-                        this.userDataFolder,
-                      )
-                    : (_patchMap[WebViewEnvironmentSettings$.userDataFolder]
-                          is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$.userDataFolder]
-                          .applyTo(this.userDataFolder)
-                    : _patchMap[WebViewEnvironmentSettings$.userDataFolder])
-                as String?
-          : this.userDataFolder,
-      additionalBrowserArguments:
-          _patchMap.containsKey(
-            WebViewEnvironmentSettings$.additionalBrowserArguments,
-          )
-          ? ((_patchMap[WebViewEnvironmentSettings$.additionalBrowserArguments]
-                        is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                          .additionalBrowserArguments](
-                        this.additionalBrowserArguments,
-                      )
-                    : (_patchMap[WebViewEnvironmentSettings$
-                              .additionalBrowserArguments]
-                          is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                              .additionalBrowserArguments]
-                          .applyTo(this.additionalBrowserArguments)
-                    : _patchMap[WebViewEnvironmentSettings$
-                          .additionalBrowserArguments])
-                as String?
-          : this.additionalBrowserArguments,
-      allowSingleSignOnUsingOSPrimaryAccount:
-          _patchMap.containsKey(
-            WebViewEnvironmentSettings$.allowSingleSignOnUsingOSPrimaryAccount,
-          )
-          ? ((_patchMap[WebViewEnvironmentSettings$
-                            .allowSingleSignOnUsingOSPrimaryAccount]
-                        is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                          .allowSingleSignOnUsingOSPrimaryAccount](
-                        this.allowSingleSignOnUsingOSPrimaryAccount,
-                      )
-                    : (_patchMap[WebViewEnvironmentSettings$
-                              .allowSingleSignOnUsingOSPrimaryAccount]
-                          is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                              .allowSingleSignOnUsingOSPrimaryAccount]
-                          .applyTo(this.allowSingleSignOnUsingOSPrimaryAccount)
-                    : _patchMap[WebViewEnvironmentSettings$
-                          .allowSingleSignOnUsingOSPrimaryAccount])
-                as bool?
-          : this.allowSingleSignOnUsingOSPrimaryAccount,
-      language: _patchMap.containsKey(WebViewEnvironmentSettings$.language)
-          ? ((_patchMap[WebViewEnvironmentSettings$.language] is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$.language](
-                        this.language,
-                      )
-                    : (_patchMap[WebViewEnvironmentSettings$.language] is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$.language].applyTo(
-                        this.language,
-                      )
-                    : _patchMap[WebViewEnvironmentSettings$.language])
-                as String?
-          : this.language,
-      targetCompatibleBrowserVersion:
-          _patchMap.containsKey(
-            WebViewEnvironmentSettings$.targetCompatibleBrowserVersion,
-          )
-          ? ((_patchMap[WebViewEnvironmentSettings$
-                            .targetCompatibleBrowserVersion]
-                        is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                          .targetCompatibleBrowserVersion](
-                        this.targetCompatibleBrowserVersion,
-                      )
-                    : (_patchMap[WebViewEnvironmentSettings$
-                              .targetCompatibleBrowserVersion]
-                          is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                              .targetCompatibleBrowserVersion]
-                          .applyTo(this.targetCompatibleBrowserVersion)
-                    : _patchMap[WebViewEnvironmentSettings$
-                          .targetCompatibleBrowserVersion])
-                as String?
-          : this.targetCompatibleBrowserVersion,
-      virtualHostMappings:
-          _patchMap.containsKey(WebViewEnvironmentSettings$.virtualHostMappings)
-          ? ((_patchMap[WebViewEnvironmentSettings$.virtualHostMappings]
-                        is Function)
-                    ? _patchMap[WebViewEnvironmentSettings$
-                          .virtualHostMappings](this.virtualHostMappings)
-                    : (_patchMap[WebViewEnvironmentSettings$
-                              .virtualHostMappings]
-                          is Patch)
-                    ? _patchMap[WebViewEnvironmentSettings$.virtualHostMappings]
-                          .applyTo(this.virtualHostMappings)
-                    : _patchMap[WebViewEnvironmentSettings$
-                          .virtualHostMappings])
-                as List<VirtualHostMapping>?
-          : this.virtualHostMappings,
-    );
-  }
+  static const String additionalBrowserArgumentsPointer =
+      '/additionalBrowserArguments';
+
+  static const String allowSingleSignOnUsingOSPrimaryAccountPointer =
+      '/allowSingleSignOnUsingOSPrimaryAccount';
+
+  static const String languagePointer = '/language';
+
+  static const String targetCompatibleBrowserVersionPointer =
+      '/targetCompatibleBrowserVersion';
+
+  static const String virtualHostMappingsWirePointer = '/virtualHostMappings';
+
+  WebViewEnvironmentSettingsCopyWith get copyWith =>
+      _WebViewEnvironmentSettingsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebViewEnvironmentSettings &&
-        browserExecutableFolder == other.browserExecutableFolder &&
-        userDataFolder == other.userDataFolder &&
-        additionalBrowserArguments == other.additionalBrowserArguments &&
-        allowSingleSignOnUsingOSPrimaryAccount ==
+        this.browserExecutableFolder == other.browserExecutableFolder &&
+        this.userDataFolder == other.userDataFolder &&
+        this.additionalBrowserArguments == other.additionalBrowserArguments &&
+        this.allowSingleSignOnUsingOSPrimaryAccount ==
             other.allowSingleSignOnUsingOSPrimaryAccount &&
-        language == other.language &&
-        targetCompatibleBrowserVersion ==
+        this.language == other.language &&
+        this.targetCompatibleBrowserVersion ==
             other.targetCompatibleBrowserVersion &&
-        virtualHostMappings == other.virtualHostMappings;
+        this.virtualHostMappingsWire == other.virtualHostMappingsWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.browserExecutableFolder,
-      this.userDataFolder,
-      this.additionalBrowserArguments,
-      this.allowSingleSignOnUsingOSPrimaryAccount,
-      this.language,
-      this.targetCompatibleBrowserVersion,
-      this.virtualHostMappings,
+  int get hashCode => Object.hashAll([
+    browserExecutableFolder,
+    userDataFolder,
+    additionalBrowserArguments,
+    allowSingleSignOnUsingOSPrimaryAccount,
+    language,
+    targetCompatibleBrowserVersion,
+    virtualHostMappingsWire,
+  ]);
+
+  @override
+  String toString() =>
+      'WebViewEnvironmentSettings(browserExecutableFolder: ${browserExecutableFolder}, userDataFolder: ${userDataFolder}, additionalBrowserArguments: ${additionalBrowserArguments}, allowSingleSignOnUsingOSPrimaryAccount: ${allowSingleSignOnUsingOSPrimaryAccount}, language: ${language}, targetCompatibleBrowserVersion: ${targetCompatibleBrowserVersion}, virtualHostMappingsWire: ${virtualHostMappingsWire})';
+
+  List<VirtualHostMapping>? get virtualHostMappings =>
+      _virtualHostMappingsFromJson(virtualHostMappingsWire);
+
+  static ZorphyBoundaryResult<WebViewEnvironmentSettings> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebViewEnvironmentSettings>(
+        targetType: 'WebViewEnvironmentSettings',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'browserExecutableFolder',
+          'userDataFolder',
+          'additionalBrowserArguments',
+          'allowSingleSignOnUsingOSPrimaryAccount',
+          'language',
+          'targetCompatibleBrowserVersion',
+          'virtualHostMappings',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_browserExecutableFolder =
+        rawMap['browserExecutableFolder'];
+    String? _browserExecutableFolder;
+    if (raw_browserExecutableFolder != null) {
+      _browserExecutableFolder = _boundaryAs<String>(
+        raw_browserExecutableFolder,
+        browserExecutableFolderPointer,
+        violations,
+      );
+    }
+    final Object? raw_userDataFolder = rawMap['userDataFolder'];
+    String? _userDataFolder;
+    if (raw_userDataFolder != null) {
+      _userDataFolder = _boundaryAs<String>(
+        raw_userDataFolder,
+        userDataFolderPointer,
+        violations,
+      );
+    }
+    final Object? raw_additionalBrowserArguments =
+        rawMap['additionalBrowserArguments'];
+    String? _additionalBrowserArguments;
+    if (raw_additionalBrowserArguments != null) {
+      _additionalBrowserArguments = _boundaryAs<String>(
+        raw_additionalBrowserArguments,
+        additionalBrowserArgumentsPointer,
+        violations,
+      );
+    }
+    final Object? raw_allowSingleSignOnUsingOSPrimaryAccount =
+        rawMap['allowSingleSignOnUsingOSPrimaryAccount'];
+    bool? _allowSingleSignOnUsingOSPrimaryAccount;
+    if (raw_allowSingleSignOnUsingOSPrimaryAccount != null) {
+      _allowSingleSignOnUsingOSPrimaryAccount = _boundaryAs<bool>(
+        raw_allowSingleSignOnUsingOSPrimaryAccount,
+        allowSingleSignOnUsingOSPrimaryAccountPointer,
+        violations,
+      );
+    }
+    final Object? raw_language = rawMap['language'];
+    String? _language;
+    if (raw_language != null) {
+      _language = _boundaryAs<String>(
+        raw_language,
+        languagePointer,
+        violations,
+      );
+    }
+    final Object? raw_targetCompatibleBrowserVersion =
+        rawMap['targetCompatibleBrowserVersion'];
+    String? _targetCompatibleBrowserVersion;
+    if (raw_targetCompatibleBrowserVersion != null) {
+      _targetCompatibleBrowserVersion = _boundaryAs<String>(
+        raw_targetCompatibleBrowserVersion,
+        targetCompatibleBrowserVersionPointer,
+        violations,
+      );
+    }
+    final Object? raw_virtualHostMappingsWire = rawMap['virtualHostMappings'];
+    Object? _virtualHostMappingsWire;
+    if (raw_virtualHostMappingsWire != null) {
+      _virtualHostMappingsWire = _boundaryAs<Object>(
+        raw_virtualHostMappingsWire,
+        virtualHostMappingsWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebViewEnvironmentSettings>(
+        targetType: 'WebViewEnvironmentSettings',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebViewEnvironmentSettings>(
+      WebViewEnvironmentSettings.fromTrusted(
+        browserExecutableFolder: _browserExecutableFolder,
+        userDataFolder: _userDataFolder,
+        additionalBrowserArguments: _additionalBrowserArguments,
+        allowSingleSignOnUsingOSPrimaryAccount:
+            _allowSingleSignOnUsingOSPrimaryAccount,
+        language: _language,
+        targetCompatibleBrowserVersion: _targetCompatibleBrowserVersion,
+        virtualHostMappingsWire: _virtualHostMappingsWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'WebViewEnvironmentSettings(' +
-        'browserExecutableFolder: ${browserExecutableFolder}' +
-        ', ' +
-        'userDataFolder: ${userDataFolder}' +
-        ', ' +
-        'additionalBrowserArguments: ${additionalBrowserArguments}' +
-        ', ' +
-        'allowSingleSignOnUsingOSPrimaryAccount: ${allowSingleSignOnUsingOSPrimaryAccount}' +
-        ', ' +
-        'language: ${language}' +
-        ', ' +
-        'targetCompatibleBrowserVersion: ${targetCompatibleBrowserVersion}' +
-        ', ' +
-        'virtualHostMappings: ${virtualHostMappings})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebViewEnvironmentSettingsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebViewEnvironmentSettings',
+      );
     }
-    return json;
-  }
-}
-
-extension WebViewEnvironmentSettingsPropertyHelpers
-    on WebViewEnvironmentSettings {
-  bool get hasBrowserExecutableFolder {
-    return this.browserExecutableFolder?.isNotEmpty == true;
-  }
-
-  bool get noBrowserExecutableFolder {
-    return this.browserExecutableFolder?.isEmpty ?? true;
-  }
-
-  String get browserExecutableFolderRequired {
-    return this.browserExecutableFolder ??
-        (throw StateError('browserExecutableFolder is required but was null'));
-  }
-
-  bool get hasUserDataFolder {
-    return this.userDataFolder?.isNotEmpty == true;
-  }
-
-  bool get noUserDataFolder {
-    return this.userDataFolder?.isEmpty ?? true;
-  }
-
-  String get userDataFolderRequired {
-    return this.userDataFolder ??
-        (throw StateError('userDataFolder is required but was null'));
-  }
-
-  bool get hasAdditionalBrowserArguments {
-    return this.additionalBrowserArguments?.isNotEmpty == true;
+    final map = <String, Object?>{};
+    final _browserExecutableFolder = this.browserExecutableFolder;
+    if (_browserExecutableFolder != null) {
+      map['browserExecutableFolder'] = _browserExecutableFolder;
+    }
+    final _userDataFolder = this.userDataFolder;
+    if (_userDataFolder != null) {
+      map['userDataFolder'] = _userDataFolder;
+    }
+    final _additionalBrowserArguments = this.additionalBrowserArguments;
+    if (_additionalBrowserArguments != null) {
+      map['additionalBrowserArguments'] = _additionalBrowserArguments;
+    }
+    final _allowSingleSignOnUsingOSPrimaryAccount =
+        this.allowSingleSignOnUsingOSPrimaryAccount;
+    if (_allowSingleSignOnUsingOSPrimaryAccount != null) {
+      map['allowSingleSignOnUsingOSPrimaryAccount'] =
+          _allowSingleSignOnUsingOSPrimaryAccount;
+    }
+    final _language = this.language;
+    if (_language != null) {
+      map['language'] = _language;
+    }
+    final _targetCompatibleBrowserVersion = this.targetCompatibleBrowserVersion;
+    if (_targetCompatibleBrowserVersion != null) {
+      map['targetCompatibleBrowserVersion'] = _targetCompatibleBrowserVersion;
+    }
+    final _virtualHostMappingsWire = this.virtualHostMappingsWire;
+    if (_virtualHostMappingsWire != null) {
+      map['virtualHostMappings'] = _virtualHostMappingsWire;
+    }
+    return map;
   }
 
-  bool get noAdditionalBrowserArguments {
-    return this.additionalBrowserArguments?.isEmpty ?? true;
+  static ZorphyBoundaryResult<WebViewEnvironmentSettings> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return WebViewEnvironmentSettings.fromWire(json);
   }
 
-  String get additionalBrowserArgumentsRequired {
-    return this.additionalBrowserArguments ??
-        (throw StateError(
-          'additionalBrowserArguments is required but was null',
-        ));
-  }
-
-  bool get hasAllowSingleSignOnUsingOSPrimaryAccount {
-    return this.allowSingleSignOnUsingOSPrimaryAccount != null;
-  }
-
-  bool get noAllowSingleSignOnUsingOSPrimaryAccount {
-    return this.allowSingleSignOnUsingOSPrimaryAccount == null;
-  }
-
-  bool get allowSingleSignOnUsingOSPrimaryAccountRequired {
-    return this.allowSingleSignOnUsingOSPrimaryAccount ??
-        (throw StateError(
-          'allowSingleSignOnUsingOSPrimaryAccount is required but was null',
-        ));
-  }
-
-  bool get hasLanguage {
-    return this.language?.isNotEmpty == true;
-  }
-
-  bool get noLanguage {
-    return this.language?.isEmpty ?? true;
-  }
-
-  String get languageRequired {
-    return this.language ??
-        (throw StateError('language is required but was null'));
-  }
-
-  bool get hasTargetCompatibleBrowserVersion {
-    return this.targetCompatibleBrowserVersion?.isNotEmpty == true;
-  }
-
-  bool get noTargetCompatibleBrowserVersion {
-    return this.targetCompatibleBrowserVersion?.isEmpty ?? true;
-  }
-
-  String get targetCompatibleBrowserVersionRequired {
-    return this.targetCompatibleBrowserVersion ??
-        (throw StateError(
-          'targetCompatibleBrowserVersion is required but was null',
-        ));
-  }
-
-  List<VirtualHostMapping> get virtualHostMappingsRequired {
-    return this.virtualHostMappings ??
-        (throw StateError('virtualHostMappings is required but was null'));
-  }
-
-  bool get hasVirtualHostMappings {
-    return this.virtualHostMappings?.isNotEmpty ?? false;
-  }
-
-  bool get noVirtualHostMappings {
-    return this.virtualHostMappings?.isEmpty ?? true;
-  }
-}
-
-extension WebViewEnvironmentSettingsSerialization
-    on WebViewEnvironmentSettings {
   Map<String, dynamic> toJson() {
-    return _$WebViewEnvironmentSettingsToJson(this);
-  }
-}
-
-enum WebViewEnvironmentSettings$ {
-  browserExecutableFolder,
-  userDataFolder,
-  additionalBrowserArguments,
-  allowSingleSignOnUsingOSPrimaryAccount,
-  language,
-  targetCompatibleBrowserVersion,
-  virtualHostMappings,
-}
-
-class WebViewEnvironmentSettingsPatch
-    extends PatchBase<WebViewEnvironmentSettings, WebViewEnvironmentSettings$> {
-  WebViewEnvironmentSettings applyTo(WebViewEnvironmentSettings entity) {
-    return entity.patchWithWebViewEnvironmentSettings(this);
+    return toWire();
   }
 
-  WebViewEnvironmentSettingsPatch withBrowserExecutableFolder(String? value) {
-    patchMap[WebViewEnvironmentSettings$.browserExecutableFolder] = value;
-    return this;
-  }
-
-  WebViewEnvironmentSettingsPatch withUserDataFolder(String? value) {
-    patchMap[WebViewEnvironmentSettings$.userDataFolder] = value;
-    return this;
-  }
-
-  WebViewEnvironmentSettingsPatch withAdditionalBrowserArguments(
-    String? value,
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebViewEnvironmentSettings].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebViewEnvironmentSettings, Object?>? resolvePath(
+    String pointer,
   ) {
-    patchMap[WebViewEnvironmentSettings$.additionalBrowserArguments] = value;
-    return this;
+    return switch (pointer) {
+      browserExecutableFolderPointer =>
+        ZorphyLens<WebViewEnvironmentSettings, Object?>(
+          path: browserExecutableFolderPointer,
+          get: (root) => root.browserExecutableFolder,
+          set: (root, value) =>
+              root.copyWith(browserExecutableFolder: value as String?),
+        ),
+      userDataFolderPointer => ZorphyLens<WebViewEnvironmentSettings, Object?>(
+        path: userDataFolderPointer,
+        get: (root) => root.userDataFolder,
+        set: (root, value) => root.copyWith(userDataFolder: value as String?),
+      ),
+      additionalBrowserArgumentsPointer =>
+        ZorphyLens<WebViewEnvironmentSettings, Object?>(
+          path: additionalBrowserArgumentsPointer,
+          get: (root) => root.additionalBrowserArguments,
+          set: (root, value) =>
+              root.copyWith(additionalBrowserArguments: value as String?),
+        ),
+      allowSingleSignOnUsingOSPrimaryAccountPointer =>
+        ZorphyLens<WebViewEnvironmentSettings, Object?>(
+          path: allowSingleSignOnUsingOSPrimaryAccountPointer,
+          get: (root) => root.allowSingleSignOnUsingOSPrimaryAccount,
+          set: (root, value) => root.copyWith(
+            allowSingleSignOnUsingOSPrimaryAccount: value as bool?,
+          ),
+        ),
+      languagePointer => ZorphyLens<WebViewEnvironmentSettings, Object?>(
+        path: languagePointer,
+        get: (root) => root.language,
+        set: (root, value) => root.copyWith(language: value as String?),
+      ),
+      targetCompatibleBrowserVersionPointer =>
+        ZorphyLens<WebViewEnvironmentSettings, Object?>(
+          path: targetCompatibleBrowserVersionPointer,
+          get: (root) => root.targetCompatibleBrowserVersion,
+          set: (root, value) =>
+              root.copyWith(targetCompatibleBrowserVersion: value as String?),
+        ),
+      virtualHostMappingsWirePointer =>
+        ZorphyLens<WebViewEnvironmentSettings, Object?>(
+          path: virtualHostMappingsWirePointer,
+          get: (root) => root.virtualHostMappingsWire,
+          set: (root, value) =>
+              root.copyWith(virtualHostMappingsWire: value as Object?),
+        ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class WebViewEnvironmentSettingsCopyWith {
+  WebViewEnvironmentSettings call({
+    String? browserExecutableFolder,
+    String? userDataFolder,
+    String? additionalBrowserArguments,
+    bool? allowSingleSignOnUsingOSPrimaryAccount,
+    String? language,
+    String? targetCompatibleBrowserVersion,
+    Object? virtualHostMappingsWire,
+  });
+}
+
+final class _WebViewEnvironmentSettingsCopyWith
+    implements WebViewEnvironmentSettingsCopyWith {
+  const _WebViewEnvironmentSettingsCopyWith(this._value);
+
+  final WebViewEnvironmentSettings _value;
+
+  @override
+  WebViewEnvironmentSettings call({
+    Object? browserExecutableFolder = _sentinel,
+    Object? userDataFolder = _sentinel,
+    Object? additionalBrowserArguments = _sentinel,
+    Object? allowSingleSignOnUsingOSPrimaryAccount = _sentinel,
+    Object? language = _sentinel,
+    Object? targetCompatibleBrowserVersion = _sentinel,
+    Object? virtualHostMappingsWire = _sentinel,
+  }) {
+    _value;
+    return WebViewEnvironmentSettings.fromTrusted(
+      browserExecutableFolder:
+          _zorphyCopyWithIdentical(browserExecutableFolder, _sentinel)
+          ? _value.browserExecutableFolder
+          : browserExecutableFolder as String?,
+      userDataFolder: _zorphyCopyWithIdentical(userDataFolder, _sentinel)
+          ? _value.userDataFolder
+          : userDataFolder as String?,
+      additionalBrowserArguments:
+          _zorphyCopyWithIdentical(additionalBrowserArguments, _sentinel)
+          ? _value.additionalBrowserArguments
+          : additionalBrowserArguments as String?,
+      allowSingleSignOnUsingOSPrimaryAccount:
+          _zorphyCopyWithIdentical(
+            allowSingleSignOnUsingOSPrimaryAccount,
+            _sentinel,
+          )
+          ? _value.allowSingleSignOnUsingOSPrimaryAccount
+          : allowSingleSignOnUsingOSPrimaryAccount as bool?,
+      language: _zorphyCopyWithIdentical(language, _sentinel)
+          ? _value.language
+          : language as String?,
+      targetCompatibleBrowserVersion:
+          _zorphyCopyWithIdentical(targetCompatibleBrowserVersion, _sentinel)
+          ? _value.targetCompatibleBrowserVersion
+          : targetCompatibleBrowserVersion as String?,
+      virtualHostMappingsWire:
+          _zorphyCopyWithIdentical(virtualHostMappingsWire, _sentinel)
+          ? _value.virtualHostMappingsWire
+          : virtualHostMappingsWire as Object?,
+    );
+  }
+}
+
+class WebViewEnvironmentSettingsMockData {
+  WebViewEnvironmentSettingsMockData._();
+
+  static WebViewEnvironmentSettings single({int seed = 0, int depth = 0}) {
+    return WebViewEnvironmentSettings.fromTrusted(
+      browserExecutableFolder: 'browserexecutablefolder-${seed}',
+      userDataFolder: 'userdatafolder-${seed}',
+      additionalBrowserArguments: 'additionalbrowserarguments-${seed}',
+      allowSingleSignOnUsingOSPrimaryAccount: seed.isEven,
+      language: 'language-${seed}',
+      targetCompatibleBrowserVersion: 'targetcompatiblebrowserversion-${seed}',
+    );
   }
 
-  WebViewEnvironmentSettingsPatch withAllowSingleSignOnUsingOSPrimaryAccount(
+  static WebViewEnvironmentSettings? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebViewEnvironmentSettings> list({int count = 10}) {
+    return List<WebViewEnvironmentSettings>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [VirtualHostMapping] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `VirtualHostMapping.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class VirtualHostMappingLenses {
+  const VirtualHostMappingLenses();
+
+  ZorphyLens<VirtualHostMapping, Object?> get hostNameWire =>
+      const ZorphyLens<VirtualHostMapping, Object?>(
+        path: VirtualHostMapping.hostNameWirePointer,
+        get: _getHostNameWire,
+        set: _setHostNameWire,
+      );
+
+  static Object? _getHostNameWire(VirtualHostMapping root) => root.hostNameWire;
+
+  static VirtualHostMapping _setHostNameWire(
+    VirtualHostMapping root,
+    Object? value,
+  ) => root.copyWith(hostNameWire: value);
+
+  ZorphyLens<VirtualHostMapping, Object?> get folderPathWire =>
+      const ZorphyLens<VirtualHostMapping, Object?>(
+        path: VirtualHostMapping.folderPathWirePointer,
+        get: _getFolderPathWire,
+        set: _setFolderPathWire,
+      );
+
+  static Object? _getFolderPathWire(VirtualHostMapping root) =>
+      root.folderPathWire;
+
+  static VirtualHostMapping _setFolderPathWire(
+    VirtualHostMapping root,
+    Object? value,
+  ) => root.copyWith(folderPathWire: value);
+
+  ZorphyLens<VirtualHostMapping, Object?> get accessKindWire =>
+      const ZorphyLens<VirtualHostMapping, Object?>(
+        path: VirtualHostMapping.accessKindWirePointer,
+        get: _getAccessKindWire,
+        set: _setAccessKindWire,
+      );
+
+  static Object? _getAccessKindWire(VirtualHostMapping root) =>
+      root.accessKindWire;
+
+  static VirtualHostMapping _setAccessKindWire(
+    VirtualHostMapping root,
+    Object? value,
+  ) => root.copyWith(accessKindWire: value);
+}
+
+/// Typed lenses over [WebViewEnvironmentSettings] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebViewEnvironmentSettings.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebViewEnvironmentSettingsLenses {
+  const WebViewEnvironmentSettingsLenses();
+
+  ZorphyLens<WebViewEnvironmentSettings, String?> get browserExecutableFolder =>
+      const ZorphyLens<WebViewEnvironmentSettings, String?>(
+        path: WebViewEnvironmentSettings.browserExecutableFolderPointer,
+        get: _getBrowserExecutableFolder,
+        set: _setBrowserExecutableFolder,
+      );
+
+  static String? _getBrowserExecutableFolder(WebViewEnvironmentSettings root) =>
+      root.browserExecutableFolder;
+
+  static WebViewEnvironmentSettings _setBrowserExecutableFolder(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(browserExecutableFolder: value);
+
+  ZorphyLens<WebViewEnvironmentSettings, String?> get userDataFolder =>
+      const ZorphyLens<WebViewEnvironmentSettings, String?>(
+        path: WebViewEnvironmentSettings.userDataFolderPointer,
+        get: _getUserDataFolder,
+        set: _setUserDataFolder,
+      );
+
+  static String? _getUserDataFolder(WebViewEnvironmentSettings root) =>
+      root.userDataFolder;
+
+  static WebViewEnvironmentSettings _setUserDataFolder(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(userDataFolder: value);
+
+  ZorphyLens<WebViewEnvironmentSettings, String?>
+  get additionalBrowserArguments =>
+      const ZorphyLens<WebViewEnvironmentSettings, String?>(
+        path: WebViewEnvironmentSettings.additionalBrowserArgumentsPointer,
+        get: _getAdditionalBrowserArguments,
+        set: _setAdditionalBrowserArguments,
+      );
+
+  static String? _getAdditionalBrowserArguments(
+    WebViewEnvironmentSettings root,
+  ) => root.additionalBrowserArguments;
+
+  static WebViewEnvironmentSettings _setAdditionalBrowserArguments(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(additionalBrowserArguments: value);
+
+  ZorphyLens<WebViewEnvironmentSettings, bool?>
+  get allowSingleSignOnUsingOSPrimaryAccount =>
+      const ZorphyLens<WebViewEnvironmentSettings, bool?>(
+        path: WebViewEnvironmentSettings
+            .allowSingleSignOnUsingOSPrimaryAccountPointer,
+        get: _getAllowSingleSignOnUsingOSPrimaryAccount,
+        set: _setAllowSingleSignOnUsingOSPrimaryAccount,
+      );
+
+  static bool? _getAllowSingleSignOnUsingOSPrimaryAccount(
+    WebViewEnvironmentSettings root,
+  ) => root.allowSingleSignOnUsingOSPrimaryAccount;
+
+  static WebViewEnvironmentSettings _setAllowSingleSignOnUsingOSPrimaryAccount(
+    WebViewEnvironmentSettings root,
     bool? value,
-  ) {
-    patchMap[WebViewEnvironmentSettings$
-            .allowSingleSignOnUsingOSPrimaryAccount] =
-        value;
-    return this;
-  }
+  ) => root.copyWith(allowSingleSignOnUsingOSPrimaryAccount: value);
 
-  WebViewEnvironmentSettingsPatch withLanguage(String? value) {
-    patchMap[WebViewEnvironmentSettings$.language] = value;
-    return this;
-  }
+  ZorphyLens<WebViewEnvironmentSettings, String?> get language =>
+      const ZorphyLens<WebViewEnvironmentSettings, String?>(
+        path: WebViewEnvironmentSettings.languagePointer,
+        get: _getLanguage,
+        set: _setLanguage,
+      );
 
-  WebViewEnvironmentSettingsPatch withTargetCompatibleBrowserVersion(
+  static String? _getLanguage(WebViewEnvironmentSettings root) => root.language;
+
+  static WebViewEnvironmentSettings _setLanguage(
+    WebViewEnvironmentSettings root,
     String? value,
-  ) {
-    patchMap[WebViewEnvironmentSettings$.targetCompatibleBrowserVersion] =
-        value;
-    return this;
-  }
+  ) => root.copyWith(language: value);
 
-  WebViewEnvironmentSettingsPatch withVirtualHostMappings(
-    List<VirtualHostMapping>? value,
-  ) {
-    patchMap[WebViewEnvironmentSettings$.virtualHostMappings] = value;
-    return this;
-  }
+  ZorphyLens<WebViewEnvironmentSettings, String?>
+  get targetCompatibleBrowserVersion =>
+      const ZorphyLens<WebViewEnvironmentSettings, String?>(
+        path: WebViewEnvironmentSettings.targetCompatibleBrowserVersionPointer,
+        get: _getTargetCompatibleBrowserVersion,
+        set: _setTargetCompatibleBrowserVersion,
+      );
 
-  WebViewEnvironmentSettingsPatch updateVirtualHostMappingsAt(
-    int index,
-    VirtualHostMappingPatch Function(VirtualHostMappingPatch) patch,
-  ) {
-    patchMap[WebViewEnvironmentSettings$.virtualHostMappings] =
-        (List<dynamic> list) {
-          var updatedList = List<VirtualHostMapping>.from(list);
-          if (index >= 0 && index < updatedList.length) {
-            updatedList[index] = patch(VirtualHostMappingPatch())
-                .applyTo(updatedList[index] as VirtualHostMapping);
-          }
-          return updatedList;
-        };
-    return this;
-  }
+  static String? _getTargetCompatibleBrowserVersion(
+    WebViewEnvironmentSettings root,
+  ) => root.targetCompatibleBrowserVersion;
+
+  static WebViewEnvironmentSettings _setTargetCompatibleBrowserVersion(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(targetCompatibleBrowserVersion: value);
+
+  ZorphyLens<WebViewEnvironmentSettings, Object?> get virtualHostMappingsWire =>
+      const ZorphyLens<WebViewEnvironmentSettings, Object?>(
+        path: WebViewEnvironmentSettings.virtualHostMappingsWirePointer,
+        get: _getVirtualHostMappingsWire,
+        set: _setVirtualHostMappingsWire,
+      );
+
+  static Object? _getVirtualHostMappingsWire(WebViewEnvironmentSettings root) =>
+      root.virtualHostMappingsWire;
+
+  static WebViewEnvironmentSettings _setVirtualHostMappingsWire(
+    WebViewEnvironmentSettings root,
+    Object? value,
+  ) => root.copyWith(virtualHostMappingsWire: value);
 }
 
-/// Field descriptors for [WebViewEnvironmentSettings] query construction
+/// Typed field descriptors over [VirtualHostMapping] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `VirtualHostMappingFields.all`.
+abstract final class VirtualHostMappingFields {
+  static const ZorphyField<VirtualHostMapping, Object?> hostNameWire =
+      ZorphyField<VirtualHostMapping, Object?>(
+        name: 'hostNameWire',
+        jsonKey: 'hostName',
+        pointer: VirtualHostMapping.hostNameWirePointer,
+        wireName: 'hostName',
+        get: _getHostNameWire,
+        set: _setHostNameWire,
+      );
+
+  static const ZorphyField<VirtualHostMapping, Object?> folderPathWire =
+      ZorphyField<VirtualHostMapping, Object?>(
+        name: 'folderPathWire',
+        jsonKey: 'folderPath',
+        pointer: VirtualHostMapping.folderPathWirePointer,
+        wireName: 'folderPath',
+        get: _getFolderPathWire,
+        set: _setFolderPathWire,
+      );
+
+  static const ZorphyField<VirtualHostMapping, Object?> accessKindWire =
+      ZorphyField<VirtualHostMapping, Object?>(
+        name: 'accessKindWire',
+        jsonKey: 'accessKind',
+        pointer: VirtualHostMapping.accessKindWirePointer,
+        wireName: 'accessKind',
+        get: _getAccessKindWire,
+        set: _setAccessKindWire,
+      );
+
+  static final List<ZorphyField<VirtualHostMapping, Object?>> all =
+      List.unmodifiable([
+        hostNameWire.asObject,
+        folderPathWire.asObject,
+        accessKindWire.asObject,
+      ]);
+
+  static Object? _getHostNameWire(VirtualHostMapping root) => root.hostNameWire;
+
+  static VirtualHostMapping _setHostNameWire(
+    VirtualHostMapping root,
+    Object? value,
+  ) => root.copyWith(hostNameWire: value);
+
+  static Object? _getFolderPathWire(VirtualHostMapping root) =>
+      root.folderPathWire;
+
+  static VirtualHostMapping _setFolderPathWire(
+    VirtualHostMapping root,
+    Object? value,
+  ) => root.copyWith(folderPathWire: value);
+
+  static Object? _getAccessKindWire(VirtualHostMapping root) =>
+      root.accessKindWire;
+
+  static VirtualHostMapping _setAccessKindWire(
+    VirtualHostMapping root,
+    Object? value,
+  ) => root.copyWith(accessKindWire: value);
+}
+
+/// Typed field descriptors over [WebViewEnvironmentSettings] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebViewEnvironmentSettingsFields.all`.
 abstract final class WebViewEnvironmentSettingsFields {
-  static const browserExecutableFolder =
-      Field<WebViewEnvironmentSettings, String?>(
-        'browserExecutableFolder',
-        _$browserExecutableFolder,
-      );
-
-  static const userDataFolder = Field<WebViewEnvironmentSettings, String?>(
-    'userDataFolder',
-    _$userDataFolder,
+  static const ZorphyField<WebViewEnvironmentSettings, String?>
+  browserExecutableFolder = ZorphyField<WebViewEnvironmentSettings, String?>(
+    name: 'browserExecutableFolder',
+    jsonKey: 'browserExecutableFolder',
+    pointer: WebViewEnvironmentSettings.browserExecutableFolderPointer,
+    get: _getBrowserExecutableFolder,
+    set: _setBrowserExecutableFolder,
   );
 
-  static const additionalBrowserArguments =
-      Field<WebViewEnvironmentSettings, String?>(
-        'additionalBrowserArguments',
-        _$additionalBrowserArguments,
+  static const ZorphyField<WebViewEnvironmentSettings, String?> userDataFolder =
+      ZorphyField<WebViewEnvironmentSettings, String?>(
+        name: 'userDataFolder',
+        jsonKey: 'userDataFolder',
+        pointer: WebViewEnvironmentSettings.userDataFolderPointer,
+        get: _getUserDataFolder,
+        set: _setUserDataFolder,
       );
 
-  static const allowSingleSignOnUsingOSPrimaryAccount =
-      Field<WebViewEnvironmentSettings, bool?>(
-        'allowSingleSignOnUsingOSPrimaryAccount',
-        _$allowSingleSignOnUsingOSPrimaryAccount,
-      );
-
-  static const language = Field<WebViewEnvironmentSettings, String?>(
-    'language',
-    _$language,
+  static const ZorphyField<WebViewEnvironmentSettings, String?>
+  additionalBrowserArguments = ZorphyField<WebViewEnvironmentSettings, String?>(
+    name: 'additionalBrowserArguments',
+    jsonKey: 'additionalBrowserArguments',
+    pointer: WebViewEnvironmentSettings.additionalBrowserArgumentsPointer,
+    get: _getAdditionalBrowserArguments,
+    set: _setAdditionalBrowserArguments,
   );
 
-  static const targetCompatibleBrowserVersion =
-      Field<WebViewEnvironmentSettings, String?>(
-        'targetCompatibleBrowserVersion',
-        _$targetCompatibleBrowserVersion,
+  static const ZorphyField<WebViewEnvironmentSettings, bool?>
+  allowSingleSignOnUsingOSPrimaryAccount =
+      ZorphyField<WebViewEnvironmentSettings, bool?>(
+        name: 'allowSingleSignOnUsingOSPrimaryAccount',
+        jsonKey: 'allowSingleSignOnUsingOSPrimaryAccount',
+        pointer: WebViewEnvironmentSettings
+            .allowSingleSignOnUsingOSPrimaryAccountPointer,
+        get: _getAllowSingleSignOnUsingOSPrimaryAccount,
+        set: _setAllowSingleSignOnUsingOSPrimaryAccount,
       );
 
-  static const virtualHostMappings =
-      Field<WebViewEnvironmentSettings, List<VirtualHostMapping>?>(
-        'virtualHostMappings',
-        _$virtualHostMappings,
+  static const ZorphyField<WebViewEnvironmentSettings, String?> language =
+      ZorphyField<WebViewEnvironmentSettings, String?>(
+        name: 'language',
+        jsonKey: 'language',
+        pointer: WebViewEnvironmentSettings.languagePointer,
+        get: _getLanguage,
+        set: _setLanguage,
       );
 
-  static String? _$browserExecutableFolder(WebViewEnvironmentSettings e) {
-    return e.browserExecutableFolder;
-  }
+  static const ZorphyField<WebViewEnvironmentSettings, String?>
+  targetCompatibleBrowserVersion =
+      ZorphyField<WebViewEnvironmentSettings, String?>(
+        name: 'targetCompatibleBrowserVersion',
+        jsonKey: 'targetCompatibleBrowserVersion',
+        pointer:
+            WebViewEnvironmentSettings.targetCompatibleBrowserVersionPointer,
+        get: _getTargetCompatibleBrowserVersion,
+        set: _setTargetCompatibleBrowserVersion,
+      );
 
-  static String? _$userDataFolder(WebViewEnvironmentSettings e) {
-    return e.userDataFolder;
-  }
+  static const ZorphyField<WebViewEnvironmentSettings, Object?>
+  virtualHostMappingsWire = ZorphyField<WebViewEnvironmentSettings, Object?>(
+    name: 'virtualHostMappingsWire',
+    jsonKey: 'virtualHostMappings',
+    pointer: WebViewEnvironmentSettings.virtualHostMappingsWirePointer,
+    wireName: 'virtualHostMappings',
+    get: _getVirtualHostMappingsWire,
+    set: _setVirtualHostMappingsWire,
+  );
 
-  static String? _$additionalBrowserArguments(WebViewEnvironmentSettings e) {
-    return e.additionalBrowserArguments;
-  }
+  static final List<ZorphyField<WebViewEnvironmentSettings, Object?>> all =
+      List.unmodifiable([
+        browserExecutableFolder.asObject,
+        userDataFolder.asObject,
+        additionalBrowserArguments.asObject,
+        allowSingleSignOnUsingOSPrimaryAccount.asObject,
+        language.asObject,
+        targetCompatibleBrowserVersion.asObject,
+        virtualHostMappingsWire.asObject,
+      ]);
 
-  static bool? _$allowSingleSignOnUsingOSPrimaryAccount(
-    WebViewEnvironmentSettings e,
-  ) {
-    return e.allowSingleSignOnUsingOSPrimaryAccount;
-  }
+  static String? _getBrowserExecutableFolder(WebViewEnvironmentSettings root) =>
+      root.browserExecutableFolder;
 
-  static String? _$language(WebViewEnvironmentSettings e) {
-    return e.language;
-  }
+  static WebViewEnvironmentSettings _setBrowserExecutableFolder(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(browserExecutableFolder: value);
 
-  static String? _$targetCompatibleBrowserVersion(
-    WebViewEnvironmentSettings e,
-  ) {
-    return e.targetCompatibleBrowserVersion;
-  }
+  static String? _getUserDataFolder(WebViewEnvironmentSettings root) =>
+      root.userDataFolder;
 
-  static List<VirtualHostMapping>? _$virtualHostMappings(
-    WebViewEnvironmentSettings e,
-  ) {
-    return e.virtualHostMappings;
-  }
-}
+  static WebViewEnvironmentSettings _setUserDataFolder(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(userDataFolder: value);
 
-extension WebViewEnvironmentSettingsCompareE on WebViewEnvironmentSettings {
-  Map<String, dynamic> compareToWebViewEnvironmentSettings(
-    WebViewEnvironmentSettings other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static String? _getAdditionalBrowserArguments(
+    WebViewEnvironmentSettings root,
+  ) => root.additionalBrowserArguments;
 
-    if (browserExecutableFolder != other.browserExecutableFolder) {
-      diff['browserExecutableFolder'] = () => other.browserExecutableFolder;
-    }
+  static WebViewEnvironmentSettings _setAdditionalBrowserArguments(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(additionalBrowserArguments: value);
 
-    if (userDataFolder != other.userDataFolder) {
-      diff['userDataFolder'] = () => other.userDataFolder;
-    }
+  static bool? _getAllowSingleSignOnUsingOSPrimaryAccount(
+    WebViewEnvironmentSettings root,
+  ) => root.allowSingleSignOnUsingOSPrimaryAccount;
 
-    if (additionalBrowserArguments != other.additionalBrowserArguments) {
-      diff['additionalBrowserArguments'] = () =>
-          other.additionalBrowserArguments;
-    }
+  static WebViewEnvironmentSettings _setAllowSingleSignOnUsingOSPrimaryAccount(
+    WebViewEnvironmentSettings root,
+    bool? value,
+  ) => root.copyWith(allowSingleSignOnUsingOSPrimaryAccount: value);
 
-    if (allowSingleSignOnUsingOSPrimaryAccount !=
-        other.allowSingleSignOnUsingOSPrimaryAccount) {
-      diff['allowSingleSignOnUsingOSPrimaryAccount'] = () =>
-          other.allowSingleSignOnUsingOSPrimaryAccount;
-    }
+  static String? _getLanguage(WebViewEnvironmentSettings root) => root.language;
 
-    if (language != other.language) {
-      diff['language'] = () => other.language;
-    }
+  static WebViewEnvironmentSettings _setLanguage(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(language: value);
 
-    if (targetCompatibleBrowserVersion !=
-        other.targetCompatibleBrowserVersion) {
-      diff['targetCompatibleBrowserVersion'] = () =>
-          other.targetCompatibleBrowserVersion;
-    }
+  static String? _getTargetCompatibleBrowserVersion(
+    WebViewEnvironmentSettings root,
+  ) => root.targetCompatibleBrowserVersion;
 
-    if (virtualHostMappings != other.virtualHostMappings) {
-      diff['virtualHostMappings'] = () => other.virtualHostMappings;
-    }
-    return diff;
-  }
+  static WebViewEnvironmentSettings _setTargetCompatibleBrowserVersion(
+    WebViewEnvironmentSettings root,
+    String? value,
+  ) => root.copyWith(targetCompatibleBrowserVersion: value);
+
+  static Object? _getVirtualHostMappingsWire(WebViewEnvironmentSettings root) =>
+      root.virtualHostMappingsWire;
+
+  static WebViewEnvironmentSettings _setVirtualHostMappingsWire(
+    WebViewEnvironmentSettings root,
+    Object? value,
+  ) => root.copyWith(virtualHostMappingsWire: value);
 }

@@ -1,241 +1,387 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'web_message.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class WebMessage {
-  WebMessage({
-    dynamic this.data,
-    WebMessageType? type,
-    List<IWebMessagePort>? this.ports,
-  }) : this.type = type ?? WebMessageType.STRING;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory WebMessage.fromJson(Map<String, dynamic> json) =>
-      _$WebMessageFromJson(json);
+final class WebMessage
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$WebMessageRich {
+  const WebMessage.fromTrusted({this.dataWire, this.typeWire, this.portsWire});
 
-  final dynamic data;
+  final Object? dataWire;
 
-  @JsonKey(
-    defaultValue: WebMessageType.STRING,
-    toJson: _typeToJson,
-    fromJson: _typeFromJson,
-  )
-  final WebMessageType type;
+  final Object? typeWire;
 
-  @JsonKey(toJson: _portsToJson, fromJson: _portsFromJson)
-  final List<IWebMessagePort>? ports;
+  final Object? portsWire;
 
-  WebMessage copyWith({
-    dynamic data,
-    WebMessageType? type,
-    List<IWebMessagePort>? ports,
-  }) {
-    return WebMessage(
-      data: data ?? this.data,
-      type: type ?? this.type,
-      ports: ports ?? this.ports,
-    );
-  }
+  static const WebMessageLenses lenses = WebMessageLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  WebMessage copyWithField<T>(Field<WebMessage, T> field, T value) {
-    switch (field.name) {
-      case 'data':
-        return copyWith(data: value as dynamic);
-      case 'type':
-        return copyWith(type: value as WebMessageType);
-      case 'ports':
-        return copyWith(ports: value as List<IWebMessagePort>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'WebMessage has no settable field with this name',
-        );
-    }
-  }
+  static const String dataWirePointer = '/data';
 
-  WebMessage copyWithWebMessage({
-    dynamic data,
-    WebMessageType? type,
-    List<IWebMessagePort>? ports,
-  }) {
-    return copyWith(data: data, type: type, ports: ports);
-  }
+  static const String typeWirePointer = '/type';
 
-  WebMessage patchWithWebMessage([WebMessagePatch? patchInput]) {
-    final _patcher = patchInput ?? WebMessagePatch();
-    final _patchMap = _patcher.patchMap;
-    return WebMessage(
-      data: _patchMap.containsKey(WebMessage$.data)
-          ? ((_patchMap[WebMessage$.data] is Function)
-                    ? _patchMap[WebMessage$.data](this.data)
-                    : (_patchMap[WebMessage$.data] is Patch)
-                    ? _patchMap[WebMessage$.data].applyTo(this.data)
-                    : _patchMap[WebMessage$.data])
-                as dynamic
-          : this.data,
-      type: _patchMap.containsKey(WebMessage$.type)
-          ? ((_patchMap[WebMessage$.type] is Function)
-                    ? _patchMap[WebMessage$.type](this.type)
-                    : (_patchMap[WebMessage$.type] is Patch)
-                    ? _patchMap[WebMessage$.type].applyTo(this.type)
-                    : _patchMap[WebMessage$.type])
-                as WebMessageType
-          : this.type,
-      ports: _patchMap.containsKey(WebMessage$.ports)
-          ? ((_patchMap[WebMessage$.ports] is Function)
-                    ? _patchMap[WebMessage$.ports](this.ports)
-                    : (_patchMap[WebMessage$.ports] is Patch)
-                    ? _patchMap[WebMessage$.ports].applyTo(this.ports)
-                    : _patchMap[WebMessage$.ports])
-                as List<IWebMessagePort>?
-          : this.ports,
-    );
-  }
+  static const String portsWirePointer = '/ports';
+
+  WebMessageCopyWith get copyWith => _WebMessageCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is WebMessage &&
-        data == other.data &&
-        type == other.type &&
-        ports == other.ports;
+        this.dataWire == other.dataWire &&
+        this.typeWire == other.typeWire &&
+        this.portsWire == other.portsWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.data, this.type, this.ports);
-  }
+  int get hashCode => Object.hashAll([dataWire, typeWire, portsWire]);
 
   @override
-  String toString() {
-    return 'WebMessage(' +
-        'data: ${data}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'ports: ${ports})';
-  }
+  String toString() =>
+      'WebMessage(dataWire: ${dataWire}, typeWire: ${typeWire}, portsWire: ${portsWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$WebMessageToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  dynamic get data => dataWire;
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  WebMessageType get type =>
+      typeWire == null ? WebMessageType.STRING : _typeFromJson(typeWire);
+
+  List<IWebMessagePort>? get ports => _portsFromJson(portsWire);
+
+  static ZorphyBoundaryResult<WebMessage> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<WebMessage>(
+        targetType: 'WebMessage',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'data', 'type', 'ports'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_dataWire = rawMap['data'];
+    Object? _dataWire;
+    if (raw_dataWire != null) {
+      _dataWire = _boundaryAs<Object>(
+        raw_dataWire,
+        dataWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_typeWire = rawMap['type'];
+    Object? _typeWire;
+    if (raw_typeWire != null) {
+      _typeWire = _boundaryAs<Object>(
+        raw_typeWire,
+        typeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_portsWire = rawMap['ports'];
+    Object? _portsWire;
+    if (raw_portsWire != null) {
+      _portsWire = _boundaryAs<Object>(
+        raw_portsWire,
+        portsWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<WebMessage>(
+        targetType: 'WebMessage',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<WebMessage>(
+      WebMessage.fromTrusted(
+        dataWire: _dataWire,
+        typeWire: _typeWire,
+        portsWire: _portsWire,
+      ),
+    );
   }
-}
 
-extension WebMessagePropertyHelpers on WebMessage {
-  bool get isTypeSTRING {
-    return this.type == WebMessageType.STRING;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding WebMessage',
+      );
+    }
+    final map = <String, Object?>{};
+    final _dataWire = this.dataWire;
+    if (_dataWire != null) {
+      map['data'] = _dataWire;
+    }
+    final _typeWire = this.typeWire;
+    if (_typeWire != null) {
+      map['type'] = _typeWire;
+    }
+    final _portsWire = this.portsWire;
+    if (_portsWire != null) {
+      map['ports'] = _portsWire;
+    }
+    return map;
   }
 
-  bool get isTypeARRAY_BUFFER {
-    return this.type == WebMessageType.ARRAY_BUFFER;
+  static ZorphyBoundaryResult<WebMessage> fromJson(Map<String, dynamic> json) {
+    return WebMessage.fromWire(json);
   }
 
-  List<IWebMessagePort> get portsRequired {
-    return this.ports ?? (throw StateError('ports is required but was null'));
-  }
-
-  bool get hasPorts {
-    return this.ports?.isNotEmpty ?? false;
-  }
-
-  bool get noPorts {
-    return this.ports?.isEmpty ?? true;
-  }
-}
-
-extension WebMessageSerialization on WebMessage {
   Map<String, dynamic> toJson() {
-    return _$WebMessageToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [WebMessage].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<WebMessage, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dataWirePointer => ZorphyLens<WebMessage, Object?>(
+        path: dataWirePointer,
+        get: (root) => root.dataWire,
+        set: (root, value) => root.copyWith(dataWire: value as Object?),
+      ),
+      typeWirePointer => ZorphyLens<WebMessage, Object?>(
+        path: typeWirePointer,
+        get: (root) => root.typeWire,
+        set: (root, value) => root.copyWith(typeWire: value as Object?),
+      ),
+      portsWirePointer => ZorphyLens<WebMessage, Object?>(
+        path: portsWirePointer,
+        get: (root) => root.portsWire,
+        set: (root, value) => root.copyWith(portsWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum WebMessage$ { data, type, ports }
+abstract interface class WebMessageCopyWith {
+  WebMessage call({Object? dataWire, Object? typeWire, Object? portsWire});
+}
 
-class WebMessagePatch extends PatchBase<WebMessage, WebMessage$> {
-  WebMessage applyTo(WebMessage entity) {
-    return entity.patchWithWebMessage(this);
-  }
+final class _WebMessageCopyWith implements WebMessageCopyWith {
+  const _WebMessageCopyWith(this._value);
 
-  WebMessagePatch withData(dynamic value) {
-    patchMap[WebMessage$.data] = value;
-    return this;
-  }
+  final WebMessage _value;
 
-  WebMessagePatch withType(WebMessageType? value) {
-    patchMap[WebMessage$.type] = value;
-    return this;
-  }
-
-  WebMessagePatch withPorts(List<IWebMessagePort>? value) {
-    patchMap[WebMessage$.ports] = value;
-    return this;
+  @override
+  WebMessage call({
+    Object? dataWire = _sentinel,
+    Object? typeWire = _sentinel,
+    Object? portsWire = _sentinel,
+  }) {
+    _value;
+    return WebMessage.fromTrusted(
+      dataWire: _zorphyCopyWithIdentical(dataWire, _sentinel)
+          ? _value.dataWire
+          : dataWire as Object?,
+      typeWire: _zorphyCopyWithIdentical(typeWire, _sentinel)
+          ? _value.typeWire
+          : typeWire as Object?,
+      portsWire: _zorphyCopyWithIdentical(portsWire, _sentinel)
+          ? _value.portsWire
+          : portsWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [WebMessage] query construction
-abstract final class WebMessageFields {
-  static const data = Field<WebMessage, dynamic>('data', _$data);
+class WebMessageMockData {
+  WebMessageMockData._();
 
-  static const type = Field<WebMessage, WebMessageType>('type', _$type);
+  static WebMessage single({int seed = 0, int depth = 0}) {
+    return WebMessage.fromTrusted();
+  }
 
-  static const ports = Field<WebMessage, List<IWebMessagePort>?>(
-    'ports',
-    _$ports,
+  static WebMessage? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<WebMessage> list({int count = 10}) {
+    return List<WebMessage>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static dynamic _$data(WebMessage e) {
-    return e.data;
-  }
-
-  static WebMessageType _$type(WebMessage e) {
-    return e.type;
-  }
-
-  static List<IWebMessagePort>? _$ports(WebMessage e) {
-    return e.ports;
-  }
+  return null;
 }
 
-extension WebMessageCompareE on WebMessage {
-  Map<String, dynamic> compareToWebMessage(WebMessage other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [WebMessage] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `WebMessage.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class WebMessageLenses {
+  const WebMessageLenses();
 
-    if (data != other.data) {
-      diff['data'] = () => other.data;
-    }
+  ZorphyLens<WebMessage, Object?> get dataWire =>
+      const ZorphyLens<WebMessage, Object?>(
+        path: WebMessage.dataWirePointer,
+        get: _getDataWire,
+        set: _setDataWire,
+      );
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static Object? _getDataWire(WebMessage root) => root.dataWire;
 
-    if (ports != other.ports) {
-      diff['ports'] = () => other.ports;
-    }
-    return diff;
-  }
+  static WebMessage _setDataWire(WebMessage root, Object? value) =>
+      root.copyWith(dataWire: value);
+
+  ZorphyLens<WebMessage, Object?> get typeWire =>
+      const ZorphyLens<WebMessage, Object?>(
+        path: WebMessage.typeWirePointer,
+        get: _getTypeWire,
+        set: _setTypeWire,
+      );
+
+  static Object? _getTypeWire(WebMessage root) => root.typeWire;
+
+  static WebMessage _setTypeWire(WebMessage root, Object? value) =>
+      root.copyWith(typeWire: value);
+
+  ZorphyLens<WebMessage, Object?> get portsWire =>
+      const ZorphyLens<WebMessage, Object?>(
+        path: WebMessage.portsWirePointer,
+        get: _getPortsWire,
+        set: _setPortsWire,
+      );
+
+  static Object? _getPortsWire(WebMessage root) => root.portsWire;
+
+  static WebMessage _setPortsWire(WebMessage root, Object? value) =>
+      root.copyWith(portsWire: value);
+}
+
+/// Typed field descriptors over [WebMessage] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `WebMessageFields.all`.
+abstract final class WebMessageFields {
+  static const ZorphyField<WebMessage, Object?> dataWire =
+      ZorphyField<WebMessage, Object?>(
+        name: 'dataWire',
+        jsonKey: 'data',
+        pointer: WebMessage.dataWirePointer,
+        wireName: 'data',
+        get: _getDataWire,
+        set: _setDataWire,
+      );
+
+  static const ZorphyField<WebMessage, Object?> typeWire =
+      ZorphyField<WebMessage, Object?>(
+        name: 'typeWire',
+        jsonKey: 'type',
+        pointer: WebMessage.typeWirePointer,
+        wireName: 'type',
+        get: _getTypeWire,
+        set: _setTypeWire,
+      );
+
+  static const ZorphyField<WebMessage, Object?> portsWire =
+      ZorphyField<WebMessage, Object?>(
+        name: 'portsWire',
+        jsonKey: 'ports',
+        pointer: WebMessage.portsWirePointer,
+        wireName: 'ports',
+        get: _getPortsWire,
+        set: _setPortsWire,
+      );
+
+  static final List<ZorphyField<WebMessage, Object?>> all = List.unmodifiable([
+    dataWire.asObject,
+    typeWire.asObject,
+    portsWire.asObject,
+  ]);
+
+  static Object? _getDataWire(WebMessage root) => root.dataWire;
+
+  static WebMessage _setDataWire(WebMessage root, Object? value) =>
+      root.copyWith(dataWire: value);
+
+  static Object? _getTypeWire(WebMessage root) => root.typeWire;
+
+  static WebMessage _setTypeWire(WebMessage root, Object? value) =>
+      root.copyWith(typeWire: value);
+
+  static Object? _getPortsWire(WebMessage root) => root.portsWire;
+
+  static WebMessage _setPortsWire(WebMessage root, Object? value) =>
+      root.copyWith(portsWire: value);
 }

@@ -1015,11 +1015,9 @@ abstract class PlatformInAppBrowserEvents {
   ///**NOTE**: available only on Android 27+.
   ///
   ///**Officially Supported Platforms/Implementations**:
-  ///- Android native WebView ([Official API - WebViewClient.onSafeBrowsingHit](https://developer.android.com/reference/android/webkit/WebViewClient#onSafeBrowsingHit(android.webkit.WebView,%20android.webkit.WebResourceRequest,%20int,%20android.webkit.SafeBrowsingResponse)))
+  ///- Android native WebView ([Official API - WebViewClient.onSafeBrowsingHit](https://developer.android.com/reference/android/webkit/WebViewClient#onSafeBrowsingHit(android.webkit.WebView, %20android.webkit.WebResourceRequest, %20int, %20android.webkit.SafeBrowsingResponse)))
   Future<SafeBrowsingResponse?>? onSafeBrowsingHit(
-    WebUri url,
-    SafeBrowsingThreat? threatType,
-  ) {
+    WebUri url, SafeBrowsingThreat? threatType, ) {
     return null;
   }
 
@@ -1052,7 +1050,6 @@ abstract class PlatformInAppBrowserEvents {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView ([Official API - WebChromeClient.onGeolocationPermissionsShowPrompt](https://developer.android.com/reference/android/webkit/WebChromeClient#onGeolocationPermissionsShowPrompt(java.lang.String,%20android.webkit.GeolocationPermissions.Callback)))
-  Future<GeolocationPermissionShowPromptResponse?>?
   onGeolocationPermissionsShowPrompt(String origin) {
     return null;
   }

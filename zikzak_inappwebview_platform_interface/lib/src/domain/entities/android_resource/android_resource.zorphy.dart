@@ -1,37 +1,24 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'android_resource.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class AndroidResource {
-  AndroidResource({
-    required String this.name,
-    String? this.defType,
-    String? this.defPackage,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class AndroidResource
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const AndroidResource.fromTrusted({
+    required this.name,
+    this.defType,
+    this.defPackage,
   });
-
-  factory AndroidResource.anim({required String name, String? defPackage}) =>
-      $AndroidResource.anim(name: name, defPackage: defPackage);
-
-  factory AndroidResource.layout({required String name, String? defPackage}) =>
-      $AndroidResource.layout(name: name, defPackage: defPackage);
-
-  factory AndroidResource.id({required String name, String? defPackage}) =>
-      $AndroidResource.id(name: name, defPackage: defPackage);
-
-  factory AndroidResource.drawable({
-    required String name,
-    String? defPackage,
-  }) => $AndroidResource.drawable(name: name, defPackage: defPackage);
-
-  factory AndroidResource.fromJson(Map<String, dynamic> json) =>
-      _$AndroidResourceFromJson(json);
 
   final String name;
 
@@ -39,228 +26,350 @@ class AndroidResource {
 
   final String? defPackage;
 
-  AndroidResource copyWith({
-    String? name,
-    String? defType,
-    String? defPackage,
-  }) {
-    return AndroidResource(
-      name: name ?? this.name,
-      defType: defType ?? this.defType,
-      defPackage: defPackage ?? this.defPackage,
-    );
-  }
+  static const AndroidResourceLenses lenses = AndroidResourceLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  AndroidResource copyWithField<T>(Field<AndroidResource, T> field, T value) {
-    switch (field.name) {
-      case 'name':
-        return copyWith(name: value as String);
-      case 'defType':
-        return copyWith(defType: value as String?);
-      case 'defPackage':
-        return copyWith(defPackage: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'AndroidResource has no settable field with this name',
-        );
-    }
-  }
+  static const String namePointer = '/name';
 
-  AndroidResource copyWithAndroidResource({
-    String? name,
-    String? defType,
-    String? defPackage,
-  }) {
-    return copyWith(name: name, defType: defType, defPackage: defPackage);
-  }
+  static const String defTypePointer = '/defType';
 
-  AndroidResource patchWithAndroidResource([AndroidResourcePatch? patchInput]) {
-    final _patcher = patchInput ?? AndroidResourcePatch();
-    final _patchMap = _patcher.patchMap;
-    return AndroidResource(
-      name: _patchMap.containsKey(AndroidResource$.name_)
-          ? ((_patchMap[AndroidResource$.name_] is Function)
-                    ? _patchMap[AndroidResource$.name_](this.name)
-                    : (_patchMap[AndroidResource$.name_] is Patch)
-                    ? _patchMap[AndroidResource$.name_].applyTo(this.name)
-                    : _patchMap[AndroidResource$.name_])
-                as String
-          : this.name,
-      defType: _patchMap.containsKey(AndroidResource$.defType)
-          ? ((_patchMap[AndroidResource$.defType] is Function)
-                    ? _patchMap[AndroidResource$.defType](this.defType)
-                    : (_patchMap[AndroidResource$.defType] is Patch)
-                    ? _patchMap[AndroidResource$.defType].applyTo(this.defType)
-                    : _patchMap[AndroidResource$.defType])
-                as String?
-          : this.defType,
-      defPackage: _patchMap.containsKey(AndroidResource$.defPackage)
-          ? ((_patchMap[AndroidResource$.defPackage] is Function)
-                    ? _patchMap[AndroidResource$.defPackage](this.defPackage)
-                    : (_patchMap[AndroidResource$.defPackage] is Patch)
-                    ? _patchMap[AndroidResource$.defPackage].applyTo(
-                        this.defPackage,
-                      )
-                    : _patchMap[AndroidResource$.defPackage])
-                as String?
-          : this.defPackage,
-    );
-  }
+  static const String defPackagePointer = '/defPackage';
+
+  AndroidResourceCopyWith get copyWith => _AndroidResourceCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is AndroidResource &&
-        name == other.name &&
-        defType == other.defType &&
-        defPackage == other.defPackage;
+        this.name == other.name &&
+        this.defType == other.defType &&
+        this.defPackage == other.defPackage;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.name, this.defType, this.defPackage);
-  }
+  int get hashCode => Object.hashAll([name, defType, defPackage]);
 
   @override
-  String toString() {
-    return 'AndroidResource(' +
-        'name: ${name}' +
-        ', ' +
-        'defType: ${defType}' +
-        ', ' +
-        'defPackage: ${defPackage})';
-  }
+  String toString() =>
+      'AndroidResource(name: ${name}, defType: ${defType}, defPackage: ${defPackage})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$AndroidResourceToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<AndroidResource> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AndroidResource>(
+        targetType: 'AndroidResource',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'name', 'defType', 'defPackage'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_defType = rawMap['defType'];
+    String? _defType;
+    if (raw_defType != null) {
+      _defType = _boundaryAs<String>(raw_defType, defTypePointer, violations);
+    }
+    final Object? raw_defPackage = rawMap['defPackage'];
+    String? _defPackage;
+    if (raw_defPackage != null) {
+      _defPackage = _boundaryAs<String>(
+        raw_defPackage,
+        defPackagePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AndroidResource>(
+        targetType: 'AndroidResource',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AndroidResource>(
+      AndroidResource.fromTrusted(
+        name: _name!,
+        defType: _defType,
+        defPackage: _defPackage,
+      ),
+    );
   }
-}
 
-extension AndroidResourcePropertyHelpers on AndroidResource {
-  bool get hasName {
-    return this.name.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AndroidResource',
+      );
+    }
+    final map = <String, Object?>{};
+    map['name'] = this.name;
+    final _defType = this.defType;
+    if (_defType != null) {
+      map['defType'] = _defType;
+    }
+    final _defPackage = this.defPackage;
+    if (_defPackage != null) {
+      map['defPackage'] = _defPackage;
+    }
+    return map;
   }
 
-  bool get noName {
-    return this.name.isEmpty;
+  static ZorphyBoundaryResult<AndroidResource> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return AndroidResource.fromWire(json);
   }
 
-  bool get hasDefType {
-    return this.defType?.isNotEmpty == true;
-  }
-
-  bool get noDefType {
-    return this.defType?.isEmpty ?? true;
-  }
-
-  String get defTypeRequired {
-    return this.defType ??
-        (throw StateError('defType is required but was null'));
-  }
-
-  bool get hasDefPackage {
-    return this.defPackage?.isNotEmpty == true;
-  }
-
-  bool get noDefPackage {
-    return this.defPackage?.isEmpty ?? true;
-  }
-
-  String get defPackageRequired {
-    return this.defPackage ??
-        (throw StateError('defPackage is required but was null'));
-  }
-}
-
-extension AndroidResourceSerialization on AndroidResource {
   Map<String, dynamic> toJson() {
-    return _$AndroidResourceToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AndroidResource].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AndroidResource, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<AndroidResource, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      defTypePointer => ZorphyLens<AndroidResource, Object?>(
+        path: defTypePointer,
+        get: (root) => root.defType,
+        set: (root, value) => root.copyWith(defType: value as String?),
+      ),
+      defPackagePointer => ZorphyLens<AndroidResource, Object?>(
+        path: defPackagePointer,
+        get: (root) => root.defPackage,
+        set: (root, value) => root.copyWith(defPackage: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum AndroidResource$ { name_, defType, defPackage }
+abstract interface class AndroidResourceCopyWith {
+  AndroidResource call({String? name, String? defType, String? defPackage});
+}
 
-class AndroidResourcePatch
-    extends PatchBase<AndroidResource, AndroidResource$> {
-  AndroidResource applyTo(AndroidResource entity) {
-    return entity.patchWithAndroidResource(this);
-  }
+final class _AndroidResourceCopyWith implements AndroidResourceCopyWith {
+  const _AndroidResourceCopyWith(this._value);
 
-  AndroidResourcePatch withName(String? value) {
-    patchMap[AndroidResource$.name_] = value;
-    return this;
-  }
+  final AndroidResource _value;
 
-  AndroidResourcePatch withDefType(String? value) {
-    patchMap[AndroidResource$.defType] = value;
-    return this;
-  }
-
-  AndroidResourcePatch withDefPackage(String? value) {
-    patchMap[AndroidResource$.defPackage] = value;
-    return this;
+  @override
+  AndroidResource call({
+    Object? name,
+    Object? defType = _sentinel,
+    Object? defPackage = _sentinel,
+  }) {
+    _value;
+    return AndroidResource.fromTrusted(
+      name: name == null ? _value.name : name as String,
+      defType: _zorphyCopyWithIdentical(defType, _sentinel)
+          ? _value.defType
+          : defType as String?,
+      defPackage: _zorphyCopyWithIdentical(defPackage, _sentinel)
+          ? _value.defPackage
+          : defPackage as String?,
+    );
   }
 }
 
-/// Field descriptors for [AndroidResource] query construction
-abstract final class AndroidResourceFields {
-  static const name = Field<AndroidResource, String>('name', _$name);
+class AndroidResourceMockData {
+  AndroidResourceMockData._();
 
-  static const defType = Field<AndroidResource, String?>('defType', _$defType);
+  static AndroidResource single({int seed = 0, int depth = 0}) {
+    return AndroidResource.fromTrusted(
+      name: 'name-${seed}',
+      defType: 'deftype-${seed}',
+      defPackage: 'defpackage-${seed}',
+    );
+  }
 
-  static const defPackage = Field<AndroidResource, String?>(
-    'defPackage',
-    _$defPackage,
+  static AndroidResource? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AndroidResource> list({int count = 10}) {
+    return List<AndroidResource>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static String _$name(AndroidResource e) {
-    return e.name;
-  }
-
-  static String? _$defType(AndroidResource e) {
-    return e.defType;
-  }
-
-  static String? _$defPackage(AndroidResource e) {
-    return e.defPackage;
-  }
+  return null;
 }
 
-extension AndroidResourceCompareE on AndroidResource {
-  Map<String, dynamic> compareToAndroidResource(AndroidResource other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [AndroidResource] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AndroidResource.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AndroidResourceLenses {
+  const AndroidResourceLenses();
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  ZorphyLens<AndroidResource, String> get name =>
+      const ZorphyLens<AndroidResource, String>(
+        path: AndroidResource.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-    if (defType != other.defType) {
-      diff['defType'] = () => other.defType;
-    }
+  static String _getName(AndroidResource root) => root.name;
 
-    if (defPackage != other.defPackage) {
-      diff['defPackage'] = () => other.defPackage;
-    }
-    return diff;
-  }
+  static AndroidResource _setName(AndroidResource root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<AndroidResource, String?> get defType =>
+      const ZorphyLens<AndroidResource, String?>(
+        path: AndroidResource.defTypePointer,
+        get: _getDefType,
+        set: _setDefType,
+      );
+
+  static String? _getDefType(AndroidResource root) => root.defType;
+
+  static AndroidResource _setDefType(AndroidResource root, String? value) =>
+      root.copyWith(defType: value);
+
+  ZorphyLens<AndroidResource, String?> get defPackage =>
+      const ZorphyLens<AndroidResource, String?>(
+        path: AndroidResource.defPackagePointer,
+        get: _getDefPackage,
+        set: _setDefPackage,
+      );
+
+  static String? _getDefPackage(AndroidResource root) => root.defPackage;
+
+  static AndroidResource _setDefPackage(AndroidResource root, String? value) =>
+      root.copyWith(defPackage: value);
+}
+
+/// Typed field descriptors over [AndroidResource] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AndroidResourceFields.all`.
+abstract final class AndroidResourceFields {
+  static const ZorphyField<AndroidResource, String> name =
+      ZorphyField<AndroidResource, String>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: AndroidResource.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static const ZorphyField<AndroidResource, String?> defType =
+      ZorphyField<AndroidResource, String?>(
+        name: 'defType',
+        jsonKey: 'defType',
+        pointer: AndroidResource.defTypePointer,
+        get: _getDefType,
+        set: _setDefType,
+      );
+
+  static const ZorphyField<AndroidResource, String?> defPackage =
+      ZorphyField<AndroidResource, String?>(
+        name: 'defPackage',
+        jsonKey: 'defPackage',
+        pointer: AndroidResource.defPackagePointer,
+        get: _getDefPackage,
+        set: _setDefPackage,
+      );
+
+  static final List<ZorphyField<AndroidResource, Object?>> all =
+      List.unmodifiable([name.asObject, defType.asObject, defPackage.asObject]);
+
+  static String _getName(AndroidResource root) => root.name;
+
+  static AndroidResource _setName(AndroidResource root, String value) =>
+      root.copyWith(name: value);
+
+  static String? _getDefType(AndroidResource root) => root.defType;
+
+  static AndroidResource _setDefType(AndroidResource root, String? value) =>
+      root.copyWith(defType: value);
+
+  static String? _getDefPackage(AndroidResource root) => root.defPackage;
+
+  static AndroidResource _setDefPackage(AndroidResource root, String? value) =>
+      root.copyWith(defPackage: value);
 }

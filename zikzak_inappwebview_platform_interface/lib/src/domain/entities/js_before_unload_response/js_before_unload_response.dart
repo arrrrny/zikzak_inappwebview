@@ -6,38 +6,34 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'js_before_unload_response.zorphy.dart';
-part 'js_before_unload_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onJsBeforeUnload] event to control a JavaScript alert dialog.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $JsBeforeUnloadResponse {
+abstract interface class _$JsBeforeUnloadResponseRich {
+  JsBeforeUnloadResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $JsBeforeUnloadResponse implements _$JsBeforeUnloadResponseRich {
+  const $JsBeforeUnloadResponse({this.message = '', this.confirmButtonTitle = '', this.cancelButtonTitle = '', this.handledByClient = false});
+
   ///Message to be displayed in the window.
-  @JsonKey(defaultValue: '')
-  String get message;
+  final String message;
 
   ///Title of the confirm button.
-  @JsonKey(defaultValue: '')
-  String get confirmButtonTitle;
+  final String confirmButtonTitle;
 
   ///Title of the cancel button.
-  @JsonKey(defaultValue: '')
-  String get cancelButtonTitle;
+  final String cancelButtonTitle;
 
   ///Whether the client will handle the alert dialog.
-  @JsonKey(defaultValue: false)
-  bool get handledByClient;
+  final bool handledByClient;
 
   ///Action used to confirm that the user hit confirm or cancel button.
-  @JsonKey(
-    defaultValue: JsBeforeUnloadResponseAction.CONFIRM,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  JsBeforeUnloadResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  JsBeforeUnloadResponseAction? get action => actionWire == null ? JsBeforeUnloadResponseAction.CONFIRM : _actionFromJson(actionWire);
 }
 
 JsBeforeUnloadResponseAction? _actionFromJson(Object? value) {
@@ -48,4 +44,3 @@ JsBeforeUnloadResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(JsBeforeUnloadResponseAction? action) => action?.index;

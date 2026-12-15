@@ -1,220 +1,350 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'tracing_settings.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class TracingSettings {
-  TracingSettings({
-    required List<dynamic> this.categories,
-    TracingMode? this.tracingMode,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class TracingSettings
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$TracingSettingsRich {
+  const TracingSettings.fromTrusted({
+    this.categoriesWire,
+    this.tracingModeWire,
   });
 
-  factory TracingSettings.fromJson(Map<String, dynamic> json) =>
-      _$TracingSettingsFromJson(json);
+  final Object? categoriesWire;
 
-  @JsonKey(toJson: _serializeCategories, fromJson: _deserializeCategories)
-  final List<dynamic> categories;
+  final Object? tracingModeWire;
 
-  @JsonKey(toJson: _tracingModeToJson, fromJson: _tracingModeFromJson)
-  final TracingMode? tracingMode;
+  static const TracingSettingsLenses lenses = TracingSettingsLenses();
 
-  TracingSettings copyWith({
-    List<dynamic>? categories,
-    TracingMode? tracingMode,
-  }) {
-    return TracingSettings(
-      categories: categories ?? this.categories,
-      tracingMode: tracingMode ?? this.tracingMode,
-    );
-  }
+  static const String categoriesWirePointer = '/categories';
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  TracingSettings copyWithField<T>(Field<TracingSettings, T> field, T value) {
-    switch (field.name) {
-      case 'categories':
-        return copyWith(categories: value as List<dynamic>);
-      case 'tracingMode':
-        return copyWith(tracingMode: value as TracingMode?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'TracingSettings has no settable field with this name',
-        );
-    }
-  }
+  static const String tracingModeWirePointer = '/tracingMode';
 
-  TracingSettings copyWithTracingSettings({
-    List<dynamic>? categories,
-    TracingMode? tracingMode,
-  }) {
-    return copyWith(categories: categories, tracingMode: tracingMode);
-  }
-
-  TracingSettings patchWithTracingSettings([TracingSettingsPatch? patchInput]) {
-    final _patcher = patchInput ?? TracingSettingsPatch();
-    final _patchMap = _patcher.patchMap;
-    return TracingSettings(
-      categories: _patchMap.containsKey(TracingSettings$.categories)
-          ? ((_patchMap[TracingSettings$.categories] is Function)
-                    ? _patchMap[TracingSettings$.categories](this.categories)
-                    : (_patchMap[TracingSettings$.categories] is Patch)
-                    ? _patchMap[TracingSettings$.categories].applyTo(
-                        this.categories,
-                      )
-                    : _patchMap[TracingSettings$.categories])
-                as List<dynamic>
-          : this.categories,
-      tracingMode: _patchMap.containsKey(TracingSettings$.tracingMode)
-          ? ((_patchMap[TracingSettings$.tracingMode] is Function)
-                    ? _patchMap[TracingSettings$.tracingMode](this.tracingMode)
-                    : (_patchMap[TracingSettings$.tracingMode] is Patch)
-                    ? _patchMap[TracingSettings$.tracingMode].applyTo(
-                        this.tracingMode,
-                      )
-                    : _patchMap[TracingSettings$.tracingMode])
-                as TracingMode?
-          : this.tracingMode,
-    );
-  }
+  TracingSettingsCopyWith get copyWith => _TracingSettingsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is TracingSettings &&
-        categories == other.categories &&
-        tracingMode == other.tracingMode;
+        this.categoriesWire == other.categoriesWire &&
+        this.tracingModeWire == other.tracingModeWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.categories, this.tracingMode);
-  }
+  int get hashCode => Object.hashAll([categoriesWire, tracingModeWire]);
 
   @override
-  String toString() {
-    return 'TracingSettings(' +
-        'categories: ${categories}' +
-        ', ' +
-        'tracingMode: ${tracingMode})';
-  }
+  String toString() =>
+      'TracingSettings(categoriesWire: ${categoriesWire}, tracingModeWire: ${tracingModeWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$TracingSettingsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  List<dynamic> get categories =>
+      _deserializeCategories(categoriesWire as List<dynamic>);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  TracingMode? get tracingMode => _tracingModeFromJson(tracingModeWire);
+
+  static ZorphyBoundaryResult<TracingSettings> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<TracingSettings>(
+        targetType: 'TracingSettings',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'categories', 'tracingMode'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_categoriesWire = rawMap['categories'];
+    Object? _categoriesWire;
+    if (raw_categoriesWire != null) {
+      _categoriesWire = _boundaryAs<Object>(
+        raw_categoriesWire,
+        categoriesWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_tracingModeWire = rawMap['tracingMode'];
+    Object? _tracingModeWire;
+    if (raw_tracingModeWire != null) {
+      _tracingModeWire = _boundaryAs<Object>(
+        raw_tracingModeWire,
+        tracingModeWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<TracingSettings>(
+        targetType: 'TracingSettings',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<TracingSettings>(
+      TracingSettings.fromTrusted(
+        categoriesWire: _categoriesWire,
+        tracingModeWire: _tracingModeWire,
+      ),
+    );
   }
-}
 
-extension TracingSettingsPropertyHelpers on TracingSettings {
-  bool get hasCategories {
-    return this.categories.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding TracingSettings',
+      );
+    }
+    final map = <String, Object?>{};
+    final _categoriesWire = this.categoriesWire;
+    if (_categoriesWire != null) {
+      map['categories'] = _categoriesWire;
+    }
+    final _tracingModeWire = this.tracingModeWire;
+    if (_tracingModeWire != null) {
+      map['tracingMode'] = _tracingModeWire;
+    }
+    return map;
   }
 
-  bool get noCategories {
-    return this.categories.isEmpty;
+  static ZorphyBoundaryResult<TracingSettings> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return TracingSettings.fromWire(json);
   }
 
-  bool get hasTracingMode {
-    return this.tracingMode != null;
-  }
-
-  bool get noTracingMode {
-    return this.tracingMode == null;
-  }
-
-  TracingMode get tracingModeRequired {
-    return this.tracingMode ??
-        (throw StateError('tracingMode is required but was null'));
-  }
-
-  bool get isTracingModeRECORD_UNTIL_FULL {
-    return this.tracingMode == TracingMode.RECORD_UNTIL_FULL;
-  }
-
-  bool get isTracingModeRECORD_CONTINUOUSLY {
-    return this.tracingMode == TracingMode.RECORD_CONTINUOUSLY;
-  }
-}
-
-extension TracingSettingsSerialization on TracingSettings {
   Map<String, dynamic> toJson() {
-    return _$TracingSettingsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [TracingSettings].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<TracingSettings, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      categoriesWirePointer => ZorphyLens<TracingSettings, Object?>(
+        path: categoriesWirePointer,
+        get: (root) => root.categoriesWire,
+        set: (root, value) => root.copyWith(categoriesWire: value as Object?),
+      ),
+      tracingModeWirePointer => ZorphyLens<TracingSettings, Object?>(
+        path: tracingModeWirePointer,
+        get: (root) => root.tracingModeWire,
+        set: (root, value) => root.copyWith(tracingModeWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum TracingSettings$ { categories, tracingMode }
+abstract interface class TracingSettingsCopyWith {
+  TracingSettings call({Object? categoriesWire, Object? tracingModeWire});
+}
 
-class TracingSettingsPatch
-    extends PatchBase<TracingSettings, TracingSettings$> {
-  TracingSettings applyTo(TracingSettings entity) {
-    return entity.patchWithTracingSettings(this);
-  }
+final class _TracingSettingsCopyWith implements TracingSettingsCopyWith {
+  const _TracingSettingsCopyWith(this._value);
 
-  TracingSettingsPatch withCategories(List<dynamic>? value) {
-    patchMap[TracingSettings$.categories] = value;
-    return this;
-  }
+  final TracingSettings _value;
 
-  TracingSettingsPatch withTracingMode(TracingMode? value) {
-    patchMap[TracingSettings$.tracingMode] = value;
-    return this;
+  @override
+  TracingSettings call({
+    Object? categoriesWire = _sentinel,
+    Object? tracingModeWire = _sentinel,
+  }) {
+    _value;
+    return TracingSettings.fromTrusted(
+      categoriesWire: _zorphyCopyWithIdentical(categoriesWire, _sentinel)
+          ? _value.categoriesWire
+          : categoriesWire as Object?,
+      tracingModeWire: _zorphyCopyWithIdentical(tracingModeWire, _sentinel)
+          ? _value.tracingModeWire
+          : tracingModeWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [TracingSettings] query construction
+class TracingSettingsMockData {
+  TracingSettingsMockData._();
+
+  static TracingSettings single({int seed = 0, int depth = 0}) {
+    return TracingSettings.fromTrusted();
+  }
+
+  static TracingSettings? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<TracingSettings> list({int count = 10}) {
+    return List<TracingSettings>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [TracingSettings] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `TracingSettings.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TracingSettingsLenses {
+  const TracingSettingsLenses();
+
+  ZorphyLens<TracingSettings, Object?> get categoriesWire =>
+      const ZorphyLens<TracingSettings, Object?>(
+        path: TracingSettings.categoriesWirePointer,
+        get: _getCategoriesWire,
+        set: _setCategoriesWire,
+      );
+
+  static Object? _getCategoriesWire(TracingSettings root) =>
+      root.categoriesWire;
+
+  static TracingSettings _setCategoriesWire(
+    TracingSettings root,
+    Object? value,
+  ) => root.copyWith(categoriesWire: value);
+
+  ZorphyLens<TracingSettings, Object?> get tracingModeWire =>
+      const ZorphyLens<TracingSettings, Object?>(
+        path: TracingSettings.tracingModeWirePointer,
+        get: _getTracingModeWire,
+        set: _setTracingModeWire,
+      );
+
+  static Object? _getTracingModeWire(TracingSettings root) =>
+      root.tracingModeWire;
+
+  static TracingSettings _setTracingModeWire(
+    TracingSettings root,
+    Object? value,
+  ) => root.copyWith(tracingModeWire: value);
+}
+
+/// Typed field descriptors over [TracingSettings] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TracingSettingsFields.all`.
 abstract final class TracingSettingsFields {
-  static const categories = Field<TracingSettings, List<dynamic>>(
-    'categories',
-    _$categories,
-  );
+  static const ZorphyField<TracingSettings, Object?> categoriesWire =
+      ZorphyField<TracingSettings, Object?>(
+        name: 'categoriesWire',
+        jsonKey: 'categories',
+        pointer: TracingSettings.categoriesWirePointer,
+        wireName: 'categories',
+        get: _getCategoriesWire,
+        set: _setCategoriesWire,
+      );
 
-  static const tracingMode = Field<TracingSettings, TracingMode?>(
-    'tracingMode',
-    _$tracingMode,
-  );
+  static const ZorphyField<TracingSettings, Object?> tracingModeWire =
+      ZorphyField<TracingSettings, Object?>(
+        name: 'tracingModeWire',
+        jsonKey: 'tracingMode',
+        pointer: TracingSettings.tracingModeWirePointer,
+        wireName: 'tracingMode',
+        get: _getTracingModeWire,
+        set: _setTracingModeWire,
+      );
 
-  static List<dynamic> _$categories(TracingSettings e) {
-    return e.categories;
-  }
+  static final List<ZorphyField<TracingSettings, Object?>> all =
+      List.unmodifiable([categoriesWire.asObject, tracingModeWire.asObject]);
 
-  static TracingMode? _$tracingMode(TracingSettings e) {
-    return e.tracingMode;
-  }
-}
+  static Object? _getCategoriesWire(TracingSettings root) =>
+      root.categoriesWire;
 
-extension TracingSettingsCompareE on TracingSettings {
-  Map<String, dynamic> compareToTracingSettings(TracingSettings other) {
-    final Map<String, dynamic> diff = {};
+  static TracingSettings _setCategoriesWire(
+    TracingSettings root,
+    Object? value,
+  ) => root.copyWith(categoriesWire: value);
 
-    if (categories != other.categories) {
-      diff['categories'] = () => other.categories;
-    }
+  static Object? _getTracingModeWire(TracingSettings root) =>
+      root.tracingModeWire;
 
-    if (tracingMode != other.tracingMode) {
-      diff['tracingMode'] = () => other.tracingMode;
-    }
-    return diff;
-  }
+  static TracingSettings _setTracingModeWire(
+    TracingSettings root,
+    Object? value,
+  ) => root.copyWith(tracingModeWire: value);
 }

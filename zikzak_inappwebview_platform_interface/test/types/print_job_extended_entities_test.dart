@@ -12,7 +12,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('PrintJobMediaSize', () {
     test('wire + round-trip', () {
-      final m = PrintJobMediaSize(
+      final m = PrintJobMediaSize.fromTrusted(
         id: 'A4',
         widthMils: 8267,
         heightMils: 11692,
@@ -24,7 +24,7 @@ void main() {
         'heightMils': 11692,
         'label': 'A4',
       });
-      final back = PrintJobMediaSize.fromJson(m.toJson());
+      final back = PrintJobMediaSize.fromWire(m.toJson()).getOrThrow();
       expect(back.widthMils, 8267);
       expect(back.heightMils, 11692);
     });
@@ -32,7 +32,7 @@ void main() {
 
   group('PrintJobResolution', () {
     test('wire + round-trip', () {
-      final r = PrintJobResolution(
+      final r = PrintJobResolution.fromTrusted(
         id: '300dpi',
         label: '300',
         verticalDpi: 300,
@@ -44,7 +44,7 @@ void main() {
         'verticalDpi': 300,
         'horizontalDpi': 300,
       });
-      final back = PrintJobResolution.fromJson(r.toJson());
+      final back = PrintJobResolution.fromWire(r.toJson()).getOrThrow();
       expect(back.verticalDpi, 300);
       expect(back.horizontalDpi, 300);
     });
@@ -52,7 +52,7 @@ void main() {
 
   group('Printer', () {
     test('wire + round-trip', () {
-      final p = Printer(
+      final p = Printer.fromTrusted(
         id: 'p1',
         type: 'printer',
         languageLevel: 1,
@@ -64,7 +64,7 @@ void main() {
         'languageLevel': 1,
         'name': 'Office',
       });
-      final back = Printer.fromJson(p.toJson());
+      final back = Printer.fromWire(p.toJson()).getOrThrow();
       expect(back.id, 'p1');
       expect(back.languageLevel, 1);
     });
@@ -72,33 +72,33 @@ void main() {
 
   group('PrintJobAttributes', () {
     test('wire: enums + nested objects', () {
-      final a = PrintJobAttributes(
-        colorMode: PrintJobColorMode.COLOR,
-        duplexMode: PrintJobDuplexMode.LONG_EDGE,
-        orientation: PrintJobOrientation.LANDSCAPE,
-        mediaSize: PrintJobMediaSize(
+      final a = PrintJobAttributes.fromTrusted(
+        colorModeWire:  printJobColorModeToWire(PrintJobColorMode.COLOR),
+        duplexModeWire:  PrintJobDuplexMode.LONG_EDGE.index,
+        orientationWire:  PrintJobOrientation.LANDSCAPE.index,
+        mediaSizeWire:  PrintJobMediaSize.fromTrusted(
           id: 'A4',
           widthMils: 8267,
           heightMils: 11692,
           label: 'A4',
-        ),
-        resolution: PrintJobResolution(
+        ).toWire(),
+        resolutionWire:  PrintJobResolution.fromTrusted(
           id: 'r',
           label: '300',
           verticalDpi: 300,
           horizontalDpi: 300,
-        ),
+        ).toWire(),
         footerHeight: 0.5,
         headerHeight: 0.5,
         paperName: 'A4',
         localizedPaperName: 'A4',
-        printableRect: InAppWebViewRect(x: 0, y: 0, width: 100, height: 50),
-        paperRect: InAppWebViewRect(x: 0, y: 0, width: 200, height: 100),
+        printableRectWire:  InAppWebViewRect.fromTrusted(x: 0, y: 0, width: 100, height: 50).toWire(),
+        paperRectWire:  InAppWebViewRect.fromTrusted(x: 0, y: 0, width: 200, height: 100).toWire(),
         detailedErrorReporting: true,
         faxNumber: '123',
-        jobDisposition: PrintJobDisposition.SAVE,
-        horizontalPagination: PrintJobPaginationMode.FIT,
-        verticalPagination: PrintJobPaginationMode.AUTOMATIC,
+        jobDispositionWire:  PrintJobDisposition.SAVE.index,
+        horizontalPaginationWire: PrintJobPaginationMode.FIT,
+        verticalPaginationWire: PrintJobPaginationMode.AUTOMATIC,
       );
       final map = a.toJson();
       expect(map['colorMode'], 2);
@@ -131,7 +131,7 @@ void main() {
       expect(map['jobDisposition'], 2); // SAVE index
       expect(map['horizontalPagination'], 1); // FIT index
 
-      final back = PrintJobAttributes.fromJson(map);
+      final back = PrintJobAttributes.fromWire(map).getOrThrow();
       expect(back.colorMode, PrintJobColorMode.COLOR);
       expect(back.duplexMode, PrintJobDuplexMode.LONG_EDGE);
       expect(back.mediaSize?.widthMils, 8267);
@@ -141,7 +141,7 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant', () {
-      final a = PrintJobAttributes.fromJson({});
+      final a = PrintJobAttributes.fromWire({}).getOrThrow();
       expect(a.colorMode, isNull);
       expect(a.mediaSize, isNull);
       expect(a.margins, isNull);

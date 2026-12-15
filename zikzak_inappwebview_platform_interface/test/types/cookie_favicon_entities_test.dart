@@ -10,7 +10,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('Cookie', () {
     test('name is required; defaults serialize', () {
-      final c = Cookie(name: 'n');
+      final c = Cookie.fromTrusted(valueWire: null, name: 'n');
       expect(c.name, 'n');
       expect(c.value, isNull);
       expect(c.sameSite, isNull);
@@ -18,17 +18,17 @@ void main() {
       expect(map['name'], 'n');
       expect(map['sameSite'], null);
       // fromJson missing required `name` throws.
-      expect(() => Cookie.fromJson({}), throwsA(anything));
+      expect(() => Cookie.fromWire({}).getOrThrow(), throwsA(anything));
     });
 
     test('toJson emits the fork wire format', () {
-      final c = Cookie(
+      final c = Cookie.fromTrusted(
         name: 'session',
-        value: 'abc',
+        valueWire: 'abc',
         expiresDate: 1700000000000,
         isSessionOnly: true,
         domain: 'flutter.dev',
-        sameSite: HTTPCookieSameSitePolicy.LAX,
+        sameSiteWire:  httpCookieSameSitePolicyToWire(HTTPCookieSameSitePolicy.LAX),
         isSecure: true,
         isHttpOnly: false,
         path: '/',
@@ -49,18 +49,18 @@ void main() {
     test(
       'fromJson is null/missing-key tolerant (except name) + round-trip',
       () {
-        final c = Cookie.fromJson({'name': 'x'});
+        final c = Cookie.fromWire({'name': 'x'}).getOrThrow();
         expect(c.value, isNull);
         expect(c.expiresDate, isNull);
         expect(c.isSessionOnly, isNull);
 
-        final full = Cookie(
+        final full = Cookie.fromTrusted(
           name: 'y',
-          value: 'v',
-          sameSite: HTTPCookieSameSitePolicy.STRICT,
+          valueWire: 'v',
+          sameSiteWire:  httpCookieSameSitePolicyToWire(HTTPCookieSameSitePolicy.STRICT),
           isSessionOnly: true,
         );
-        final back = Cookie.fromJson(full.toJson());
+        final back = Cookie.fromWire(full.toJson()).getOrThrow();
         expect(back.name, 'y');
         expect(back.value, 'v');
         expect(back.sameSite, HTTPCookieSameSitePolicy.STRICT);
@@ -69,8 +69,8 @@ void main() {
     );
 
     test('copyWith is available (zorphy addition)', () {
-      final c = Cookie(name: 'n', value: '1');
-      expect(c.copyWith(value: '2').value, '2');
+      final c = Cookie.fromTrusted(name: 'n', valueWire: '1');
+      expect(c.copyWith(valueWire: '2').value, '2');
       expect(c.copyWith().value, '1');
     });
   });
@@ -100,9 +100,9 @@ void main() {
 
   group('Favicon', () {
     test('url is required; round-trips as WebUri string', () {
-      expect(() => Favicon.fromJson({}), throwsA(anything));
-      final f = Favicon(
-        url: WebUri('https://flutter.dev/favicon.png'),
+      expect(() => Favicon.fromWire({}).getOrThrow(), throwsA(anything));
+      final f = Favicon.fromTrusted(
+        urlWire:  WebUri('https://flutter.dev/favicon.png').toString(),
         rel: 'icon',
         width: 32,
         height: 32,
@@ -113,7 +113,7 @@ void main() {
         'width': 32,
         'height': 32,
       });
-      final back = Favicon.fromJson(f.toJson());
+      final back = Favicon.fromWire(f.toJson()).getOrThrow();
       expect(back.url.toString(), 'https://flutter.dev/favicon.png');
       expect(back.rel, 'icon');
       expect(back.width, 32);
@@ -121,7 +121,7 @@ void main() {
     });
 
     test('fromJson tolerates null optional fields + copyWith', () {
-      final f = Favicon.fromJson({'url': 'https://x.dev/i.png'});
+      final f = Favicon.fromWire({'url': 'https://x.dev/i.png'}).getOrThrow();
       expect(f.rel, isNull);
       expect(f.width, isNull);
       expect(f.copyWith(rel: 'apple-touch-icon').rel, 'apple-touch-icon');

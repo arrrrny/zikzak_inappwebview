@@ -18,9 +18,10 @@ class ServerTrustChallenge extends URLAuthenticationChallenge {
       return null;
     }
     return ServerTrustChallenge(
-      protectionSpace: URLProtectionSpace.fromJson(
+      // TODO(trust-boundary): handle BoundaryErr
+      protectionSpace: URLProtectionSpace.fromWire(
         (map['protectionSpace'] as Map).cast<String, dynamic>(),
-      ),
+      ).getOrThrow(),
     );
   }
 

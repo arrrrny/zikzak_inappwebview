@@ -1,220 +1,344 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'activity_button.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class ActivityButton {
-  ActivityButton({
-    required UIImage this.templateImage,
-    required String this.extensionIdentifier,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class ActivityButton
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$ActivityButtonRich {
+  const ActivityButton.fromTrusted({
+    this.templateImageWire,
+    required this.extensionIdentifier,
   });
 
-  factory ActivityButton.fromJson(Map<String, dynamic> json) =>
-      _$ActivityButtonFromJson(json);
-
-  @JsonKey(toJson: _templateImageToJson, fromJson: _templateImageFromJson)
-  final UIImage templateImage;
+  final Object? templateImageWire;
 
   final String extensionIdentifier;
 
-  ActivityButton copyWith({
-    UIImage? templateImage,
-    String? extensionIdentifier,
-  }) {
-    return ActivityButton(
-      templateImage: templateImage ?? this.templateImage,
-      extensionIdentifier: extensionIdentifier ?? this.extensionIdentifier,
-    );
-  }
+  static const ActivityButtonLenses lenses = ActivityButtonLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  ActivityButton copyWithField<T>(Field<ActivityButton, T> field, T value) {
-    switch (field.name) {
-      case 'templateImage':
-        return copyWith(templateImage: value as UIImage);
-      case 'extensionIdentifier':
-        return copyWith(extensionIdentifier: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'ActivityButton has no settable field with this name',
-        );
-    }
-  }
+  static const String templateImageWirePointer = '/templateImage';
 
-  ActivityButton copyWithActivityButton({
-    UIImage? templateImage,
-    String? extensionIdentifier,
-  }) {
-    return copyWith(
-      templateImage: templateImage,
-      extensionIdentifier: extensionIdentifier,
-    );
-  }
+  static const String extensionIdentifierPointer = '/extensionIdentifier';
 
-  ActivityButton patchWithActivityButton([ActivityButtonPatch? patchInput]) {
-    final _patcher = patchInput ?? ActivityButtonPatch();
-    final _patchMap = _patcher.patchMap;
-    return ActivityButton(
-      templateImage: _patchMap.containsKey(ActivityButton$.templateImage)
-          ? ((_patchMap[ActivityButton$.templateImage] is Function)
-                    ? _patchMap[ActivityButton$.templateImage](
-                        this.templateImage,
-                      )
-                    : (_patchMap[ActivityButton$.templateImage] is Patch)
-                    ? _patchMap[ActivityButton$.templateImage].applyTo(
-                        this.templateImage,
-                      )
-                    : _patchMap[ActivityButton$.templateImage])
-                as UIImage
-          : this.templateImage,
-      extensionIdentifier:
-          _patchMap.containsKey(ActivityButton$.extensionIdentifier)
-          ? ((_patchMap[ActivityButton$.extensionIdentifier] is Function)
-                    ? _patchMap[ActivityButton$.extensionIdentifier](
-                        this.extensionIdentifier,
-                      )
-                    : (_patchMap[ActivityButton$.extensionIdentifier] is Patch)
-                    ? _patchMap[ActivityButton$.extensionIdentifier].applyTo(
-                        this.extensionIdentifier,
-                      )
-                    : _patchMap[ActivityButton$.extensionIdentifier])
-                as String
-          : this.extensionIdentifier,
-    );
-  }
+  ActivityButtonCopyWith get copyWith => _ActivityButtonCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ActivityButton &&
-        templateImage == other.templateImage &&
-        extensionIdentifier == other.extensionIdentifier;
+        this.templateImageWire == other.templateImageWire &&
+        this.extensionIdentifier == other.extensionIdentifier;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.templateImage, this.extensionIdentifier);
-  }
+  int get hashCode => Object.hashAll([templateImageWire, extensionIdentifier]);
 
   @override
-  String toString() {
-    return 'ActivityButton(' +
-        'templateImage: ${templateImage}' +
-        ', ' +
-        'extensionIdentifier: ${extensionIdentifier})';
-  }
+  String toString() =>
+      'ActivityButton(templateImageWire: ${templateImageWire}, extensionIdentifier: ${extensionIdentifier})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$ActivityButtonToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  UIImage get templateImage => _templateImageFromJson(templateImageWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<ActivityButton> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<ActivityButton>(
+        targetType: 'ActivityButton',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'templateImage', 'extensionIdentifier'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_templateImageWire = rawMap['templateImage'];
+    Object? _templateImageWire;
+    if (raw_templateImageWire != null) {
+      _templateImageWire = _boundaryAs<Object>(
+        raw_templateImageWire,
+        templateImageWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_extensionIdentifier = rawMap['extensionIdentifier'];
+    final String? _extensionIdentifier = _boundaryAs<String>(
+      raw_extensionIdentifier,
+      extensionIdentifierPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<ActivityButton>(
+        targetType: 'ActivityButton',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<ActivityButton>(
+      ActivityButton.fromTrusted(
+        templateImageWire: _templateImageWire,
+        extensionIdentifier: _extensionIdentifier!,
+      ),
+    );
   }
-}
 
-extension ActivityButtonPropertyHelpers on ActivityButton {
-  bool get hasExtensionIdentifier {
-    return this.extensionIdentifier.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding ActivityButton',
+      );
+    }
+    final map = <String, Object?>{};
+    final _templateImageWire = this.templateImageWire;
+    if (_templateImageWire != null) {
+      map['templateImage'] = _templateImageWire;
+    }
+    map['extensionIdentifier'] = this.extensionIdentifier;
+    return map;
   }
 
-  bool get noExtensionIdentifier {
-    return this.extensionIdentifier.isEmpty;
-  }
-}
-
-extension ActivityButtonSerialization on ActivityButton {
-  Map<String, dynamic> toJson() {
-    return _$ActivityButtonToJson(this);
-  }
-}
-
-enum ActivityButton$ { templateImage, extensionIdentifier }
-
-class ActivityButtonPatch extends PatchBase<ActivityButton, ActivityButton$> {
-  ActivityButton applyTo(ActivityButton entity) {
-    return entity.patchWithActivityButton(this);
-  }
-
-  ActivityButtonPatch withTemplateImage(UIImage? value) {
-    patchMap[ActivityButton$.templateImage] = value;
-    return this;
-  }
-
-  ActivityButtonPatch withTemplateImagePatch(UIImagePatch patch) {
-    patchMap[ActivityButton$.templateImage] = patch;
-    return this;
-  }
-
-  ActivityButtonPatch withTemplateImagePatchFunc(
-    UIImagePatch Function(UIImagePatch) patch,
+  static ZorphyBoundaryResult<ActivityButton> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[ActivityButton$.templateImage] = (dynamic current) {
-      var currentPatch = UIImagePatch();
-      return patch(currentPatch).applyTo(current as UIImage);
+    return ActivityButton.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ActivityButton].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ActivityButton, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      templateImageWirePointer => ZorphyLens<ActivityButton, Object?>(
+        path: templateImageWirePointer,
+        get: (root) => root.templateImageWire,
+        set: (root, value) =>
+            root.copyWith(templateImageWire: value as Object?),
+      ),
+      extensionIdentifierPointer => ZorphyLens<ActivityButton, Object?>(
+        path: extensionIdentifierPointer,
+        get: (root) => root.extensionIdentifier,
+        set: (root, value) =>
+            root.copyWith(extensionIdentifier: value as String),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  ActivityButtonPatch withExtensionIdentifier(String? value) {
-    patchMap[ActivityButton$.extensionIdentifier] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [ActivityButton] query construction
+abstract interface class ActivityButtonCopyWith {
+  ActivityButton call({Object? templateImageWire, String? extensionIdentifier});
+}
+
+final class _ActivityButtonCopyWith implements ActivityButtonCopyWith {
+  const _ActivityButtonCopyWith(this._value);
+
+  final ActivityButton _value;
+
+  @override
+  ActivityButton call({
+    Object? templateImageWire = _sentinel,
+    Object? extensionIdentifier,
+  }) {
+    _value;
+    return ActivityButton.fromTrusted(
+      templateImageWire: _zorphyCopyWithIdentical(templateImageWire, _sentinel)
+          ? _value.templateImageWire
+          : templateImageWire as Object?,
+      extensionIdentifier: extensionIdentifier == null
+          ? _value.extensionIdentifier
+          : extensionIdentifier as String,
+    );
+  }
+}
+
+class ActivityButtonMockData {
+  ActivityButtonMockData._();
+
+  static ActivityButton single({int seed = 0, int depth = 0}) {
+    return ActivityButton.fromTrusted(
+      extensionIdentifier: 'extensionidentifier-${seed}',
+    );
+  }
+
+  static ActivityButton? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<ActivityButton> list({int count = 10}) {
+    return List<ActivityButton>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [ActivityButton] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ActivityButton.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ActivityButtonLenses {
+  const ActivityButtonLenses();
+
+  ZorphyLens<ActivityButton, Object?> get templateImageWire =>
+      const ZorphyLens<ActivityButton, Object?>(
+        path: ActivityButton.templateImageWirePointer,
+        get: _getTemplateImageWire,
+        set: _setTemplateImageWire,
+      );
+
+  static Object? _getTemplateImageWire(ActivityButton root) =>
+      root.templateImageWire;
+
+  static ActivityButton _setTemplateImageWire(
+    ActivityButton root,
+    Object? value,
+  ) => root.copyWith(templateImageWire: value);
+
+  ZorphyLens<ActivityButton, String> get extensionIdentifier =>
+      const ZorphyLens<ActivityButton, String>(
+        path: ActivityButton.extensionIdentifierPointer,
+        get: _getExtensionIdentifier,
+        set: _setExtensionIdentifier,
+      );
+
+  static String _getExtensionIdentifier(ActivityButton root) =>
+      root.extensionIdentifier;
+
+  static ActivityButton _setExtensionIdentifier(
+    ActivityButton root,
+    String value,
+  ) => root.copyWith(extensionIdentifier: value);
+}
+
+/// Typed field descriptors over [ActivityButton] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `ActivityButtonFields.all`.
 abstract final class ActivityButtonFields {
-  static const templateImage = Field<ActivityButton, UIImage>(
-    'templateImage',
-    _$templateImage,
-  );
+  static const ZorphyField<ActivityButton, Object?> templateImageWire =
+      ZorphyField<ActivityButton, Object?>(
+        name: 'templateImageWire',
+        jsonKey: 'templateImage',
+        pointer: ActivityButton.templateImageWirePointer,
+        wireName: 'templateImage',
+        get: _getTemplateImageWire,
+        set: _setTemplateImageWire,
+      );
 
-  static const extensionIdentifier = Field<ActivityButton, String>(
-    'extensionIdentifier',
-    _$extensionIdentifier,
-  );
+  static const ZorphyField<ActivityButton, String> extensionIdentifier =
+      ZorphyField<ActivityButton, String>(
+        name: 'extensionIdentifier',
+        jsonKey: 'extensionIdentifier',
+        pointer: ActivityButton.extensionIdentifierPointer,
+        get: _getExtensionIdentifier,
+        set: _setExtensionIdentifier,
+      );
 
-  static UIImage _$templateImage(ActivityButton e) {
-    return e.templateImage;
-  }
+  static final List<ZorphyField<ActivityButton, Object?>> all =
+      List.unmodifiable([
+        templateImageWire.asObject,
+        extensionIdentifier.asObject,
+      ]);
 
-  static String _$extensionIdentifier(ActivityButton e) {
-    return e.extensionIdentifier;
-  }
-}
+  static Object? _getTemplateImageWire(ActivityButton root) =>
+      root.templateImageWire;
 
-extension ActivityButtonCompareE on ActivityButton {
-  Map<String, dynamic> compareToActivityButton(ActivityButton other) {
-    final Map<String, dynamic> diff = {};
+  static ActivityButton _setTemplateImageWire(
+    ActivityButton root,
+    Object? value,
+  ) => root.copyWith(templateImageWire: value);
 
-    if (templateImage != other.templateImage) {
-      diff['templateImage'] = () => other.templateImage;
-    }
+  static String _getExtensionIdentifier(ActivityButton root) =>
+      root.extensionIdentifier;
 
-    if (extensionIdentifier != other.extensionIdentifier) {
-      diff['extensionIdentifier'] = () => other.extensionIdentifier;
-    }
-    return diff;
-  }
+  static ActivityButton _setExtensionIdentifier(
+    ActivityButton root,
+    String value,
+  ) => root.copyWith(extensionIdentifier: value);
 }

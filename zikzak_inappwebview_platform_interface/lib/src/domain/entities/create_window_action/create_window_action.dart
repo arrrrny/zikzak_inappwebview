@@ -12,15 +12,18 @@ import '../frame_info/frame_info.dart';
 import '../enums/navigation_type.dart';
 
 part 'create_window_action.zorphy.dart';
-part 'create_window_action.g.dart';
 
 ///Class that represents the navigation request used by the [PlatformWebViewCreationParams.onCreateWindow] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $CreateWindowAction {
+abstract interface class _$CreateWindowActionRich {
+  WindowFeatures? get windowFeatures;
+  URLRequest get request;
+  NavigationType? get navigationType;
+  FrameInfo? get sourceFrame;
+  FrameInfo? get targetFrame;
+}
+
+@ZorphyValue()
+abstract class $CreateWindowAction implements _$CreateWindowActionRich {
   ///The window id. Used by `WebView` to create a new WebView.
   int get windowId;
 
@@ -28,44 +31,54 @@ abstract class $CreateWindowAction {
   bool? get isDialog;
 
   ///Window features requested by the webpage.
-  @JsonKey(fromJson: _windowFeaturesFromJson, toJson: _windowFeaturesToJson)
-  WindowFeatures? get windowFeatures;
-  @JsonKey(fromJson: _requestFromJson, toJson: _requestToJson)
-  URLRequest get request;
+  @ZorphyField(wireName: 'windowFeatures')
+  Object? get windowFeaturesWire;
+
+  @override
+  WindowFeatures? get windowFeatures => _windowFeaturesFromJson(windowFeaturesWire);
+  @ZorphyField(wireName: 'request')
+  Object? get requestWire;
+
+  @override
+  URLRequest get request => _requestFromJson(requestWire);
   bool get isForMainFrame;
   bool? get hasGesture;
   bool? get isRedirect;
-  @JsonKey(fromJson: _navigationTypeFromJson, toJson: _navigationTypeToJson)
-  NavigationType? get navigationType;
-  @JsonKey(fromJson: _sourceFrameFromJson, toJson: _sourceFrameToJson)
-  FrameInfo? get sourceFrame;
-  @JsonKey(fromJson: _targetFrameFromJson, toJson: _targetFrameToJson)
-  FrameInfo? get targetFrame;
+  @ZorphyField(wireName: 'navigationType')
+  Object? get navigationTypeWire;
+
+  @override
+  NavigationType? get navigationType => _navigationTypeFromJson(navigationTypeWire);
+  @ZorphyField(wireName: 'sourceFrame')
+  Object? get sourceFrameWire;
+
+  @override
+  FrameInfo? get sourceFrame => _sourceFrameFromJson(sourceFrameWire);
+  @ZorphyField(wireName: 'targetFrame')
+  Object? get targetFrameWire;
+
+  @override
+  FrameInfo? get targetFrame => _targetFrameFromJson(targetFrameWire);
 }
 
 WindowFeatures? _windowFeaturesFromJson(Object? value) => value == null
     ? null
-    : WindowFeatures.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _windowFeaturesToJson(WindowFeatures? windowFeatures) =>
-    windowFeatures?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : WindowFeatures.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 URLRequest _requestFromJson(Object? value) =>
-    URLRequest.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _requestToJson(URLRequest? request) => request?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    URLRequest.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 FrameInfo? _sourceFrameFromJson(Object? value) => value == null
     ? null
-    : FrameInfo.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _sourceFrameToJson(FrameInfo? frame) => frame?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : FrameInfo.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 FrameInfo? _targetFrameFromJson(Object? value) => value == null
     ? null
-    : FrameInfo.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _targetFrameToJson(FrameInfo? frame) => frame?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : FrameInfo.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 ///NavigationType wire values are platform-dependent (the old
 ///ExchangeableEnum codegen dispatched on `defaultTargetPlatform`): iOS/macOS
@@ -107,28 +120,3 @@ NavigationType? _navigationTypeFromJson(Object? value) {
   return null;
 }
 
-Object? _navigationTypeToJson(NavigationType? navigationType) {
-  if (navigationType == null) return null;
-  switch (defaultTargetPlatform) {
-    case TargetPlatform.iOS:
-    case TargetPlatform.macOS:
-      return switch (navigationType) {
-        NavigationType.LINK_ACTIVATED => 0,
-        NavigationType.FORM_SUBMITTED => 1,
-        NavigationType.BACK_FORWARD => 2,
-        NavigationType.RELOAD => 3,
-        NavigationType.FORM_RESUBMITTED => 4,
-        NavigationType.OTHER => -1,
-      };
-    case TargetPlatform.windows:
-      return switch (navigationType) {
-        NavigationType.LINK_ACTIVATED => 0,
-        NavigationType.BACK_FORWARD => 1,
-        NavigationType.RELOAD => 2,
-        NavigationType.OTHER => 3,
-        _ => null,
-      };
-    default:
-      return null;
-  }
-}

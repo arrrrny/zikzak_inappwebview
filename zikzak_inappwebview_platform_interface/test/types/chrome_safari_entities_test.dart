@@ -57,10 +57,10 @@ void main() {
   group('ChromeSafariBrowserSecondaryToolbar', () {
     test('wire is layout + clickableIDs', () {
       final toolbar = ChromeSafariBrowserSecondaryToolbar(
-        layout: AndroidResource(name: 'layout'),
+        layout: AndroidResource.fromTrusted(name: 'layout'),
         clickableIDs: [
           ChromeSafariBrowserSecondaryToolbarClickableID(
-            id: AndroidResource(name: 'btn'),
+            id: AndroidResource.fromTrusted(name: 'btn'),
           ),
         ],
       );

@@ -36,36 +36,39 @@ import '../../../web_uri.dart';
 import '../../../in_app_webview/platform_webview.dart';
 
 part 'in_app_webview_settings.zorphy.dart';
-part 'in_app_webview_settings.g.dart';
-
-List<ContentBlocker> _deserializeContentBlockers(
-  Object? contentBlockersMapList,
-) {
-  List<ContentBlocker> contentBlockers = [];
-  if (contentBlockersMapList != null) {
-    for (var contentBlocker in (contentBlockersMapList as List)) {
-      contentBlockers.add(
-        ContentBlocker.fromMap(
-          Map<dynamic, Map<dynamic, dynamic>>.from(
-            Map<dynamic, dynamic>.from(contentBlocker),
-          ),
-        ),
-      );
-    }
-  }
-  return contentBlockers;
-}
-
-Object? _serializeContentBlockers(List<ContentBlocker>? contentBlockers) =>
-    contentBlockers?.map((e) => e.toMap()).toList();
 
 ///This class represents all the WebView settings available.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $InAppWebViewSettings {
+abstract interface class _$InAppWebViewSettingsRich {
+  MixedContentMode? get mixedContentMode;
+  Color? get verticalScrollbarThumbColor;
+  Color? get verticalScrollbarTrackColor;
+  Color? get horizontalScrollbarThumbColor;
+  Color? get horizontalScrollbarTrackColor;
+  Color? get underPageBackgroundColor;
+  Set<Sandbox>? get iframeSandbox;
+  List<AndroidWebViewInsets>? get insetsForWebContentToIgnore;
+  UrlPatternType? get networkCaptureUrlPatternType;
+  List<ResourceType>? get networkCaptureResourceTypes;
+  UserPreferredContentMode? get preferredContentMode;
+  CacheMode? get cacheMode;
+  ActionModeMenuItem? get disabledActionModeMenuItems;
+  ForceDark? get forceDark;
+  ForceDarkStrategy? get forceDarkStrategy;
+  OverScrollMode? get overScrollMode;
+  ScrollBarStyle? get scrollBarStyle;
+  VerticalScrollbarPosition? get verticalScrollbarPosition;
+  WebAuthenticationSupport? get webAuthenticationSupport;
+  Uint8List? get defaultVideoPoster;
+  WebUri? get allowingReadAccessTo;
+  EdgeInsets? get minimumViewportInset;
+  EdgeInsets? get maximumViewportInset;
+}
+
+
+@ZorphyValue()
+abstract class $InAppWebViewSettings implements _$InAppWebViewSettingsRich {
+  const $InAppWebViewSettings({this.userAgent = "", this.applicationNameForUserAgent = "", this.javaScriptEnabled = true, this.javaScriptCanOpenWindowsAutomatically = false, this.mediaPlaybackRequiresUserGesture = true, this.verticalScrollBarEnabled = true, this.horizontalScrollBarEnabled = true, this.resourceCustomSchemes = const [], this.interceptOnlyAsyncAjaxRequests = true, this.incognito = false, this.cacheEnabled = true, this.transparentBackground = false, this.disableVerticalScroll = false, this.disableHorizontalScroll = false, this.disableContextMenu = false, this.supportZoom = true, this.allowFileAccessFromFileURLs = false, this.allowUniversalAccessFromFileURLs = false, this.builtInZoomControls = true, this.displayZoomControls = false, this.databaseEnabled = true, this.domStorageEnabled = true, this.useWideViewPort = true, this.safeBrowsingEnabled = true, this.allowContentAccess = true, this.allowFileAccess = true, this.blockNetworkImage = false, this.blockNetworkLoads = false, this.cursiveFontFamily = "cursive", this.defaultFixedFontSize = 16, this.defaultFontSize = 16, this.defaultTextEncodingName = "UTF-8", this.fantasyFontFamily = "fantasy", this.fixedFontFamily = "monospace", this.geolocationEnabled = true, this.loadWithOverviewMode = true, this.loadsImagesAutomatically = true, this.minimumLogicalFontSize = 8, this.needInitialFocus = true, this.offscreenPreRaster = false, this.sansSerifFontFamily = "sans-serif", this.serifFontFamily = "sans-serif", this.standardFontFamily = "sans-serif", this.saveFormData = true, this.thirdPartyCookiesEnabled = true, this.hardwareAcceleration = true, this.initialScale = 0, this.supportMultipleWindows = false, this.useHybridComposition = true, this.scrollbarFadingEnabled = true, this.disableDefaultErrorPage = false, this.algorithmicDarkeningAllowed = false, this.enterpriseAuthenticationAppLinkPolicyEnabled = true, this.disallowOverScroll = false, this.enableViewportScale = false, this.suppressesIncrementalRendering = false, this.allowsAirPlayForMediaPlayback = true, this.allowsBackForwardNavigationGestures = true, this.allowsLinkPreview = true, this.ignoresViewportScaleLimits = false, this.allowsInlineMediaPlayback = false, this.allowsPictureInPictureMediaPlayback = true, this.isFraudulentWebsiteWarningEnabled = true, this.selectionGranularity = SelectionGranularity.DYNAMIC, this.sharedCookiesEnabled = false, this.automaticallyAdjustsScrollIndicatorInsets = false, this.accessibilityIgnoresInvertColors = false, this.decelerationRate = ScrollViewDecelerationRate.NORMAL, this.alwaysBounceVertical = false, this.alwaysBounceHorizontal = false, this.scrollsToTop = true, this.isPagingEnabled = false, this.maximumZoomScale = 1.0, this.minimumZoomScale = 1.0, this.contentInsetAdjustmentBehavior = ScrollViewContentInsetAdjustmentBehavior.NEVER, this.isDirectionalLockEnabled = false, this.pageZoom = 1.0, this.limitsNavigationsToAppBoundDomains = false, this.applePayAPIEnabled = false, this.disableLongPressContextMenuOnLinks = false, this.disableInputAccessoryView = false, this.isTextInteractionEnabled = true, this.isSiteSpecificQuirksModeEnabled = true, this.upgradeKnownHostsToHTTPS = true, this.isElementFullscreenEnabled = true, this.isFindInteractionEnabled = false, this.isInspectable = false, this.shouldPrintBackgrounds = false, this.allowBackgroundAudioPlaying = false, this.dismissDialogues = false, this.consoleLogEnabled = true, this.passkeyBridgeEnabled = true, this.networkCaptureMaxBodySize = 50000, this.networkCaptureBodies = true, this.networkCaptureBinaryBodies = false, this.networkCaptureUrlPatterns = const [], this.networkCaptureMimeTypes = const []});
+
   ///Set to `true` to be able to listen at the [PlatformWebViewCreationParams.shouldOverrideUrlLoading] event.
   ///
   ///If the [PlatformWebViewCreationParams.shouldOverrideUrlLoading] event is implemented and this value is `null`,
@@ -88,55 +91,43 @@ abstract class $InAppWebViewSettings {
   bool? get useOnDownloadStart;
 
   ///Sets the user-agent for the WebView.
-  @JsonKey(defaultValue: "")
-  String? get userAgent;
+  final String? userAgent;
 
   ///Append to the existing user-agent. Setting userAgent will override this.
-  @JsonKey(defaultValue: "")
-  String? get applicationNameForUserAgent;
+  final String? applicationNameForUserAgent;
 
   ///Set to `true` to enable JavaScript. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get javaScriptEnabled;
+  final bool? javaScriptEnabled;
 
   ///Set to `true` to allow JavaScript open windows without user interaction. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get javaScriptCanOpenWindowsAutomatically;
+  final bool? javaScriptCanOpenWindowsAutomatically;
 
   ///Set to `true` to prevent HTML5 audio or video from autoplaying. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get mediaPlaybackRequiresUserGesture;
+  final bool? mediaPlaybackRequiresUserGesture;
 
   ///Sets the minimum font size. The default value is `8` for Android, `0` for iOS.
   int? get minimumFontSize;
 
   ///Define whether the vertical scrollbar should be drawn or not. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get verticalScrollBarEnabled;
+  final bool? verticalScrollBarEnabled;
 
   ///Define whether the horizontal scrollbar should be drawn or not. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get horizontalScrollBarEnabled;
+  final bool? horizontalScrollBarEnabled;
 
   ///List of custom schemes that the WebView must handle. Use the [PlatformWebViewCreationParams.onLoadResourceWithCustomScheme] event to intercept resource requests with custom scheme.
-  @JsonKey(defaultValue: [])
-  List<String>? get resourceCustomSchemes;
+  final List<String>? resourceCustomSchemes;
 
   ///List of [ContentBlocker] that are a set of rules used to block content in the browser window.
-  @JsonKey(
-    defaultValue: [],
-    fromJson: _deserializeContentBlockers,
-    toJson: _serializeContentBlockers,
-  )
+  // TODO(zorphy-migrate): @JsonKey option(s) not supported by @ZorphyField: defaultValue, fromJson, toJson
+  @ZorphyField()
   List<ContentBlocker>? get contentBlockers;
 
   ///Sets the content mode that the WebView needs to use when loading and rendering a webpage. The default value is [UserPreferredContentMode.RECOMMENDED].
-  @JsonKey(
-    defaultValue: UserPreferredContentMode.RECOMMENDED,
-    toJson: userPreferredContentModeToWire,
-    fromJson: userPreferredContentModeFromWire,
-  )
-  UserPreferredContentMode? get preferredContentMode;
+  @ZorphyField(wireName: 'preferredContentMode')
+  Object? get preferredContentModeWire;
+
+  @override
+  UserPreferredContentMode? get preferredContentMode => preferredContentModeWire == null ? UserPreferredContentMode.RECOMMENDED : userPreferredContentModeFromWire(preferredContentModeWire);
 
   ///Set to `true` to be able to listen at the [PlatformWebViewCreationParams.shouldInterceptAjaxRequest] event.
   ///
@@ -156,8 +147,7 @@ abstract class $InAppWebViewSettings {
   ///**NOTE**: Using `false` will cause the `XMLHttpRequest.send()` method for sync
   ///requests to not wait on the JavaScript code the response synchronously,
   ///as if it was an async `XMLHttpRequest`.
-  @JsonKey(defaultValue: true)
-  bool? get interceptOnlyAsyncAjaxRequests;
+  final bool? interceptOnlyAsyncAjaxRequests;
 
   ///Set to `true` to be able to listen at the [PlatformWebViewCreationParams.shouldInterceptFetchRequest] event.
   ///
@@ -167,8 +157,7 @@ abstract class $InAppWebViewSettings {
   bool? get useShouldInterceptFetchRequest;
 
   ///Set to `true` to open a browser window with incognito mode. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get incognito;
+  final bool? incognito;
 
   ///Stable identifier for a per-instance, persistent, isolated
   ///`WKWebsiteDataStore` on iOS 17+ and macOS 14+. When non-null and
@@ -195,28 +184,24 @@ abstract class $InAppWebViewSettings {
   ///Below the iOS 17 / macOS 14 floor, the persistent path is unavailable
   ///and the WebView falls back to the shared `.default()` store (existing
   ///behaviour) — no error is surfaced.
-  @JsonKey(includeIfNull: false)
+  // TODO(zorphy-migrate): @JsonKey option(s) not supported by @ZorphyField: includeIfNull
+  @ZorphyField()
   String? get persistentStoreIdentifier;
 
   ///Sets whether WebView should use browser caching. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get cacheEnabled;
+  final bool? cacheEnabled;
 
   ///Set to `true` to make the background of the WebView transparent. If your app has a dark theme, this can prevent a white flash on initialization. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get transparentBackground;
+  final bool? transparentBackground;
 
   ///Set to `true` to disable vertical scroll. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disableVerticalScroll;
+  final bool? disableVerticalScroll;
 
   ///Set to `true` to disable horizontal scroll. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disableHorizontalScroll;
+  final bool? disableHorizontalScroll;
 
   ///Set to `true` to disable context menu. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disableContextMenu;
+  final bool? disableContextMenu;
 
   ///Sets whether stylus handwriting is enabled.
   ///
@@ -224,8 +209,7 @@ abstract class $InAppWebViewSettings {
   bool? get stylusHandwritingEnabled;
 
   ///Set to `false` if the WebView should not support zooming using its on-screen zoom controls and gestures. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get supportZoom;
+  final bool? supportZoom;
 
   ///Sets whether cross-origin requests in the context of a file scheme URL should be allowed to access content from other file scheme URLs.
   ///Note that some accesses such as image HTML elements don't follow same-origin rules and aren't affected by this setting.
@@ -236,8 +220,7 @@ abstract class $InAppWebViewSettings {
   ///Note that the value of this setting is ignored if the value of [allowUniversalAccessFromFileURLs] is `true`.
   ///
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get allowFileAccessFromFileURLs;
+  final bool? allowFileAccessFromFileURLs;
 
   ///Sets whether cross-origin requests in the context of a file scheme URL should be allowed to access content from any origin.
   ///This includes access to content from other file scheme URLs or web contexts.
@@ -248,118 +231,100 @@ abstract class $InAppWebViewSettings {
   ///either accessing arbitrary local files including WebView cookies, app private data or even credentials used on arbitrary web sites.
   ///
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get allowUniversalAccessFromFileURLs;
+  final bool? allowUniversalAccessFromFileURLs;
 
   ///Sets the text zoom of the page in percent. The default value is `100`.
-  @JsonKey(defaultValue: true)
-  bool? get builtInZoomControls;
+  final bool? builtInZoomControls;
 
   ///Set to `true` if the WebView should display on-screen zoom controls when using the built-in zoom mechanisms. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get displayZoomControls;
+  final bool? displayZoomControls;
 
   ///Set to `true` if you want the database storage API is enabled. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get databaseEnabled;
+  final bool? databaseEnabled;
 
   ///Set to `true` if you want the DOM storage API is enabled. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get domStorageEnabled;
+  final bool? domStorageEnabled;
 
   ///Set to `true` if the WebView should enable support for the "viewport" HTML meta tag or should use a wide viewport.
   ///When the value of the setting is false, the layout width is always set to the width of the WebView control in device-independent (CSS) pixels.
   ///When the value is true and the page contains the viewport meta tag, the value of the width specified in the tag is used.
   ///If the page does not contain the tag or does not provide a width, then a wide viewport will be used. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get useWideViewPort;
+  final bool? useWideViewPort;
 
   ///Sets whether Safe Browsing is enabled. Safe Browsing allows WebView to protect against malware and phishing attacks by verifying the links.
   ///Safe Browsing is enabled by default for devices which support it.
-  @JsonKey(defaultValue: true)
-  bool? get safeBrowsingEnabled;
+  final bool? safeBrowsingEnabled;
 
   ///Configures the WebView's behavior when a secure origin attempts to load a resource from an insecure origin.
-  @JsonKey(toJson: mixedContentModeToWire, fromJson: mixedContentModeFromWire)
-  MixedContentMode? get mixedContentMode;
+  @ZorphyField(wireName: 'mixedContentMode')
+  Object? get mixedContentModeWire;
+
+  @override
+  MixedContentMode? get mixedContentMode => mixedContentModeFromWire(mixedContentModeWire);
 
   ///Enables or disables content URL access within WebView. Content URL access allows WebView to load content from a content provider installed in the system. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowContentAccess;
+  final bool? allowContentAccess;
 
   ///Enables or disables file access within WebView. Note that this enables or disables file system access only.
   ///Assets and resources are still accessible using `file:///android_asset` and `file:///android_res`. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowFileAccess;
+  final bool? allowFileAccess;
 
   ///Sets whether the WebView should not load image resources from the network (resources accessed via http and https URI schemes). The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get blockNetworkImage;
+  final bool? blockNetworkImage;
 
   ///Sets whether the WebView should not load resources from the network. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get blockNetworkLoads;
+  final bool? blockNetworkLoads;
 
   ///Overrides the way the cache is used. The way the cache is used is based on the navigation type. For a normal page load, the cache is checked and content is re-validated as needed.
   ///When navigating back, content is not revalidated, instead the content is just retrieved from the cache. The default value is [CacheMode.LOAD_DEFAULT].
-  @JsonKey(
-    defaultValue: CacheMode.LOAD_DEFAULT,
-    toJson: cacheModeToWire,
-    fromJson: cacheModeFromWire,
-  )
-  CacheMode? get cacheMode;
+  @ZorphyField(wireName: 'cacheMode')
+  Object? get cacheModeWire;
+
+  @override
+  CacheMode? get cacheMode => cacheModeWire == null ? CacheMode.LOAD_DEFAULT : cacheModeFromWire(cacheModeWire);
 
   ///Sets the cursive font family name. The default value is `"cursive"`.
-  @JsonKey(defaultValue: "cursive")
-  String? get cursiveFontFamily;
+  final String? cursiveFontFamily;
 
   ///Sets the default fixed font size. The default value is `16`.
-  @JsonKey(defaultValue: 16)
-  int? get defaultFixedFontSize;
+  final int? defaultFixedFontSize;
 
   ///Sets the default font size. The default value is `16`.
-  @JsonKey(defaultValue: 16)
-  int? get defaultFontSize;
+  final int? defaultFontSize;
 
   ///Sets the default text encoding name to use when decoding html pages. The default value is `"UTF-8"`.
-  @JsonKey(defaultValue: "UTF-8")
-  String? get defaultTextEncodingName;
+  final String? defaultTextEncodingName;
 
   ///Disables the action mode menu items according to menuItems flag.
-  @JsonKey(
-    toJson: actionModeMenuItemToWire,
-    fromJson: actionModeMenuItemFromWire,
-  )
-  ActionModeMenuItem? get disabledActionModeMenuItems;
+  @ZorphyField(wireName: 'disabledActionModeMenuItems')
+  Object? get disabledActionModeMenuItemsWire;
+
+  @override
+  ActionModeMenuItem? get disabledActionModeMenuItems => actionModeMenuItemFromWire(disabledActionModeMenuItemsWire);
 
   ///Sets the fantasy font family name. The default value is `"fantasy"`.
-  @JsonKey(defaultValue: "fantasy")
-  String? get fantasyFontFamily;
+  final String? fantasyFontFamily;
 
   ///Sets the fixed font family name. The default value is `"monospace"`.
-  @JsonKey(defaultValue: "monospace")
-  String? get fixedFontFamily;
+  final String? fixedFontFamily;
 
   ///Set the force dark mode for this WebView. The default value is [ForceDark.OFF].
-  @JsonKey(
-    defaultValue: ForceDark.OFF,
-    toJson: forceDarkToWire,
-    fromJson: forceDarkFromWire,
-  )
-  ForceDark? get forceDark;
+  @ZorphyField(wireName: 'forceDark')
+  Object? get forceDarkWire;
+
+  @override
+  ForceDark? get forceDark => forceDarkWire == null ? ForceDark.OFF : forceDarkFromWire(forceDarkWire);
 
   ///Set how WebView content should be darkened.
   ///The default value is [ForceDarkStrategy.PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING].
-  @JsonKey(
-    defaultValue: ForceDarkStrategy.PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING,
-    toJson: forceDarkStrategyToWire,
-    fromJson: forceDarkStrategyFromWire,
-  )
-  ForceDarkStrategy? get forceDarkStrategy;
+  @ZorphyField(wireName: 'forceDarkStrategy')
+  Object? get forceDarkStrategyWire;
+
+  @override
+  ForceDarkStrategy? get forceDarkStrategy => forceDarkStrategyWire == null ? ForceDarkStrategy.PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING : forceDarkStrategyFromWire(forceDarkStrategyWire);
 
   ///Sets whether Geolocation is enabled. The default is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get geolocationEnabled;
+  final bool? geolocationEnabled;
 
   ///Sets the underlying layout algorithm. This will cause a re-layout of the WebView.
   LayoutAlgorithm? get layoutAlgorithm;
@@ -367,57 +332,46 @@ abstract class $InAppWebViewSettings {
   ///Sets whether the WebView loads pages in overview mode, that is, zooms out the content to fit on screen by width.
   ///This setting is taken into account when the content width is greater than the width of the WebView control, for example, when [useWideViewPort] is enabled.
   ///The default value is `false`.
-  @JsonKey(defaultValue: true)
-  bool? get loadWithOverviewMode;
+  final bool? loadWithOverviewMode;
 
   ///Sets whether the WebView should load image resources. Note that this method controls loading of all images, including those embedded using the data URI scheme.
   ///Note that if the value of this setting is changed from false to true, all images resources referenced by content currently displayed by the WebView are loaded automatically.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get loadsImagesAutomatically;
+  final bool? loadsImagesAutomatically;
 
   ///Sets the minimum logical font size. The default is `8`.
-  @JsonKey(defaultValue: 8)
-  int? get minimumLogicalFontSize;
+  final int? minimumLogicalFontSize;
 
   ///Tells the WebView whether it needs to set a node. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get needInitialFocus;
+  final bool? needInitialFocus;
 
   ///Sets whether this WebView should raster tiles when it is offscreen but attached to a window.
   ///Turning this on can avoid rendering artifacts when animating an offscreen WebView on-screen.
   ///Offscreen WebViews in this mode use more memory. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get offscreenPreRaster;
+  final bool? offscreenPreRaster;
 
   ///Sets the sans-serif font family name. The default value is `"sans-serif"`.
-  @JsonKey(defaultValue: "sans-serif")
-  String? get sansSerifFontFamily;
+  final String? sansSerifFontFamily;
 
   ///Sets the serif font family name. The default value is `"sans-serif"`.
-  @JsonKey(defaultValue: "sans-serif")
-  String? get serifFontFamily;
+  final String? serifFontFamily;
 
   ///Sets the standard font family name. The default value is `"sans-serif"`.
-  @JsonKey(defaultValue: "sans-serif")
-  String? get standardFontFamily;
+  final String? standardFontFamily;
 
   ///Sets whether the WebView should save form data. In Android O, the platform has implemented a fully functional Autofill feature to store form data.
   ///Therefore, the Webview form data save feature is disabled. Note that the feature will continue to be supported on older versions of Android as before.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get saveFormData;
+  final bool? saveFormData;
 
   ///Boolean value to enable third party cookies in the WebView.
   ///Used on Android Lollipop and above only as third party cookies are enabled by default on Android Kitkat and below and on iOS.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get thirdPartyCookiesEnabled;
+  final bool? thirdPartyCookiesEnabled;
 
   ///Boolean value to enable Hardware Acceleration in the WebView.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get hardwareAcceleration;
+  final bool? hardwareAcceleration;
 
   ///Sets the initial scale for this WebView. 0 means default. The behavior for the default scale depends on the state of [useWideViewPort] and [loadWithOverviewMode].
   ///If the content fits into the WebView control by width, then the zoom is set to 100%. For wide content, the behavior depends on the state of [loadWithOverviewMode].
@@ -425,13 +379,11 @@ abstract class $InAppWebViewSettings {
   ///If initial scale is greater than 0, WebView starts with this value as initial scale.
   ///Please note that unlike the scale properties in the viewport meta tag, this method doesn't take the screen density into account.
   ///The default is `0`.
-  @JsonKey(defaultValue: 0)
-  int? get initialScale;
+  final int? initialScale;
 
   ///Sets whether the WebView supports multiple windows.
   ///If set to `true`, [PlatformWebViewCreationParams.onCreateWindow] event must be implemented by the host application. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get supportMultipleWindows;
+  final bool? supportMultipleWindows;
 
   ///Regular expression used by [PlatformWebViewCreationParams.shouldOverrideUrlLoading] event to cancel navigation requests for frames that are not the main frame.
   ///If the url request of a subframe matches the regular expression, then the request of that subframe is canceled.
@@ -443,8 +395,7 @@ abstract class $InAppWebViewSettings {
 
   ///Set to `false` to disable Flutter Hybrid Composition. The default value is `true`.
   ///Hybrid Composition is supported starting with Flutter v1.20+.
-  @JsonKey(defaultValue: true)
-  bool? get useHybridComposition;
+  final bool? useHybridComposition;
 
   ///Set to `true` to be able to listen at the [PlatformWebViewCreationParams.shouldInterceptRequest] event.
   ///
@@ -463,12 +414,11 @@ abstract class $InAppWebViewSettings {
   ///Sets the WebView's over-scroll mode.
   ///Setting the over-scroll mode of a WebView will have an effect only if the WebView is capable of scrolling.
   ///The default value is [OverScrollMode.IF_CONTENT_SCROLLS].
-  @JsonKey(
-    defaultValue: OverScrollMode.IF_CONTENT_SCROLLS,
-    toJson: overScrollModeToWire,
-    fromJson: overScrollModeFromWire,
-  )
-  OverScrollMode? get overScrollMode;
+  @ZorphyField(wireName: 'overScrollMode')
+  Object? get overScrollModeWire;
+
+  @override
+  OverScrollMode? get overScrollMode => overScrollModeWire == null ? OverScrollMode.IF_CONTENT_SCROLLS : overScrollModeFromWire(overScrollModeWire);
 
   ///Informs WebView of the network state.
   ///This is used to set the JavaScript property `window.navigator.isOnline` and generates the online/offline event as specified in HTML5, sec. 5.7.7.
@@ -480,29 +430,26 @@ abstract class $InAppWebViewSettings {
   ///you can use SCROLLBARS_INSIDE_OVERLAY or SCROLLBARS_INSIDE_INSET. If you want them to appear at the edge of the view, ignoring the padding,
   ///then you can use SCROLLBARS_OUTSIDE_OVERLAY or SCROLLBARS_OUTSIDE_INSET.
   ///The default value is [ScrollBarStyle.SCROLLBARS_INSIDE_OVERLAY].
-  @JsonKey(
-    defaultValue: ScrollBarStyle.SCROLLBARS_INSIDE_OVERLAY,
-    toJson: scrollBarStyleToWire,
-    fromJson: scrollBarStyleFromWire,
-  )
-  ScrollBarStyle? get scrollBarStyle;
+  @ZorphyField(wireName: 'scrollBarStyle')
+  Object? get scrollBarStyleWire;
+
+  @override
+  ScrollBarStyle? get scrollBarStyle => scrollBarStyleWire == null ? ScrollBarStyle.SCROLLBARS_INSIDE_OVERLAY : scrollBarStyleFromWire(scrollBarStyleWire);
 
   ///Sets the position of the vertical scroll bar.
   ///The default value is [VerticalScrollbarPosition.SCROLLBAR_POSITION_DEFAULT].
-  @JsonKey(
-    defaultValue: VerticalScrollbarPosition.SCROLLBAR_POSITION_DEFAULT,
-    toJson: verticalScrollbarPositionToWire,
-    fromJson: verticalScrollbarPositionFromWire,
-  )
-  VerticalScrollbarPosition? get verticalScrollbarPosition;
+  @ZorphyField(wireName: 'verticalScrollbarPosition')
+  Object? get verticalScrollbarPositionWire;
+
+  @override
+  VerticalScrollbarPosition? get verticalScrollbarPosition => verticalScrollbarPositionWire == null ? VerticalScrollbarPosition.SCROLLBAR_POSITION_DEFAULT : verticalScrollbarPositionFromWire(verticalScrollbarPositionWire);
 
   ///Defines the delay in milliseconds that a scrollbar waits before fade out.
   int? get scrollBarDefaultDelayBeforeFade;
 
   ///Defines whether scrollbars will fade when the view is not scrolling.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get scrollbarFadingEnabled;
+  final bool? scrollbarFadingEnabled;
 
   ///Defines the scrollbar fade duration in milliseconds.
   int? get scrollBarFadeDuration;
@@ -512,24 +459,35 @@ abstract class $InAppWebViewSettings {
 
   ///Sets whether the default Android WebView’s internal error page should be suppressed or displayed for bad navigations.
   ///`true` means suppressed (not shown), `false` means it will be displayed. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disableDefaultErrorPage;
+  final bool? disableDefaultErrorPage;
 
   ///Sets the vertical scrollbar thumb color.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get verticalScrollbarThumbColor;
+  @ZorphyField(wireName: 'verticalScrollbarThumbColor')
+  Object? get verticalScrollbarThumbColorWire;
+
+  @override
+  Color? get verticalScrollbarThumbColor => _colorFromJson(verticalScrollbarThumbColorWire);
 
   ///Sets the vertical scrollbar track color.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get verticalScrollbarTrackColor;
+  @ZorphyField(wireName: 'verticalScrollbarTrackColor')
+  Object? get verticalScrollbarTrackColorWire;
+
+  @override
+  Color? get verticalScrollbarTrackColor => _colorFromJson(verticalScrollbarTrackColorWire);
 
   ///Sets the horizontal scrollbar thumb color.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get horizontalScrollbarThumbColor;
+  @ZorphyField(wireName: 'horizontalScrollbarThumbColor')
+  Object? get horizontalScrollbarThumbColorWire;
+
+  @override
+  Color? get horizontalScrollbarThumbColor => _colorFromJson(horizontalScrollbarThumbColorWire);
 
   ///Sets the horizontal scrollbar track color.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get horizontalScrollbarTrackColor;
+  @ZorphyField(wireName: 'horizontalScrollbarTrackColor')
+  Object? get horizontalScrollbarTrackColorWire;
+
+  @override
+  Color? get horizontalScrollbarTrackColor => _colorFromJson(horizontalScrollbarTrackColorWire);
 
   ///Control whether algorithmic darkening is allowed.
   ///
@@ -542,8 +500,7 @@ abstract class $InAppWebViewSettings {
   ///If the app's theme is dark and it allows algorithmic darkening,
   ///WebView will attempt to darken web content using an algorithm,
   ///if the content doesn't define its own dark styles and doesn't explicitly disable darkening.
-  @JsonKey(defaultValue: false)
-  bool? get algorithmicDarkeningAllowed;
+  final bool? algorithmicDarkeningAllowed;
 
   ///Enable Payment Request API in order to use Google Pay inside the WebView.
   bool? get paymentRequestEnabled;
@@ -606,11 +563,11 @@ abstract class $InAppWebViewSettings {
   ///  or the OEM WebView wrapper rejects the call.
   ///- WebAuthn ceremonies require a user gesture (for example a sign-in
   ///  button tap) inside the WebView.
-  @JsonKey(
-    toJson: webAuthenticationSupportToWire,
-    fromJson: webAuthenticationSupportFromWire,
-  )
-  WebAuthenticationSupport? get webAuthenticationSupport;
+  @ZorphyField(wireName: 'webAuthenticationSupport')
+  Object? get webAuthenticationSupportWire;
+
+  @override
+  WebAuthenticationSupport? get webAuthenticationSupport => webAuthenticationSupportFromWire(webAuthenticationSupportWire);
 
   ///Sets whether EnterpriseAuthenticationAppLinkPolicy if set by admin is allowed to have any
   ///effect on WebView.
@@ -620,18 +577,17 @@ abstract class $InAppWebViewSettings {
   ///registered as the default handler for the url, that app is launched.
   ///
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get enterpriseAuthenticationAppLinkPolicyEnabled;
+  final bool? enterpriseAuthenticationAppLinkPolicyEnabled;
 
   ///When not playing, video elements are represented by a 'poster' image.
   ///The image to use can be specified by the poster attribute of the video tag in HTML.
   ///If the attribute is absent, then a default poster will be used.
   ///This property allows the WebView to provide that default image.
-  @JsonKey(
-    fromJson: _defaultVideoPosterFromJson,
-    toJson: _defaultVideoPosterToJson,
-  )
-  Uint8List? get defaultVideoPoster;
+  @ZorphyField(wireName: 'defaultVideoPoster')
+  Object? get defaultVideoPosterWire;
+
+  @override
+  Uint8List? get defaultVideoPoster => _defaultVideoPosterFromJson(defaultVideoPosterWire);
 
   ///Set an allow-list of origins to receive the X-Requested-With HTTP header from the WebView owning the passed [InAppWebViewSettings].
   ///
@@ -643,53 +599,42 @@ abstract class $InAppWebViewSettings {
   Set<String>? get requestedWithHeaderOriginAllowList;
 
   ///Set to `true` to disable the bouncing of the WebView when the scrolling has reached an edge of the content. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disallowOverScroll;
+  final bool? disallowOverScroll;
 
   ///Set to `true` to allow a viewport meta tag to either disable or restrict the range of user scaling. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get enableViewportScale;
+  final bool? enableViewportScale;
 
   ///Set to `true` if you want the WebView suppresses content rendering until it is fully loaded into memory. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get suppressesIncrementalRendering;
+  final bool? suppressesIncrementalRendering;
 
   ///Set to `true` to allow AirPlay. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowsAirPlayForMediaPlayback;
+  final bool? allowsAirPlayForMediaPlayback;
 
   ///Set to `true` to allow the horizontal swipe gestures trigger back-forward list navigations. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowsBackForwardNavigationGestures;
+  final bool? allowsBackForwardNavigationGestures;
 
   ///Set to `true` to allow that pressing on a link displays a preview of the destination for the link. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowsLinkPreview;
+  final bool? allowsLinkPreview;
 
   ///Set to `true` if you want that the WebView should always allow scaling of the webpage, regardless of the author's intent.
   ///The ignoresViewportScaleLimits property overrides the `user-scalable` HTML property in a webpage. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get ignoresViewportScaleLimits;
+  final bool? ignoresViewportScaleLimits;
 
   ///Set to `true` to allow HTML5 media playback to appear inline within the screen layout, using browser-supplied controls rather than native controls.
   ///For this to work, add the `webkit-playsinline` attribute to any `<video>` elements. The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get allowsInlineMediaPlayback;
+  final bool? allowsInlineMediaPlayback;
 
   ///Set to `true` to allow HTML5 videos play picture-in-picture. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get allowsPictureInPictureMediaPlayback;
+  final bool? allowsPictureInPictureMediaPlayback;
 
   ///A Boolean value indicating whether warnings should be shown for suspected fraudulent content such as phishing or malware.
   ///According to the official documentation, this feature is currently available in the following region: China.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get isFraudulentWebsiteWarningEnabled;
+  final bool? isFraudulentWebsiteWarningEnabled;
 
   ///The level of granularity with which the user can interactively select content in the web view.
   ///The default value is [SelectionGranularity.DYNAMIC].
-  @JsonKey(defaultValue: SelectionGranularity.DYNAMIC)
-  SelectionGranularity? get selectionGranularity;
+  final SelectionGranularity? selectionGranularity;
 
   ///Specifying a dataDetectoryTypes value adds interactivity to web content that matches the value.
   ///For example, Safari adds a link to “apple.com” in the text “Visit apple.com” if the dataDetectorTypes property is set to [DataDetectorTypes.LINK].
@@ -698,37 +643,31 @@ abstract class $InAppWebViewSettings {
 
   ///Set `true` if shared cookies from `HTTPCookieStorage.shared` should used for every load request in the WebView.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get sharedCookiesEnabled;
+  final bool? sharedCookiesEnabled;
 
   ///Configures whether the scroll indicator insets are automatically adjusted by the system.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get automaticallyAdjustsScrollIndicatorInsets;
+  final bool? automaticallyAdjustsScrollIndicatorInsets;
 
   ///A Boolean value indicating whether the WebView ignores an accessibility request to invert its colors.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get accessibilityIgnoresInvertColors;
+  final bool? accessibilityIgnoresInvertColors;
 
   ///A [ScrollViewDecelerationRate] value that determines the rate of deceleration after the user lifts their finger.
   ///The default value is [ScrollViewDecelerationRate.NORMAL].
-  @JsonKey(defaultValue: ScrollViewDecelerationRate.NORMAL)
-  ScrollViewDecelerationRate? get decelerationRate;
+  final ScrollViewDecelerationRate? decelerationRate;
 
   ///A Boolean value that determines whether bouncing always occurs when vertical scrolling reaches the end of the content.
   ///If this property is set to `true` and [InAppWebViewSettings.disallowOverScroll] is `false`,
   ///vertical dragging is allowed even if the content is smaller than the bounds of the scroll view.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get alwaysBounceVertical;
+  final bool? alwaysBounceVertical;
 
   ///A Boolean value that determines whether bouncing always occurs when horizontal scrolling reaches the end of the content view.
   ///If this property is set to `true` and [InAppWebViewSettings.disallowOverScroll] is `false`,
   ///horizontal dragging is allowed even if the content is smaller than the bounds of the scroll view.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get alwaysBounceHorizontal;
+  final bool? alwaysBounceHorizontal;
 
   ///A Boolean value that controls whether the scroll view bounces when it reaches
   ///the end of its horizontal content.
@@ -760,32 +699,27 @@ abstract class $InAppWebViewSettings {
   ///The scroll-to-top gesture is a tap on the status bar. When a user makes this gesture,
   ///the system asks the scroll view closest to the status bar to scroll to the top.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get scrollsToTop;
+  final bool? scrollsToTop;
 
   ///A Boolean value that determines whether paging is enabled for the scroll view.
   ///If the value of this property is true, the scroll view stops on multiples of the scroll view’s bounds when the user scrolls.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get isPagingEnabled;
+  final bool? isPagingEnabled;
 
   ///A floating-point value that specifies the maximum scale factor that can be applied to the scroll view's content.
   ///This value determines how large the content can be scaled.
   ///It must be greater than the minimum zoom scale for zooming to be enabled.
   ///The default value is `1.0`.
-  @JsonKey(defaultValue: 1.0)
-  double? get maximumZoomScale;
+  final double? maximumZoomScale;
 
   ///A floating-point value that specifies the minimum scale factor that can be applied to the scroll view's content.
   ///This value determines how small the content can be scaled.
   ///The default value is `1.0`.
-  @JsonKey(defaultValue: 1.0)
-  double? get minimumZoomScale;
+  final double? minimumZoomScale;
 
   ///Configures how safe area insets are added to the adjusted content inset.
   ///The default value is [ScrollViewContentInsetAdjustmentBehavior.NEVER].
-  @JsonKey(defaultValue: ScrollViewContentInsetAdjustmentBehavior.NEVER)
-  ScrollViewContentInsetAdjustmentBehavior? get contentInsetAdjustmentBehavior;
+  final ScrollViewContentInsetAdjustmentBehavior? contentInsetAdjustmentBehavior;
 
   ///A Boolean value that determines whether scrolling is disabled in a particular direction.
   ///If this property is `false`, scrolling is permitted in both horizontal and vertical directions.
@@ -793,8 +727,7 @@ abstract class $InAppWebViewSettings {
   ///the scroll view disables scrolling in the other direction.
   ///If the drag direction is diagonal, then scrolling will not be locked and the user can drag in any direction until the drag completes.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get isDirectionalLockEnabled;
+  final bool? isDirectionalLockEnabled;
 
   ///The media type for the contents of the web view.
   ///When the value of this property is `null`, the web view derives the current media type from the CSS media property of its content.
@@ -805,14 +738,12 @@ abstract class $InAppWebViewSettings {
   ///The scale factor by which the web view scales content relative to its bounds.
   ///The default value of this property is `1.0`, which displays the content without any scaling.
   ///Changing the value of this property is equivalent to setting the CSS `zoom` property on all page content.
-  @JsonKey(defaultValue: 1.0)
-  double? get pageZoom;
+  final double? pageZoom;
 
   ///A Boolean value that indicates whether the web view limits navigation to pages within the app’s domain.
   ///Check [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/) for more details.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get limitsNavigationsToAppBoundDomains;
+  final bool? limitsNavigationsToAppBoundDomains;
 
   ///Set to `true` to be able to listen to the [PlatformWebViewCreationParams.onNavigationResponse] event.
   ///
@@ -887,94 +818,87 @@ abstract class $InAppWebViewSettings {
   ///
   ///Also, on MacOS:
   ///[PlatformWebViewCreationParams.onScrollChanged]
-  @JsonKey(defaultValue: false)
-  bool? get applePayAPIEnabled;
+  final bool? applePayAPIEnabled;
 
   ///Used in combination with [PlatformWebViewCreationParams.initialUrlRequest] or [PlatformWebViewCreationParams.initialData] (using the `file://` scheme), it represents the URL from which to read the web content.
   ///This URL must be a file-based URL (using the `file://` scheme).
   ///Specify the same value as the [URLRequest.url] if you are using it with the [PlatformWebViewCreationParams.initialUrlRequest] parameter or
   ///the [InAppWebViewInitialData.baseUrl] if you are using it with the [PlatformWebViewCreationParams.initialData] parameter to prevent WebView from reading any other content.
   ///Specify a directory to give WebView permission to read additional files in the specified directory.
-  @JsonKey(
-    fromJson: _allowingReadAccessToFromJson,
-    toJson: _allowingReadAccessToToJson,
-  )
-  WebUri? get allowingReadAccessTo;
+  @ZorphyField(wireName: 'allowingReadAccessTo')
+  Object? get allowingReadAccessToWire;
+
+  @override
+  WebUri? get allowingReadAccessTo => _allowingReadAccessToFromJson(allowingReadAccessToWire);
 
   ///Set to `true` to disable the context menu (copy, select, etc.) that is shown when the user emits a long press event on a HTML link.
   ///This is implemented using also JavaScript, so it must be enabled or it won't work.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disableLongPressContextMenuOnLinks;
+  final bool? disableLongPressContextMenuOnLinks;
 
   ///Set to `true` to disable the [inputAccessoryView](https://developer.apple.com/documentation/uikit/uiresponder/1621119-inputaccessoryview) above system keyboard.
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get disableInputAccessoryView;
+  final bool? disableInputAccessoryView;
 
   ///The color the web view displays behind the active page, visible when the user scrolls beyond the bounds of the page.
   ///
   ///The web view derives the default value of this property from the content of the page,
   ///using the background colors of the `<html>` and `<body>` elements with the background color of the web view.
   ///To override the default color, set this property to a new color.
-  @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)
-  Color? get underPageBackgroundColor;
+  @ZorphyField(wireName: 'underPageBackgroundColor')
+  Object? get underPageBackgroundColorWire;
+
+  @override
+  Color? get underPageBackgroundColor => _colorFromJson(underPageBackgroundColorWire);
 
   ///A Boolean value indicating whether text interaction is enabled or not.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get isTextInteractionEnabled;
+  final bool? isTextInteractionEnabled;
 
   ///A Boolean value indicating whether WebKit will apply built-in workarounds (quirks)
   ///to improve compatibility with certain known websites. You can disable site-specific quirks
   ///to help test your website without these workarounds. The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get isSiteSpecificQuirksModeEnabled;
+  final bool? isSiteSpecificQuirksModeEnabled;
 
   ///A Boolean value indicating whether HTTP requests to servers known to support HTTPS should be automatically upgraded to HTTPS requests.
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get upgradeKnownHostsToHTTPS;
+  final bool? upgradeKnownHostsToHTTPS;
 
   ///Sets whether fullscreen API is enabled or not.
   ///
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get isElementFullscreenEnabled;
+  final bool? isElementFullscreenEnabled;
 
   ///Sets whether the web view's built-in find interaction native UI is enabled or not.
   ///
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get isFindInteractionEnabled;
+  final bool? isFindInteractionEnabled;
 
   ///Set minimum viewport inset to the smallest inset a webpage may experience in your app's maximally collapsed UI configuration.
   ///Values must be either zero or positive. It must be smaller than [maximumViewportInset].
-  @JsonKey(
-    fromJson: _minimumViewportInsetFromJson,
-    toJson: _minimumViewportInsetToJson,
-  )
-  EdgeInsets? get minimumViewportInset;
+  @ZorphyField(wireName: 'minimumViewportInset')
+  Object? get minimumViewportInsetWire;
+
+  @override
+  EdgeInsets? get minimumViewportInset => _minimumViewportInsetFromJson(minimumViewportInsetWire);
 
   ///Set maximum viewport inset to the largest inset a webpage may experience in your app's maximally expanded UI configuration.
   ///Values must be either zero or positive. It must be larger than [minimumViewportInset].
-  @JsonKey(
-    fromJson: _maximumViewportInsetFromJson,
-    toJson: _maximumViewportInsetToJson,
-  )
-  EdgeInsets? get maximumViewportInset;
+  @ZorphyField(wireName: 'maximumViewportInset')
+  Object? get maximumViewportInsetWire;
+
+  @override
+  EdgeInsets? get maximumViewportInset => _maximumViewportInsetFromJson(maximumViewportInsetWire);
 
   ///Controls whether this WebView is inspectable in Web Inspector.
   ///
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get isInspectable;
+  final bool? isInspectable;
 
   ///A Boolean value that indicates whether to include any background color or graphics when printing content.
   ///
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get shouldPrintBackgrounds;
+  final bool? shouldPrintBackgrounds;
 
   ///Set to `true` to allow audio playing when the app goes in background or the screen is locked or another app is opened.
   ///However, there will be no controls in the notification bar or on the lockscreen.
@@ -983,8 +907,7 @@ abstract class $InAppWebViewSettings {
   ///
   ///**IMPORTANT NOTE**: if you use this setting, your app could be rejected by the Google Play Store.
   ///For example, if you allow background playing of YouTube videos, which is a violation of the YouTube API Terms of Service.
-  @JsonKey(defaultValue: false)
-  bool? get allowBackgroundAudioPlaying;
+  final bool? allowBackgroundAudioPlaying;
 
   ///Use a [WebViewAssetLoader] instance to load local files including application's static assets and resources using http(s):// URLs.
   ///Loading local files using web-like URLs instead of `file://` is desirable as it is compatible with the Same-Origin policy.
@@ -999,8 +922,11 @@ abstract class $InAppWebViewSettings {
   bool? get iframeAllowFullscreen;
 
   ///Applies extra restrictions to the content in the frame.
-  @JsonKey(fromJson: _iframeSandboxFromJson, toJson: _iframeSandboxToJson)
-  Set<Sandbox>? get iframeSandbox;
+  @ZorphyField(wireName: 'iframeSandbox')
+  Object? get iframeSandboxWire;
+
+  @override
+  Set<Sandbox>? get iframeSandbox => _iframeSandboxFromJson(iframeSandboxWire);
 
   ///A string that reflects the `referrerpolicy` HTML attribute indicating which referrer to use when fetching the linked resource.
   ReferrerPolicy? get iframeReferrerPolicy;
@@ -1022,8 +948,7 @@ abstract class $InAppWebViewSettings {
   ///If a page uses fixed/sticky elements for essential functionality, set this to `false`.
   ///
   ///The default value is `true`.
-  @JsonKey(defaultValue: false)
-  bool? get dismissDialogues;
+  final bool? dismissDialogues;
 
   ///When `false`, the console override script is not injected and
   ///console.log/error/warn messages are NOT forwarded to Dart.
@@ -1031,8 +956,7 @@ abstract class $InAppWebViewSettings {
   ///bridge traffic and avoid WebKit SIGSEGV on non-cloneable objects.
   ///
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get consoleLogEnabled;
+  final bool? consoleLogEnabled;
 
   ///When `false`, the WebAuthn/passkey JS shim is not injected and the native
   ///`PasskeyBridge` is not constructed on Apple platforms (issues #358, #384):
@@ -1045,8 +969,7 @@ abstract class $InAppWebViewSettings {
   ///(a runtime change is surfaced, not applied).
   ///
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get passkeyBridgeEnabled;
+  final bool? passkeyBridgeEnabled;
 
   ///Which window insets the Android WebView should **ignore** when laying out
   ///web content, so that content can render edge-to-edge behind the status bar,
@@ -1069,8 +992,11 @@ abstract class $InAppWebViewSettings {
   ///
   ///Leave this `null` or empty to keep the default Android behavior (the
   ///WebView is inset by the system bars / IME as usual).
-  @JsonKey(fromJson: _insetsFromJson, toJson: _insetsToJson)
-  List<AndroidWebViewInsets>? get insetsForWebContentToIgnore;
+  @ZorphyField(wireName: 'insetsForWebContentToIgnore')
+  Object? get insetsForWebContentToIgnoreWire;
+
+  @override
+  List<AndroidWebViewInsets>? get insetsForWebContentToIgnore => _insetsFromJson(insetsForWebContentToIgnoreWire);
 
   ///Set to `true` to enable the Network Capture API: `XMLHttpRequest` and
   ///`fetch()` calls made by the page are intercepted and reported through
@@ -1089,23 +1015,20 @@ abstract class $InAppWebViewSettings {
   ///`... [truncated, total: N chars]` suffix.
   ///
   ///The default value is `50000` (50 KB of text).
-  @JsonKey(defaultValue: 50000)
-  int? get networkCaptureMaxBodySize;
+  final int? networkCaptureMaxBodySize;
 
   ///Whether to capture response bodies at all.
   ///Set to `false` for URL/status/headers-only monitoring.
   ///
   ///The default value is `true`.
-  @JsonKey(defaultValue: true)
-  bool? get networkCaptureBodies;
+  final bool? networkCaptureBodies;
 
   ///Whether to capture binary response bodies (images, fonts, ...).
   ///When `false`, binary responses capture metadata only.
   ///When `true`, binary bodies are base64-encoded.
   ///
   ///The default value is `false`.
-  @JsonKey(defaultValue: false)
-  bool? get networkCaptureBinaryBodies;
+  final bool? networkCaptureBinaryBodies;
 
   ///URL patterns used to filter captured requests.
   ///Only requests whose URL matches ANY pattern are captured.
@@ -1114,14 +1037,16 @@ abstract class $InAppWebViewSettings {
   ///Patterns are interpreted according to [networkCaptureUrlPatternType].
   ///
   ///The default value is an empty list (capture all).
-  @JsonKey(defaultValue: [])
-  List<String>? get networkCaptureUrlPatterns;
+  final List<String>? networkCaptureUrlPatterns;
 
   ///How [networkCaptureUrlPatterns] are interpreted.
   ///
   ///The default value is [UrlPatternType.substring].
-  @JsonKey(fromJson: _urlPatternTypeFromJson, toJson: _urlPatternTypeToJson)
-  UrlPatternType? get networkCaptureUrlPatternType;
+  @ZorphyField(wireName: 'networkCaptureUrlPatternType')
+  Object? get networkCaptureUrlPatternTypeWire;
+
+  @override
+  UrlPatternType? get networkCaptureUrlPatternType => _urlPatternTypeFromJson(networkCaptureUrlPatternTypeWire);
 
   ///Resource types to capture.
   ///
@@ -1129,8 +1054,11 @@ abstract class $InAppWebViewSettings {
   ///observe [ResourceType.xhr] and [ResourceType.fetch].
   ///
   ///The default value is `[ResourceType.xhr, ResourceType.fetch]`.
-  @JsonKey(fromJson: _resourceTypesFromJson, toJson: _resourceTypesToJson)
-  List<ResourceType>? get networkCaptureResourceTypes;
+  @ZorphyField(wireName: 'networkCaptureResourceTypes')
+  Object? get networkCaptureResourceTypesWire;
+
+  @override
+  List<ResourceType>? get networkCaptureResourceTypes => _resourceTypesFromJson(networkCaptureResourceTypesWire);
 
   ///MIME type patterns used to filter captured response bodies.
   ///When non-empty, only responses whose `Content-Type` matches ANY pattern
@@ -1138,15 +1066,15 @@ abstract class $InAppWebViewSettings {
   ///response metadata is still reported; only the body is discarded.
   ///
   ///The default value is an empty list (capture all bodies).
-  @JsonKey(defaultValue: [])
-  List<String>? get networkCaptureMimeTypes;
+  final List<String>? networkCaptureMimeTypes;
 
   ///A [NetworkCaptureController] that accumulates all captured
   ///request-response pairs for bulk retrieval.
   ///Setting this also enables network capture (see [useNetworkCapture]).
   ///
   ///**NOTE**: this value is not serialized with the other settings.
-  @JsonKey(includeFromJson: false, includeToJson: false)
+  // TODO(zorphy-migrate): @JsonKey option(s) not supported by @ZorphyField: includeFromJson, includeToJson
+  @ZorphyField()
   NetworkCaptureController? get networkCapture;
 }
 
@@ -1156,29 +1084,19 @@ Color? _colorFromJson(Object? value) {
   return color == null ? null : Color_(color.value);
 }
 
-Object? _colorToJson(Color? color) => color?.toHex();
-
 Uint8List? _defaultVideoPosterFromJson(Object? value) =>
     value == null ? null : Uint8List.fromList((value as List).cast<int>());
 
-Object? _defaultVideoPosterToJson(Uint8List? value) => value?.toList();
-
 WebUri? _allowingReadAccessToFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
-
-Object? _allowingReadAccessToToJson(WebUri? value) => value?.toString();
 
 EdgeInsets? _minimumViewportInsetFromJson(Object? value) => value == null
     ? null
     : MapEdgeInsets.fromMap((value as Map).cast<String, dynamic>());
 
-Object? _minimumViewportInsetToJson(EdgeInsets? value) => value?.toMap();
-
 EdgeInsets? _maximumViewportInsetFromJson(Object? value) => value == null
     ? null
     : MapEdgeInsets.fromMap((value as Map).cast<String, dynamic>());
-
-Object? _maximumViewportInsetToJson(EdgeInsets? value) => value?.toMap();
 
 List<AndroidWebViewInsets>? _insetsFromJson(Object? value) => value == null
     ? null
@@ -1186,13 +1104,8 @@ List<AndroidWebViewInsets>? _insetsFromJson(Object? value) => value == null
           .map((e) => AndroidWebViewInsets.fromNativeValue(e as String)!)
           .toList();
 
-Object? _insetsToJson(List<AndroidWebViewInsets>? value) =>
-    value?.map((e) => e.toNativeValue()).toList();
-
 UrlPatternType? _urlPatternTypeFromJson(Object? value) =>
     value == null ? null : UrlPatternType.fromNativeValue(value as String);
-
-Object? _urlPatternTypeToJson(UrlPatternType? value) => value?.toNativeValue();
 
 List<ResourceType>? _resourceTypesFromJson(Object? value) => value == null
     ? null
@@ -1200,12 +1113,7 @@ List<ResourceType>? _resourceTypesFromJson(Object? value) => value == null
           .map((e) => ResourceType.fromNativeValue(e as String)!)
           .toList();
 
-Object? _resourceTypesToJson(List<ResourceType>? value) =>
-    value?.map((e) => e.toNativeValue()).toList();
-
 Set<Sandbox>? _iframeSandboxFromJson(Object? value) => value == null
     ? null
     : (value as List).map((e) => sandboxFromWire(e)!).toSet();
 
-Object? _iframeSandboxToJson(Set<Sandbox>? value) =>
-    value?.map((e) => sandboxToWire(e)).toList();

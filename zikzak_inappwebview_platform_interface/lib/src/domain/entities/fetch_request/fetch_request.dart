@@ -19,35 +19,53 @@ import '../../../web_uri.dart';
 import '../enums/index.dart';
 
 part 'fetch_request.zorphy.dart';
-part 'fetch_request.g.dart';
 
 ///Class that represents a HTTP request created with JavaScript using the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $FetchRequest {
-  ///The URL of the request.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$FetchRequestRich {
   WebUri? get url;
+  Map<String, dynamic>? get headers;
+  FetchRequestCredential? get credentials;
+  ReferrerPolicy? get referrerPolicy;
+  FetchRequestAction? get action;
+  dynamic get body;
+}
+
+
+@ZorphyValue()
+abstract class $FetchRequest implements _$FetchRequestRich {
+  ///The URL of the request.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///The HTTP request method used of the request.
   String? get method;
 
   ///The HTTP request headers.
-  @JsonKey(fromJson: _headersFromJson, toJson: _headersToJson)
-  Map<String, dynamic>? get headers;
+  @ZorphyField(wireName: 'headers')
+  Object? get headersWire;
+
+  @override
+  Map<String, dynamic>? get headers => _headersFromJson(headersWire);
 
   ///Body of the request.
-  dynamic get body;
+  @ZorphyField(wireName: 'body')
+  Object? get bodyWire;
+
+  @override
+  dynamic get body => bodyWire;
 
   ///The mode used by the request.
   String? get mode;
 
   ///The request credentials used by the request.
-  @JsonKey(fromJson: _credentialsFromJson, toJson: _credentialsToJson)
-  FetchRequestCredential? get credentials;
+  @ZorphyField(wireName: 'credentials')
+  Object? get credentialsWire;
+
+  @override
+  FetchRequestCredential? get credentials => _credentialsFromJson(credentialsWire);
 
   ///The cache mode used by the request.
   String? get cache;
@@ -59,8 +77,11 @@ abstract class $FetchRequest {
   String? get referrer;
 
   ///The value of the referer HTTP header.
-  @JsonKey(fromJson: _referrerPolicyFromJson, toJson: _referrerPolicyToJson)
-  ReferrerPolicy? get referrerPolicy;
+  @ZorphyField(wireName: 'referrerPolicy')
+  Object? get referrerPolicyWire;
+
+  @override
+  ReferrerPolicy? get referrerPolicy => _referrerPolicyFromJson(referrerPolicyWire);
 
   ///Contains the subresource integrity value of the request.
   String? get integrity;
@@ -69,23 +90,18 @@ abstract class $FetchRequest {
   bool? get keepalive;
 
   ///Indicates the [FetchRequestAction] that can be used to control the request.
-  @JsonKey(
-    defaultValue: FetchRequestAction.PROCEED,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  FetchRequestAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  FetchRequestAction? get action => actionWire == null ? FetchRequestAction.PROCEED : _actionFromJson(actionWire);
 }
 
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();
-
 Map<String, dynamic>? _headersFromJson(Object? value) =>
     value == null ? null : (value as Map).cast<String, dynamic>();
-
-Object? _headersToJson(Map<String, dynamic>? headers) => headers;
 
 FetchRequestCredential? _credentialsFromJson(Object? value) {
   if (value is! Map) return null;
@@ -102,16 +118,10 @@ FetchRequestCredential? _credentialsFromJson(Object? value) {
   return null;
 }
 
-Object? _credentialsToJson(FetchRequestCredential? credentials) =>
-    credentials?.toMap();
-
 ReferrerPolicy? _referrerPolicyFromJson(Object? value) {
   if (value is! String) return null;
   return referrerPolicyFromWire(value);
 }
-
-Object? _referrerPolicyToJson(ReferrerPolicy? referrerPolicy) =>
-    referrerPolicyToWire(referrerPolicy);
 
 FetchRequestAction? _actionFromJson(Object? value) {
   if (value is! int) return null;
@@ -121,4 +131,3 @@ FetchRequestAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(FetchRequestAction? action) => action?.index;

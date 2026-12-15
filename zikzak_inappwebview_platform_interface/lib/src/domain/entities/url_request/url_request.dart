@@ -12,18 +12,26 @@ import '../enums/url_request_network_service_type.dart';
 import '../enums/url_request_attribution.dart';
 
 part 'url_request.zorphy.dart';
-part 'url_request.g.dart';
 
 ///A URL load request that is independent of protocol or URL scheme.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $URLRequest {
-  ///The URL of the request. Setting this to `null` will load `about:blank`.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$URLRequestRich {
   WebUri? get url;
+  Map<String, String>? get headers;
+  Uint8List? get body;
+  URLRequestCachePolicy? get cachePolicy;
+  WebUri? get mainDocumentURL;
+  URLRequestAttribution? get attribution;
+  URLRequestNetworkServiceType? get networkServiceType;
+}
+
+@ZorphyValue()
+abstract class $URLRequest implements _$URLRequestRich {
+  ///The URL of the request. Setting this to `null` will load `about:blank`.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///The HTTP request method.
   ///
@@ -31,12 +39,18 @@ abstract class $URLRequest {
   String? get method;
 
   ///A dictionary containing all of the HTTP header fields for a request.
-  @JsonKey(fromJson: _headersFromJson, toJson: _headersToJson)
-  Map<String, String>? get headers;
+  @ZorphyField(wireName: 'headers')
+  Object? get headersWire;
+
+  @override
+  Map<String, String>? get headers => _headersFromJson(headersWire);
 
   ///The data sent as the message body of a request, such as for an HTTP POST request.
-  @JsonKey(fromJson: _bodyFromJson, toJson: _bodyToJson)
-  Uint8List? get body;
+  @ZorphyField(wireName: 'body')
+  Object? get bodyWire;
+
+  @override
+  Uint8List? get body => _bodyFromJson(bodyWire);
 
   ///A Boolean value indicating whether the request is allowed to use the built-in cellular radios to satisfy the request.
   bool? get allowsCellularAccess;
@@ -48,8 +62,11 @@ abstract class $URLRequest {
   bool? get allowsExpensiveNetworkAccess;
 
   ///The request’s cache policy.
-  @JsonKey(fromJson: _cachePolicyFromJson, toJson: _cachePolicyToJson)
-  URLRequestCachePolicy? get cachePolicy;
+  @ZorphyField(wireName: 'cachePolicy')
+  Object? get cachePolicyWire;
+
+  @override
+  URLRequestCachePolicy? get cachePolicy => _cachePolicyFromJson(cachePolicyWire);
 
   ///A Boolean value indicating whether cookies will be sent with and set for this request.
   bool? get httpShouldHandleCookies;
@@ -58,11 +75,11 @@ abstract class $URLRequest {
   bool? get httpShouldUsePipelining;
 
   ///The service type associated with this request.
-  @JsonKey(
-    fromJson: _networkServiceTypeFromJson,
-    toJson: _networkServiceTypeToJson,
-  )
-  URLRequestNetworkServiceType? get networkServiceType;
+  @ZorphyField(wireName: 'networkServiceType')
+  Object? get networkServiceTypeWire;
+
+  URLRequestNetworkServiceType? get networkServiceType =>
+      _networkServiceTypeFromJson(networkServiceTypeWire);
 
   ///The timeout interval of the request.
   ///
@@ -74,8 +91,11 @@ abstract class $URLRequest {
 
   ///The main document URL associated with this request.
   ///This URL is used for the cookie “same domain as main document” policy.
-  @JsonKey(fromJson: _mainDocumentURLFromJson, toJson: _mainDocumentURLToJson)
-  WebUri? get mainDocumentURL;
+  @ZorphyField(wireName: 'mainDocumentURL')
+  Object? get mainDocumentURLWire;
+
+  @override
+  WebUri? get mainDocumentURL => _mainDocumentURLFromJson(mainDocumentURLWire);
 
   ///`true` if server endpoint is known to support HTTP/3. Enables QUIC racing
   ///without HTTP/3 service discovery. Defaults to `false`.
@@ -85,19 +105,18 @@ abstract class $URLRequest {
   ///The entities that can make a network request.
   ///
   ///If you don’t set a value, the system assumes [URLRequestAttribution.DEVELOPER].
-  @JsonKey(fromJson: _attributionFromJson, toJson: _attributionToJson)
-  URLRequestAttribution? get attribution;
+  @ZorphyField(wireName: 'attribution')
+  Object? get attributionWire;
+
+  @override
+  URLRequestAttribution? get attribution => _attributionFromJson(attributionWire);
 }
 
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();
-
 Map<String, String>? _headersFromJson(Object? value) =>
     value == null ? null : (value as Map).cast<String, String>();
-
-Object? _headersToJson(Map<String, String>? headers) => headers;
 
 Uint8List? _bodyFromJson(Object? value) {
   if (value == null) return null;
@@ -112,8 +131,6 @@ Uint8List? _bodyFromJson(Object? value) {
   return null;
 }
 
-Object? _bodyToJson(Uint8List? body) => body;
-
 URLRequestCachePolicy? _cachePolicyFromJson(Object? value) {
   if (value is! int) return null;
   return value >= 0 && value < URLRequestCachePolicy.values.length
@@ -121,27 +138,19 @@ URLRequestCachePolicy? _cachePolicyFromJson(Object? value) {
       : null;
 }
 
-Object? _cachePolicyToJson(URLRequestCachePolicy? cachePolicy) =>
-    cachePolicy?.index;
-
 ///The old `URLRequestNetworkServiceType` wire values are NOT sequential
 ///(0, 2, 3, 4, 6, 8, 9, 11), so a plain enum's `.index` cannot reproduce the
 ///wire — these helpers keep the original `_value` ints.
-const _networkServiceTypeWire = [0, 2, 3, 4, 6, 8, 9, 11];
-
 URLRequestNetworkServiceType? _networkServiceTypeFromJson(Object? value) {
   if (value is! int) return null;
   final index = _networkServiceTypeWire.indexOf(value);
   return index >= 0 ? URLRequestNetworkServiceType.values[index] : null;
 }
 
-Object? _networkServiceTypeToJson(URLRequestNetworkServiceType? type) =>
-    type == null ? null : _networkServiceTypeWire[type.index];
+const _networkServiceTypeWire = [0, 2, 3, 4, 6, 8, 9, 11];
 
 WebUri? _mainDocumentURLFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
-
-Object? _mainDocumentURLToJson(WebUri? value) => value?.toString();
 
 URLRequestAttribution? _attributionFromJson(Object? value) {
   if (value is! int) return null;
@@ -150,5 +159,3 @@ URLRequestAttribution? _attributionFromJson(Object? value) {
       : null;
 }
 
-Object? _attributionToJson(URLRequestAttribution? attribution) =>
-    attribution?.index;

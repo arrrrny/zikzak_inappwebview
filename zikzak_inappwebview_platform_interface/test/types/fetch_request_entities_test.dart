@@ -15,7 +15,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('FetchRequest', () {
     test('default constructor keeps the fork defaults', () {
-      final r = FetchRequest();
+      final r = FetchRequest.fromTrusted(bodyWire: null, );
       expect(r.action, FetchRequestAction.PROCEED);
       expect(r.url, isNull);
       expect(r.method, isNull);
@@ -32,20 +32,20 @@ void main() {
     });
 
     test('toJson emits the fork wire format', () {
-      final r = FetchRequest(
-        url: WebUri('https://flutter.dev/api'),
+      final r = FetchRequest.fromTrusted(
+        urlWire:  WebUri('https://flutter.dev/api').toString(),
         method: 'GET',
-        headers: {'x-a': 'b'},
-        body: 'payload',
+        headersWire:  {'x-a': 'b'},
+        bodyWire: 'payload',
         mode: 'cors',
-        credentials: FetchRequestCredentialDefault(value: 'v', type: 'default'),
+        credentialsWire: FetchRequestCredentialDefault(value: 'v', type: 'default').toMap(),
         cache: 'no-store',
         redirect: 'follow',
         referrer: 'client',
-        referrerPolicy: ReferrerPolicy.NO_REFERRER,
+        referrerPolicyWire: 'no-referrer',
         integrity: 'sha256-x',
         keepalive: true,
-        action: FetchRequestAction.ABORT,
+        actionWire: FetchRequestAction.ABORT,
       );
       final map = r.toJson();
       expect(map['url'], 'https://flutter.dev/api');
@@ -64,7 +64,7 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant (same as old fromMap)', () {
-      final r = FetchRequest.fromJson({});
+      final r = FetchRequest.fromWire({}).getOrThrow();
       expect(r.action, FetchRequestAction.PROCEED);
       expect(r.url, isNull);
       expect(r.credentials, isNull);
@@ -74,14 +74,14 @@ void main() {
     });
 
     test('fromJson(toJson) round-trips (WebUri + referrerPolicy + action)', () {
-      final r = FetchRequest(
-        url: WebUri('https://flutter.dev'),
-        referrerPolicy: ReferrerPolicy.STRICT_ORIGIN,
-        action: FetchRequestAction.PROCEED,
+      final r = FetchRequest.fromTrusted(bodyWire: null, 
+        urlWire:  WebUri('https://flutter.dev').toString(),
+        referrerPolicyWire: 'strict-origin',
+        actionWire: FetchRequestAction.PROCEED,
         keepalive: true,
-        headers: {'a': '1'},
+        headersWire:  {'a': '1'},
       );
-      final back = FetchRequest.fromJson(r.toJson());
+      final back = FetchRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://flutter.dev');
       expect(back.referrerPolicy, ReferrerPolicy.STRICT_ORIGIN);
       expect(back.action, FetchRequestAction.PROCEED);
@@ -90,17 +90,17 @@ void main() {
     });
 
     test('polymorphic credentials round-trip (wire type dispatch)', () {
-      final r = FetchRequest(
-        credentials: FetchRequestFederatedCredential(
+      final r = FetchRequest.fromTrusted(bodyWire: null, 
+        credentialsWire:  FetchRequestFederatedCredential(
           id: 'id1',
           name: 'name',
           protocol: 'oidc',
           provider: 'provider',
           iconURL: WebUri('https://flutter.dev/icon.png'),
           type: 'federated',
-        ),
+        ).toMap(),
       );
-      final back = FetchRequest.fromJson(r.toJson());
+      final back = FetchRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.credentials, isA<FetchRequestFederatedCredential>());
       final fed = back.credentials! as FetchRequestFederatedCredential;
       expect(fed.id, 'id1');
@@ -110,9 +110,9 @@ void main() {
       expect(fed.iconURL?.toString(), 'https://flutter.dev/icon.png');
       expect(fed.type, 'federated');
 
-      final pw = FetchRequest.fromJson({
+      final pw = FetchRequest.fromWire({
         'credentials': {'type': 'password', 'password': 'pw'},
-      });
+      }).getOrThrow();
       expect(pw.credentials, isA<FetchRequestPasswordCredential>());
       expect(
         (pw.credentials! as FetchRequestPasswordCredential).password,
@@ -120,9 +120,9 @@ void main() {
       );
 
       expect(
-        FetchRequest.fromJson({
+        FetchRequest.fromWire({
           'credentials': {'type': 'unknown-type'},
-        }).credentials,
+        }).getOrThrow().credentials,
         isNull,
       );
     });
@@ -136,7 +136,7 @@ void main() {
     );
 
     test('copyWith is available (zorphy addition)', () {
-      final r = FetchRequest(method: 'GET');
+      final r = FetchRequest.fromTrusted(bodyWire: null, method: 'GET');
       expect(r.copyWith(method: 'POST').method, 'POST');
       expect(r.copyWith().method, 'GET');
     });

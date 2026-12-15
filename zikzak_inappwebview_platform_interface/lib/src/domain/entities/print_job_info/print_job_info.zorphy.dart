@@ -1,39 +1,39 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'print_job_info.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class PrintJobInfo {
-  PrintJobInfo({
-    PrintJobState? this.state,
-    int? this.copies,
-    int? this.numberOfPages,
-    int? this.creationTime,
-    String? this.label,
-    Printer? this.printer,
-    PrintJobPageOrder? this.pageOrder,
-    PrintJobRenderingQuality? this.preferredRenderingQuality,
-    bool? this.showsProgressPanel,
-    bool? this.showsPrintPanel,
-    bool? this.canSpawnSeparateThread,
-    bool? this.isCopyingOperation,
-    int? this.currentPage,
-    int? this.firstPage,
-    int? this.lastPage,
-    PrintJobAttributes? this.attributes,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class PrintJobInfo
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$PrintJobInfoRich {
+  const PrintJobInfo.fromTrusted({
+    this.stateWire,
+    this.copies,
+    this.numberOfPages,
+    this.creationTime,
+    this.label,
+    this.printerWire,
+    this.pageOrderWire,
+    this.preferredRenderingQuality,
+    this.showsProgressPanel,
+    this.showsPrintPanel,
+    this.canSpawnSeparateThread,
+    this.isCopyingOperation,
+    this.currentPage,
+    this.firstPage,
+    this.lastPage,
+    this.attributesWire,
   });
 
-  factory PrintJobInfo.fromJson(Map<String, dynamic> json) =>
-      _$PrintJobInfoFromJson(json);
-
-  @JsonKey(toJson: _stateToJson, fromJson: _stateFromJson)
-  final PrintJobState? state;
+  final Object? stateWire;
 
   final int? copies;
 
@@ -43,11 +43,9 @@ class PrintJobInfo {
 
   final String? label;
 
-  @JsonKey(toJson: _printerToJson, fromJson: _printerFromJson)
-  final Printer? printer;
+  final Object? printerWire;
 
-  @JsonKey(toJson: _pageOrderToJson, fromJson: _pageOrderFromJson)
-  final PrintJobPageOrder? pageOrder;
+  final Object? pageOrderWire;
 
   final PrintJobRenderingQuality? preferredRenderingQuality;
 
@@ -65,1004 +63,1147 @@ class PrintJobInfo {
 
   final int? lastPage;
 
-  @JsonKey(toJson: _attributesToJson, fromJson: _attributesFromJson)
-  final PrintJobAttributes? attributes;
+  final Object? attributesWire;
 
-  PrintJobInfo copyWith({
-    PrintJobState? state,
-    int? copies,
-    int? numberOfPages,
-    int? creationTime,
-    String? label,
-    Printer? printer,
-    PrintJobPageOrder? pageOrder,
-    PrintJobRenderingQuality? preferredRenderingQuality,
-    bool? showsProgressPanel,
-    bool? showsPrintPanel,
-    bool? canSpawnSeparateThread,
-    bool? isCopyingOperation,
-    int? currentPage,
-    int? firstPage,
-    int? lastPage,
-    PrintJobAttributes? attributes,
-  }) {
-    return PrintJobInfo(
-      state: state ?? this.state,
-      copies: copies ?? this.copies,
-      numberOfPages: numberOfPages ?? this.numberOfPages,
-      creationTime: creationTime ?? this.creationTime,
-      label: label ?? this.label,
-      printer: printer ?? this.printer,
-      pageOrder: pageOrder ?? this.pageOrder,
-      preferredRenderingQuality:
-          preferredRenderingQuality ?? this.preferredRenderingQuality,
-      showsProgressPanel: showsProgressPanel ?? this.showsProgressPanel,
-      showsPrintPanel: showsPrintPanel ?? this.showsPrintPanel,
-      canSpawnSeparateThread:
-          canSpawnSeparateThread ?? this.canSpawnSeparateThread,
-      isCopyingOperation: isCopyingOperation ?? this.isCopyingOperation,
-      currentPage: currentPage ?? this.currentPage,
-      firstPage: firstPage ?? this.firstPage,
-      lastPage: lastPage ?? this.lastPage,
-      attributes: attributes ?? this.attributes,
-    );
-  }
+  static const PrintJobInfoLenses lenses = PrintJobInfoLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PrintJobInfo copyWithField<T>(Field<PrintJobInfo, T> field, T value) {
-    switch (field.name) {
-      case 'state':
-        return copyWith(state: value as PrintJobState?);
-      case 'copies':
-        return copyWith(copies: value as int?);
-      case 'numberOfPages':
-        return copyWith(numberOfPages: value as int?);
-      case 'creationTime':
-        return copyWith(creationTime: value as int?);
-      case 'label':
-        return copyWith(label: value as String?);
-      case 'printer':
-        return copyWith(printer: value as Printer?);
-      case 'pageOrder':
-        return copyWith(pageOrder: value as PrintJobPageOrder?);
-      case 'preferredRenderingQuality':
-        return copyWith(
-          preferredRenderingQuality: value as PrintJobRenderingQuality?,
-        );
-      case 'showsProgressPanel':
-        return copyWith(showsProgressPanel: value as bool?);
-      case 'showsPrintPanel':
-        return copyWith(showsPrintPanel: value as bool?);
-      case 'canSpawnSeparateThread':
-        return copyWith(canSpawnSeparateThread: value as bool?);
-      case 'isCopyingOperation':
-        return copyWith(isCopyingOperation: value as bool?);
-      case 'currentPage':
-        return copyWith(currentPage: value as int?);
-      case 'firstPage':
-        return copyWith(firstPage: value as int?);
-      case 'lastPage':
-        return copyWith(lastPage: value as int?);
-      case 'attributes':
-        return copyWith(attributes: value as PrintJobAttributes?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PrintJobInfo has no settable field with this name',
-        );
-    }
-  }
+  static const String stateWirePointer = '/state';
 
-  PrintJobInfo copyWithPrintJobInfo({
-    PrintJobState? state,
-    int? copies,
-    int? numberOfPages,
-    int? creationTime,
-    String? label,
-    Printer? printer,
-    PrintJobPageOrder? pageOrder,
-    PrintJobRenderingQuality? preferredRenderingQuality,
-    bool? showsProgressPanel,
-    bool? showsPrintPanel,
-    bool? canSpawnSeparateThread,
-    bool? isCopyingOperation,
-    int? currentPage,
-    int? firstPage,
-    int? lastPage,
-    PrintJobAttributes? attributes,
-  }) {
-    return copyWith(
-      state: state,
-      copies: copies,
-      numberOfPages: numberOfPages,
-      creationTime: creationTime,
-      label: label,
-      printer: printer,
-      pageOrder: pageOrder,
-      preferredRenderingQuality: preferredRenderingQuality,
-      showsProgressPanel: showsProgressPanel,
-      showsPrintPanel: showsPrintPanel,
-      canSpawnSeparateThread: canSpawnSeparateThread,
-      isCopyingOperation: isCopyingOperation,
-      currentPage: currentPage,
-      firstPage: firstPage,
-      lastPage: lastPage,
-      attributes: attributes,
-    );
-  }
+  static const String copiesPointer = '/copies';
 
-  PrintJobInfo patchWithPrintJobInfo([PrintJobInfoPatch? patchInput]) {
-    final _patcher = patchInput ?? PrintJobInfoPatch();
-    final _patchMap = _patcher.patchMap;
-    return PrintJobInfo(
-      state: _patchMap.containsKey(PrintJobInfo$.state)
-          ? ((_patchMap[PrintJobInfo$.state] is Function)
-                    ? _patchMap[PrintJobInfo$.state](this.state)
-                    : (_patchMap[PrintJobInfo$.state] is Patch)
-                    ? _patchMap[PrintJobInfo$.state].applyTo(this.state)
-                    : _patchMap[PrintJobInfo$.state])
-                as PrintJobState?
-          : this.state,
-      copies: _patchMap.containsKey(PrintJobInfo$.copies)
-          ? ((_patchMap[PrintJobInfo$.copies] is Function)
-                    ? _patchMap[PrintJobInfo$.copies](this.copies)
-                    : (_patchMap[PrintJobInfo$.copies] is Patch)
-                    ? _patchMap[PrintJobInfo$.copies].applyTo(this.copies)
-                    : _patchMap[PrintJobInfo$.copies])
-                as int?
-          : this.copies,
-      numberOfPages: _patchMap.containsKey(PrintJobInfo$.numberOfPages)
-          ? ((_patchMap[PrintJobInfo$.numberOfPages] is Function)
-                    ? _patchMap[PrintJobInfo$.numberOfPages](this.numberOfPages)
-                    : (_patchMap[PrintJobInfo$.numberOfPages] is Patch)
-                    ? _patchMap[PrintJobInfo$.numberOfPages].applyTo(
-                        this.numberOfPages,
-                      )
-                    : _patchMap[PrintJobInfo$.numberOfPages])
-                as int?
-          : this.numberOfPages,
-      creationTime: _patchMap.containsKey(PrintJobInfo$.creationTime)
-          ? ((_patchMap[PrintJobInfo$.creationTime] is Function)
-                    ? _patchMap[PrintJobInfo$.creationTime](this.creationTime)
-                    : (_patchMap[PrintJobInfo$.creationTime] is Patch)
-                    ? _patchMap[PrintJobInfo$.creationTime].applyTo(
-                        this.creationTime,
-                      )
-                    : _patchMap[PrintJobInfo$.creationTime])
-                as int?
-          : this.creationTime,
-      label: _patchMap.containsKey(PrintJobInfo$.label)
-          ? ((_patchMap[PrintJobInfo$.label] is Function)
-                    ? _patchMap[PrintJobInfo$.label](this.label)
-                    : (_patchMap[PrintJobInfo$.label] is Patch)
-                    ? _patchMap[PrintJobInfo$.label].applyTo(this.label)
-                    : _patchMap[PrintJobInfo$.label])
-                as String?
-          : this.label,
-      printer: _patchMap.containsKey(PrintJobInfo$.printer)
-          ? ((_patchMap[PrintJobInfo$.printer] is Function)
-                    ? _patchMap[PrintJobInfo$.printer](this.printer)
-                    : (_patchMap[PrintJobInfo$.printer] is Patch)
-                    ? _patchMap[PrintJobInfo$.printer].applyTo(this.printer)
-                    : _patchMap[PrintJobInfo$.printer])
-                as Printer?
-          : this.printer,
-      pageOrder: _patchMap.containsKey(PrintJobInfo$.pageOrder)
-          ? ((_patchMap[PrintJobInfo$.pageOrder] is Function)
-                    ? _patchMap[PrintJobInfo$.pageOrder](this.pageOrder)
-                    : (_patchMap[PrintJobInfo$.pageOrder] is Patch)
-                    ? _patchMap[PrintJobInfo$.pageOrder].applyTo(this.pageOrder)
-                    : _patchMap[PrintJobInfo$.pageOrder])
-                as PrintJobPageOrder?
-          : this.pageOrder,
-      preferredRenderingQuality:
-          _patchMap.containsKey(PrintJobInfo$.preferredRenderingQuality)
-          ? ((_patchMap[PrintJobInfo$.preferredRenderingQuality] is Function)
-                    ? _patchMap[PrintJobInfo$.preferredRenderingQuality](
-                        this.preferredRenderingQuality,
-                      )
-                    : (_patchMap[PrintJobInfo$.preferredRenderingQuality]
-                          is Patch)
-                    ? _patchMap[PrintJobInfo$.preferredRenderingQuality]
-                          .applyTo(this.preferredRenderingQuality)
-                    : _patchMap[PrintJobInfo$.preferredRenderingQuality])
-                as PrintJobRenderingQuality?
-          : this.preferredRenderingQuality,
-      showsProgressPanel:
-          _patchMap.containsKey(PrintJobInfo$.showsProgressPanel)
-          ? ((_patchMap[PrintJobInfo$.showsProgressPanel] is Function)
-                    ? _patchMap[PrintJobInfo$.showsProgressPanel](
-                        this.showsProgressPanel,
-                      )
-                    : (_patchMap[PrintJobInfo$.showsProgressPanel] is Patch)
-                    ? _patchMap[PrintJobInfo$.showsProgressPanel].applyTo(
-                        this.showsProgressPanel,
-                      )
-                    : _patchMap[PrintJobInfo$.showsProgressPanel])
-                as bool?
-          : this.showsProgressPanel,
-      showsPrintPanel: _patchMap.containsKey(PrintJobInfo$.showsPrintPanel)
-          ? ((_patchMap[PrintJobInfo$.showsPrintPanel] is Function)
-                    ? _patchMap[PrintJobInfo$.showsPrintPanel](
-                        this.showsPrintPanel,
-                      )
-                    : (_patchMap[PrintJobInfo$.showsPrintPanel] is Patch)
-                    ? _patchMap[PrintJobInfo$.showsPrintPanel].applyTo(
-                        this.showsPrintPanel,
-                      )
-                    : _patchMap[PrintJobInfo$.showsPrintPanel])
-                as bool?
-          : this.showsPrintPanel,
-      canSpawnSeparateThread:
-          _patchMap.containsKey(PrintJobInfo$.canSpawnSeparateThread)
-          ? ((_patchMap[PrintJobInfo$.canSpawnSeparateThread] is Function)
-                    ? _patchMap[PrintJobInfo$.canSpawnSeparateThread](
-                        this.canSpawnSeparateThread,
-                      )
-                    : (_patchMap[PrintJobInfo$.canSpawnSeparateThread] is Patch)
-                    ? _patchMap[PrintJobInfo$.canSpawnSeparateThread].applyTo(
-                        this.canSpawnSeparateThread,
-                      )
-                    : _patchMap[PrintJobInfo$.canSpawnSeparateThread])
-                as bool?
-          : this.canSpawnSeparateThread,
-      isCopyingOperation:
-          _patchMap.containsKey(PrintJobInfo$.isCopyingOperation)
-          ? ((_patchMap[PrintJobInfo$.isCopyingOperation] is Function)
-                    ? _patchMap[PrintJobInfo$.isCopyingOperation](
-                        this.isCopyingOperation,
-                      )
-                    : (_patchMap[PrintJobInfo$.isCopyingOperation] is Patch)
-                    ? _patchMap[PrintJobInfo$.isCopyingOperation].applyTo(
-                        this.isCopyingOperation,
-                      )
-                    : _patchMap[PrintJobInfo$.isCopyingOperation])
-                as bool?
-          : this.isCopyingOperation,
-      currentPage: _patchMap.containsKey(PrintJobInfo$.currentPage)
-          ? ((_patchMap[PrintJobInfo$.currentPage] is Function)
-                    ? _patchMap[PrintJobInfo$.currentPage](this.currentPage)
-                    : (_patchMap[PrintJobInfo$.currentPage] is Patch)
-                    ? _patchMap[PrintJobInfo$.currentPage].applyTo(
-                        this.currentPage,
-                      )
-                    : _patchMap[PrintJobInfo$.currentPage])
-                as int?
-          : this.currentPage,
-      firstPage: _patchMap.containsKey(PrintJobInfo$.firstPage)
-          ? ((_patchMap[PrintJobInfo$.firstPage] is Function)
-                    ? _patchMap[PrintJobInfo$.firstPage](this.firstPage)
-                    : (_patchMap[PrintJobInfo$.firstPage] is Patch)
-                    ? _patchMap[PrintJobInfo$.firstPage].applyTo(this.firstPage)
-                    : _patchMap[PrintJobInfo$.firstPage])
-                as int?
-          : this.firstPage,
-      lastPage: _patchMap.containsKey(PrintJobInfo$.lastPage)
-          ? ((_patchMap[PrintJobInfo$.lastPage] is Function)
-                    ? _patchMap[PrintJobInfo$.lastPage](this.lastPage)
-                    : (_patchMap[PrintJobInfo$.lastPage] is Patch)
-                    ? _patchMap[PrintJobInfo$.lastPage].applyTo(this.lastPage)
-                    : _patchMap[PrintJobInfo$.lastPage])
-                as int?
-          : this.lastPage,
-      attributes: _patchMap.containsKey(PrintJobInfo$.attributes)
-          ? ((_patchMap[PrintJobInfo$.attributes] is Function)
-                    ? _patchMap[PrintJobInfo$.attributes](this.attributes)
-                    : (_patchMap[PrintJobInfo$.attributes] is Patch)
-                    ? _patchMap[PrintJobInfo$.attributes].applyTo(
-                        this.attributes,
-                      )
-                    : _patchMap[PrintJobInfo$.attributes])
-                as PrintJobAttributes?
-          : this.attributes,
-    );
-  }
+  static const String numberOfPagesPointer = '/numberOfPages';
+
+  static const String creationTimePointer = '/creationTime';
+
+  static const String labelPointer = '/label';
+
+  static const String printerWirePointer = '/printer';
+
+  static const String pageOrderWirePointer = '/pageOrder';
+
+  static const String preferredRenderingQualityPointer =
+      '/preferredRenderingQuality';
+
+  static const String showsProgressPanelPointer = '/showsProgressPanel';
+
+  static const String showsPrintPanelPointer = '/showsPrintPanel';
+
+  static const String canSpawnSeparateThreadPointer = '/canSpawnSeparateThread';
+
+  static const String isCopyingOperationPointer = '/isCopyingOperation';
+
+  static const String currentPagePointer = '/currentPage';
+
+  static const String firstPagePointer = '/firstPage';
+
+  static const String lastPagePointer = '/lastPage';
+
+  static const String attributesWirePointer = '/attributes';
+
+  PrintJobInfoCopyWith get copyWith => _PrintJobInfoCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PrintJobInfo &&
-        state == other.state &&
-        copies == other.copies &&
-        numberOfPages == other.numberOfPages &&
-        creationTime == other.creationTime &&
-        label == other.label &&
-        printer == other.printer &&
-        pageOrder == other.pageOrder &&
-        preferredRenderingQuality == other.preferredRenderingQuality &&
-        showsProgressPanel == other.showsProgressPanel &&
-        showsPrintPanel == other.showsPrintPanel &&
-        canSpawnSeparateThread == other.canSpawnSeparateThread &&
-        isCopyingOperation == other.isCopyingOperation &&
-        currentPage == other.currentPage &&
-        firstPage == other.firstPage &&
-        lastPage == other.lastPage &&
-        attributes == other.attributes;
+        this.stateWire == other.stateWire &&
+        this.copies == other.copies &&
+        this.numberOfPages == other.numberOfPages &&
+        this.creationTime == other.creationTime &&
+        this.label == other.label &&
+        this.printerWire == other.printerWire &&
+        this.pageOrderWire == other.pageOrderWire &&
+        this.preferredRenderingQuality == other.preferredRenderingQuality &&
+        this.showsProgressPanel == other.showsProgressPanel &&
+        this.showsPrintPanel == other.showsPrintPanel &&
+        this.canSpawnSeparateThread == other.canSpawnSeparateThread &&
+        this.isCopyingOperation == other.isCopyingOperation &&
+        this.currentPage == other.currentPage &&
+        this.firstPage == other.firstPage &&
+        this.lastPage == other.lastPage &&
+        this.attributesWire == other.attributesWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.state,
-      this.copies,
-      this.numberOfPages,
-      this.creationTime,
-      this.label,
-      this.printer,
-      this.pageOrder,
-      this.preferredRenderingQuality,
-      this.showsProgressPanel,
-      this.showsPrintPanel,
-      this.canSpawnSeparateThread,
-      this.isCopyingOperation,
-      this.currentPage,
-      this.firstPage,
-      this.lastPage,
-      this.attributes,
+  int get hashCode => Object.hashAll([
+    stateWire,
+    copies,
+    numberOfPages,
+    creationTime,
+    label,
+    printerWire,
+    pageOrderWire,
+    preferredRenderingQuality,
+    showsProgressPanel,
+    showsPrintPanel,
+    canSpawnSeparateThread,
+    isCopyingOperation,
+    currentPage,
+    firstPage,
+    lastPage,
+    attributesWire,
+  ]);
+
+  @override
+  String toString() =>
+      'PrintJobInfo(stateWire: ${stateWire}, copies: ${copies}, numberOfPages: ${numberOfPages}, creationTime: ${creationTime}, label: ${label}, printerWire: ${printerWire}, pageOrderWire: ${pageOrderWire}, preferredRenderingQuality: ${preferredRenderingQuality}, showsProgressPanel: ${showsProgressPanel}, showsPrintPanel: ${showsPrintPanel}, canSpawnSeparateThread: ${canSpawnSeparateThread}, isCopyingOperation: ${isCopyingOperation}, currentPage: ${currentPage}, firstPage: ${firstPage}, lastPage: ${lastPage}, attributesWire: ${attributesWire})';
+
+  PrintJobState? get state => _stateFromJson(stateWire);
+
+  Printer? get printer => _printerFromJson(printerWire);
+
+  PrintJobPageOrder? get pageOrder => _pageOrderFromJson(pageOrderWire);
+
+  PrintJobAttributes? get attributes => _attributesFromJson(attributesWire);
+
+  static ZorphyBoundaryResult<PrintJobInfo> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PrintJobInfo>(
+        targetType: 'PrintJobInfo',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'state',
+          'copies',
+          'numberOfPages',
+          'creationTime',
+          'label',
+          'printer',
+          'pageOrder',
+          'preferredRenderingQuality',
+          'showsProgressPanel',
+          'showsPrintPanel',
+          'canSpawnSeparateThread',
+          'isCopyingOperation',
+          'currentPage',
+          'firstPage',
+          'lastPage',
+          'attributes',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_stateWire = rawMap['state'];
+    Object? _stateWire;
+    if (raw_stateWire != null) {
+      _stateWire = _boundaryAs<Object>(
+        raw_stateWire,
+        stateWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_copies = rawMap['copies'];
+    int? _copies;
+    if (raw_copies != null) {
+      _copies = _boundaryAs<int>(raw_copies, copiesPointer, violations);
+    }
+    final Object? raw_numberOfPages = rawMap['numberOfPages'];
+    int? _numberOfPages;
+    if (raw_numberOfPages != null) {
+      _numberOfPages = _boundaryAs<int>(
+        raw_numberOfPages,
+        numberOfPagesPointer,
+        violations,
+      );
+    }
+    final Object? raw_creationTime = rawMap['creationTime'];
+    int? _creationTime;
+    if (raw_creationTime != null) {
+      _creationTime = _boundaryAs<int>(
+        raw_creationTime,
+        creationTimePointer,
+        violations,
+      );
+    }
+    final Object? raw_label = rawMap['label'];
+    String? _label;
+    if (raw_label != null) {
+      _label = _boundaryAs<String>(raw_label, labelPointer, violations);
+    }
+    final Object? raw_printerWire = rawMap['printer'];
+    Object? _printerWire;
+    if (raw_printerWire != null) {
+      _printerWire = _boundaryAs<Object>(
+        raw_printerWire,
+        printerWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_pageOrderWire = rawMap['pageOrder'];
+    Object? _pageOrderWire;
+    if (raw_pageOrderWire != null) {
+      _pageOrderWire = _boundaryAs<Object>(
+        raw_pageOrderWire,
+        pageOrderWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_preferredRenderingQuality =
+        rawMap['preferredRenderingQuality'];
+    PrintJobRenderingQuality? _preferredRenderingQuality;
+    if (raw_preferredRenderingQuality != null) {
+      _preferredRenderingQuality =
+          ZorphyPatchWire.enumByName<PrintJobRenderingQuality>(
+            PrintJobRenderingQuality.values,
+            raw_preferredRenderingQuality,
+            preferredRenderingQualityPointer,
+            violations,
+          );
+    }
+    final Object? raw_showsProgressPanel = rawMap['showsProgressPanel'];
+    bool? _showsProgressPanel;
+    if (raw_showsProgressPanel != null) {
+      _showsProgressPanel = _boundaryAs<bool>(
+        raw_showsProgressPanel,
+        showsProgressPanelPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPrintPanel = rawMap['showsPrintPanel'];
+    bool? _showsPrintPanel;
+    if (raw_showsPrintPanel != null) {
+      _showsPrintPanel = _boundaryAs<bool>(
+        raw_showsPrintPanel,
+        showsPrintPanelPointer,
+        violations,
+      );
+    }
+    final Object? raw_canSpawnSeparateThread = rawMap['canSpawnSeparateThread'];
+    bool? _canSpawnSeparateThread;
+    if (raw_canSpawnSeparateThread != null) {
+      _canSpawnSeparateThread = _boundaryAs<bool>(
+        raw_canSpawnSeparateThread,
+        canSpawnSeparateThreadPointer,
+        violations,
+      );
+    }
+    final Object? raw_isCopyingOperation = rawMap['isCopyingOperation'];
+    bool? _isCopyingOperation;
+    if (raw_isCopyingOperation != null) {
+      _isCopyingOperation = _boundaryAs<bool>(
+        raw_isCopyingOperation,
+        isCopyingOperationPointer,
+        violations,
+      );
+    }
+    final Object? raw_currentPage = rawMap['currentPage'];
+    int? _currentPage;
+    if (raw_currentPage != null) {
+      _currentPage = _boundaryAs<int>(
+        raw_currentPage,
+        currentPagePointer,
+        violations,
+      );
+    }
+    final Object? raw_firstPage = rawMap['firstPage'];
+    int? _firstPage;
+    if (raw_firstPage != null) {
+      _firstPage = _boundaryAs<int>(
+        raw_firstPage,
+        firstPagePointer,
+        violations,
+      );
+    }
+    final Object? raw_lastPage = rawMap['lastPage'];
+    int? _lastPage;
+    if (raw_lastPage != null) {
+      _lastPage = _boundaryAs<int>(raw_lastPage, lastPagePointer, violations);
+    }
+    final Object? raw_attributesWire = rawMap['attributes'];
+    Object? _attributesWire;
+    if (raw_attributesWire != null) {
+      _attributesWire = _boundaryAs<Object>(
+        raw_attributesWire,
+        attributesWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PrintJobInfo>(
+        targetType: 'PrintJobInfo',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PrintJobInfo>(
+      PrintJobInfo.fromTrusted(
+        stateWire: _stateWire,
+        copies: _copies,
+        numberOfPages: _numberOfPages,
+        creationTime: _creationTime,
+        label: _label,
+        printerWire: _printerWire,
+        pageOrderWire: _pageOrderWire,
+        preferredRenderingQuality: _preferredRenderingQuality,
+        showsProgressPanel: _showsProgressPanel,
+        showsPrintPanel: _showsPrintPanel,
+        canSpawnSeparateThread: _canSpawnSeparateThread,
+        isCopyingOperation: _isCopyingOperation,
+        currentPage: _currentPage,
+        firstPage: _firstPage,
+        lastPage: _lastPage,
+        attributesWire: _attributesWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'PrintJobInfo(' +
-        'state: ${state}' +
-        ', ' +
-        'copies: ${copies}' +
-        ', ' +
-        'numberOfPages: ${numberOfPages}' +
-        ', ' +
-        'creationTime: ${creationTime}' +
-        ', ' +
-        'label: ${label}' +
-        ', ' +
-        'printer: ${printer}' +
-        ', ' +
-        'pageOrder: ${pageOrder}' +
-        ', ' +
-        'preferredRenderingQuality: ${preferredRenderingQuality}' +
-        ', ' +
-        'showsProgressPanel: ${showsProgressPanel}' +
-        ', ' +
-        'showsPrintPanel: ${showsPrintPanel}' +
-        ', ' +
-        'canSpawnSeparateThread: ${canSpawnSeparateThread}' +
-        ', ' +
-        'isCopyingOperation: ${isCopyingOperation}' +
-        ', ' +
-        'currentPage: ${currentPage}' +
-        ', ' +
-        'firstPage: ${firstPage}' +
-        ', ' +
-        'lastPage: ${lastPage}' +
-        ', ' +
-        'attributes: ${attributes})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PrintJobInfoToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PrintJobInfo',
+      );
     }
-    return json;
-  }
-}
-
-extension PrintJobInfoPropertyHelpers on PrintJobInfo {
-  bool get hasState {
-    return this.state != null;
-  }
-
-  bool get noState {
-    return this.state == null;
-  }
-
-  PrintJobState get stateRequired {
-    return this.state ?? (throw StateError('state is required but was null'));
-  }
-
-  bool get isStateCREATED {
-    return this.state == PrintJobState.CREATED;
-  }
-
-  bool get isStateQUEUED {
-    return this.state == PrintJobState.QUEUED;
-  }
-
-  bool get isStateSTARTED {
-    return this.state == PrintJobState.STARTED;
-  }
-
-  bool get isStateBLOCKED {
-    return this.state == PrintJobState.BLOCKED;
-  }
-
-  bool get isStateCOMPLETED {
-    return this.state == PrintJobState.COMPLETED;
-  }
-
-  bool get isStateFAILED {
-    return this.state == PrintJobState.FAILED;
-  }
-
-  bool get isStateCANCELED {
-    return this.state == PrintJobState.CANCELED;
-  }
-
-  bool get hasCopies {
-    return this.copies != null;
-  }
-
-  bool get noCopies {
-    return this.copies == null;
-  }
-
-  int get copiesRequired {
-    return this.copies ?? (throw StateError('copies is required but was null'));
-  }
-
-  bool get hasNumberOfPages {
-    return this.numberOfPages != null;
-  }
-
-  bool get noNumberOfPages {
-    return this.numberOfPages == null;
-  }
-
-  int get numberOfPagesRequired {
-    return this.numberOfPages ??
-        (throw StateError('numberOfPages is required but was null'));
+    final map = <String, Object?>{};
+    final _stateWire = this.stateWire;
+    if (_stateWire != null) {
+      map['state'] = _stateWire;
+    }
+    final _copies = this.copies;
+    if (_copies != null) {
+      map['copies'] = _copies;
+    }
+    final _numberOfPages = this.numberOfPages;
+    if (_numberOfPages != null) {
+      map['numberOfPages'] = _numberOfPages;
+    }
+    final _creationTime = this.creationTime;
+    if (_creationTime != null) {
+      map['creationTime'] = _creationTime;
+    }
+    final _label = this.label;
+    if (_label != null) {
+      map['label'] = _label;
+    }
+    final _printerWire = this.printerWire;
+    if (_printerWire != null) {
+      map['printer'] = _printerWire;
+    }
+    final _pageOrderWire = this.pageOrderWire;
+    if (_pageOrderWire != null) {
+      map['pageOrder'] = _pageOrderWire;
+    }
+    final _preferredRenderingQuality = this.preferredRenderingQuality;
+    if (_preferredRenderingQuality != null) {
+      map['preferredRenderingQuality'] = _preferredRenderingQuality.name;
+    }
+    final _showsProgressPanel = this.showsProgressPanel;
+    if (_showsProgressPanel != null) {
+      map['showsProgressPanel'] = _showsProgressPanel;
+    }
+    final _showsPrintPanel = this.showsPrintPanel;
+    if (_showsPrintPanel != null) {
+      map['showsPrintPanel'] = _showsPrintPanel;
+    }
+    final _canSpawnSeparateThread = this.canSpawnSeparateThread;
+    if (_canSpawnSeparateThread != null) {
+      map['canSpawnSeparateThread'] = _canSpawnSeparateThread;
+    }
+    final _isCopyingOperation = this.isCopyingOperation;
+    if (_isCopyingOperation != null) {
+      map['isCopyingOperation'] = _isCopyingOperation;
+    }
+    final _currentPage = this.currentPage;
+    if (_currentPage != null) {
+      map['currentPage'] = _currentPage;
+    }
+    final _firstPage = this.firstPage;
+    if (_firstPage != null) {
+      map['firstPage'] = _firstPage;
+    }
+    final _lastPage = this.lastPage;
+    if (_lastPage != null) {
+      map['lastPage'] = _lastPage;
+    }
+    final _attributesWire = this.attributesWire;
+    if (_attributesWire != null) {
+      map['attributes'] = _attributesWire;
+    }
+    return map;
   }
 
-  bool get hasCreationTime {
-    return this.creationTime != null;
+  static ZorphyBoundaryResult<PrintJobInfo> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PrintJobInfo.fromWire(json);
   }
 
-  bool get noCreationTime {
-    return this.creationTime == null;
-  }
-
-  int get creationTimeRequired {
-    return this.creationTime ??
-        (throw StateError('creationTime is required but was null'));
-  }
-
-  bool get hasLabel {
-    return this.label?.isNotEmpty == true;
-  }
-
-  bool get noLabel {
-    return this.label?.isEmpty ?? true;
-  }
-
-  String get labelRequired {
-    return this.label ?? (throw StateError('label is required but was null'));
-  }
-
-  bool get hasPrinter {
-    return this.printer != null;
-  }
-
-  bool get noPrinter {
-    return this.printer == null;
-  }
-
-  Printer get printerRequired {
-    return this.printer ??
-        (throw StateError('printer is required but was null'));
-  }
-
-  bool get hasPageOrder {
-    return this.pageOrder != null;
-  }
-
-  bool get noPageOrder {
-    return this.pageOrder == null;
-  }
-
-  PrintJobPageOrder get pageOrderRequired {
-    return this.pageOrder ??
-        (throw StateError('pageOrder is required but was null'));
-  }
-
-  bool get isPageOrderDESCENDING {
-    return this.pageOrder == PrintJobPageOrder.DESCENDING;
-  }
-
-  bool get isPageOrderSPECIAL {
-    return this.pageOrder == PrintJobPageOrder.SPECIAL;
-  }
-
-  bool get isPageOrderASCENDING {
-    return this.pageOrder == PrintJobPageOrder.ASCENDING;
-  }
-
-  bool get isPageOrderUNKNOWN {
-    return this.pageOrder == PrintJobPageOrder.UNKNOWN;
-  }
-
-  bool get hasPreferredRenderingQuality {
-    return this.preferredRenderingQuality != null;
-  }
-
-  bool get noPreferredRenderingQuality {
-    return this.preferredRenderingQuality == null;
-  }
-
-  PrintJobRenderingQuality get preferredRenderingQualityRequired {
-    return this.preferredRenderingQuality ??
-        (throw StateError(
-          'preferredRenderingQuality is required but was null',
-        ));
-  }
-
-  bool get isPreferredRenderingQualityBEST {
-    return this.preferredRenderingQuality == PrintJobRenderingQuality.BEST;
-  }
-
-  bool get isPreferredRenderingQualityRESPONSIVE {
-    return this.preferredRenderingQuality ==
-        PrintJobRenderingQuality.RESPONSIVE;
-  }
-
-  bool get hasShowsProgressPanel {
-    return this.showsProgressPanel != null;
-  }
-
-  bool get noShowsProgressPanel {
-    return this.showsProgressPanel == null;
-  }
-
-  bool get showsProgressPanelRequired {
-    return this.showsProgressPanel ??
-        (throw StateError('showsProgressPanel is required but was null'));
-  }
-
-  bool get hasShowsPrintPanel {
-    return this.showsPrintPanel != null;
-  }
-
-  bool get noShowsPrintPanel {
-    return this.showsPrintPanel == null;
-  }
-
-  bool get showsPrintPanelRequired {
-    return this.showsPrintPanel ??
-        (throw StateError('showsPrintPanel is required but was null'));
-  }
-
-  bool get hasCanSpawnSeparateThread {
-    return this.canSpawnSeparateThread != null;
-  }
-
-  bool get noCanSpawnSeparateThread {
-    return this.canSpawnSeparateThread == null;
-  }
-
-  bool get canSpawnSeparateThreadRequired {
-    return this.canSpawnSeparateThread ??
-        (throw StateError('canSpawnSeparateThread is required but was null'));
-  }
-
-  bool get hasIsCopyingOperation {
-    return this.isCopyingOperation != null;
-  }
-
-  bool get noIsCopyingOperation {
-    return this.isCopyingOperation == null;
-  }
-
-  bool get isCopyingOperationRequired {
-    return this.isCopyingOperation ??
-        (throw StateError('isCopyingOperation is required but was null'));
-  }
-
-  bool get hasCurrentPage {
-    return this.currentPage != null;
-  }
-
-  bool get noCurrentPage {
-    return this.currentPage == null;
-  }
-
-  int get currentPageRequired {
-    return this.currentPage ??
-        (throw StateError('currentPage is required but was null'));
-  }
-
-  bool get hasFirstPage {
-    return this.firstPage != null;
-  }
-
-  bool get noFirstPage {
-    return this.firstPage == null;
-  }
-
-  int get firstPageRequired {
-    return this.firstPage ??
-        (throw StateError('firstPage is required but was null'));
-  }
-
-  bool get hasLastPage {
-    return this.lastPage != null;
-  }
-
-  bool get noLastPage {
-    return this.lastPage == null;
-  }
-
-  int get lastPageRequired {
-    return this.lastPage ??
-        (throw StateError('lastPage is required but was null'));
-  }
-
-  bool get hasAttributes {
-    return this.attributes != null;
-  }
-
-  bool get noAttributes {
-    return this.attributes == null;
-  }
-
-  PrintJobAttributes get attributesRequired {
-    return this.attributes ??
-        (throw StateError('attributes is required but was null'));
-  }
-}
-
-extension PrintJobInfoSerialization on PrintJobInfo {
   Map<String, dynamic> toJson() {
-    return _$PrintJobInfoToJson(this);
-  }
-}
-
-enum PrintJobInfo$ {
-  state,
-  copies,
-  numberOfPages,
-  creationTime,
-  label,
-  printer,
-  pageOrder,
-  preferredRenderingQuality,
-  showsProgressPanel,
-  showsPrintPanel,
-  canSpawnSeparateThread,
-  isCopyingOperation,
-  currentPage,
-  firstPage,
-  lastPage,
-  attributes,
-}
-
-class PrintJobInfoPatch extends PatchBase<PrintJobInfo, PrintJobInfo$> {
-  PrintJobInfo applyTo(PrintJobInfo entity) {
-    return entity.patchWithPrintJobInfo(this);
+    return toWire();
   }
 
-  PrintJobInfoPatch withState(PrintJobState? value) {
-    patchMap[PrintJobInfo$.state] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withCopies(int? value) {
-    patchMap[PrintJobInfo$.copies] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withNumberOfPages(int? value) {
-    patchMap[PrintJobInfo$.numberOfPages] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withCreationTime(int? value) {
-    patchMap[PrintJobInfo$.creationTime] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withLabel(String? value) {
-    patchMap[PrintJobInfo$.label] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withPrinter(Printer? value) {
-    patchMap[PrintJobInfo$.printer] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withPrinterPatch(PrinterPatch patch) {
-    patchMap[PrintJobInfo$.printer] = patch;
-    return this;
-  }
-
-  PrintJobInfoPatch withPrinterPatchFunc(
-    PrinterPatch Function(PrinterPatch) patch,
-  ) {
-    patchMap[PrintJobInfo$.printer] = (dynamic current) {
-      var currentPatch = PrinterPatch();
-      return patch(currentPatch).applyTo(current as Printer);
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PrintJobInfo].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PrintJobInfo, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      stateWirePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: stateWirePointer,
+        get: (root) => root.stateWire,
+        set: (root, value) => root.copyWith(stateWire: value as Object?),
+      ),
+      copiesPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: copiesPointer,
+        get: (root) => root.copies,
+        set: (root, value) => root.copyWith(copies: value as int?),
+      ),
+      numberOfPagesPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: numberOfPagesPointer,
+        get: (root) => root.numberOfPages,
+        set: (root, value) => root.copyWith(numberOfPages: value as int?),
+      ),
+      creationTimePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: creationTimePointer,
+        get: (root) => root.creationTime,
+        set: (root, value) => root.copyWith(creationTime: value as int?),
+      ),
+      labelPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: labelPointer,
+        get: (root) => root.label,
+        set: (root, value) => root.copyWith(label: value as String?),
+      ),
+      printerWirePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: printerWirePointer,
+        get: (root) => root.printerWire,
+        set: (root, value) => root.copyWith(printerWire: value as Object?),
+      ),
+      pageOrderWirePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: pageOrderWirePointer,
+        get: (root) => root.pageOrderWire,
+        set: (root, value) => root.copyWith(pageOrderWire: value as Object?),
+      ),
+      preferredRenderingQualityPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: preferredRenderingQualityPointer,
+        get: (root) => root.preferredRenderingQuality,
+        set: (root, value) => root.copyWith(
+          preferredRenderingQuality: value as PrintJobRenderingQuality?,
+        ),
+      ),
+      showsProgressPanelPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: showsProgressPanelPointer,
+        get: (root) => root.showsProgressPanel,
+        set: (root, value) => root.copyWith(showsProgressPanel: value as bool?),
+      ),
+      showsPrintPanelPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: showsPrintPanelPointer,
+        get: (root) => root.showsPrintPanel,
+        set: (root, value) => root.copyWith(showsPrintPanel: value as bool?),
+      ),
+      canSpawnSeparateThreadPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: canSpawnSeparateThreadPointer,
+        get: (root) => root.canSpawnSeparateThread,
+        set: (root, value) =>
+            root.copyWith(canSpawnSeparateThread: value as bool?),
+      ),
+      isCopyingOperationPointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: isCopyingOperationPointer,
+        get: (root) => root.isCopyingOperation,
+        set: (root, value) => root.copyWith(isCopyingOperation: value as bool?),
+      ),
+      currentPagePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: currentPagePointer,
+        get: (root) => root.currentPage,
+        set: (root, value) => root.copyWith(currentPage: value as int?),
+      ),
+      firstPagePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: firstPagePointer,
+        get: (root) => root.firstPage,
+        set: (root, value) => root.copyWith(firstPage: value as int?),
+      ),
+      lastPagePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: lastPagePointer,
+        get: (root) => root.lastPage,
+        set: (root, value) => root.copyWith(lastPage: value as int?),
+      ),
+      attributesWirePointer => ZorphyLens<PrintJobInfo, Object?>(
+        path: attributesWirePointer,
+        get: (root) => root.attributesWire,
+        set: (root, value) => root.copyWith(attributesWire: value as Object?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  PrintJobInfoPatch withPageOrder(PrintJobPageOrder? value) {
-    patchMap[PrintJobInfo$.pageOrder] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withPreferredRenderingQuality(
-    PrintJobRenderingQuality? value,
-  ) {
-    patchMap[PrintJobInfo$.preferredRenderingQuality] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withShowsProgressPanel(bool? value) {
-    patchMap[PrintJobInfo$.showsProgressPanel] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withShowsPrintPanel(bool? value) {
-    patchMap[PrintJobInfo$.showsPrintPanel] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withCanSpawnSeparateThread(bool? value) {
-    patchMap[PrintJobInfo$.canSpawnSeparateThread] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withIsCopyingOperation(bool? value) {
-    patchMap[PrintJobInfo$.isCopyingOperation] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withCurrentPage(int? value) {
-    patchMap[PrintJobInfo$.currentPage] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withFirstPage(int? value) {
-    patchMap[PrintJobInfo$.firstPage] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withLastPage(int? value) {
-    patchMap[PrintJobInfo$.lastPage] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withAttributes(PrintJobAttributes? value) {
-    patchMap[PrintJobInfo$.attributes] = value;
-    return this;
-  }
-
-  PrintJobInfoPatch withAttributesPatch(PrintJobAttributesPatch patch) {
-    patchMap[PrintJobInfo$.attributes] = patch;
-    return this;
-  }
-
-  PrintJobInfoPatch withAttributesPatchFunc(
-    PrintJobAttributesPatch Function(PrintJobAttributesPatch) patch,
-  ) {
-    patchMap[PrintJobInfo$.attributes] = (dynamic current) {
-      var currentPatch = PrintJobAttributesPatch();
-      return patch(currentPatch).applyTo(current as PrintJobAttributes);
-    };
-    return this;
   }
 }
 
-/// Field descriptors for [PrintJobInfo] query construction
-abstract final class PrintJobInfoFields {
-  static const state = Field<PrintJobInfo, PrintJobState?>('state', _$state);
+abstract interface class PrintJobInfoCopyWith {
+  PrintJobInfo call({
+    Object? stateWire,
+    int? copies,
+    int? numberOfPages,
+    int? creationTime,
+    String? label,
+    Object? printerWire,
+    Object? pageOrderWire,
+    PrintJobRenderingQuality? preferredRenderingQuality,
+    bool? showsProgressPanel,
+    bool? showsPrintPanel,
+    bool? canSpawnSeparateThread,
+    bool? isCopyingOperation,
+    int? currentPage,
+    int? firstPage,
+    int? lastPage,
+    Object? attributesWire,
+  });
+}
 
-  static const copies = Field<PrintJobInfo, int?>('copies', _$copies);
+final class _PrintJobInfoCopyWith implements PrintJobInfoCopyWith {
+  const _PrintJobInfoCopyWith(this._value);
 
-  static const numberOfPages = Field<PrintJobInfo, int?>(
-    'numberOfPages',
-    _$numberOfPages,
+  final PrintJobInfo _value;
+
+  @override
+  PrintJobInfo call({
+    Object? stateWire = _sentinel,
+    Object? copies = _sentinel,
+    Object? numberOfPages = _sentinel,
+    Object? creationTime = _sentinel,
+    Object? label = _sentinel,
+    Object? printerWire = _sentinel,
+    Object? pageOrderWire = _sentinel,
+    Object? preferredRenderingQuality = _sentinel,
+    Object? showsProgressPanel = _sentinel,
+    Object? showsPrintPanel = _sentinel,
+    Object? canSpawnSeparateThread = _sentinel,
+    Object? isCopyingOperation = _sentinel,
+    Object? currentPage = _sentinel,
+    Object? firstPage = _sentinel,
+    Object? lastPage = _sentinel,
+    Object? attributesWire = _sentinel,
+  }) {
+    _value;
+    return PrintJobInfo.fromTrusted(
+      stateWire: _zorphyCopyWithIdentical(stateWire, _sentinel)
+          ? _value.stateWire
+          : stateWire as Object?,
+      copies: _zorphyCopyWithIdentical(copies, _sentinel)
+          ? _value.copies
+          : copies as int?,
+      numberOfPages: _zorphyCopyWithIdentical(numberOfPages, _sentinel)
+          ? _value.numberOfPages
+          : numberOfPages as int?,
+      creationTime: _zorphyCopyWithIdentical(creationTime, _sentinel)
+          ? _value.creationTime
+          : creationTime as int?,
+      label: _zorphyCopyWithIdentical(label, _sentinel)
+          ? _value.label
+          : label as String?,
+      printerWire: _zorphyCopyWithIdentical(printerWire, _sentinel)
+          ? _value.printerWire
+          : printerWire as Object?,
+      pageOrderWire: _zorphyCopyWithIdentical(pageOrderWire, _sentinel)
+          ? _value.pageOrderWire
+          : pageOrderWire as Object?,
+      preferredRenderingQuality:
+          _zorphyCopyWithIdentical(preferredRenderingQuality, _sentinel)
+          ? _value.preferredRenderingQuality
+          : preferredRenderingQuality as PrintJobRenderingQuality?,
+      showsProgressPanel:
+          _zorphyCopyWithIdentical(showsProgressPanel, _sentinel)
+          ? _value.showsProgressPanel
+          : showsProgressPanel as bool?,
+      showsPrintPanel: _zorphyCopyWithIdentical(showsPrintPanel, _sentinel)
+          ? _value.showsPrintPanel
+          : showsPrintPanel as bool?,
+      canSpawnSeparateThread:
+          _zorphyCopyWithIdentical(canSpawnSeparateThread, _sentinel)
+          ? _value.canSpawnSeparateThread
+          : canSpawnSeparateThread as bool?,
+      isCopyingOperation:
+          _zorphyCopyWithIdentical(isCopyingOperation, _sentinel)
+          ? _value.isCopyingOperation
+          : isCopyingOperation as bool?,
+      currentPage: _zorphyCopyWithIdentical(currentPage, _sentinel)
+          ? _value.currentPage
+          : currentPage as int?,
+      firstPage: _zorphyCopyWithIdentical(firstPage, _sentinel)
+          ? _value.firstPage
+          : firstPage as int?,
+      lastPage: _zorphyCopyWithIdentical(lastPage, _sentinel)
+          ? _value.lastPage
+          : lastPage as int?,
+      attributesWire: _zorphyCopyWithIdentical(attributesWire, _sentinel)
+          ? _value.attributesWire
+          : attributesWire as Object?,
+    );
+  }
+}
+
+class PrintJobInfoMockData {
+  PrintJobInfoMockData._();
+
+  static PrintJobInfo single({int seed = 0, int depth = 0}) {
+    return PrintJobInfo.fromTrusted(
+      copies: seed % 97 + 523,
+      numberOfPages: seed % 97 + 36,
+      creationTime: seed % 97 + 412,
+      label: 'label-${seed}',
+      preferredRenderingQuality: PrintJobRenderingQuality
+          .values[seed % PrintJobRenderingQuality.values.length],
+      showsProgressPanel: (seed + 673) % 2 == 0,
+      showsPrintPanel: (seed + 245) % 2 == 0,
+      canSpawnSeparateThread: seed.isEven,
+      isCopyingOperation: seed.isEven,
+      currentPage: seed % 97 + 352,
+      firstPage: seed % 97 + 863,
+      lastPage: seed % 97 + 637,
+    );
+  }
+
+  static PrintJobInfo? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PrintJobInfo> list({int count = 10}) {
+    return List<PrintJobInfo>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const creationTime = Field<PrintJobInfo, int?>(
-    'creationTime',
-    _$creationTime,
-  );
+/// Typed lenses over [PrintJobInfo] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PrintJobInfo.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PrintJobInfoLenses {
+  const PrintJobInfoLenses();
 
-  static const label = Field<PrintJobInfo, String?>('label', _$label);
-
-  static const printer = Field<PrintJobInfo, Printer?>('printer', _$printer);
-
-  static const pageOrder = Field<PrintJobInfo, PrintJobPageOrder?>(
-    'pageOrder',
-    _$pageOrder,
-  );
-
-  static const preferredRenderingQuality =
-      Field<PrintJobInfo, PrintJobRenderingQuality?>(
-        'preferredRenderingQuality',
-        _$preferredRenderingQuality,
+  ZorphyLens<PrintJobInfo, Object?> get stateWire =>
+      const ZorphyLens<PrintJobInfo, Object?>(
+        path: PrintJobInfo.stateWirePointer,
+        get: _getStateWire,
+        set: _setStateWire,
       );
 
-  static const showsProgressPanel = Field<PrintJobInfo, bool?>(
-    'showsProgressPanel',
-    _$showsProgressPanel,
-  );
+  static Object? _getStateWire(PrintJobInfo root) => root.stateWire;
 
-  static const showsPrintPanel = Field<PrintJobInfo, bool?>(
-    'showsPrintPanel',
-    _$showsPrintPanel,
-  );
+  static PrintJobInfo _setStateWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(stateWire: value);
 
-  static const canSpawnSeparateThread = Field<PrintJobInfo, bool?>(
-    'canSpawnSeparateThread',
-    _$canSpawnSeparateThread,
-  );
+  ZorphyLens<PrintJobInfo, int?> get copies =>
+      const ZorphyLens<PrintJobInfo, int?>(
+        path: PrintJobInfo.copiesPointer,
+        get: _getCopies,
+        set: _setCopies,
+      );
 
-  static const isCopyingOperation = Field<PrintJobInfo, bool?>(
-    'isCopyingOperation',
-    _$isCopyingOperation,
-  );
+  static int? _getCopies(PrintJobInfo root) => root.copies;
 
-  static const currentPage = Field<PrintJobInfo, int?>(
-    'currentPage',
-    _$currentPage,
-  );
+  static PrintJobInfo _setCopies(PrintJobInfo root, int? value) =>
+      root.copyWith(copies: value);
 
-  static const firstPage = Field<PrintJobInfo, int?>('firstPage', _$firstPage);
+  ZorphyLens<PrintJobInfo, int?> get numberOfPages =>
+      const ZorphyLens<PrintJobInfo, int?>(
+        path: PrintJobInfo.numberOfPagesPointer,
+        get: _getNumberOfPages,
+        set: _setNumberOfPages,
+      );
 
-  static const lastPage = Field<PrintJobInfo, int?>('lastPage', _$lastPage);
+  static int? _getNumberOfPages(PrintJobInfo root) => root.numberOfPages;
 
-  static const attributes = Field<PrintJobInfo, PrintJobAttributes?>(
-    'attributes',
-    _$attributes,
-  );
+  static PrintJobInfo _setNumberOfPages(PrintJobInfo root, int? value) =>
+      root.copyWith(numberOfPages: value);
 
-  static PrintJobState? _$state(PrintJobInfo e) {
-    return e.state;
-  }
+  ZorphyLens<PrintJobInfo, int?> get creationTime =>
+      const ZorphyLens<PrintJobInfo, int?>(
+        path: PrintJobInfo.creationTimePointer,
+        get: _getCreationTime,
+        set: _setCreationTime,
+      );
 
-  static int? _$copies(PrintJobInfo e) {
-    return e.copies;
-  }
+  static int? _getCreationTime(PrintJobInfo root) => root.creationTime;
 
-  static int? _$numberOfPages(PrintJobInfo e) {
-    return e.numberOfPages;
-  }
+  static PrintJobInfo _setCreationTime(PrintJobInfo root, int? value) =>
+      root.copyWith(creationTime: value);
 
-  static int? _$creationTime(PrintJobInfo e) {
-    return e.creationTime;
-  }
+  ZorphyLens<PrintJobInfo, String?> get label =>
+      const ZorphyLens<PrintJobInfo, String?>(
+        path: PrintJobInfo.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
 
-  static String? _$label(PrintJobInfo e) {
-    return e.label;
-  }
+  static String? _getLabel(PrintJobInfo root) => root.label;
 
-  static Printer? _$printer(PrintJobInfo e) {
-    return e.printer;
-  }
+  static PrintJobInfo _setLabel(PrintJobInfo root, String? value) =>
+      root.copyWith(label: value);
 
-  static PrintJobPageOrder? _$pageOrder(PrintJobInfo e) {
-    return e.pageOrder;
-  }
+  ZorphyLens<PrintJobInfo, Object?> get printerWire =>
+      const ZorphyLens<PrintJobInfo, Object?>(
+        path: PrintJobInfo.printerWirePointer,
+        get: _getPrinterWire,
+        set: _setPrinterWire,
+      );
 
-  static PrintJobRenderingQuality? _$preferredRenderingQuality(PrintJobInfo e) {
-    return e.preferredRenderingQuality;
-  }
+  static Object? _getPrinterWire(PrintJobInfo root) => root.printerWire;
 
-  static bool? _$showsProgressPanel(PrintJobInfo e) {
-    return e.showsProgressPanel;
-  }
+  static PrintJobInfo _setPrinterWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(printerWire: value);
 
-  static bool? _$showsPrintPanel(PrintJobInfo e) {
-    return e.showsPrintPanel;
-  }
+  ZorphyLens<PrintJobInfo, Object?> get pageOrderWire =>
+      const ZorphyLens<PrintJobInfo, Object?>(
+        path: PrintJobInfo.pageOrderWirePointer,
+        get: _getPageOrderWire,
+        set: _setPageOrderWire,
+      );
 
-  static bool? _$canSpawnSeparateThread(PrintJobInfo e) {
-    return e.canSpawnSeparateThread;
-  }
+  static Object? _getPageOrderWire(PrintJobInfo root) => root.pageOrderWire;
 
-  static bool? _$isCopyingOperation(PrintJobInfo e) {
-    return e.isCopyingOperation;
-  }
+  static PrintJobInfo _setPageOrderWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(pageOrderWire: value);
 
-  static int? _$currentPage(PrintJobInfo e) {
-    return e.currentPage;
-  }
+  ZorphyLens<PrintJobInfo, PrintJobRenderingQuality?>
+  get preferredRenderingQuality =>
+      const ZorphyLens<PrintJobInfo, PrintJobRenderingQuality?>(
+        path: PrintJobInfo.preferredRenderingQualityPointer,
+        get: _getPreferredRenderingQuality,
+        set: _setPreferredRenderingQuality,
+      );
 
-  static int? _$firstPage(PrintJobInfo e) {
-    return e.firstPage;
-  }
+  static PrintJobRenderingQuality? _getPreferredRenderingQuality(
+    PrintJobInfo root,
+  ) => root.preferredRenderingQuality;
 
-  static int? _$lastPage(PrintJobInfo e) {
-    return e.lastPage;
-  }
+  static PrintJobInfo _setPreferredRenderingQuality(
+    PrintJobInfo root,
+    PrintJobRenderingQuality? value,
+  ) => root.copyWith(preferredRenderingQuality: value);
 
-  static PrintJobAttributes? _$attributes(PrintJobInfo e) {
-    return e.attributes;
-  }
+  ZorphyLens<PrintJobInfo, bool?> get showsProgressPanel =>
+      const ZorphyLens<PrintJobInfo, bool?>(
+        path: PrintJobInfo.showsProgressPanelPointer,
+        get: _getShowsProgressPanel,
+        set: _setShowsProgressPanel,
+      );
+
+  static bool? _getShowsProgressPanel(PrintJobInfo root) =>
+      root.showsProgressPanel;
+
+  static PrintJobInfo _setShowsProgressPanel(PrintJobInfo root, bool? value) =>
+      root.copyWith(showsProgressPanel: value);
+
+  ZorphyLens<PrintJobInfo, bool?> get showsPrintPanel =>
+      const ZorphyLens<PrintJobInfo, bool?>(
+        path: PrintJobInfo.showsPrintPanelPointer,
+        get: _getShowsPrintPanel,
+        set: _setShowsPrintPanel,
+      );
+
+  static bool? _getShowsPrintPanel(PrintJobInfo root) => root.showsPrintPanel;
+
+  static PrintJobInfo _setShowsPrintPanel(PrintJobInfo root, bool? value) =>
+      root.copyWith(showsPrintPanel: value);
+
+  ZorphyLens<PrintJobInfo, bool?> get canSpawnSeparateThread =>
+      const ZorphyLens<PrintJobInfo, bool?>(
+        path: PrintJobInfo.canSpawnSeparateThreadPointer,
+        get: _getCanSpawnSeparateThread,
+        set: _setCanSpawnSeparateThread,
+      );
+
+  static bool? _getCanSpawnSeparateThread(PrintJobInfo root) =>
+      root.canSpawnSeparateThread;
+
+  static PrintJobInfo _setCanSpawnSeparateThread(
+    PrintJobInfo root,
+    bool? value,
+  ) => root.copyWith(canSpawnSeparateThread: value);
+
+  ZorphyLens<PrintJobInfo, bool?> get isCopyingOperation =>
+      const ZorphyLens<PrintJobInfo, bool?>(
+        path: PrintJobInfo.isCopyingOperationPointer,
+        get: _getIsCopyingOperation,
+        set: _setIsCopyingOperation,
+      );
+
+  static bool? _getIsCopyingOperation(PrintJobInfo root) =>
+      root.isCopyingOperation;
+
+  static PrintJobInfo _setIsCopyingOperation(PrintJobInfo root, bool? value) =>
+      root.copyWith(isCopyingOperation: value);
+
+  ZorphyLens<PrintJobInfo, int?> get currentPage =>
+      const ZorphyLens<PrintJobInfo, int?>(
+        path: PrintJobInfo.currentPagePointer,
+        get: _getCurrentPage,
+        set: _setCurrentPage,
+      );
+
+  static int? _getCurrentPage(PrintJobInfo root) => root.currentPage;
+
+  static PrintJobInfo _setCurrentPage(PrintJobInfo root, int? value) =>
+      root.copyWith(currentPage: value);
+
+  ZorphyLens<PrintJobInfo, int?> get firstPage =>
+      const ZorphyLens<PrintJobInfo, int?>(
+        path: PrintJobInfo.firstPagePointer,
+        get: _getFirstPage,
+        set: _setFirstPage,
+      );
+
+  static int? _getFirstPage(PrintJobInfo root) => root.firstPage;
+
+  static PrintJobInfo _setFirstPage(PrintJobInfo root, int? value) =>
+      root.copyWith(firstPage: value);
+
+  ZorphyLens<PrintJobInfo, int?> get lastPage =>
+      const ZorphyLens<PrintJobInfo, int?>(
+        path: PrintJobInfo.lastPagePointer,
+        get: _getLastPage,
+        set: _setLastPage,
+      );
+
+  static int? _getLastPage(PrintJobInfo root) => root.lastPage;
+
+  static PrintJobInfo _setLastPage(PrintJobInfo root, int? value) =>
+      root.copyWith(lastPage: value);
+
+  ZorphyLens<PrintJobInfo, Object?> get attributesWire =>
+      const ZorphyLens<PrintJobInfo, Object?>(
+        path: PrintJobInfo.attributesWirePointer,
+        get: _getAttributesWire,
+        set: _setAttributesWire,
+      );
+
+  static Object? _getAttributesWire(PrintJobInfo root) => root.attributesWire;
+
+  static PrintJobInfo _setAttributesWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(attributesWire: value);
 }
 
-extension PrintJobInfoCompareE on PrintJobInfo {
-  Map<String, dynamic> compareToPrintJobInfo(PrintJobInfo other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [PrintJobInfo] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PrintJobInfoFields.all`.
+abstract final class PrintJobInfoFields {
+  static const ZorphyField<PrintJobInfo, Object?> stateWire =
+      ZorphyField<PrintJobInfo, Object?>(
+        name: 'stateWire',
+        jsonKey: 'state',
+        pointer: PrintJobInfo.stateWirePointer,
+        wireName: 'state',
+        get: _getStateWire,
+        set: _setStateWire,
+      );
 
-    if (state != other.state) {
-      diff['state'] = () => other.state;
-    }
+  static const ZorphyField<PrintJobInfo, int?> copies =
+      ZorphyField<PrintJobInfo, int?>(
+        name: 'copies',
+        jsonKey: 'copies',
+        pointer: PrintJobInfo.copiesPointer,
+        get: _getCopies,
+        set: _setCopies,
+      );
 
-    if (copies != other.copies) {
-      diff['copies'] = () => other.copies;
-    }
+  static const ZorphyField<PrintJobInfo, int?> numberOfPages =
+      ZorphyField<PrintJobInfo, int?>(
+        name: 'numberOfPages',
+        jsonKey: 'numberOfPages',
+        pointer: PrintJobInfo.numberOfPagesPointer,
+        get: _getNumberOfPages,
+        set: _setNumberOfPages,
+      );
 
-    if (numberOfPages != other.numberOfPages) {
-      diff['numberOfPages'] = () => other.numberOfPages;
-    }
+  static const ZorphyField<PrintJobInfo, int?> creationTime =
+      ZorphyField<PrintJobInfo, int?>(
+        name: 'creationTime',
+        jsonKey: 'creationTime',
+        pointer: PrintJobInfo.creationTimePointer,
+        get: _getCreationTime,
+        set: _setCreationTime,
+      );
 
-    if (creationTime != other.creationTime) {
-      diff['creationTime'] = () => other.creationTime;
-    }
+  static const ZorphyField<PrintJobInfo, String?> label =
+      ZorphyField<PrintJobInfo, String?>(
+        name: 'label',
+        jsonKey: 'label',
+        pointer: PrintJobInfo.labelPointer,
+        get: _getLabel,
+        set: _setLabel,
+      );
 
-    if (label != other.label) {
-      diff['label'] = () => other.label;
-    }
+  static const ZorphyField<PrintJobInfo, Object?> printerWire =
+      ZorphyField<PrintJobInfo, Object?>(
+        name: 'printerWire',
+        jsonKey: 'printer',
+        pointer: PrintJobInfo.printerWirePointer,
+        wireName: 'printer',
+        get: _getPrinterWire,
+        set: _setPrinterWire,
+      );
 
-    if (printer != other.printer) {
-      diff['printer'] = () => other.printer;
-    }
+  static const ZorphyField<PrintJobInfo, Object?> pageOrderWire =
+      ZorphyField<PrintJobInfo, Object?>(
+        name: 'pageOrderWire',
+        jsonKey: 'pageOrder',
+        pointer: PrintJobInfo.pageOrderWirePointer,
+        wireName: 'pageOrder',
+        get: _getPageOrderWire,
+        set: _setPageOrderWire,
+      );
 
-    if (pageOrder != other.pageOrder) {
-      diff['pageOrder'] = () => other.pageOrder;
-    }
+  static const ZorphyField<PrintJobInfo, PrintJobRenderingQuality?>
+  preferredRenderingQuality =
+      ZorphyField<PrintJobInfo, PrintJobRenderingQuality?>(
+        name: 'preferredRenderingQuality',
+        jsonKey: 'preferredRenderingQuality',
+        pointer: PrintJobInfo.preferredRenderingQualityPointer,
+        get: _getPreferredRenderingQuality,
+        set: _setPreferredRenderingQuality,
+      );
 
-    if (preferredRenderingQuality != other.preferredRenderingQuality) {
-      diff['preferredRenderingQuality'] = () => other.preferredRenderingQuality;
-    }
+  static const ZorphyField<PrintJobInfo, bool?> showsProgressPanel =
+      ZorphyField<PrintJobInfo, bool?>(
+        name: 'showsProgressPanel',
+        jsonKey: 'showsProgressPanel',
+        pointer: PrintJobInfo.showsProgressPanelPointer,
+        get: _getShowsProgressPanel,
+        set: _setShowsProgressPanel,
+      );
 
-    if (showsProgressPanel != other.showsProgressPanel) {
-      diff['showsProgressPanel'] = () => other.showsProgressPanel;
-    }
+  static const ZorphyField<PrintJobInfo, bool?> showsPrintPanel =
+      ZorphyField<PrintJobInfo, bool?>(
+        name: 'showsPrintPanel',
+        jsonKey: 'showsPrintPanel',
+        pointer: PrintJobInfo.showsPrintPanelPointer,
+        get: _getShowsPrintPanel,
+        set: _setShowsPrintPanel,
+      );
 
-    if (showsPrintPanel != other.showsPrintPanel) {
-      diff['showsPrintPanel'] = () => other.showsPrintPanel;
-    }
+  static const ZorphyField<PrintJobInfo, bool?> canSpawnSeparateThread =
+      ZorphyField<PrintJobInfo, bool?>(
+        name: 'canSpawnSeparateThread',
+        jsonKey: 'canSpawnSeparateThread',
+        pointer: PrintJobInfo.canSpawnSeparateThreadPointer,
+        get: _getCanSpawnSeparateThread,
+        set: _setCanSpawnSeparateThread,
+      );
 
-    if (canSpawnSeparateThread != other.canSpawnSeparateThread) {
-      diff['canSpawnSeparateThread'] = () => other.canSpawnSeparateThread;
-    }
+  static const ZorphyField<PrintJobInfo, bool?> isCopyingOperation =
+      ZorphyField<PrintJobInfo, bool?>(
+        name: 'isCopyingOperation',
+        jsonKey: 'isCopyingOperation',
+        pointer: PrintJobInfo.isCopyingOperationPointer,
+        get: _getIsCopyingOperation,
+        set: _setIsCopyingOperation,
+      );
 
-    if (isCopyingOperation != other.isCopyingOperation) {
-      diff['isCopyingOperation'] = () => other.isCopyingOperation;
-    }
+  static const ZorphyField<PrintJobInfo, int?> currentPage =
+      ZorphyField<PrintJobInfo, int?>(
+        name: 'currentPage',
+        jsonKey: 'currentPage',
+        pointer: PrintJobInfo.currentPagePointer,
+        get: _getCurrentPage,
+        set: _setCurrentPage,
+      );
 
-    if (currentPage != other.currentPage) {
-      diff['currentPage'] = () => other.currentPage;
-    }
+  static const ZorphyField<PrintJobInfo, int?> firstPage =
+      ZorphyField<PrintJobInfo, int?>(
+        name: 'firstPage',
+        jsonKey: 'firstPage',
+        pointer: PrintJobInfo.firstPagePointer,
+        get: _getFirstPage,
+        set: _setFirstPage,
+      );
 
-    if (firstPage != other.firstPage) {
-      diff['firstPage'] = () => other.firstPage;
-    }
+  static const ZorphyField<PrintJobInfo, int?> lastPage =
+      ZorphyField<PrintJobInfo, int?>(
+        name: 'lastPage',
+        jsonKey: 'lastPage',
+        pointer: PrintJobInfo.lastPagePointer,
+        get: _getLastPage,
+        set: _setLastPage,
+      );
 
-    if (lastPage != other.lastPage) {
-      diff['lastPage'] = () => other.lastPage;
-    }
+  static const ZorphyField<PrintJobInfo, Object?> attributesWire =
+      ZorphyField<PrintJobInfo, Object?>(
+        name: 'attributesWire',
+        jsonKey: 'attributes',
+        pointer: PrintJobInfo.attributesWirePointer,
+        wireName: 'attributes',
+        get: _getAttributesWire,
+        set: _setAttributesWire,
+      );
 
-    if (attributes != other.attributes) {
-      diff['attributes'] = () => other.attributes;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<PrintJobInfo, Object?>> all = List.unmodifiable(
+    [
+      stateWire.asObject,
+      copies.asObject,
+      numberOfPages.asObject,
+      creationTime.asObject,
+      label.asObject,
+      printerWire.asObject,
+      pageOrderWire.asObject,
+      preferredRenderingQuality.asObject,
+      showsProgressPanel.asObject,
+      showsPrintPanel.asObject,
+      canSpawnSeparateThread.asObject,
+      isCopyingOperation.asObject,
+      currentPage.asObject,
+      firstPage.asObject,
+      lastPage.asObject,
+      attributesWire.asObject,
+    ],
+  );
+
+  static Object? _getStateWire(PrintJobInfo root) => root.stateWire;
+
+  static PrintJobInfo _setStateWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(stateWire: value);
+
+  static int? _getCopies(PrintJobInfo root) => root.copies;
+
+  static PrintJobInfo _setCopies(PrintJobInfo root, int? value) =>
+      root.copyWith(copies: value);
+
+  static int? _getNumberOfPages(PrintJobInfo root) => root.numberOfPages;
+
+  static PrintJobInfo _setNumberOfPages(PrintJobInfo root, int? value) =>
+      root.copyWith(numberOfPages: value);
+
+  static int? _getCreationTime(PrintJobInfo root) => root.creationTime;
+
+  static PrintJobInfo _setCreationTime(PrintJobInfo root, int? value) =>
+      root.copyWith(creationTime: value);
+
+  static String? _getLabel(PrintJobInfo root) => root.label;
+
+  static PrintJobInfo _setLabel(PrintJobInfo root, String? value) =>
+      root.copyWith(label: value);
+
+  static Object? _getPrinterWire(PrintJobInfo root) => root.printerWire;
+
+  static PrintJobInfo _setPrinterWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(printerWire: value);
+
+  static Object? _getPageOrderWire(PrintJobInfo root) => root.pageOrderWire;
+
+  static PrintJobInfo _setPageOrderWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(pageOrderWire: value);
+
+  static PrintJobRenderingQuality? _getPreferredRenderingQuality(
+    PrintJobInfo root,
+  ) => root.preferredRenderingQuality;
+
+  static PrintJobInfo _setPreferredRenderingQuality(
+    PrintJobInfo root,
+    PrintJobRenderingQuality? value,
+  ) => root.copyWith(preferredRenderingQuality: value);
+
+  static bool? _getShowsProgressPanel(PrintJobInfo root) =>
+      root.showsProgressPanel;
+
+  static PrintJobInfo _setShowsProgressPanel(PrintJobInfo root, bool? value) =>
+      root.copyWith(showsProgressPanel: value);
+
+  static bool? _getShowsPrintPanel(PrintJobInfo root) => root.showsPrintPanel;
+
+  static PrintJobInfo _setShowsPrintPanel(PrintJobInfo root, bool? value) =>
+      root.copyWith(showsPrintPanel: value);
+
+  static bool? _getCanSpawnSeparateThread(PrintJobInfo root) =>
+      root.canSpawnSeparateThread;
+
+  static PrintJobInfo _setCanSpawnSeparateThread(
+    PrintJobInfo root,
+    bool? value,
+  ) => root.copyWith(canSpawnSeparateThread: value);
+
+  static bool? _getIsCopyingOperation(PrintJobInfo root) =>
+      root.isCopyingOperation;
+
+  static PrintJobInfo _setIsCopyingOperation(PrintJobInfo root, bool? value) =>
+      root.copyWith(isCopyingOperation: value);
+
+  static int? _getCurrentPage(PrintJobInfo root) => root.currentPage;
+
+  static PrintJobInfo _setCurrentPage(PrintJobInfo root, int? value) =>
+      root.copyWith(currentPage: value);
+
+  static int? _getFirstPage(PrintJobInfo root) => root.firstPage;
+
+  static PrintJobInfo _setFirstPage(PrintJobInfo root, int? value) =>
+      root.copyWith(firstPage: value);
+
+  static int? _getLastPage(PrintJobInfo root) => root.lastPage;
+
+  static PrintJobInfo _setLastPage(PrintJobInfo root, int? value) =>
+      root.copyWith(lastPage: value);
+
+  static Object? _getAttributesWire(PrintJobInfo root) => root.attributesWire;
+
+  static PrintJobInfo _setAttributesWire(PrintJobInfo root, Object? value) =>
+      root.copyWith(attributesWire: value);
 }

@@ -52,7 +52,7 @@ class SslCertificate {
     if (Util.isIOS) {
       if (x509Certificate != null) {
         return SslCertificate(
-          issuedBy: SslCertificateDName(
+          issuedBy: SslCertificateDName.fromTrusted(
             CName:
                 x509Certificate.issuer(
                   dn: ASN1DistinguishedNames.COMMON_NAME,
@@ -70,7 +70,7 @@ class SslCertificate {
                 ) ??
                 "",
           ),
-          issuedTo: SslCertificateDName(
+          issuedTo: SslCertificateDName.fromTrusted(
             CName:
                 x509Certificate.subject(
                   dn: ASN1DistinguishedNames.COMMON_NAME,
@@ -98,14 +98,16 @@ class SslCertificate {
 
     return SslCertificate(
       issuedBy: map["issuedBy"] != null
-          ? SslCertificateDName.fromJson(
+          // TODO(trust-boundary): handle BoundaryErr
+          ? SslCertificateDName.fromWire(
               map["issuedBy"]!.cast<String, dynamic>(),
-            )
+            ).getOrThrow()
           : null,
       issuedTo: map["issuedTo"] != null
-          ? SslCertificateDName.fromJson(
+          // TODO(trust-boundary): handle BoundaryErr
+          ? SslCertificateDName.fromWire(
               map["issuedTo"]!.cast<String, dynamic>(),
-            )
+            ).getOrThrow()
           : null,
       validNotAfterDate: map["validNotAfterDate"] != null
           ? DateTime.fromMillisecondsSinceEpoch(map["validNotAfterDate"])
@@ -120,8 +122,8 @@ class SslCertificate {
   ///Converts instance to a map.
   Map<String, dynamic> toMap() {
     return {
-      "issuedBy": issuedBy?.toJson(),
-      "issuedTo": issuedTo?.toJson(),
+      "issuedBy": issuedBy?.toWire(),
+      "issuedTo": issuedTo?.toWire(),
       "validNotAfterDate": validNotAfterDate?.millisecondsSinceEpoch,
       "validNotBeforeDate": validNotBeforeDate?.millisecondsSinceEpoch,
       "x509Certificate": x509Certificate?.toMap(),

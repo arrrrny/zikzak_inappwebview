@@ -1,32 +1,34 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'cookie.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Cookie {
-  Cookie({
-    required String this.name,
-    dynamic this.value,
-    int? this.expiresDate,
-    bool? this.isSessionOnly,
-    String? this.domain,
-    HTTPCookieSameSitePolicy? this.sameSite,
-    bool? this.isSecure,
-    bool? this.isHttpOnly,
-    String? this.path,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class Cookie
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$CookieRich {
+  const Cookie.fromTrusted({
+    required this.name,
+    this.valueWire,
+    this.expiresDate,
+    this.isSessionOnly,
+    this.domain,
+    this.sameSiteWire,
+    this.isSecure,
+    this.isHttpOnly,
+    this.path,
   });
-
-  factory Cookie.fromJson(Map<String, dynamic> json) => _$CookieFromJson(json);
 
   final String name;
 
-  final dynamic value;
+  final Object? valueWire;
 
   final int? expiresDate;
 
@@ -34,8 +36,7 @@ class Cookie {
 
   final String? domain;
 
-  @JsonKey(toJson: _sameSiteToJson, fromJson: _sameSiteFromJson)
-  final HTTPCookieSameSitePolicy? sameSite;
+  final Object? sameSiteWire;
 
   final bool? isSecure;
 
@@ -43,521 +44,686 @@ class Cookie {
 
   final String? path;
 
-  Cookie copyWith({
-    String? name,
-    dynamic value,
-    int? expiresDate,
-    bool? isSessionOnly,
-    String? domain,
-    HTTPCookieSameSitePolicy? sameSite,
-    bool? isSecure,
-    bool? isHttpOnly,
-    String? path,
-  }) {
-    return Cookie(
-      name: name ?? this.name,
-      value: value ?? this.value,
-      expiresDate: expiresDate ?? this.expiresDate,
-      isSessionOnly: isSessionOnly ?? this.isSessionOnly,
-      domain: domain ?? this.domain,
-      sameSite: sameSite ?? this.sameSite,
-      isSecure: isSecure ?? this.isSecure,
-      isHttpOnly: isHttpOnly ?? this.isHttpOnly,
-      path: path ?? this.path,
-    );
-  }
+  static const CookieLenses lenses = CookieLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Cookie copyWithField<T>(Field<Cookie, T> field, T value) {
-    switch (field.name) {
-      case 'name':
-        return copyWith(name: value as String);
-      case 'value':
-        return copyWith(value: value as dynamic);
-      case 'expiresDate':
-        return copyWith(expiresDate: value as int?);
-      case 'isSessionOnly':
-        return copyWith(isSessionOnly: value as bool?);
-      case 'domain':
-        return copyWith(domain: value as String?);
-      case 'sameSite':
-        return copyWith(sameSite: value as HTTPCookieSameSitePolicy?);
-      case 'isSecure':
-        return copyWith(isSecure: value as bool?);
-      case 'isHttpOnly':
-        return copyWith(isHttpOnly: value as bool?);
-      case 'path':
-        return copyWith(path: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Cookie has no settable field with this name',
-        );
-    }
-  }
+  static const String namePointer = '/name';
 
-  Cookie copyWithCookie({
-    String? name,
-    dynamic value,
-    int? expiresDate,
-    bool? isSessionOnly,
-    String? domain,
-    HTTPCookieSameSitePolicy? sameSite,
-    bool? isSecure,
-    bool? isHttpOnly,
-    String? path,
-  }) {
-    return copyWith(
-      name: name,
-      value: value,
-      expiresDate: expiresDate,
-      isSessionOnly: isSessionOnly,
-      domain: domain,
-      sameSite: sameSite,
-      isSecure: isSecure,
-      isHttpOnly: isHttpOnly,
-      path: path,
-    );
-  }
+  static const String valueWirePointer = '/value';
 
-  Cookie patchWithCookie([CookiePatch? patchInput]) {
-    final _patcher = patchInput ?? CookiePatch();
-    final _patchMap = _patcher.patchMap;
-    return Cookie(
-      name: _patchMap.containsKey(Cookie$.name_)
-          ? ((_patchMap[Cookie$.name_] is Function)
-                    ? _patchMap[Cookie$.name_](this.name)
-                    : (_patchMap[Cookie$.name_] is Patch)
-                    ? _patchMap[Cookie$.name_].applyTo(this.name)
-                    : _patchMap[Cookie$.name_])
-                as String
-          : this.name,
-      value: _patchMap.containsKey(Cookie$.value)
-          ? ((_patchMap[Cookie$.value] is Function)
-                    ? _patchMap[Cookie$.value](this.value)
-                    : (_patchMap[Cookie$.value] is Patch)
-                    ? _patchMap[Cookie$.value].applyTo(this.value)
-                    : _patchMap[Cookie$.value])
-                as dynamic
-          : this.value,
-      expiresDate: _patchMap.containsKey(Cookie$.expiresDate)
-          ? ((_patchMap[Cookie$.expiresDate] is Function)
-                    ? _patchMap[Cookie$.expiresDate](this.expiresDate)
-                    : (_patchMap[Cookie$.expiresDate] is Patch)
-                    ? _patchMap[Cookie$.expiresDate].applyTo(this.expiresDate)
-                    : _patchMap[Cookie$.expiresDate])
-                as int?
-          : this.expiresDate,
-      isSessionOnly: _patchMap.containsKey(Cookie$.isSessionOnly)
-          ? ((_patchMap[Cookie$.isSessionOnly] is Function)
-                    ? _patchMap[Cookie$.isSessionOnly](this.isSessionOnly)
-                    : (_patchMap[Cookie$.isSessionOnly] is Patch)
-                    ? _patchMap[Cookie$.isSessionOnly].applyTo(
-                        this.isSessionOnly,
-                      )
-                    : _patchMap[Cookie$.isSessionOnly])
-                as bool?
-          : this.isSessionOnly,
-      domain: _patchMap.containsKey(Cookie$.domain)
-          ? ((_patchMap[Cookie$.domain] is Function)
-                    ? _patchMap[Cookie$.domain](this.domain)
-                    : (_patchMap[Cookie$.domain] is Patch)
-                    ? _patchMap[Cookie$.domain].applyTo(this.domain)
-                    : _patchMap[Cookie$.domain])
-                as String?
-          : this.domain,
-      sameSite: _patchMap.containsKey(Cookie$.sameSite)
-          ? ((_patchMap[Cookie$.sameSite] is Function)
-                    ? _patchMap[Cookie$.sameSite](this.sameSite)
-                    : (_patchMap[Cookie$.sameSite] is Patch)
-                    ? _patchMap[Cookie$.sameSite].applyTo(this.sameSite)
-                    : _patchMap[Cookie$.sameSite])
-                as HTTPCookieSameSitePolicy?
-          : this.sameSite,
-      isSecure: _patchMap.containsKey(Cookie$.isSecure)
-          ? ((_patchMap[Cookie$.isSecure] is Function)
-                    ? _patchMap[Cookie$.isSecure](this.isSecure)
-                    : (_patchMap[Cookie$.isSecure] is Patch)
-                    ? _patchMap[Cookie$.isSecure].applyTo(this.isSecure)
-                    : _patchMap[Cookie$.isSecure])
-                as bool?
-          : this.isSecure,
-      isHttpOnly: _patchMap.containsKey(Cookie$.isHttpOnly)
-          ? ((_patchMap[Cookie$.isHttpOnly] is Function)
-                    ? _patchMap[Cookie$.isHttpOnly](this.isHttpOnly)
-                    : (_patchMap[Cookie$.isHttpOnly] is Patch)
-                    ? _patchMap[Cookie$.isHttpOnly].applyTo(this.isHttpOnly)
-                    : _patchMap[Cookie$.isHttpOnly])
-                as bool?
-          : this.isHttpOnly,
-      path: _patchMap.containsKey(Cookie$.path)
-          ? ((_patchMap[Cookie$.path] is Function)
-                    ? _patchMap[Cookie$.path](this.path)
-                    : (_patchMap[Cookie$.path] is Patch)
-                    ? _patchMap[Cookie$.path].applyTo(this.path)
-                    : _patchMap[Cookie$.path])
-                as String?
-          : this.path,
-    );
-  }
+  static const String expiresDatePointer = '/expiresDate';
+
+  static const String isSessionOnlyPointer = '/isSessionOnly';
+
+  static const String domainPointer = '/domain';
+
+  static const String sameSiteWirePointer = '/sameSite';
+
+  static const String isSecurePointer = '/isSecure';
+
+  static const String isHttpOnlyPointer = '/isHttpOnly';
+
+  static const String pathPointer = '/path';
+
+  CookieCopyWith get copyWith => _CookieCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Cookie &&
-        name == other.name &&
-        value == other.value &&
-        expiresDate == other.expiresDate &&
-        isSessionOnly == other.isSessionOnly &&
-        domain == other.domain &&
-        sameSite == other.sameSite &&
-        isSecure == other.isSecure &&
-        isHttpOnly == other.isHttpOnly &&
-        path == other.path;
+        this.name == other.name &&
+        this.valueWire == other.valueWire &&
+        this.expiresDate == other.expiresDate &&
+        this.isSessionOnly == other.isSessionOnly &&
+        this.domain == other.domain &&
+        this.sameSiteWire == other.sameSiteWire &&
+        this.isSecure == other.isSecure &&
+        this.isHttpOnly == other.isHttpOnly &&
+        this.path == other.path;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.name,
-      this.value,
-      this.expiresDate,
-      this.isSessionOnly,
-      this.domain,
-      this.sameSite,
-      this.isSecure,
-      this.isHttpOnly,
-      this.path,
+  int get hashCode => Object.hashAll([
+    name,
+    valueWire,
+    expiresDate,
+    isSessionOnly,
+    domain,
+    sameSiteWire,
+    isSecure,
+    isHttpOnly,
+    path,
+  ]);
+
+  @override
+  String toString() =>
+      'Cookie(name: ${name}, valueWire: ${valueWire}, expiresDate: ${expiresDate}, isSessionOnly: ${isSessionOnly}, domain: ${domain}, sameSiteWire: ${sameSiteWire}, isSecure: ${isSecure}, isHttpOnly: ${isHttpOnly}, path: ${path})';
+
+  dynamic get value => valueWire;
+
+  HTTPCookieSameSitePolicy? get sameSite => _sameSiteFromJson(sameSiteWire);
+
+  static ZorphyBoundaryResult<Cookie> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Cookie>(
+        targetType: 'Cookie',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'name',
+          'value',
+          'expiresDate',
+          'isSessionOnly',
+          'domain',
+          'sameSite',
+          'isSecure',
+          'isHttpOnly',
+          'path',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    final String? _name = _boundaryAs<String>(
+      raw_name,
+      namePointer,
+      violations,
+    );
+    final Object? raw_valueWire = rawMap['value'];
+    Object? _valueWire;
+    if (raw_valueWire != null) {
+      _valueWire = _boundaryAs<Object>(
+        raw_valueWire,
+        valueWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_expiresDate = rawMap['expiresDate'];
+    int? _expiresDate;
+    if (raw_expiresDate != null) {
+      _expiresDate = _boundaryAs<int>(
+        raw_expiresDate,
+        expiresDatePointer,
+        violations,
+      );
+    }
+    final Object? raw_isSessionOnly = rawMap['isSessionOnly'];
+    bool? _isSessionOnly;
+    if (raw_isSessionOnly != null) {
+      _isSessionOnly = _boundaryAs<bool>(
+        raw_isSessionOnly,
+        isSessionOnlyPointer,
+        violations,
+      );
+    }
+    final Object? raw_domain = rawMap['domain'];
+    String? _domain;
+    if (raw_domain != null) {
+      _domain = _boundaryAs<String>(raw_domain, domainPointer, violations);
+    }
+    final Object? raw_sameSiteWire = rawMap['sameSite'];
+    Object? _sameSiteWire;
+    if (raw_sameSiteWire != null) {
+      _sameSiteWire = _boundaryAs<Object>(
+        raw_sameSiteWire,
+        sameSiteWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_isSecure = rawMap['isSecure'];
+    bool? _isSecure;
+    if (raw_isSecure != null) {
+      _isSecure = _boundaryAs<bool>(raw_isSecure, isSecurePointer, violations);
+    }
+    final Object? raw_isHttpOnly = rawMap['isHttpOnly'];
+    bool? _isHttpOnly;
+    if (raw_isHttpOnly != null) {
+      _isHttpOnly = _boundaryAs<bool>(
+        raw_isHttpOnly,
+        isHttpOnlyPointer,
+        violations,
+      );
+    }
+    final Object? raw_path = rawMap['path'];
+    String? _path;
+    if (raw_path != null) {
+      _path = _boundaryAs<String>(raw_path, pathPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Cookie>(targetType: 'Cookie', violations: violations);
+    }
+    return BoundaryOk<Cookie>(
+      Cookie.fromTrusted(
+        name: _name!,
+        valueWire: _valueWire,
+        expiresDate: _expiresDate,
+        isSessionOnly: _isSessionOnly,
+        domain: _domain,
+        sameSiteWire: _sameSiteWire,
+        isSecure: _isSecure,
+        isHttpOnly: _isHttpOnly,
+        path: _path,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'Cookie(' +
-        'name: ${name}' +
-        ', ' +
-        'value: ${value}' +
-        ', ' +
-        'expiresDate: ${expiresDate}' +
-        ', ' +
-        'isSessionOnly: ${isSessionOnly}' +
-        ', ' +
-        'domain: ${domain}' +
-        ', ' +
-        'sameSite: ${sameSite}' +
-        ', ' +
-        'isSecure: ${isSecure}' +
-        ', ' +
-        'isHttpOnly: ${isHttpOnly}' +
-        ', ' +
-        'path: ${path})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CookieToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Cookie',
+      );
     }
-    return json;
-  }
-}
-
-extension CookiePropertyHelpers on Cookie {
-  bool get hasName {
-    return this.name.isNotEmpty;
-  }
-
-  bool get noName {
-    return this.name.isEmpty;
-  }
-
-  bool get hasExpiresDate {
-    return this.expiresDate != null;
-  }
-
-  bool get noExpiresDate {
-    return this.expiresDate == null;
-  }
-
-  int get expiresDateRequired {
-    return this.expiresDate ??
-        (throw StateError('expiresDate is required but was null'));
-  }
-
-  bool get hasIsSessionOnly {
-    return this.isSessionOnly != null;
-  }
-
-  bool get noIsSessionOnly {
-    return this.isSessionOnly == null;
-  }
-
-  bool get isSessionOnlyRequired {
-    return this.isSessionOnly ??
-        (throw StateError('isSessionOnly is required but was null'));
+    final map = <String, Object?>{};
+    map['name'] = this.name;
+    final _valueWire = this.valueWire;
+    if (_valueWire != null) {
+      map['value'] = _valueWire;
+    }
+    final _expiresDate = this.expiresDate;
+    if (_expiresDate != null) {
+      map['expiresDate'] = _expiresDate;
+    }
+    final _isSessionOnly = this.isSessionOnly;
+    if (_isSessionOnly != null) {
+      map['isSessionOnly'] = _isSessionOnly;
+    }
+    final _domain = this.domain;
+    if (_domain != null) {
+      map['domain'] = _domain;
+    }
+    final _sameSiteWire = this.sameSiteWire;
+    if (_sameSiteWire != null) {
+      map['sameSite'] = _sameSiteWire;
+    }
+    final _isSecure = this.isSecure;
+    if (_isSecure != null) {
+      map['isSecure'] = _isSecure;
+    }
+    final _isHttpOnly = this.isHttpOnly;
+    if (_isHttpOnly != null) {
+      map['isHttpOnly'] = _isHttpOnly;
+    }
+    final _path = this.path;
+    if (_path != null) {
+      map['path'] = _path;
+    }
+    return map;
   }
 
-  bool get hasDomain {
-    return this.domain?.isNotEmpty == true;
+  static ZorphyBoundaryResult<Cookie> fromJson(Map<String, dynamic> json) {
+    return Cookie.fromWire(json);
   }
 
-  bool get noDomain {
-    return this.domain?.isEmpty ?? true;
-  }
-
-  String get domainRequired {
-    return this.domain ?? (throw StateError('domain is required but was null'));
-  }
-
-  bool get hasSameSite {
-    return this.sameSite != null;
-  }
-
-  bool get noSameSite {
-    return this.sameSite == null;
-  }
-
-  HTTPCookieSameSitePolicy get sameSiteRequired {
-    return this.sameSite ??
-        (throw StateError('sameSite is required but was null'));
-  }
-
-  bool get isSameSiteLAX {
-    return this.sameSite == HTTPCookieSameSitePolicy.LAX;
-  }
-
-  bool get isSameSiteSTRICT {
-    return this.sameSite == HTTPCookieSameSitePolicy.STRICT;
-  }
-
-  bool get isSameSiteNONE {
-    return this.sameSite == HTTPCookieSameSitePolicy.NONE;
-  }
-
-  bool get hasIsSecure {
-    return this.isSecure != null;
-  }
-
-  bool get noIsSecure {
-    return this.isSecure == null;
-  }
-
-  bool get isSecureRequired {
-    return this.isSecure ??
-        (throw StateError('isSecure is required but was null'));
-  }
-
-  bool get hasIsHttpOnly {
-    return this.isHttpOnly != null;
-  }
-
-  bool get noIsHttpOnly {
-    return this.isHttpOnly == null;
-  }
-
-  bool get isHttpOnlyRequired {
-    return this.isHttpOnly ??
-        (throw StateError('isHttpOnly is required but was null'));
-  }
-
-  bool get hasPath {
-    return this.path?.isNotEmpty == true;
-  }
-
-  bool get noPath {
-    return this.path?.isEmpty ?? true;
-  }
-
-  String get pathRequired {
-    return this.path ?? (throw StateError('path is required but was null'));
-  }
-}
-
-extension CookieSerialization on Cookie {
   Map<String, dynamic> toJson() {
-    return _$CookieToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Cookie].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Cookie, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<Cookie, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String),
+      ),
+      valueWirePointer => ZorphyLens<Cookie, Object?>(
+        path: valueWirePointer,
+        get: (root) => root.valueWire,
+        set: (root, value) => root.copyWith(valueWire: value as Object?),
+      ),
+      expiresDatePointer => ZorphyLens<Cookie, Object?>(
+        path: expiresDatePointer,
+        get: (root) => root.expiresDate,
+        set: (root, value) => root.copyWith(expiresDate: value as int?),
+      ),
+      isSessionOnlyPointer => ZorphyLens<Cookie, Object?>(
+        path: isSessionOnlyPointer,
+        get: (root) => root.isSessionOnly,
+        set: (root, value) => root.copyWith(isSessionOnly: value as bool?),
+      ),
+      domainPointer => ZorphyLens<Cookie, Object?>(
+        path: domainPointer,
+        get: (root) => root.domain,
+        set: (root, value) => root.copyWith(domain: value as String?),
+      ),
+      sameSiteWirePointer => ZorphyLens<Cookie, Object?>(
+        path: sameSiteWirePointer,
+        get: (root) => root.sameSiteWire,
+        set: (root, value) => root.copyWith(sameSiteWire: value as Object?),
+      ),
+      isSecurePointer => ZorphyLens<Cookie, Object?>(
+        path: isSecurePointer,
+        get: (root) => root.isSecure,
+        set: (root, value) => root.copyWith(isSecure: value as bool?),
+      ),
+      isHttpOnlyPointer => ZorphyLens<Cookie, Object?>(
+        path: isHttpOnlyPointer,
+        get: (root) => root.isHttpOnly,
+        set: (root, value) => root.copyWith(isHttpOnly: value as bool?),
+      ),
+      pathPointer => ZorphyLens<Cookie, Object?>(
+        path: pathPointer,
+        get: (root) => root.path,
+        set: (root, value) => root.copyWith(path: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Cookie$ {
-  name_,
-  value,
-  expiresDate,
-  isSessionOnly,
-  domain,
-  sameSite,
-  isSecure,
-  isHttpOnly,
-  path,
+abstract interface class CookieCopyWith {
+  Cookie call({
+    String? name,
+    Object? valueWire,
+    int? expiresDate,
+    bool? isSessionOnly,
+    String? domain,
+    Object? sameSiteWire,
+    bool? isSecure,
+    bool? isHttpOnly,
+    String? path,
+  });
 }
 
-class CookiePatch extends PatchBase<Cookie, Cookie$> {
-  Cookie applyTo(Cookie entity) {
-    return entity.patchWithCookie(this);
-  }
+final class _CookieCopyWith implements CookieCopyWith {
+  const _CookieCopyWith(this._value);
 
-  CookiePatch withName(String? value) {
-    patchMap[Cookie$.name_] = value;
-    return this;
-  }
+  final Cookie _value;
 
-  CookiePatch withValue(dynamic value) {
-    patchMap[Cookie$.value] = value;
-    return this;
-  }
-
-  CookiePatch withExpiresDate(int? value) {
-    patchMap[Cookie$.expiresDate] = value;
-    return this;
-  }
-
-  CookiePatch withIsSessionOnly(bool? value) {
-    patchMap[Cookie$.isSessionOnly] = value;
-    return this;
-  }
-
-  CookiePatch withDomain(String? value) {
-    patchMap[Cookie$.domain] = value;
-    return this;
-  }
-
-  CookiePatch withSameSite(HTTPCookieSameSitePolicy? value) {
-    patchMap[Cookie$.sameSite] = value;
-    return this;
-  }
-
-  CookiePatch withIsSecure(bool? value) {
-    patchMap[Cookie$.isSecure] = value;
-    return this;
-  }
-
-  CookiePatch withIsHttpOnly(bool? value) {
-    patchMap[Cookie$.isHttpOnly] = value;
-    return this;
-  }
-
-  CookiePatch withPath(String? value) {
-    patchMap[Cookie$.path] = value;
-    return this;
+  @override
+  Cookie call({
+    Object? name,
+    Object? valueWire = _sentinel,
+    Object? expiresDate = _sentinel,
+    Object? isSessionOnly = _sentinel,
+    Object? domain = _sentinel,
+    Object? sameSiteWire = _sentinel,
+    Object? isSecure = _sentinel,
+    Object? isHttpOnly = _sentinel,
+    Object? path = _sentinel,
+  }) {
+    _value;
+    return Cookie.fromTrusted(
+      name: name == null ? _value.name : name as String,
+      valueWire: _zorphyCopyWithIdentical(valueWire, _sentinel)
+          ? _value.valueWire
+          : valueWire as Object?,
+      expiresDate: _zorphyCopyWithIdentical(expiresDate, _sentinel)
+          ? _value.expiresDate
+          : expiresDate as int?,
+      isSessionOnly: _zorphyCopyWithIdentical(isSessionOnly, _sentinel)
+          ? _value.isSessionOnly
+          : isSessionOnly as bool?,
+      domain: _zorphyCopyWithIdentical(domain, _sentinel)
+          ? _value.domain
+          : domain as String?,
+      sameSiteWire: _zorphyCopyWithIdentical(sameSiteWire, _sentinel)
+          ? _value.sameSiteWire
+          : sameSiteWire as Object?,
+      isSecure: _zorphyCopyWithIdentical(isSecure, _sentinel)
+          ? _value.isSecure
+          : isSecure as bool?,
+      isHttpOnly: _zorphyCopyWithIdentical(isHttpOnly, _sentinel)
+          ? _value.isHttpOnly
+          : isHttpOnly as bool?,
+      path: _zorphyCopyWithIdentical(path, _sentinel)
+          ? _value.path
+          : path as String?,
+    );
   }
 }
 
-/// Field descriptors for [Cookie] query construction
+class CookieMockData {
+  CookieMockData._();
+
+  static Cookie single({int seed = 0, int depth = 0}) {
+    return Cookie.fromTrusted(
+      name: 'name-${seed}',
+      expiresDate: seed % 97 + 970,
+      isSessionOnly: seed.isEven,
+      domain: 'domain-${seed}',
+      isSecure: (seed + 505) % 2 == 0,
+      isHttpOnly: seed.isEven,
+      path: 'path-${seed}',
+    );
+  }
+
+  static Cookie? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Cookie> list({int count = 10}) {
+    return List<Cookie>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Cookie] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Cookie.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CookieLenses {
+  const CookieLenses();
+
+  ZorphyLens<Cookie, String> get name => const ZorphyLens<Cookie, String>(
+    path: Cookie.namePointer,
+    get: _getName,
+    set: _setName,
+  );
+
+  static String _getName(Cookie root) => root.name;
+
+  static Cookie _setName(Cookie root, String value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<Cookie, Object?> get valueWire =>
+      const ZorphyLens<Cookie, Object?>(
+        path: Cookie.valueWirePointer,
+        get: _getValueWire,
+        set: _setValueWire,
+      );
+
+  static Object? _getValueWire(Cookie root) => root.valueWire;
+
+  static Cookie _setValueWire(Cookie root, Object? value) =>
+      root.copyWith(valueWire: value);
+
+  ZorphyLens<Cookie, int?> get expiresDate => const ZorphyLens<Cookie, int?>(
+    path: Cookie.expiresDatePointer,
+    get: _getExpiresDate,
+    set: _setExpiresDate,
+  );
+
+  static int? _getExpiresDate(Cookie root) => root.expiresDate;
+
+  static Cookie _setExpiresDate(Cookie root, int? value) =>
+      root.copyWith(expiresDate: value);
+
+  ZorphyLens<Cookie, bool?> get isSessionOnly =>
+      const ZorphyLens<Cookie, bool?>(
+        path: Cookie.isSessionOnlyPointer,
+        get: _getIsSessionOnly,
+        set: _setIsSessionOnly,
+      );
+
+  static bool? _getIsSessionOnly(Cookie root) => root.isSessionOnly;
+
+  static Cookie _setIsSessionOnly(Cookie root, bool? value) =>
+      root.copyWith(isSessionOnly: value);
+
+  ZorphyLens<Cookie, String?> get domain => const ZorphyLens<Cookie, String?>(
+    path: Cookie.domainPointer,
+    get: _getDomain,
+    set: _setDomain,
+  );
+
+  static String? _getDomain(Cookie root) => root.domain;
+
+  static Cookie _setDomain(Cookie root, String? value) =>
+      root.copyWith(domain: value);
+
+  ZorphyLens<Cookie, Object?> get sameSiteWire =>
+      const ZorphyLens<Cookie, Object?>(
+        path: Cookie.sameSiteWirePointer,
+        get: _getSameSiteWire,
+        set: _setSameSiteWire,
+      );
+
+  static Object? _getSameSiteWire(Cookie root) => root.sameSiteWire;
+
+  static Cookie _setSameSiteWire(Cookie root, Object? value) =>
+      root.copyWith(sameSiteWire: value);
+
+  ZorphyLens<Cookie, bool?> get isSecure => const ZorphyLens<Cookie, bool?>(
+    path: Cookie.isSecurePointer,
+    get: _getIsSecure,
+    set: _setIsSecure,
+  );
+
+  static bool? _getIsSecure(Cookie root) => root.isSecure;
+
+  static Cookie _setIsSecure(Cookie root, bool? value) =>
+      root.copyWith(isSecure: value);
+
+  ZorphyLens<Cookie, bool?> get isHttpOnly => const ZorphyLens<Cookie, bool?>(
+    path: Cookie.isHttpOnlyPointer,
+    get: _getIsHttpOnly,
+    set: _setIsHttpOnly,
+  );
+
+  static bool? _getIsHttpOnly(Cookie root) => root.isHttpOnly;
+
+  static Cookie _setIsHttpOnly(Cookie root, bool? value) =>
+      root.copyWith(isHttpOnly: value);
+
+  ZorphyLens<Cookie, String?> get path => const ZorphyLens<Cookie, String?>(
+    path: Cookie.pathPointer,
+    get: _getPath,
+    set: _setPath,
+  );
+
+  static String? _getPath(Cookie root) => root.path;
+
+  static Cookie _setPath(Cookie root, String? value) =>
+      root.copyWith(path: value);
+}
+
+/// Typed field descriptors over [Cookie] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CookieFields.all`.
 abstract final class CookieFields {
-  static const name = Field<Cookie, String>('name', _$name);
-
-  static const value = Field<Cookie, dynamic>('value', _$value);
-
-  static const expiresDate = Field<Cookie, int?>('expiresDate', _$expiresDate);
-
-  static const isSessionOnly = Field<Cookie, bool?>(
-    'isSessionOnly',
-    _$isSessionOnly,
+  static const ZorphyField<Cookie, String> name = ZorphyField<Cookie, String>(
+    name: 'name',
+    jsonKey: 'name',
+    pointer: Cookie.namePointer,
+    get: _getName,
+    set: _setName,
   );
 
-  static const domain = Field<Cookie, String?>('domain', _$domain);
+  static const ZorphyField<Cookie, Object?> valueWire =
+      ZorphyField<Cookie, Object?>(
+        name: 'valueWire',
+        jsonKey: 'value',
+        pointer: Cookie.valueWirePointer,
+        wireName: 'value',
+        get: _getValueWire,
+        set: _setValueWire,
+      );
 
-  static const sameSite = Field<Cookie, HTTPCookieSameSitePolicy?>(
-    'sameSite',
-    _$sameSite,
+  static const ZorphyField<Cookie, int?> expiresDate =
+      ZorphyField<Cookie, int?>(
+        name: 'expiresDate',
+        jsonKey: 'expiresDate',
+        pointer: Cookie.expiresDatePointer,
+        get: _getExpiresDate,
+        set: _setExpiresDate,
+      );
+
+  static const ZorphyField<Cookie, bool?> isSessionOnly =
+      ZorphyField<Cookie, bool?>(
+        name: 'isSessionOnly',
+        jsonKey: 'isSessionOnly',
+        pointer: Cookie.isSessionOnlyPointer,
+        get: _getIsSessionOnly,
+        set: _setIsSessionOnly,
+      );
+
+  static const ZorphyField<Cookie, String?> domain =
+      ZorphyField<Cookie, String?>(
+        name: 'domain',
+        jsonKey: 'domain',
+        pointer: Cookie.domainPointer,
+        get: _getDomain,
+        set: _setDomain,
+      );
+
+  static const ZorphyField<Cookie, Object?> sameSiteWire =
+      ZorphyField<Cookie, Object?>(
+        name: 'sameSiteWire',
+        jsonKey: 'sameSite',
+        pointer: Cookie.sameSiteWirePointer,
+        wireName: 'sameSite',
+        get: _getSameSiteWire,
+        set: _setSameSiteWire,
+      );
+
+  static const ZorphyField<Cookie, bool?> isSecure = ZorphyField<Cookie, bool?>(
+    name: 'isSecure',
+    jsonKey: 'isSecure',
+    pointer: Cookie.isSecurePointer,
+    get: _getIsSecure,
+    set: _setIsSecure,
   );
 
-  static const isSecure = Field<Cookie, bool?>('isSecure', _$isSecure);
+  static const ZorphyField<Cookie, bool?> isHttpOnly =
+      ZorphyField<Cookie, bool?>(
+        name: 'isHttpOnly',
+        jsonKey: 'isHttpOnly',
+        pointer: Cookie.isHttpOnlyPointer,
+        get: _getIsHttpOnly,
+        set: _setIsHttpOnly,
+      );
 
-  static const isHttpOnly = Field<Cookie, bool?>('isHttpOnly', _$isHttpOnly);
+  static const ZorphyField<Cookie, String?> path = ZorphyField<Cookie, String?>(
+    name: 'path',
+    jsonKey: 'path',
+    pointer: Cookie.pathPointer,
+    get: _getPath,
+    set: _setPath,
+  );
 
-  static const path = Field<Cookie, String?>('path', _$path);
+  static final List<ZorphyField<Cookie, Object?>> all = List.unmodifiable([
+    name.asObject,
+    valueWire.asObject,
+    expiresDate.asObject,
+    isSessionOnly.asObject,
+    domain.asObject,
+    sameSiteWire.asObject,
+    isSecure.asObject,
+    isHttpOnly.asObject,
+    path.asObject,
+  ]);
 
-  static String _$name(Cookie e) {
-    return e.name;
-  }
+  static String _getName(Cookie root) => root.name;
 
-  static dynamic _$value(Cookie e) {
-    return e.value;
-  }
+  static Cookie _setName(Cookie root, String value) =>
+      root.copyWith(name: value);
 
-  static int? _$expiresDate(Cookie e) {
-    return e.expiresDate;
-  }
+  static Object? _getValueWire(Cookie root) => root.valueWire;
 
-  static bool? _$isSessionOnly(Cookie e) {
-    return e.isSessionOnly;
-  }
+  static Cookie _setValueWire(Cookie root, Object? value) =>
+      root.copyWith(valueWire: value);
 
-  static String? _$domain(Cookie e) {
-    return e.domain;
-  }
+  static int? _getExpiresDate(Cookie root) => root.expiresDate;
 
-  static HTTPCookieSameSitePolicy? _$sameSite(Cookie e) {
-    return e.sameSite;
-  }
+  static Cookie _setExpiresDate(Cookie root, int? value) =>
+      root.copyWith(expiresDate: value);
 
-  static bool? _$isSecure(Cookie e) {
-    return e.isSecure;
-  }
+  static bool? _getIsSessionOnly(Cookie root) => root.isSessionOnly;
 
-  static bool? _$isHttpOnly(Cookie e) {
-    return e.isHttpOnly;
-  }
+  static Cookie _setIsSessionOnly(Cookie root, bool? value) =>
+      root.copyWith(isSessionOnly: value);
 
-  static String? _$path(Cookie e) {
-    return e.path;
-  }
-}
+  static String? _getDomain(Cookie root) => root.domain;
 
-extension CookieCompareE on Cookie {
-  Map<String, dynamic> compareToCookie(Cookie other) {
-    final Map<String, dynamic> diff = {};
+  static Cookie _setDomain(Cookie root, String? value) =>
+      root.copyWith(domain: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static Object? _getSameSiteWire(Cookie root) => root.sameSiteWire;
 
-    if (value != other.value) {
-      diff['value'] = () => other.value;
-    }
+  static Cookie _setSameSiteWire(Cookie root, Object? value) =>
+      root.copyWith(sameSiteWire: value);
 
-    if (expiresDate != other.expiresDate) {
-      diff['expiresDate'] = () => other.expiresDate;
-    }
+  static bool? _getIsSecure(Cookie root) => root.isSecure;
 
-    if (isSessionOnly != other.isSessionOnly) {
-      diff['isSessionOnly'] = () => other.isSessionOnly;
-    }
+  static Cookie _setIsSecure(Cookie root, bool? value) =>
+      root.copyWith(isSecure: value);
 
-    if (domain != other.domain) {
-      diff['domain'] = () => other.domain;
-    }
+  static bool? _getIsHttpOnly(Cookie root) => root.isHttpOnly;
 
-    if (sameSite != other.sameSite) {
-      diff['sameSite'] = () => other.sameSite;
-    }
+  static Cookie _setIsHttpOnly(Cookie root, bool? value) =>
+      root.copyWith(isHttpOnly: value);
 
-    if (isSecure != other.isSecure) {
-      diff['isSecure'] = () => other.isSecure;
-    }
+  static String? _getPath(Cookie root) => root.path;
 
-    if (isHttpOnly != other.isHttpOnly) {
-      diff['isHttpOnly'] = () => other.isHttpOnly;
-    }
-
-    if (path != other.path) {
-      diff['path'] = () => other.path;
-    }
-    return diff;
-  }
+  static Cookie _setPath(Cookie root, String? value) =>
+      root.copyWith(path: value);
 }

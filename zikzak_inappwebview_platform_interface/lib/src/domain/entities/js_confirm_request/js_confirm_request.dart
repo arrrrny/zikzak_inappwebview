@@ -6,18 +6,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'js_confirm_request.zorphy.dart';
-part 'js_confirm_request.g.dart';
 
 ///Class that represents the request of the [PlatformWebViewCreationParams.onJsConfirm] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $JsConfirmRequest {
-  ///The url of the page requesting the dialog.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$JsConfirmRequestRich {
   WebUri? get url;
+}
+
+@ZorphyValue()
+abstract class $JsConfirmRequest implements _$JsConfirmRequestRich {
+  ///The url of the page requesting the dialog.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///Message to be displayed in the window.
   String? get message;
@@ -29,4 +31,3 @@ abstract class $JsConfirmRequest {
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();

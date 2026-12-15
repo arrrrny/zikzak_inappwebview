@@ -1,231 +1,314 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'ssl_error.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class SslError {
-  SslError({SslErrorType? this.code, String? this.message});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory SslError.fromJson(Map<String, dynamic> json) =>
-      _$SslErrorFromJson(json);
+final class SslError
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$SslErrorRich {
+  const SslError.fromTrusted({this.codeWire, this.message});
 
-  @JsonKey(toJson: _codeToJson, fromJson: _codeFromJson)
-  final SslErrorType? code;
+  final Object? codeWire;
 
   final String? message;
 
-  SslError copyWith({SslErrorType? code, String? message}) {
-    return SslError(code: code ?? this.code, message: message ?? this.message);
-  }
+  static const SslErrorLenses lenses = SslErrorLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SslError copyWithField<T>(Field<SslError, T> field, T value) {
-    switch (field.name) {
-      case 'code':
-        return copyWith(code: value as SslErrorType?);
-      case 'message':
-        return copyWith(message: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SslError has no settable field with this name',
-        );
-    }
-  }
+  static const String codeWirePointer = '/code';
 
-  SslError copyWithSslError({SslErrorType? code, String? message}) {
-    return copyWith(code: code, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  SslError patchWithSslError([SslErrorPatch? patchInput]) {
-    final _patcher = patchInput ?? SslErrorPatch();
-    final _patchMap = _patcher.patchMap;
-    return SslError(
-      code: _patchMap.containsKey(SslError$.code)
-          ? ((_patchMap[SslError$.code] is Function)
-                    ? _patchMap[SslError$.code](this.code)
-                    : (_patchMap[SslError$.code] is Patch)
-                    ? _patchMap[SslError$.code].applyTo(this.code)
-                    : _patchMap[SslError$.code])
-                as SslErrorType?
-          : this.code,
-      message: _patchMap.containsKey(SslError$.message)
-          ? ((_patchMap[SslError$.message] is Function)
-                    ? _patchMap[SslError$.message](this.message)
-                    : (_patchMap[SslError$.message] is Patch)
-                    ? _patchMap[SslError$.message].applyTo(this.message)
-                    : _patchMap[SslError$.message])
-                as String?
-          : this.message,
-    );
-  }
+  SslErrorCopyWith get copyWith => _SslErrorCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    return other is SslError && code == other.code && message == other.message;
+    return other is SslError &&
+        this.codeWire == other.codeWire &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.code, this.message);
-  }
+  int get hashCode => Object.hashAll([codeWire, message]);
 
   @override
-  String toString() {
-    return 'SslError(' + 'code: ${code}' + ', ' + 'message: ${message})';
-  }
+  String toString() => 'SslError(codeWire: ${codeWire}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SslErrorToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  SslErrorType? get code => _codeFromJson(codeWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<SslError> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension SslErrorPropertyHelpers on SslError {
-  bool get hasCode {
-    return this.code != null;
-  }
-
-  bool get noCode {
-    return this.code == null;
-  }
-
-  SslErrorType get codeRequired {
-    return this.code ?? (throw StateError('code is required but was null'));
-  }
-
-  bool get isCodeNOT_YET_VALID {
-    return this.code == SslErrorType.NOT_YET_VALID;
-  }
-
-  bool get isCodeEXPIRED {
-    return this.code == SslErrorType.EXPIRED;
-  }
-
-  bool get isCodeIDMISMATCH {
-    return this.code == SslErrorType.IDMISMATCH;
-  }
-
-  bool get isCodeUNTRUSTED {
-    return this.code == SslErrorType.UNTRUSTED;
-  }
-
-  bool get isCodeDATE_INVALID {
-    return this.code == SslErrorType.DATE_INVALID;
-  }
-
-  bool get isCodeINVALID {
-    return this.code == SslErrorType.INVALID;
-  }
-
-  bool get isCodeDENY {
-    return this.code == SslErrorType.DENY;
-  }
-
-  bool get isCodeUNSPECIFIED {
-    return this.code == SslErrorType.UNSPECIFIED;
-  }
-
-  bool get isCodeRECOVERABLE_TRUST_FAILURE {
-    return this.code == SslErrorType.RECOVERABLE_TRUST_FAILURE;
-  }
-
-  bool get isCodeFATAL_TRUST_FAILURE {
-    return this.code == SslErrorType.FATAL_TRUST_FAILURE;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SslError>(
+        targetType: 'SslError',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'code', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_codeWire = rawMap['code'];
+    Object? _codeWire;
+    if (raw_codeWire != null) {
+      _codeWire = _boundaryAs<Object>(
+        raw_codeWire,
+        codeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (raw_message != null) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SslError>(
+        targetType: 'SslError',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SslError>(
+      SslError.fromTrusted(codeWire: _codeWire, message: _message),
+    );
   }
 
-  bool get isCodeOTHER_ERROR {
-    return this.code == SslErrorType.OTHER_ERROR;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SslError',
+      );
+    }
+    final map = <String, Object?>{};
+    final _codeWire = this.codeWire;
+    if (_codeWire != null) {
+      map['code'] = _codeWire;
+    }
+    final _message = this.message;
+    if (_message != null) {
+      map['message'] = _message;
+    }
+    return map;
   }
 
-  bool get hasMessage {
-    return this.message?.isNotEmpty == true;
+  static ZorphyBoundaryResult<SslError> fromJson(Map<String, dynamic> json) {
+    return SslError.fromWire(json);
   }
 
-  bool get noMessage {
-    return this.message?.isEmpty ?? true;
-  }
-
-  String get messageRequired {
-    return this.message ??
-        (throw StateError('message is required but was null'));
-  }
-}
-
-extension SslErrorSerialization on SslError {
   Map<String, dynamic> toJson() {
-    return _$SslErrorToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SslError].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SslError, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      codeWirePointer => ZorphyLens<SslError, Object?>(
+        path: codeWirePointer,
+        get: (root) => root.codeWire,
+        set: (root, value) => root.copyWith(codeWire: value as Object?),
+      ),
+      messagePointer => ZorphyLens<SslError, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum SslError$ { code, message }
+abstract interface class SslErrorCopyWith {
+  SslError call({Object? codeWire, String? message});
+}
 
-class SslErrorPatch extends PatchBase<SslError, SslError$> {
-  SslError applyTo(SslError entity) {
-    return entity.patchWithSslError(this);
-  }
+final class _SslErrorCopyWith implements SslErrorCopyWith {
+  const _SslErrorCopyWith(this._value);
 
-  SslErrorPatch withCode(SslErrorType? value) {
-    patchMap[SslError$.code] = value;
-    return this;
-  }
+  final SslError _value;
 
-  SslErrorPatch withMessage(String? value) {
-    patchMap[SslError$.message] = value;
-    return this;
+  @override
+  SslError call({Object? codeWire = _sentinel, Object? message = _sentinel}) {
+    _value;
+    return SslError.fromTrusted(
+      codeWire: _zorphyCopyWithIdentical(codeWire, _sentinel)
+          ? _value.codeWire
+          : codeWire as Object?,
+      message: _zorphyCopyWithIdentical(message, _sentinel)
+          ? _value.message
+          : message as String?,
+    );
   }
 }
 
-/// Field descriptors for [SslError] query construction
+class SslErrorMockData {
+  SslErrorMockData._();
+
+  static SslError single({int seed = 0, int depth = 0}) {
+    return SslError.fromTrusted(message: 'message-${seed}');
+  }
+
+  static SslError? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<SslError> list({int count = 10}) {
+    return List<SslError>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [SslError] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SslError.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SslErrorLenses {
+  const SslErrorLenses();
+
+  ZorphyLens<SslError, Object?> get codeWire =>
+      const ZorphyLens<SslError, Object?>(
+        path: SslError.codeWirePointer,
+        get: _getCodeWire,
+        set: _setCodeWire,
+      );
+
+  static Object? _getCodeWire(SslError root) => root.codeWire;
+
+  static SslError _setCodeWire(SslError root, Object? value) =>
+      root.copyWith(codeWire: value);
+
+  ZorphyLens<SslError, String?> get message =>
+      const ZorphyLens<SslError, String?>(
+        path: SslError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String? _getMessage(SslError root) => root.message;
+
+  static SslError _setMessage(SslError root, String? value) =>
+      root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [SslError] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SslErrorFields.all`.
 abstract final class SslErrorFields {
-  static const code = Field<SslError, SslErrorType?>('code', _$code);
+  static const ZorphyField<SslError, Object?> codeWire =
+      ZorphyField<SslError, Object?>(
+        name: 'codeWire',
+        jsonKey: 'code',
+        pointer: SslError.codeWirePointer,
+        wireName: 'code',
+        get: _getCodeWire,
+        set: _setCodeWire,
+      );
 
-  static const message = Field<SslError, String?>('message', _$message);
+  static const ZorphyField<SslError, String?> message =
+      ZorphyField<SslError, String?>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: SslError.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static SslErrorType? _$code(SslError e) {
-    return e.code;
-  }
+  static final List<ZorphyField<SslError, Object?>> all = List.unmodifiable([
+    codeWire.asObject,
+    message.asObject,
+  ]);
 
-  static String? _$message(SslError e) {
-    return e.message;
-  }
-}
+  static Object? _getCodeWire(SslError root) => root.codeWire;
 
-extension SslErrorCompareE on SslError {
-  Map<String, dynamic> compareToSslError(SslError other) {
-    final Map<String, dynamic> diff = {};
+  static SslError _setCodeWire(SslError root, Object? value) =>
+      root.copyWith(codeWire: value);
 
-    if (code != other.code) {
-      diff['code'] = () => other.code;
-    }
+  static String? _getMessage(SslError root) => root.message;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
-  }
+  static SslError _setMessage(SslError root, String? value) =>
+      root.copyWith(message: value);
 }

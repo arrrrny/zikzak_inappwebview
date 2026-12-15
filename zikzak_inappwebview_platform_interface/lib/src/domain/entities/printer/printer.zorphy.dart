@@ -1,24 +1,24 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'printer.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class Printer {
-  Printer({
-    String? this.id,
-    String? this.type,
-    int? this.languageLevel,
-    String? this.name,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class Printer implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const Printer.fromTrusted({
+    this.id,
+    this.type,
+    this.languageLevel,
+    this.name,
   });
-
-  factory Printer.fromJson(Map<String, dynamic> json) =>
-      _$PrinterFromJson(json);
 
   final String? id;
 
@@ -28,278 +28,396 @@ class Printer {
 
   final String? name;
 
-  Printer copyWith({
-    String? id,
-    String? type,
-    int? languageLevel,
-    String? name,
-  }) {
-    return Printer(
-      id: id ?? this.id,
-      type: type ?? this.type,
-      languageLevel: languageLevel ?? this.languageLevel,
-      name: name ?? this.name,
-    );
-  }
+  static const PrinterLenses lenses = PrinterLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  Printer copyWithField<T>(Field<Printer, T> field, T value) {
-    switch (field.name) {
-      case 'id':
-        return copyWith(id: value as String?);
-      case 'type':
-        return copyWith(type: value as String?);
-      case 'languageLevel':
-        return copyWith(languageLevel: value as int?);
-      case 'name':
-        return copyWith(name: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'Printer has no settable field with this name',
-        );
-    }
-  }
+  static const String idPointer = '/id';
 
-  Printer copyWithPrinter({
-    String? id,
-    String? type,
-    int? languageLevel,
-    String? name,
-  }) {
-    return copyWith(
-      id: id,
-      type: type,
-      languageLevel: languageLevel,
-      name: name,
-    );
-  }
+  static const String typePointer = '/type';
 
-  Printer patchWithPrinter([PrinterPatch? patchInput]) {
-    final _patcher = patchInput ?? PrinterPatch();
-    final _patchMap = _patcher.patchMap;
-    return Printer(
-      id: _patchMap.containsKey(Printer$.id)
-          ? ((_patchMap[Printer$.id] is Function)
-                    ? _patchMap[Printer$.id](this.id)
-                    : (_patchMap[Printer$.id] is Patch)
-                    ? _patchMap[Printer$.id].applyTo(this.id)
-                    : _patchMap[Printer$.id])
-                as String?
-          : this.id,
-      type: _patchMap.containsKey(Printer$.type)
-          ? ((_patchMap[Printer$.type] is Function)
-                    ? _patchMap[Printer$.type](this.type)
-                    : (_patchMap[Printer$.type] is Patch)
-                    ? _patchMap[Printer$.type].applyTo(this.type)
-                    : _patchMap[Printer$.type])
-                as String?
-          : this.type,
-      languageLevel: _patchMap.containsKey(Printer$.languageLevel)
-          ? ((_patchMap[Printer$.languageLevel] is Function)
-                    ? _patchMap[Printer$.languageLevel](this.languageLevel)
-                    : (_patchMap[Printer$.languageLevel] is Patch)
-                    ? _patchMap[Printer$.languageLevel].applyTo(
-                        this.languageLevel,
-                      )
-                    : _patchMap[Printer$.languageLevel])
-                as int?
-          : this.languageLevel,
-      name: _patchMap.containsKey(Printer$.name_)
-          ? ((_patchMap[Printer$.name_] is Function)
-                    ? _patchMap[Printer$.name_](this.name)
-                    : (_patchMap[Printer$.name_] is Patch)
-                    ? _patchMap[Printer$.name_].applyTo(this.name)
-                    : _patchMap[Printer$.name_])
-                as String?
-          : this.name,
-    );
-  }
+  static const String languageLevelPointer = '/languageLevel';
+
+  static const String namePointer = '/name';
+
+  PrinterCopyWith get copyWith => _PrinterCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is Printer &&
-        id == other.id &&
-        type == other.type &&
-        languageLevel == other.languageLevel &&
-        name == other.name;
+        this.id == other.id &&
+        this.type == other.type &&
+        this.languageLevel == other.languageLevel &&
+        this.name == other.name;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.id, this.type, this.languageLevel, this.name);
-  }
+  int get hashCode => Object.hashAll([id, type, languageLevel, name]);
 
   @override
-  String toString() {
-    return 'Printer(' +
-        'id: ${id}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'languageLevel: ${languageLevel}' +
-        ', ' +
-        'name: ${name})';
-  }
+  String toString() =>
+      'Printer(id: ${id}, type: ${type}, languageLevel: ${languageLevel}, name: ${name})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PrinterToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<Printer> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<Printer>(
+        targetType: 'Printer',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'id', 'type', 'languageLevel', 'name'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    String? _id;
+    if (raw_id != null) {
+      _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    }
+    final Object? raw_type = rawMap['type'];
+    String? _type;
+    if (raw_type != null) {
+      _type = _boundaryAs<String>(raw_type, typePointer, violations);
+    }
+    final Object? raw_languageLevel = rawMap['languageLevel'];
+    int? _languageLevel;
+    if (raw_languageLevel != null) {
+      _languageLevel = _boundaryAs<int>(
+        raw_languageLevel,
+        languageLevelPointer,
+        violations,
+      );
+    }
+    final Object? raw_name = rawMap['name'];
+    String? _name;
+    if (raw_name != null) {
+      _name = _boundaryAs<String>(raw_name, namePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<Printer>(
+        targetType: 'Printer',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<Printer>(
+      Printer.fromTrusted(
+        id: _id,
+        type: _type,
+        languageLevel: _languageLevel,
+        name: _name,
+      ),
+    );
   }
-}
 
-extension PrinterPropertyHelpers on Printer {
-  bool get hasId {
-    return this.id?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding Printer',
+      );
+    }
+    final map = <String, Object?>{};
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id;
+    }
+    final _type = this.type;
+    if (_type != null) {
+      map['type'] = _type;
+    }
+    final _languageLevel = this.languageLevel;
+    if (_languageLevel != null) {
+      map['languageLevel'] = _languageLevel;
+    }
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name;
+    }
+    return map;
   }
 
-  bool get noId {
-    return this.id?.isEmpty ?? true;
+  static ZorphyBoundaryResult<Printer> fromJson(Map<String, dynamic> json) {
+    return Printer.fromWire(json);
   }
 
-  String get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasType {
-    return this.type?.isNotEmpty == true;
-  }
-
-  bool get noType {
-    return this.type?.isEmpty ?? true;
-  }
-
-  String get typeRequired {
-    return this.type ?? (throw StateError('type is required but was null'));
-  }
-
-  bool get hasLanguageLevel {
-    return this.languageLevel != null;
-  }
-
-  bool get noLanguageLevel {
-    return this.languageLevel == null;
-  }
-
-  int get languageLevelRequired {
-    return this.languageLevel ??
-        (throw StateError('languageLevel is required but was null'));
-  }
-
-  bool get hasName {
-    return this.name?.isNotEmpty == true;
-  }
-
-  bool get noName {
-    return this.name?.isEmpty ?? true;
-  }
-
-  String get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-}
-
-extension PrinterSerialization on Printer {
   Map<String, dynamic> toJson() {
-    return _$PrinterToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [Printer].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<Printer, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      idPointer => ZorphyLens<Printer, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String?),
+      ),
+      typePointer => ZorphyLens<Printer, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String?),
+      ),
+      languageLevelPointer => ZorphyLens<Printer, Object?>(
+        path: languageLevelPointer,
+        get: (root) => root.languageLevel,
+        set: (root, value) => root.copyWith(languageLevel: value as int?),
+      ),
+      namePointer => ZorphyLens<Printer, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum Printer$ { id, type, languageLevel, name_ }
+abstract interface class PrinterCopyWith {
+  Printer call({String? id, String? type, int? languageLevel, String? name});
+}
 
-class PrinterPatch extends PatchBase<Printer, Printer$> {
-  Printer applyTo(Printer entity) {
-    return entity.patchWithPrinter(this);
-  }
+final class _PrinterCopyWith implements PrinterCopyWith {
+  const _PrinterCopyWith(this._value);
 
-  PrinterPatch withId(String? value) {
-    patchMap[Printer$.id] = value;
-    return this;
-  }
+  final Printer _value;
 
-  PrinterPatch withType(String? value) {
-    patchMap[Printer$.type] = value;
-    return this;
-  }
-
-  PrinterPatch withLanguageLevel(int? value) {
-    patchMap[Printer$.languageLevel] = value;
-    return this;
-  }
-
-  PrinterPatch withName(String? value) {
-    patchMap[Printer$.name_] = value;
-    return this;
+  @override
+  Printer call({
+    Object? id = _sentinel,
+    Object? type = _sentinel,
+    Object? languageLevel = _sentinel,
+    Object? name = _sentinel,
+  }) {
+    _value;
+    return Printer.fromTrusted(
+      id: _zorphyCopyWithIdentical(id, _sentinel) ? _value.id : id as String?,
+      type: _zorphyCopyWithIdentical(type, _sentinel)
+          ? _value.type
+          : type as String?,
+      languageLevel: _zorphyCopyWithIdentical(languageLevel, _sentinel)
+          ? _value.languageLevel
+          : languageLevel as int?,
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as String?,
+    );
   }
 }
 
-/// Field descriptors for [Printer] query construction
-abstract final class PrinterFields {
-  static const id = Field<Printer, String?>('id', _$id);
+class PrinterMockData {
+  PrinterMockData._();
 
-  static const type = Field<Printer, String?>('type', _$type);
+  static Printer single({int seed = 0, int depth = 0}) {
+    return Printer.fromTrusted(
+      id: 'id-${seed}',
+      type: 'type-${seed}',
+      languageLevel: seed % 97 + 900,
+      name: 'name-${seed}',
+    );
+  }
 
-  static const languageLevel = Field<Printer, int?>(
-    'languageLevel',
-    _$languageLevel,
+  static Printer? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<Printer> list({int count = 10}) {
+    return List<Printer>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [Printer] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `Printer.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PrinterLenses {
+  const PrinterLenses();
+
+  ZorphyLens<Printer, String?> get id => const ZorphyLens<Printer, String?>(
+    path: Printer.idPointer,
+    get: _getId,
+    set: _setId,
   );
 
-  static const name = Field<Printer, String?>('name', _$name);
+  static String? _getId(Printer root) => root.id;
 
-  static String? _$id(Printer e) {
-    return e.id;
-  }
+  static Printer _setId(Printer root, String? value) =>
+      root.copyWith(id: value);
 
-  static String? _$type(Printer e) {
-    return e.type;
-  }
+  ZorphyLens<Printer, String?> get type => const ZorphyLens<Printer, String?>(
+    path: Printer.typePointer,
+    get: _getType,
+    set: _setType,
+  );
 
-  static int? _$languageLevel(Printer e) {
-    return e.languageLevel;
-  }
+  static String? _getType(Printer root) => root.type;
 
-  static String? _$name(Printer e) {
-    return e.name;
-  }
+  static Printer _setType(Printer root, String? value) =>
+      root.copyWith(type: value);
+
+  ZorphyLens<Printer, int?> get languageLevel =>
+      const ZorphyLens<Printer, int?>(
+        path: Printer.languageLevelPointer,
+        get: _getLanguageLevel,
+        set: _setLanguageLevel,
+      );
+
+  static int? _getLanguageLevel(Printer root) => root.languageLevel;
+
+  static Printer _setLanguageLevel(Printer root, int? value) =>
+      root.copyWith(languageLevel: value);
+
+  ZorphyLens<Printer, String?> get name => const ZorphyLens<Printer, String?>(
+    path: Printer.namePointer,
+    get: _getName,
+    set: _setName,
+  );
+
+  static String? _getName(Printer root) => root.name;
+
+  static Printer _setName(Printer root, String? value) =>
+      root.copyWith(name: value);
 }
 
-extension PrinterCompareE on Printer {
-  Map<String, dynamic> compareToPrinter(Printer other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [Printer] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PrinterFields.all`.
+abstract final class PrinterFields {
+  static const ZorphyField<Printer, String?> id = ZorphyField<Printer, String?>(
+    name: 'id',
+    jsonKey: 'id',
+    pointer: Printer.idPointer,
+    get: _getId,
+    set: _setId,
+  );
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static const ZorphyField<Printer, String?> type =
+      ZorphyField<Printer, String?>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: Printer.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static const ZorphyField<Printer, int?> languageLevel =
+      ZorphyField<Printer, int?>(
+        name: 'languageLevel',
+        jsonKey: 'languageLevel',
+        pointer: Printer.languageLevelPointer,
+        get: _getLanguageLevel,
+        set: _setLanguageLevel,
+      );
 
-    if (languageLevel != other.languageLevel) {
-      diff['languageLevel'] = () => other.languageLevel;
-    }
+  static const ZorphyField<Printer, String?> name =
+      ZorphyField<Printer, String?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: Printer.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<Printer, Object?>> all = List.unmodifiable([
+    id.asObject,
+    type.asObject,
+    languageLevel.asObject,
+    name.asObject,
+  ]);
+
+  static String? _getId(Printer root) => root.id;
+
+  static Printer _setId(Printer root, String? value) =>
+      root.copyWith(id: value);
+
+  static String? _getType(Printer root) => root.type;
+
+  static Printer _setType(Printer root, String? value) =>
+      root.copyWith(type: value);
+
+  static int? _getLanguageLevel(Printer root) => root.languageLevel;
+
+  static Printer _setLanguageLevel(Printer root, int? value) =>
+      root.copyWith(languageLevel: value);
+
+  static String? _getName(Printer root) => root.name;
+
+  static Printer _setName(Printer root, String? value) =>
+      root.copyWith(name: value);
 }

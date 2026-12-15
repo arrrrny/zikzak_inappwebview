@@ -16,24 +16,24 @@ void main() {
     // because it resolves the published 4.10.0 platform_interface). See
     // PROGRESS.md anomalies.
     test('constructor + toJson/fromJson round-trip', () {
-      final r = AndroidResource(name: 'ic_launcher', defType: 'drawable');
+      final r = AndroidResource.fromTrusted(name: 'ic_launcher', defType: 'drawable');
       expect(r.toJson(), {
         'name': 'ic_launcher',
         'defType': 'drawable',
         'defPackage': null,
       });
-      final back = AndroidResource.fromJson(r.toJson());
+      final back = AndroidResource.fromWire(r.toJson()).getOrThrow();
       expect(back.name, 'ic_launcher');
       expect(back.defType, 'drawable');
       // name is required.
-      expect(() => AndroidResource.fromJson({}), throwsA(anything));
+      expect(() => AndroidResource.fromWire({}).getOrThrow(), throwsA(anything));
     });
   });
 
   group('ActivityButton', () {
     test('toJson nests UIImage + required fields', () {
-      final b = ActivityButton(
-        templateImage: UIImage(name: 'share.png'),
+      final b = ActivityButton.fromTrusted(
+        templateImageWire:  UIImage.fromTrusted(name: 'share.png').toWire(),
         extensionIdentifier: 'com.app.share',
       );
       expect(b.toJson(), {
@@ -44,8 +44,8 @@ void main() {
         },
         'extensionIdentifier': 'com.app.share',
       });
-      expect(() => ActivityButton.fromJson({}), throwsA(anything));
-      final back = ActivityButton.fromJson(b.toJson());
+      expect(() => ActivityButton.fromWire({}).getOrThrow(), throwsA(anything));
+      final back = ActivityButton.fromWire(b.toJson()).getOrThrow();
       expect(back.extensionIdentifier, 'com.app.share');
       expect(back.templateImage.name, 'share.png');
     });
@@ -53,9 +53,9 @@ void main() {
 
   group('UIEventAttribution', () {
     test('wire: destinationURL as string', () {
-      final e = UIEventAttribution(
+      final e = UIEventAttribution.fromTrusted(
         sourceIdentifier: 7,
-        destinationURL: WebUri('https://attrib.dev/click'),
+        destinationURLWire:  WebUri('https://attrib.dev/click').toString(),
         sourceDescription: 'src',
         purchaser: 'acme',
       );
@@ -65,8 +65,8 @@ void main() {
         'sourceDescription': 'src',
         'purchaser': 'acme',
       });
-      expect(() => UIEventAttribution.fromJson({}), throwsA(anything));
-      final back = UIEventAttribution.fromJson(e.toJson());
+      expect(() => UIEventAttribution.fromWire({}).getOrThrow(), throwsA(anything));
+      final back = UIEventAttribution.fromWire(e.toJson()).getOrThrow();
       expect(back.destinationURL.toString(), 'https://attrib.dev/click');
       expect(back.sourceIdentifier, 7);
     });
@@ -74,33 +74,33 @@ void main() {
 
   group('RenderProcessGoneDetail', () {
     test('wire: priority as int index', () {
-      final d = RenderProcessGoneDetail(
+      final d = RenderProcessGoneDetail.fromTrusted(
         didCrash: true,
-        rendererPriorityAtExit: RendererPriority.RENDERER_PRIORITY_IMPORTANT,
+        rendererPriorityAtExitWire: RendererPriority.RENDERER_PRIORITY_IMPORTANT,
       );
       expect(d.toJson(), {'didCrash': true, 'rendererPriorityAtExit': 2});
-      final back = RenderProcessGoneDetail.fromJson(d.toJson());
+      final back = RenderProcessGoneDetail.fromWire(d.toJson()).getOrThrow();
       expect(back.didCrash, true);
       expect(
         back.rendererPriorityAtExit,
         RendererPriority.RENDERER_PRIORITY_IMPORTANT,
       );
-      final none = RenderProcessGoneDetail.fromJson({'didCrash': false});
+      final none = RenderProcessGoneDetail.fromWire({'didCrash': false}).getOrThrow();
       expect(none.rendererPriorityAtExit, isNull);
     });
   });
 
   group('RendererPriorityPolicy', () {
     test('wire + defaults', () {
-      final p = RendererPriorityPolicy(
-        rendererRequestedPriority: RendererPriority.RENDERER_PRIORITY_BOUND,
+      final p = RendererPriorityPolicy.fromTrusted(
+        rendererRequestedPriorityWire: RendererPriority.RENDERER_PRIORITY_BOUND,
         waivedWhenNotVisible: true,
       );
       expect(p.toJson(), {
         'rendererRequestedPriority': 1,
         'waivedWhenNotVisible': true,
       });
-      final back = RendererPriorityPolicy.fromJson(p.toJson());
+      final back = RendererPriorityPolicy.fromWire(p.toJson()).getOrThrow();
       expect(
         back.rendererRequestedPriority,
         RendererPriority.RENDERER_PRIORITY_BOUND,
@@ -111,39 +111,39 @@ void main() {
 
   group('ProxyRule', () {
     test('wire: schemeFilter native strings (current mapping)', () {
-      final r = ProxyRule(
-        url: WebUri('https://proxy.dev:8080'),
-        schemeFilter: ProxySchemeFilter.MATCH_HTTP,
+      final r = ProxyRule.fromTrusted(
+        urlWire:  WebUri('https://proxy.dev:8080').toString(),
+        schemeFilterWire:  proxySchemeFilterToWire(ProxySchemeFilter.MATCH_HTTP),
       );
       expect(r.toJson(), {
         'url': 'https://proxy.dev:8080',
         'schemeFilter': 'http',
       });
-      final back = ProxyRule.fromJson(r.toJson());
+      final back = ProxyRule.fromWire(r.toJson()).getOrThrow();
       expect(back.url.toString(), 'https://proxy.dev:8080');
       expect(back.schemeFilter, ProxySchemeFilter.MATCH_HTTP);
-      expect(ProxyRule.fromJson({'url': 'https://x.dev'}).schemeFilter, isNull);
+      expect(ProxyRule.fromWire({'url': 'https://x.dev'}).getOrThrow().schemeFilter, isNull);
       // Wire map: ['*', 'http', 'https'] — MATCH_ALL_SCHEMES='*', MATCH_HTTP='http', MATCH_HTTPS='https'
       expect(
-        ProxyRule(
-          url: WebUri('https://x.dev'),
-          schemeFilter: ProxySchemeFilter.MATCH_ALL_SCHEMES,
+        ProxyRule.fromTrusted(
+          urlWire:  WebUri('https://x.dev').toString(),
+          schemeFilterWire:  proxySchemeFilterToWire(ProxySchemeFilter.MATCH_ALL_SCHEMES),
         ).toJson()['schemeFilter'],
         '*',
       );
       expect(
-        ProxyRule(
-          url: WebUri('https://x.dev'),
-          schemeFilter: ProxySchemeFilter.MATCH_HTTPS,
+        ProxyRule.fromTrusted(
+          urlWire:  WebUri('https://x.dev').toString(),
+          schemeFilterWire:  proxySchemeFilterToWire(ProxySchemeFilter.MATCH_HTTPS),
         ).toJson()['schemeFilter'],
         'https',
       );
       // fromWire('wss') is not in the wire map → returns null.
       expect(
-        ProxyRule.fromJson({
+        ProxyRule.fromWire({
           'url': 'https://x.dev',
           'schemeFilter': 'wss',
-        }).schemeFilter,
+        }).getOrThrow().schemeFilter,
         isNull,
       );
     });

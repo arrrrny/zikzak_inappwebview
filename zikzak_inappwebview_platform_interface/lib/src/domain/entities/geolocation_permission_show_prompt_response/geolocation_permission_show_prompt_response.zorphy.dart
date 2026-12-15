@@ -1,301 +1,429 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'geolocation_permission_show_prompt_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class GeolocationPermissionShowPromptResponse {
-  GeolocationPermissionShowPromptResponse({
-    WebUri? this.origin,
-    bool? this.allow,
-    bool? retain,
-  }) : this.retain = retain ?? false;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory GeolocationPermissionShowPromptResponse.fromJson(
-    Map<String, dynamic> json,
-  ) => _$GeolocationPermissionShowPromptResponseFromJson(json);
+final class GeolocationPermissionShowPromptResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$GeolocationPermissionShowPromptResponseRich {
+  const GeolocationPermissionShowPromptResponse.fromTrusted({
+    this.originWire,
+    this.allow,
+    this.retain = false,
+  });
 
-  @JsonKey(toJson: _originToJson, fromJson: _originFromJson)
-  final WebUri? origin;
+  final Object? originWire;
 
   final bool? allow;
 
-  @JsonKey(defaultValue: false)
   final bool? retain;
 
-  GeolocationPermissionShowPromptResponse copyWith({
-    WebUri? origin,
-    bool? allow,
-    bool? retain,
-  }) {
-    return GeolocationPermissionShowPromptResponse(
-      origin: origin ?? this.origin,
-      allow: allow ?? this.allow,
-      retain: retain ?? this.retain,
-    );
-  }
+  static const GeolocationPermissionShowPromptResponseLenses lenses =
+      GeolocationPermissionShowPromptResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  GeolocationPermissionShowPromptResponse copyWithField<T>(
-    Field<GeolocationPermissionShowPromptResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'origin':
-        return copyWith(origin: value as WebUri?);
-      case 'allow':
-        return copyWith(allow: value as bool?);
-      case 'retain':
-        return copyWith(retain: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'GeolocationPermissionShowPromptResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String originWirePointer = '/origin';
 
-  GeolocationPermissionShowPromptResponse
-  copyWithGeolocationPermissionShowPromptResponse({
-    WebUri? origin,
-    bool? allow,
-    bool? retain,
-  }) {
-    return copyWith(origin: origin, allow: allow, retain: retain);
-  }
+  static const String allowPointer = '/allow';
 
-  GeolocationPermissionShowPromptResponse
-  patchWithGeolocationPermissionShowPromptResponse([
-    GeolocationPermissionShowPromptResponsePatch? patchInput,
-  ]) {
-    final _patcher =
-        patchInput ?? GeolocationPermissionShowPromptResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return GeolocationPermissionShowPromptResponse(
-      origin:
-          _patchMap.containsKey(GeolocationPermissionShowPromptResponse$.origin)
-          ? ((_patchMap[GeolocationPermissionShowPromptResponse$.origin]
-                        is Function)
-                    ? _patchMap[GeolocationPermissionShowPromptResponse$
-                          .origin](this.origin)
-                    : (_patchMap[GeolocationPermissionShowPromptResponse$
-                              .origin]
-                          is Patch)
-                    ? _patchMap[GeolocationPermissionShowPromptResponse$.origin]
-                          .applyTo(this.origin)
-                    : _patchMap[GeolocationPermissionShowPromptResponse$
-                          .origin])
-                as WebUri?
-          : this.origin,
-      allow:
-          _patchMap.containsKey(GeolocationPermissionShowPromptResponse$.allow)
-          ? ((_patchMap[GeolocationPermissionShowPromptResponse$.allow]
-                        is Function)
-                    ? _patchMap[GeolocationPermissionShowPromptResponse$.allow](
-                        this.allow,
-                      )
-                    : (_patchMap[GeolocationPermissionShowPromptResponse$.allow]
-                          is Patch)
-                    ? _patchMap[GeolocationPermissionShowPromptResponse$.allow]
-                          .applyTo(this.allow)
-                    : _patchMap[GeolocationPermissionShowPromptResponse$.allow])
-                as bool?
-          : this.allow,
-      retain:
-          _patchMap.containsKey(GeolocationPermissionShowPromptResponse$.retain)
-          ? ((_patchMap[GeolocationPermissionShowPromptResponse$.retain]
-                        is Function)
-                    ? _patchMap[GeolocationPermissionShowPromptResponse$
-                          .retain](this.retain)
-                    : (_patchMap[GeolocationPermissionShowPromptResponse$
-                              .retain]
-                          is Patch)
-                    ? _patchMap[GeolocationPermissionShowPromptResponse$.retain]
-                          .applyTo(this.retain)
-                    : _patchMap[GeolocationPermissionShowPromptResponse$
-                          .retain])
-                as bool?
-          : this.retain,
-    );
-  }
+  static const String retainPointer = '/retain';
+
+  GeolocationPermissionShowPromptResponseCopyWith get copyWith =>
+      _GeolocationPermissionShowPromptResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is GeolocationPermissionShowPromptResponse &&
-        origin == other.origin &&
-        allow == other.allow &&
-        retain == other.retain;
+        this.originWire == other.originWire &&
+        this.allow == other.allow &&
+        this.retain == other.retain;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.origin, this.allow, this.retain);
-  }
+  int get hashCode => Object.hashAll([originWire, allow, retain]);
 
   @override
-  String toString() {
-    return 'GeolocationPermissionShowPromptResponse(' +
-        'origin: ${origin}' +
-        ', ' +
-        'allow: ${allow}' +
-        ', ' +
-        'retain: ${retain})';
-  }
+  String toString() =>
+      'GeolocationPermissionShowPromptResponse(originWire: ${originWire}, allow: ${allow}, retain: ${retain})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data =
-        _$GeolocationPermissionShowPromptResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get origin => _originFromJson(originWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<GeolocationPermissionShowPromptResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<GeolocationPermissionShowPromptResponse>(
+        targetType: 'GeolocationPermissionShowPromptResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'origin', 'allow', 'retain'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_originWire = rawMap['origin'];
+    Object? _originWire;
+    if (raw_originWire != null) {
+      _originWire = _boundaryAs<Object>(
+        raw_originWire,
+        originWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_allow = rawMap['allow'];
+    bool? _allow;
+    if (raw_allow != null) {
+      _allow = _boundaryAs<bool>(raw_allow, allowPointer, violations);
+    }
+    final Object? raw_retain = rawMap['retain'];
+    bool? _retain;
+    if (raw_retain != null) {
+      _retain = _boundaryAs<bool>(raw_retain, retainPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<GeolocationPermissionShowPromptResponse>(
+        targetType: 'GeolocationPermissionShowPromptResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<GeolocationPermissionShowPromptResponse>(
+      GeolocationPermissionShowPromptResponse.fromTrusted(
+        originWire: _originWire,
+        allow: _allow,
+        retain: rawMap.containsKey('retain')
+            ? _retain
+            : _zorphyDefault_retain(),
+      ),
+    );
   }
-}
 
-extension GeolocationPermissionShowPromptResponsePropertyHelpers
-    on GeolocationPermissionShowPromptResponse {
-  bool get hasOrigin {
-    return this.origin != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding GeolocationPermissionShowPromptResponse',
+      );
+    }
+    final map = <String, Object?>{};
+    final _originWire = this.originWire;
+    if (_originWire != null) {
+      map['origin'] = _originWire;
+    }
+    final _allow = this.allow;
+    if (_allow != null) {
+      map['allow'] = _allow;
+    }
+    final _retain = this.retain;
+    map['retain'] = _retain == null ? null : _retain;
+    return map;
   }
 
-  bool get noOrigin {
-    return this.origin == null;
+  static bool? _zorphyDefault_retain() {
+    return false;
   }
 
-  WebUri get originRequired {
-    return this.origin ?? (throw StateError('origin is required but was null'));
+  static ZorphyBoundaryResult<GeolocationPermissionShowPromptResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return GeolocationPermissionShowPromptResponse.fromWire(json);
   }
 
-  bool get hasAllow {
-    return this.allow != null;
-  }
-
-  bool get noAllow {
-    return this.allow == null;
-  }
-
-  bool get allowRequired {
-    return this.allow ?? (throw StateError('allow is required but was null'));
-  }
-
-  bool get hasRetain {
-    return this.retain != null;
-  }
-
-  bool get noRetain {
-    return this.retain == null;
-  }
-
-  bool get retainRequired {
-    return this.retain ?? (throw StateError('retain is required but was null'));
-  }
-}
-
-extension GeolocationPermissionShowPromptResponseSerialization
-    on GeolocationPermissionShowPromptResponse {
   Map<String, dynamic> toJson() {
-    return _$GeolocationPermissionShowPromptResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GeolocationPermissionShowPromptResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GeolocationPermissionShowPromptResponse, Object?>?
+  resolvePath(String pointer) {
+    return switch (pointer) {
+      originWirePointer =>
+        ZorphyLens<GeolocationPermissionShowPromptResponse, Object?>(
+          path: originWirePointer,
+          get: (root) => root.originWire,
+          set: (root, value) => root.copyWith(originWire: value as Object?),
+        ),
+      allowPointer =>
+        ZorphyLens<GeolocationPermissionShowPromptResponse, Object?>(
+          path: allowPointer,
+          get: (root) => root.allow,
+          set: (root, value) => root.copyWith(allow: value as bool?),
+        ),
+      retainPointer =>
+        ZorphyLens<GeolocationPermissionShowPromptResponse, Object?>(
+          path: retainPointer,
+          get: (root) => root.retain,
+          set: (root, value) => root.copyWith(retain: value as bool?),
+        ),
+      _ => null,
+    };
   }
 }
 
-enum GeolocationPermissionShowPromptResponse$ { origin, allow, retain }
+abstract interface class GeolocationPermissionShowPromptResponseCopyWith {
+  GeolocationPermissionShowPromptResponse call({
+    Object? originWire,
+    bool? allow,
+    bool? retain,
+  });
+}
 
-class GeolocationPermissionShowPromptResponsePatch
-    extends
-        PatchBase<
-          GeolocationPermissionShowPromptResponse,
-          GeolocationPermissionShowPromptResponse$
-        > {
-  GeolocationPermissionShowPromptResponse applyTo(
-    GeolocationPermissionShowPromptResponse entity,
-  ) {
-    return entity.patchWithGeolocationPermissionShowPromptResponse(this);
-  }
+final class _GeolocationPermissionShowPromptResponseCopyWith
+    implements GeolocationPermissionShowPromptResponseCopyWith {
+  const _GeolocationPermissionShowPromptResponseCopyWith(this._value);
 
-  GeolocationPermissionShowPromptResponsePatch withOrigin(WebUri? value) {
-    patchMap[GeolocationPermissionShowPromptResponse$.origin] = value;
-    return this;
-  }
+  final GeolocationPermissionShowPromptResponse _value;
 
-  GeolocationPermissionShowPromptResponsePatch withAllow(bool? value) {
-    patchMap[GeolocationPermissionShowPromptResponse$.allow] = value;
-    return this;
-  }
-
-  GeolocationPermissionShowPromptResponsePatch withRetain(bool? value) {
-    patchMap[GeolocationPermissionShowPromptResponse$.retain] = value;
-    return this;
+  @override
+  GeolocationPermissionShowPromptResponse call({
+    Object? originWire = _sentinel,
+    Object? allow = _sentinel,
+    Object? retain = _sentinel,
+  }) {
+    _value;
+    return GeolocationPermissionShowPromptResponse.fromTrusted(
+      originWire: _zorphyCopyWithIdentical(originWire, _sentinel)
+          ? _value.originWire
+          : originWire as Object?,
+      allow: _zorphyCopyWithIdentical(allow, _sentinel)
+          ? _value.allow
+          : allow as bool?,
+      retain: _zorphyCopyWithIdentical(retain, _sentinel)
+          ? _value.retain
+          : retain as bool?,
+    );
   }
 }
 
-/// Field descriptors for [GeolocationPermissionShowPromptResponse] query construction
+class GeolocationPermissionShowPromptResponseMockData {
+  GeolocationPermissionShowPromptResponseMockData._();
+
+  static GeolocationPermissionShowPromptResponse single({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    return GeolocationPermissionShowPromptResponse.fromTrusted(
+      allow: (seed + 313) % 2 == 0,
+      retain: (seed + 173) % 2 == 0,
+    );
+  }
+
+  static GeolocationPermissionShowPromptResponse? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<GeolocationPermissionShowPromptResponse> list({int count = 10}) {
+    return List<GeolocationPermissionShowPromptResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [GeolocationPermissionShowPromptResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GeolocationPermissionShowPromptResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GeolocationPermissionShowPromptResponseLenses {
+  const GeolocationPermissionShowPromptResponseLenses();
+
+  ZorphyLens<GeolocationPermissionShowPromptResponse, Object?> get originWire =>
+      const ZorphyLens<GeolocationPermissionShowPromptResponse, Object?>(
+        path: GeolocationPermissionShowPromptResponse.originWirePointer,
+        get: _getOriginWire,
+        set: _setOriginWire,
+      );
+
+  static Object? _getOriginWire(GeolocationPermissionShowPromptResponse root) =>
+      root.originWire;
+
+  static GeolocationPermissionShowPromptResponse _setOriginWire(
+    GeolocationPermissionShowPromptResponse root,
+    Object? value,
+  ) => root.copyWith(originWire: value);
+
+  ZorphyLens<GeolocationPermissionShowPromptResponse, bool?> get allow =>
+      const ZorphyLens<GeolocationPermissionShowPromptResponse, bool?>(
+        path: GeolocationPermissionShowPromptResponse.allowPointer,
+        get: _getAllow,
+        set: _setAllow,
+      );
+
+  static bool? _getAllow(GeolocationPermissionShowPromptResponse root) =>
+      root.allow;
+
+  static GeolocationPermissionShowPromptResponse _setAllow(
+    GeolocationPermissionShowPromptResponse root,
+    bool? value,
+  ) => root.copyWith(allow: value);
+
+  ZorphyLens<GeolocationPermissionShowPromptResponse, bool?> get retain =>
+      const ZorphyLens<GeolocationPermissionShowPromptResponse, bool?>(
+        path: GeolocationPermissionShowPromptResponse.retainPointer,
+        get: _getRetain,
+        set: _setRetain,
+      );
+
+  static bool? _getRetain(GeolocationPermissionShowPromptResponse root) =>
+      root.retain;
+
+  static GeolocationPermissionShowPromptResponse _setRetain(
+    GeolocationPermissionShowPromptResponse root,
+    bool? value,
+  ) => root.copyWith(retain: value);
+}
+
+/// Typed field descriptors over [GeolocationPermissionShowPromptResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `GeolocationPermissionShowPromptResponseFields.all`.
 abstract final class GeolocationPermissionShowPromptResponseFields {
-  static const origin = Field<GeolocationPermissionShowPromptResponse, WebUri?>(
-    'origin',
-    _$origin,
+  static const ZorphyField<GeolocationPermissionShowPromptResponse, Object?>
+  originWire = ZorphyField<GeolocationPermissionShowPromptResponse, Object?>(
+    name: 'originWire',
+    jsonKey: 'origin',
+    pointer: GeolocationPermissionShowPromptResponse.originWirePointer,
+    wireName: 'origin',
+    get: _getOriginWire,
+    set: _setOriginWire,
   );
 
-  static const allow = Field<GeolocationPermissionShowPromptResponse, bool?>(
-    'allow',
-    _$allow,
+  static const ZorphyField<GeolocationPermissionShowPromptResponse, bool?>
+  allow = ZorphyField<GeolocationPermissionShowPromptResponse, bool?>(
+    name: 'allow',
+    jsonKey: 'allow',
+    pointer: GeolocationPermissionShowPromptResponse.allowPointer,
+    get: _getAllow,
+    set: _setAllow,
   );
 
-  static const retain = Field<GeolocationPermissionShowPromptResponse, bool?>(
-    'retain',
-    _$retain,
+  static const ZorphyField<GeolocationPermissionShowPromptResponse, bool?>
+  retain = ZorphyField<GeolocationPermissionShowPromptResponse, bool?>(
+    name: 'retain',
+    jsonKey: 'retain',
+    pointer: GeolocationPermissionShowPromptResponse.retainPointer,
+    get: _getRetain,
+    set: _setRetain,
   );
 
-  static WebUri? _$origin(GeolocationPermissionShowPromptResponse e) {
-    return e.origin;
-  }
+  static final List<
+    ZorphyField<GeolocationPermissionShowPromptResponse, Object?>
+  >
+  all = List.unmodifiable([
+    originWire.asObject,
+    allow.asObject,
+    retain.asObject,
+  ]);
 
-  static bool? _$allow(GeolocationPermissionShowPromptResponse e) {
-    return e.allow;
-  }
+  static Object? _getOriginWire(GeolocationPermissionShowPromptResponse root) =>
+      root.originWire;
 
-  static bool? _$retain(GeolocationPermissionShowPromptResponse e) {
-    return e.retain;
-  }
-}
+  static GeolocationPermissionShowPromptResponse _setOriginWire(
+    GeolocationPermissionShowPromptResponse root,
+    Object? value,
+  ) => root.copyWith(originWire: value);
 
-extension GeolocationPermissionShowPromptResponseCompareE
-    on GeolocationPermissionShowPromptResponse {
-  Map<String, dynamic> compareToGeolocationPermissionShowPromptResponse(
-    GeolocationPermissionShowPromptResponse other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static bool? _getAllow(GeolocationPermissionShowPromptResponse root) =>
+      root.allow;
 
-    if (origin != other.origin) {
-      diff['origin'] = () => other.origin;
-    }
+  static GeolocationPermissionShowPromptResponse _setAllow(
+    GeolocationPermissionShowPromptResponse root,
+    bool? value,
+  ) => root.copyWith(allow: value);
 
-    if (allow != other.allow) {
-      diff['allow'] = () => other.allow;
-    }
+  static bool? _getRetain(GeolocationPermissionShowPromptResponse root) =>
+      root.retain;
 
-    if (retain != other.retain) {
-      diff['retain'] = () => other.retain;
-    }
-    return diff;
-  }
+  static GeolocationPermissionShowPromptResponse _setRetain(
+    GeolocationPermissionShowPromptResponse root,
+    bool? value,
+  ) => root.copyWith(retain: value);
 }

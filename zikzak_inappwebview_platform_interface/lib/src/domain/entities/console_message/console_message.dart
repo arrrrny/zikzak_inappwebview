@@ -7,27 +7,60 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'console_message.zorphy.dart';
-part 'console_message.g.dart';
 
-///Class representing a JavaScript console message from WebCore.
-///This could be a issued by a call to one of the console logging functions (e.g. console.log('...')) or a JavaScript error on the page.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $ConsoleMessage {
+/// The consumer-facing shape of [ConsoleMessage], kept across the zorphy v3
+/// migration: the payload stores the legacy wire values (an int for
+/// [messageLevel]) while these getters expose the rich Dart types the
+/// plugin's API has always returned.
+abstract interface class ConsoleMessageApi {
   ///Console message
-  @JsonKey(defaultValue: '')
   String? get message;
 
   ///Console message level
-  @JsonKey(
-    defaultValue: ConsoleMessageLevel.LOG,
-    fromJson: _messageLevelFromJson,
-    toJson: _messageLevelToJson,
-  )
   ConsoleMessageLevel? get messageLevel;
+}
+
+///Class representing a JavaScript console message from WebCore.
+///This could be a issued by a call to one of the console logging functions (e.g. console.log('...')) or a JavaScript error on the page.
+@ZorphyValue()
+abstract class $ConsoleMessage implements ConsoleMessageApi {
+  ///Console message, on the wire.
+  @ZorphyField(wireName: 'message')
+  String? get messageWire;
+
+  ///Console message level, on the wire (the native side sends the ordinal).
+  @ZorphyField(wireName: 'messageLevel')
+  int? get messageLevelWire;
+
+  /// Builds a message with the fork's historical rich-typed arguments and
+  /// defaults (message = "", messageLevel = LOG).
+  static ConsoleMessage create({
+    String? message,
+    ConsoleMessageLevel? messageLevel,
+  }) {
+    return ConsoleMessage.fromTrusted(
+      messageWire: message ?? '',
+      messageLevelWire: (messageLevel ?? ConsoleMessageLevel.LOG).index,
+    );
+  }
+
+  /// The fork's historical tolerant decoder: null/missing keys fall back to
+  /// the native defaults instead of failing the whole boundary decode.
+  static ConsoleMessage fromLegacyJson(Map<String, dynamic> json) {
+    final decoded = ConsoleMessage.fromWire(json).valueOrNull;
+    return ConsoleMessage.fromTrusted(
+      messageWire: decoded?.messageWire ?? '',
+      messageLevelWire:
+          decoded?.messageLevelWire ?? ConsoleMessageLevel.LOG.index,
+    );
+  }
+
+  @override
+  String? get message => messageWire ?? '';
+
+  @override
+  ConsoleMessageLevel? get messageLevel =>
+      _messageLevelFromJson(messageLevelWire) ?? ConsoleMessageLevel.LOG;
 }
 
 ConsoleMessageLevel? _messageLevelFromJson(Object? value) {
@@ -37,6 +70,3 @@ ConsoleMessageLevel? _messageLevelFromJson(Object? value) {
       ? ConsoleMessageLevel.values[index]
       : null;
 }
-
-Object? _messageLevelToJson(ConsoleMessageLevel? messageLevel) =>
-    messageLevel?.index;

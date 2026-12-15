@@ -8,10 +8,10 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('WebHistoryItem', () {
     test('toJson emits the wire format', () {
-      final item = WebHistoryItem(
-        originalUrl: WebUri('https://flutter.dev/original'),
+      final item = WebHistoryItem.fromTrusted(
+        originalUrlWire:  WebUri('https://flutter.dev/original').toString(),
         title: 'Flutter',
-        url: WebUri('https://flutter.dev/'),
+        urlWire:  WebUri('https://flutter.dev/').toString(),
         index: 0,
         offset: 1,
         entryId: 7,
@@ -27,7 +27,7 @@ void main() {
     });
 
     test('null/missing keys tolerated everywhere (url too)', () {
-      final item = WebHistoryItem.fromJson({});
+      final item = WebHistoryItem.fromWire({}).getOrThrow();
       expect(item.originalUrl, isNull);
       expect(item.url, isNull);
       expect(item.title, isNull);
@@ -37,12 +37,12 @@ void main() {
     });
 
     test('round-trip + copyWith', () {
-      final item = WebHistoryItem(
-        originalUrl: WebUri('https://a.dev'),
-        url: WebUri('https://b.dev'),
+      final item = WebHistoryItem.fromTrusted(
+        originalUrlWire:  WebUri('https://a.dev').toString(),
+        urlWire:  WebUri('https://b.dev').toString(),
         index: 3,
       );
-      final back = WebHistoryItem.fromJson(item.toJson());
+      final back = WebHistoryItem.fromWire(item.toJson()).getOrThrow();
       expect(back.originalUrl?.toString(), 'https://a.dev');
       expect(back.url.toString(), 'https://b.dev');
       expect(back.index, 3);
@@ -52,10 +52,10 @@ void main() {
 
   group('WebHistory', () {
     test('toJson nests item maps + currentIndex', () {
-      final h = WebHistory(
+      final h = WebHistory.fromTrusted(
         list: [
-          WebHistoryItem(url: WebUri('https://a.dev'), index: 0),
-          WebHistoryItem(url: WebUri('https://b.dev'), index: 1),
+          WebHistoryItem.fromTrusted(urlWire:  WebUri('https://a.dev').toString(), index: 0),
+          WebHistoryItem.fromTrusted(urlWire:  WebUri('https://b.dev').toString(), index: 1),
         ],
         currentIndex: 1,
       );
@@ -83,15 +83,15 @@ void main() {
     });
 
     test('fromJson is null/missing-key tolerant + round-trip', () {
-      final h = WebHistory.fromJson({});
+      final h = WebHistory.fromWire({}).getOrThrow();
       expect(h.list, isNull);
       expect(h.currentIndex, isNull);
 
-      final full = WebHistory(
-        list: [WebHistoryItem(url: WebUri('https://c.dev'))],
+      final full = WebHistory.fromTrusted(
+        list: [WebHistoryItem.fromTrusted(urlWire:  WebUri('https://c.dev').toString())],
         currentIndex: 0,
       );
-      final back = WebHistory.fromJson(full.toJson());
+      final back = WebHistory.fromWire(full.toJson()).getOrThrow();
       expect(back.list, hasLength(1));
       expect(back.list!.first.url.toString(), 'https://c.dev');
       expect(back.currentIndex, 0);

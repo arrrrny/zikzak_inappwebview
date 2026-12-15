@@ -1,40 +1,42 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'create_window_action.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CreateWindowAction {
-  CreateWindowAction({
-    required int this.windowId,
-    bool? this.isDialog,
-    WindowFeatures? this.windowFeatures,
-    required URLRequest this.request,
-    required bool this.isForMainFrame,
-    bool? this.hasGesture,
-    bool? this.isRedirect,
-    NavigationType? this.navigationType,
-    FrameInfo? this.sourceFrame,
-    FrameInfo? this.targetFrame,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class CreateWindowAction
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$CreateWindowActionRich {
+  const CreateWindowAction.fromTrusted({
+    required this.windowId,
+    this.isDialog,
+    this.windowFeaturesWire,
+    this.requestWire,
+    required this.isForMainFrame,
+    this.hasGesture,
+    this.isRedirect,
+    this.navigationTypeWire,
+    this.sourceFrameWire,
+    this.targetFrameWire,
   });
-
-  factory CreateWindowAction.fromJson(Map<String, dynamic> json) =>
-      _$CreateWindowActionFromJson(json);
 
   final int windowId;
 
   final bool? isDialog;
 
-  @JsonKey(toJson: _windowFeaturesToJson, fromJson: _windowFeaturesFromJson)
-  final WindowFeatures? windowFeatures;
+  final Object? windowFeaturesWire;
 
-  @JsonKey(toJson: _requestToJson, fromJson: _requestFromJson)
-  final URLRequest request;
+  final Object? requestWire;
 
   final bool isForMainFrame;
 
@@ -42,688 +44,827 @@ class CreateWindowAction {
 
   final bool? isRedirect;
 
-  @JsonKey(toJson: _navigationTypeToJson, fromJson: _navigationTypeFromJson)
-  final NavigationType? navigationType;
+  final Object? navigationTypeWire;
 
-  @JsonKey(toJson: _sourceFrameToJson, fromJson: _sourceFrameFromJson)
-  final FrameInfo? sourceFrame;
+  final Object? sourceFrameWire;
 
-  @JsonKey(toJson: _targetFrameToJson, fromJson: _targetFrameFromJson)
-  final FrameInfo? targetFrame;
+  final Object? targetFrameWire;
 
-  CreateWindowAction copyWith({
-    int? windowId,
-    bool? isDialog,
-    WindowFeatures? windowFeatures,
-    URLRequest? request,
-    bool? isForMainFrame,
-    bool? hasGesture,
-    bool? isRedirect,
-    NavigationType? navigationType,
-    FrameInfo? sourceFrame,
-    FrameInfo? targetFrame,
-  }) {
-    return CreateWindowAction(
-      windowId: windowId ?? this.windowId,
-      isDialog: isDialog ?? this.isDialog,
-      windowFeatures: windowFeatures ?? this.windowFeatures,
-      request: request ?? this.request,
-      isForMainFrame: isForMainFrame ?? this.isForMainFrame,
-      hasGesture: hasGesture ?? this.hasGesture,
-      isRedirect: isRedirect ?? this.isRedirect,
-      navigationType: navigationType ?? this.navigationType,
-      sourceFrame: sourceFrame ?? this.sourceFrame,
-      targetFrame: targetFrame ?? this.targetFrame,
-    );
-  }
+  static const CreateWindowActionLenses lenses = CreateWindowActionLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CreateWindowAction copyWithField<T>(
-    Field<CreateWindowAction, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'windowId':
-        return copyWith(windowId: value as int);
-      case 'isDialog':
-        return copyWith(isDialog: value as bool?);
-      case 'windowFeatures':
-        return copyWith(windowFeatures: value as WindowFeatures?);
-      case 'request':
-        return copyWith(request: value as URLRequest);
-      case 'isForMainFrame':
-        return copyWith(isForMainFrame: value as bool);
-      case 'hasGesture':
-        return copyWith(hasGesture: value as bool?);
-      case 'isRedirect':
-        return copyWith(isRedirect: value as bool?);
-      case 'navigationType':
-        return copyWith(navigationType: value as NavigationType?);
-      case 'sourceFrame':
-        return copyWith(sourceFrame: value as FrameInfo?);
-      case 'targetFrame':
-        return copyWith(targetFrame: value as FrameInfo?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CreateWindowAction has no settable field with this name',
-        );
-    }
-  }
+  static const String windowIdPointer = '/windowId';
 
-  CreateWindowAction copyWithCreateWindowAction({
-    int? windowId,
-    bool? isDialog,
-    WindowFeatures? windowFeatures,
-    URLRequest? request,
-    bool? isForMainFrame,
-    bool? hasGesture,
-    bool? isRedirect,
-    NavigationType? navigationType,
-    FrameInfo? sourceFrame,
-    FrameInfo? targetFrame,
-  }) {
-    return copyWith(
-      windowId: windowId,
-      isDialog: isDialog,
-      windowFeatures: windowFeatures,
-      request: request,
-      isForMainFrame: isForMainFrame,
-      hasGesture: hasGesture,
-      isRedirect: isRedirect,
-      navigationType: navigationType,
-      sourceFrame: sourceFrame,
-      targetFrame: targetFrame,
-    );
-  }
+  static const String isDialogPointer = '/isDialog';
 
-  CreateWindowAction patchWithCreateWindowAction([
-    CreateWindowActionPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CreateWindowActionPatch();
-    final _patchMap = _patcher.patchMap;
-    return CreateWindowAction(
-      windowId: _patchMap.containsKey(CreateWindowAction$.windowId)
-          ? ((_patchMap[CreateWindowAction$.windowId] is Function)
-                    ? _patchMap[CreateWindowAction$.windowId](this.windowId)
-                    : (_patchMap[CreateWindowAction$.windowId] is Patch)
-                    ? _patchMap[CreateWindowAction$.windowId].applyTo(
-                        this.windowId,
-                      )
-                    : _patchMap[CreateWindowAction$.windowId])
-                as int
-          : this.windowId,
-      isDialog: _patchMap.containsKey(CreateWindowAction$.isDialog)
-          ? ((_patchMap[CreateWindowAction$.isDialog] is Function)
-                    ? _patchMap[CreateWindowAction$.isDialog](this.isDialog)
-                    : (_patchMap[CreateWindowAction$.isDialog] is Patch)
-                    ? _patchMap[CreateWindowAction$.isDialog].applyTo(
-                        this.isDialog,
-                      )
-                    : _patchMap[CreateWindowAction$.isDialog])
-                as bool?
-          : this.isDialog,
-      windowFeatures: _patchMap.containsKey(CreateWindowAction$.windowFeatures)
-          ? ((_patchMap[CreateWindowAction$.windowFeatures] is Function)
-                    ? _patchMap[CreateWindowAction$.windowFeatures](
-                        this.windowFeatures,
-                      )
-                    : (_patchMap[CreateWindowAction$.windowFeatures] is Patch)
-                    ? _patchMap[CreateWindowAction$.windowFeatures].applyTo(
-                        this.windowFeatures,
-                      )
-                    : _patchMap[CreateWindowAction$.windowFeatures])
-                as WindowFeatures?
-          : this.windowFeatures,
-      request: _patchMap.containsKey(CreateWindowAction$.request)
-          ? ((_patchMap[CreateWindowAction$.request] is Function)
-                    ? _patchMap[CreateWindowAction$.request](this.request)
-                    : (_patchMap[CreateWindowAction$.request] is Patch)
-                    ? _patchMap[CreateWindowAction$.request].applyTo(
-                        this.request,
-                      )
-                    : _patchMap[CreateWindowAction$.request])
-                as URLRequest
-          : this.request,
-      isForMainFrame: _patchMap.containsKey(CreateWindowAction$.isForMainFrame)
-          ? ((_patchMap[CreateWindowAction$.isForMainFrame] is Function)
-                    ? _patchMap[CreateWindowAction$.isForMainFrame](
-                        this.isForMainFrame,
-                      )
-                    : (_patchMap[CreateWindowAction$.isForMainFrame] is Patch)
-                    ? _patchMap[CreateWindowAction$.isForMainFrame].applyTo(
-                        this.isForMainFrame,
-                      )
-                    : _patchMap[CreateWindowAction$.isForMainFrame])
-                as bool
-          : this.isForMainFrame,
-      hasGesture: _patchMap.containsKey(CreateWindowAction$.hasGesture)
-          ? ((_patchMap[CreateWindowAction$.hasGesture] is Function)
-                    ? _patchMap[CreateWindowAction$.hasGesture](this.hasGesture)
-                    : (_patchMap[CreateWindowAction$.hasGesture] is Patch)
-                    ? _patchMap[CreateWindowAction$.hasGesture].applyTo(
-                        this.hasGesture,
-                      )
-                    : _patchMap[CreateWindowAction$.hasGesture])
-                as bool?
-          : this.hasGesture,
-      isRedirect: _patchMap.containsKey(CreateWindowAction$.isRedirect)
-          ? ((_patchMap[CreateWindowAction$.isRedirect] is Function)
-                    ? _patchMap[CreateWindowAction$.isRedirect](this.isRedirect)
-                    : (_patchMap[CreateWindowAction$.isRedirect] is Patch)
-                    ? _patchMap[CreateWindowAction$.isRedirect].applyTo(
-                        this.isRedirect,
-                      )
-                    : _patchMap[CreateWindowAction$.isRedirect])
-                as bool?
-          : this.isRedirect,
-      navigationType: _patchMap.containsKey(CreateWindowAction$.navigationType)
-          ? ((_patchMap[CreateWindowAction$.navigationType] is Function)
-                    ? _patchMap[CreateWindowAction$.navigationType](
-                        this.navigationType,
-                      )
-                    : (_patchMap[CreateWindowAction$.navigationType] is Patch)
-                    ? _patchMap[CreateWindowAction$.navigationType].applyTo(
-                        this.navigationType,
-                      )
-                    : _patchMap[CreateWindowAction$.navigationType])
-                as NavigationType?
-          : this.navigationType,
-      sourceFrame: _patchMap.containsKey(CreateWindowAction$.sourceFrame)
-          ? ((_patchMap[CreateWindowAction$.sourceFrame] is Function)
-                    ? _patchMap[CreateWindowAction$.sourceFrame](
-                        this.sourceFrame,
-                      )
-                    : (_patchMap[CreateWindowAction$.sourceFrame] is Patch)
-                    ? _patchMap[CreateWindowAction$.sourceFrame].applyTo(
-                        this.sourceFrame,
-                      )
-                    : _patchMap[CreateWindowAction$.sourceFrame])
-                as FrameInfo?
-          : this.sourceFrame,
-      targetFrame: _patchMap.containsKey(CreateWindowAction$.targetFrame)
-          ? ((_patchMap[CreateWindowAction$.targetFrame] is Function)
-                    ? _patchMap[CreateWindowAction$.targetFrame](
-                        this.targetFrame,
-                      )
-                    : (_patchMap[CreateWindowAction$.targetFrame] is Patch)
-                    ? _patchMap[CreateWindowAction$.targetFrame].applyTo(
-                        this.targetFrame,
-                      )
-                    : _patchMap[CreateWindowAction$.targetFrame])
-                as FrameInfo?
-          : this.targetFrame,
-    );
-  }
+  static const String windowFeaturesWirePointer = '/windowFeatures';
+
+  static const String requestWirePointer = '/request';
+
+  static const String isForMainFramePointer = '/isForMainFrame';
+
+  static const String hasGesturePointer = '/hasGesture';
+
+  static const String isRedirectPointer = '/isRedirect';
+
+  static const String navigationTypeWirePointer = '/navigationType';
+
+  static const String sourceFrameWirePointer = '/sourceFrame';
+
+  static const String targetFrameWirePointer = '/targetFrame';
+
+  CreateWindowActionCopyWith get copyWith => _CreateWindowActionCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CreateWindowAction &&
-        windowId == other.windowId &&
-        isDialog == other.isDialog &&
-        windowFeatures == other.windowFeatures &&
-        request == other.request &&
-        isForMainFrame == other.isForMainFrame &&
-        hasGesture == other.hasGesture &&
-        isRedirect == other.isRedirect &&
-        navigationType == other.navigationType &&
-        sourceFrame == other.sourceFrame &&
-        targetFrame == other.targetFrame;
+        this.windowId == other.windowId &&
+        this.isDialog == other.isDialog &&
+        this.windowFeaturesWire == other.windowFeaturesWire &&
+        this.requestWire == other.requestWire &&
+        this.isForMainFrame == other.isForMainFrame &&
+        this.hasGesture == other.hasGesture &&
+        this.isRedirect == other.isRedirect &&
+        this.navigationTypeWire == other.navigationTypeWire &&
+        this.sourceFrameWire == other.sourceFrameWire &&
+        this.targetFrameWire == other.targetFrameWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.windowId,
-      this.isDialog,
-      this.windowFeatures,
-      this.request,
-      this.isForMainFrame,
-      this.hasGesture,
-      this.isRedirect,
-      this.navigationType,
-      this.sourceFrame,
-      this.targetFrame,
+  int get hashCode => Object.hashAll([
+    windowId,
+    isDialog,
+    windowFeaturesWire,
+    requestWire,
+    isForMainFrame,
+    hasGesture,
+    isRedirect,
+    navigationTypeWire,
+    sourceFrameWire,
+    targetFrameWire,
+  ]);
+
+  @override
+  String toString() =>
+      'CreateWindowAction(windowId: ${windowId}, isDialog: ${isDialog}, windowFeaturesWire: ${windowFeaturesWire}, requestWire: ${requestWire}, isForMainFrame: ${isForMainFrame}, hasGesture: ${hasGesture}, isRedirect: ${isRedirect}, navigationTypeWire: ${navigationTypeWire}, sourceFrameWire: ${sourceFrameWire}, targetFrameWire: ${targetFrameWire})';
+
+  WindowFeatures? get windowFeatures =>
+      _windowFeaturesFromJson(windowFeaturesWire);
+
+  URLRequest get request => _requestFromJson(requestWire);
+
+  NavigationType? get navigationType =>
+      _navigationTypeFromJson(navigationTypeWire);
+
+  FrameInfo? get sourceFrame => _sourceFrameFromJson(sourceFrameWire);
+
+  FrameInfo? get targetFrame => _targetFrameFromJson(targetFrameWire);
+
+  static ZorphyBoundaryResult<CreateWindowAction> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CreateWindowAction>(
+        targetType: 'CreateWindowAction',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'windowId',
+          'isDialog',
+          'windowFeatures',
+          'request',
+          'isForMainFrame',
+          'hasGesture',
+          'isRedirect',
+          'navigationType',
+          'sourceFrame',
+          'targetFrame',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_windowId = rawMap['windowId'];
+    final int? _windowId = _boundaryAs<int>(
+      raw_windowId,
+      windowIdPointer,
+      violations,
+    );
+    final Object? raw_isDialog = rawMap['isDialog'];
+    bool? _isDialog;
+    if (raw_isDialog != null) {
+      _isDialog = _boundaryAs<bool>(raw_isDialog, isDialogPointer, violations);
+    }
+    final Object? raw_windowFeaturesWire = rawMap['windowFeatures'];
+    Object? _windowFeaturesWire;
+    if (raw_windowFeaturesWire != null) {
+      _windowFeaturesWire = _boundaryAs<Object>(
+        raw_windowFeaturesWire,
+        windowFeaturesWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_requestWire = rawMap['request'];
+    Object? _requestWire;
+    if (raw_requestWire != null) {
+      _requestWire = _boundaryAs<Object>(
+        raw_requestWire,
+        requestWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_isForMainFrame = rawMap['isForMainFrame'];
+    final bool? _isForMainFrame = _boundaryAs<bool>(
+      raw_isForMainFrame,
+      isForMainFramePointer,
+      violations,
+    );
+    final Object? raw_hasGesture = rawMap['hasGesture'];
+    bool? _hasGesture;
+    if (raw_hasGesture != null) {
+      _hasGesture = _boundaryAs<bool>(
+        raw_hasGesture,
+        hasGesturePointer,
+        violations,
+      );
+    }
+    final Object? raw_isRedirect = rawMap['isRedirect'];
+    bool? _isRedirect;
+    if (raw_isRedirect != null) {
+      _isRedirect = _boundaryAs<bool>(
+        raw_isRedirect,
+        isRedirectPointer,
+        violations,
+      );
+    }
+    final Object? raw_navigationTypeWire = rawMap['navigationType'];
+    Object? _navigationTypeWire;
+    if (raw_navigationTypeWire != null) {
+      _navigationTypeWire = _boundaryAs<Object>(
+        raw_navigationTypeWire,
+        navigationTypeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_sourceFrameWire = rawMap['sourceFrame'];
+    Object? _sourceFrameWire;
+    if (raw_sourceFrameWire != null) {
+      _sourceFrameWire = _boundaryAs<Object>(
+        raw_sourceFrameWire,
+        sourceFrameWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_targetFrameWire = rawMap['targetFrame'];
+    Object? _targetFrameWire;
+    if (raw_targetFrameWire != null) {
+      _targetFrameWire = _boundaryAs<Object>(
+        raw_targetFrameWire,
+        targetFrameWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CreateWindowAction>(
+        targetType: 'CreateWindowAction',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CreateWindowAction>(
+      CreateWindowAction.fromTrusted(
+        windowId: _windowId!,
+        isDialog: _isDialog,
+        windowFeaturesWire: _windowFeaturesWire,
+        requestWire: _requestWire,
+        isForMainFrame: _isForMainFrame!,
+        hasGesture: _hasGesture,
+        isRedirect: _isRedirect,
+        navigationTypeWire: _navigationTypeWire,
+        sourceFrameWire: _sourceFrameWire,
+        targetFrameWire: _targetFrameWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CreateWindowAction(' +
-        'windowId: ${windowId}' +
-        ', ' +
-        'isDialog: ${isDialog}' +
-        ', ' +
-        'windowFeatures: ${windowFeatures}' +
-        ', ' +
-        'request: ${request}' +
-        ', ' +
-        'isForMainFrame: ${isForMainFrame}' +
-        ', ' +
-        'hasGesture: ${hasGesture}' +
-        ', ' +
-        'isRedirect: ${isRedirect}' +
-        ', ' +
-        'navigationType: ${navigationType}' +
-        ', ' +
-        'sourceFrame: ${sourceFrame}' +
-        ', ' +
-        'targetFrame: ${targetFrame})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CreateWindowActionToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CreateWindowAction',
+      );
     }
-    return json;
-  }
-}
-
-extension CreateWindowActionPropertyHelpers on CreateWindowAction {
-  bool get hasIsDialog {
-    return this.isDialog != null;
-  }
-
-  bool get noIsDialog {
-    return this.isDialog == null;
-  }
-
-  bool get isDialogRequired {
-    return this.isDialog ??
-        (throw StateError('isDialog is required but was null'));
-  }
-
-  bool get hasWindowFeatures {
-    return this.windowFeatures != null;
-  }
-
-  bool get noWindowFeatures {
-    return this.windowFeatures == null;
-  }
-
-  WindowFeatures get windowFeaturesRequired {
-    return this.windowFeatures ??
-        (throw StateError('windowFeatures is required but was null'));
-  }
-
-  bool get hasHasGesture {
-    return this.hasGesture != null;
-  }
-
-  bool get noHasGesture {
-    return this.hasGesture == null;
-  }
-
-  bool get hasGestureRequired {
-    return this.hasGesture ??
-        (throw StateError('hasGesture is required but was null'));
+    final map = <String, Object?>{};
+    map['windowId'] = this.windowId;
+    final _isDialog = this.isDialog;
+    if (_isDialog != null) {
+      map['isDialog'] = _isDialog;
+    }
+    final _windowFeaturesWire = this.windowFeaturesWire;
+    if (_windowFeaturesWire != null) {
+      map['windowFeatures'] = _windowFeaturesWire;
+    }
+    final _requestWire = this.requestWire;
+    if (_requestWire != null) {
+      map['request'] = _requestWire;
+    }
+    map['isForMainFrame'] = this.isForMainFrame;
+    final _hasGesture = this.hasGesture;
+    if (_hasGesture != null) {
+      map['hasGesture'] = _hasGesture;
+    }
+    final _isRedirect = this.isRedirect;
+    if (_isRedirect != null) {
+      map['isRedirect'] = _isRedirect;
+    }
+    final _navigationTypeWire = this.navigationTypeWire;
+    if (_navigationTypeWire != null) {
+      map['navigationType'] = _navigationTypeWire;
+    }
+    final _sourceFrameWire = this.sourceFrameWire;
+    if (_sourceFrameWire != null) {
+      map['sourceFrame'] = _sourceFrameWire;
+    }
+    final _targetFrameWire = this.targetFrameWire;
+    if (_targetFrameWire != null) {
+      map['targetFrame'] = _targetFrameWire;
+    }
+    return map;
   }
 
-  bool get hasIsRedirect {
-    return this.isRedirect != null;
+  static ZorphyBoundaryResult<CreateWindowAction> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CreateWindowAction.fromWire(json);
   }
 
-  bool get noIsRedirect {
-    return this.isRedirect == null;
-  }
-
-  bool get isRedirectRequired {
-    return this.isRedirect ??
-        (throw StateError('isRedirect is required but was null'));
-  }
-
-  bool get hasNavigationType {
-    return this.navigationType != null;
-  }
-
-  bool get noNavigationType {
-    return this.navigationType == null;
-  }
-
-  NavigationType get navigationTypeRequired {
-    return this.navigationType ??
-        (throw StateError('navigationType is required but was null'));
-  }
-
-  bool get isNavigationTypeLINK_ACTIVATED {
-    return this.navigationType == NavigationType.LINK_ACTIVATED;
-  }
-
-  bool get isNavigationTypeFORM_SUBMITTED {
-    return this.navigationType == NavigationType.FORM_SUBMITTED;
-  }
-
-  bool get isNavigationTypeBACK_FORWARD {
-    return this.navigationType == NavigationType.BACK_FORWARD;
-  }
-
-  bool get isNavigationTypeRELOAD {
-    return this.navigationType == NavigationType.RELOAD;
-  }
-
-  bool get isNavigationTypeFORM_RESUBMITTED {
-    return this.navigationType == NavigationType.FORM_RESUBMITTED;
-  }
-
-  bool get isNavigationTypeOTHER {
-    return this.navigationType == NavigationType.OTHER;
-  }
-
-  bool get hasSourceFrame {
-    return this.sourceFrame != null;
-  }
-
-  bool get noSourceFrame {
-    return this.sourceFrame == null;
-  }
-
-  FrameInfo get sourceFrameRequired {
-    return this.sourceFrame ??
-        (throw StateError('sourceFrame is required but was null'));
-  }
-
-  bool get hasTargetFrame {
-    return this.targetFrame != null;
-  }
-
-  bool get noTargetFrame {
-    return this.targetFrame == null;
-  }
-
-  FrameInfo get targetFrameRequired {
-    return this.targetFrame ??
-        (throw StateError('targetFrame is required but was null'));
-  }
-}
-
-extension CreateWindowActionSerialization on CreateWindowAction {
   Map<String, dynamic> toJson() {
-    return _$CreateWindowActionToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CreateWindowAction].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CreateWindowAction, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      windowIdPointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: windowIdPointer,
+        get: (root) => root.windowId,
+        set: (root, value) => root.copyWith(windowId: value as int),
+      ),
+      isDialogPointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: isDialogPointer,
+        get: (root) => root.isDialog,
+        set: (root, value) => root.copyWith(isDialog: value as bool?),
+      ),
+      windowFeaturesWirePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: windowFeaturesWirePointer,
+        get: (root) => root.windowFeaturesWire,
+        set: (root, value) =>
+            root.copyWith(windowFeaturesWire: value as Object?),
+      ),
+      requestWirePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: requestWirePointer,
+        get: (root) => root.requestWire,
+        set: (root, value) => root.copyWith(requestWire: value as Object?),
+      ),
+      isForMainFramePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: isForMainFramePointer,
+        get: (root) => root.isForMainFrame,
+        set: (root, value) => root.copyWith(isForMainFrame: value as bool),
+      ),
+      hasGesturePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: hasGesturePointer,
+        get: (root) => root.hasGesture,
+        set: (root, value) => root.copyWith(hasGesture: value as bool?),
+      ),
+      isRedirectPointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: isRedirectPointer,
+        get: (root) => root.isRedirect,
+        set: (root, value) => root.copyWith(isRedirect: value as bool?),
+      ),
+      navigationTypeWirePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: navigationTypeWirePointer,
+        get: (root) => root.navigationTypeWire,
+        set: (root, value) =>
+            root.copyWith(navigationTypeWire: value as Object?),
+      ),
+      sourceFrameWirePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: sourceFrameWirePointer,
+        get: (root) => root.sourceFrameWire,
+        set: (root, value) => root.copyWith(sourceFrameWire: value as Object?),
+      ),
+      targetFrameWirePointer => ZorphyLens<CreateWindowAction, Object?>(
+        path: targetFrameWirePointer,
+        get: (root) => root.targetFrameWire,
+        set: (root, value) => root.copyWith(targetFrameWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum CreateWindowAction$ {
-  windowId,
-  isDialog,
-  windowFeatures,
-  request,
-  isForMainFrame,
-  hasGesture,
-  isRedirect,
-  navigationType,
-  sourceFrame,
-  targetFrame,
+abstract interface class CreateWindowActionCopyWith {
+  CreateWindowAction call({
+    int? windowId,
+    bool? isDialog,
+    Object? windowFeaturesWire,
+    Object? requestWire,
+    bool? isForMainFrame,
+    bool? hasGesture,
+    bool? isRedirect,
+    Object? navigationTypeWire,
+    Object? sourceFrameWire,
+    Object? targetFrameWire,
+  });
 }
 
-class CreateWindowActionPatch
-    extends PatchBase<CreateWindowAction, CreateWindowAction$> {
-  CreateWindowAction applyTo(CreateWindowAction entity) {
-    return entity.patchWithCreateWindowAction(this);
-  }
+final class _CreateWindowActionCopyWith implements CreateWindowActionCopyWith {
+  const _CreateWindowActionCopyWith(this._value);
 
-  CreateWindowActionPatch withWindowId(int? value) {
-    patchMap[CreateWindowAction$.windowId] = value;
-    return this;
-  }
+  final CreateWindowAction _value;
 
-  CreateWindowActionPatch withIsDialog(bool? value) {
-    patchMap[CreateWindowAction$.isDialog] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withWindowFeatures(WindowFeatures? value) {
-    patchMap[CreateWindowAction$.windowFeatures] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withWindowFeaturesPatch(WindowFeaturesPatch patch) {
-    patchMap[CreateWindowAction$.windowFeatures] = patch;
-    return this;
-  }
-
-  CreateWindowActionPatch withWindowFeaturesPatchFunc(
-    WindowFeaturesPatch Function(WindowFeaturesPatch) patch,
-  ) {
-    patchMap[CreateWindowAction$.windowFeatures] = (dynamic current) {
-      var currentPatch = WindowFeaturesPatch();
-      return patch(currentPatch).applyTo(current as WindowFeatures);
-    };
-    return this;
-  }
-
-  CreateWindowActionPatch withRequest(URLRequest? value) {
-    patchMap[CreateWindowAction$.request] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withRequestPatch(URLRequestPatch patch) {
-    patchMap[CreateWindowAction$.request] = patch;
-    return this;
-  }
-
-  CreateWindowActionPatch withRequestPatchFunc(
-    URLRequestPatch Function(URLRequestPatch) patch,
-  ) {
-    patchMap[CreateWindowAction$.request] = (dynamic current) {
-      var currentPatch = URLRequestPatch();
-      return patch(currentPatch).applyTo(current as URLRequest);
-    };
-    return this;
-  }
-
-  CreateWindowActionPatch withIsForMainFrame(bool? value) {
-    patchMap[CreateWindowAction$.isForMainFrame] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withHasGesture(bool? value) {
-    patchMap[CreateWindowAction$.hasGesture] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withIsRedirect(bool? value) {
-    patchMap[CreateWindowAction$.isRedirect] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withNavigationType(NavigationType? value) {
-    patchMap[CreateWindowAction$.navigationType] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withSourceFrame(FrameInfo? value) {
-    patchMap[CreateWindowAction$.sourceFrame] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withSourceFramePatch(FrameInfoPatch patch) {
-    patchMap[CreateWindowAction$.sourceFrame] = patch;
-    return this;
-  }
-
-  CreateWindowActionPatch withSourceFramePatchFunc(
-    FrameInfoPatch Function(FrameInfoPatch) patch,
-  ) {
-    patchMap[CreateWindowAction$.sourceFrame] = (dynamic current) {
-      var currentPatch = FrameInfoPatch();
-      return patch(currentPatch).applyTo(current as FrameInfo);
-    };
-    return this;
-  }
-
-  CreateWindowActionPatch withTargetFrame(FrameInfo? value) {
-    patchMap[CreateWindowAction$.targetFrame] = value;
-    return this;
-  }
-
-  CreateWindowActionPatch withTargetFramePatch(FrameInfoPatch patch) {
-    patchMap[CreateWindowAction$.targetFrame] = patch;
-    return this;
-  }
-
-  CreateWindowActionPatch withTargetFramePatchFunc(
-    FrameInfoPatch Function(FrameInfoPatch) patch,
-  ) {
-    patchMap[CreateWindowAction$.targetFrame] = (dynamic current) {
-      var currentPatch = FrameInfoPatch();
-      return patch(currentPatch).applyTo(current as FrameInfo);
-    };
-    return this;
+  @override
+  CreateWindowAction call({
+    Object? windowId,
+    Object? isDialog = _sentinel,
+    Object? windowFeaturesWire = _sentinel,
+    Object? requestWire = _sentinel,
+    Object? isForMainFrame,
+    Object? hasGesture = _sentinel,
+    Object? isRedirect = _sentinel,
+    Object? navigationTypeWire = _sentinel,
+    Object? sourceFrameWire = _sentinel,
+    Object? targetFrameWire = _sentinel,
+  }) {
+    _value;
+    return CreateWindowAction.fromTrusted(
+      windowId: windowId == null ? _value.windowId : windowId as int,
+      isDialog: _zorphyCopyWithIdentical(isDialog, _sentinel)
+          ? _value.isDialog
+          : isDialog as bool?,
+      windowFeaturesWire:
+          _zorphyCopyWithIdentical(windowFeaturesWire, _sentinel)
+          ? _value.windowFeaturesWire
+          : windowFeaturesWire as Object?,
+      requestWire: _zorphyCopyWithIdentical(requestWire, _sentinel)
+          ? _value.requestWire
+          : requestWire as Object?,
+      isForMainFrame: isForMainFrame == null
+          ? _value.isForMainFrame
+          : isForMainFrame as bool,
+      hasGesture: _zorphyCopyWithIdentical(hasGesture, _sentinel)
+          ? _value.hasGesture
+          : hasGesture as bool?,
+      isRedirect: _zorphyCopyWithIdentical(isRedirect, _sentinel)
+          ? _value.isRedirect
+          : isRedirect as bool?,
+      navigationTypeWire:
+          _zorphyCopyWithIdentical(navigationTypeWire, _sentinel)
+          ? _value.navigationTypeWire
+          : navigationTypeWire as Object?,
+      sourceFrameWire: _zorphyCopyWithIdentical(sourceFrameWire, _sentinel)
+          ? _value.sourceFrameWire
+          : sourceFrameWire as Object?,
+      targetFrameWire: _zorphyCopyWithIdentical(targetFrameWire, _sentinel)
+          ? _value.targetFrameWire
+          : targetFrameWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [CreateWindowAction] query construction
+class CreateWindowActionMockData {
+  CreateWindowActionMockData._();
+
+  static CreateWindowAction single({int seed = 0, int depth = 0}) {
+    return CreateWindowAction.fromTrusted(
+      windowId: seed % 97 + 947,
+      isDialog: seed.isEven,
+      isForMainFrame: (seed + 325) % 2 == 0,
+      hasGesture: (seed + 671) % 2 == 0,
+      isRedirect: seed.isEven,
+    );
+  }
+
+  static CreateWindowAction? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CreateWindowAction> list({int count = 10}) {
+    return List<CreateWindowAction>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [CreateWindowAction] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CreateWindowAction.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CreateWindowActionLenses {
+  const CreateWindowActionLenses();
+
+  ZorphyLens<CreateWindowAction, int> get windowId =>
+      const ZorphyLens<CreateWindowAction, int>(
+        path: CreateWindowAction.windowIdPointer,
+        get: _getWindowId,
+        set: _setWindowId,
+      );
+
+  static int _getWindowId(CreateWindowAction root) => root.windowId;
+
+  static CreateWindowAction _setWindowId(CreateWindowAction root, int value) =>
+      root.copyWith(windowId: value);
+
+  ZorphyLens<CreateWindowAction, bool?> get isDialog =>
+      const ZorphyLens<CreateWindowAction, bool?>(
+        path: CreateWindowAction.isDialogPointer,
+        get: _getIsDialog,
+        set: _setIsDialog,
+      );
+
+  static bool? _getIsDialog(CreateWindowAction root) => root.isDialog;
+
+  static CreateWindowAction _setIsDialog(
+    CreateWindowAction root,
+    bool? value,
+  ) => root.copyWith(isDialog: value);
+
+  ZorphyLens<CreateWindowAction, Object?> get windowFeaturesWire =>
+      const ZorphyLens<CreateWindowAction, Object?>(
+        path: CreateWindowAction.windowFeaturesWirePointer,
+        get: _getWindowFeaturesWire,
+        set: _setWindowFeaturesWire,
+      );
+
+  static Object? _getWindowFeaturesWire(CreateWindowAction root) =>
+      root.windowFeaturesWire;
+
+  static CreateWindowAction _setWindowFeaturesWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(windowFeaturesWire: value);
+
+  ZorphyLens<CreateWindowAction, Object?> get requestWire =>
+      const ZorphyLens<CreateWindowAction, Object?>(
+        path: CreateWindowAction.requestWirePointer,
+        get: _getRequestWire,
+        set: _setRequestWire,
+      );
+
+  static Object? _getRequestWire(CreateWindowAction root) => root.requestWire;
+
+  static CreateWindowAction _setRequestWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(requestWire: value);
+
+  ZorphyLens<CreateWindowAction, bool> get isForMainFrame =>
+      const ZorphyLens<CreateWindowAction, bool>(
+        path: CreateWindowAction.isForMainFramePointer,
+        get: _getIsForMainFrame,
+        set: _setIsForMainFrame,
+      );
+
+  static bool _getIsForMainFrame(CreateWindowAction root) =>
+      root.isForMainFrame;
+
+  static CreateWindowAction _setIsForMainFrame(
+    CreateWindowAction root,
+    bool value,
+  ) => root.copyWith(isForMainFrame: value);
+
+  ZorphyLens<CreateWindowAction, bool?> get hasGesture =>
+      const ZorphyLens<CreateWindowAction, bool?>(
+        path: CreateWindowAction.hasGesturePointer,
+        get: _getHasGesture,
+        set: _setHasGesture,
+      );
+
+  static bool? _getHasGesture(CreateWindowAction root) => root.hasGesture;
+
+  static CreateWindowAction _setHasGesture(
+    CreateWindowAction root,
+    bool? value,
+  ) => root.copyWith(hasGesture: value);
+
+  ZorphyLens<CreateWindowAction, bool?> get isRedirect =>
+      const ZorphyLens<CreateWindowAction, bool?>(
+        path: CreateWindowAction.isRedirectPointer,
+        get: _getIsRedirect,
+        set: _setIsRedirect,
+      );
+
+  static bool? _getIsRedirect(CreateWindowAction root) => root.isRedirect;
+
+  static CreateWindowAction _setIsRedirect(
+    CreateWindowAction root,
+    bool? value,
+  ) => root.copyWith(isRedirect: value);
+
+  ZorphyLens<CreateWindowAction, Object?> get navigationTypeWire =>
+      const ZorphyLens<CreateWindowAction, Object?>(
+        path: CreateWindowAction.navigationTypeWirePointer,
+        get: _getNavigationTypeWire,
+        set: _setNavigationTypeWire,
+      );
+
+  static Object? _getNavigationTypeWire(CreateWindowAction root) =>
+      root.navigationTypeWire;
+
+  static CreateWindowAction _setNavigationTypeWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(navigationTypeWire: value);
+
+  ZorphyLens<CreateWindowAction, Object?> get sourceFrameWire =>
+      const ZorphyLens<CreateWindowAction, Object?>(
+        path: CreateWindowAction.sourceFrameWirePointer,
+        get: _getSourceFrameWire,
+        set: _setSourceFrameWire,
+      );
+
+  static Object? _getSourceFrameWire(CreateWindowAction root) =>
+      root.sourceFrameWire;
+
+  static CreateWindowAction _setSourceFrameWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(sourceFrameWire: value);
+
+  ZorphyLens<CreateWindowAction, Object?> get targetFrameWire =>
+      const ZorphyLens<CreateWindowAction, Object?>(
+        path: CreateWindowAction.targetFrameWirePointer,
+        get: _getTargetFrameWire,
+        set: _setTargetFrameWire,
+      );
+
+  static Object? _getTargetFrameWire(CreateWindowAction root) =>
+      root.targetFrameWire;
+
+  static CreateWindowAction _setTargetFrameWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(targetFrameWire: value);
+}
+
+/// Typed field descriptors over [CreateWindowAction] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CreateWindowActionFields.all`.
 abstract final class CreateWindowActionFields {
-  static const windowId = Field<CreateWindowAction, int>(
-    'windowId',
-    _$windowId,
-  );
+  static const ZorphyField<CreateWindowAction, int> windowId =
+      ZorphyField<CreateWindowAction, int>(
+        name: 'windowId',
+        jsonKey: 'windowId',
+        pointer: CreateWindowAction.windowIdPointer,
+        get: _getWindowId,
+        set: _setWindowId,
+      );
 
-  static const isDialog = Field<CreateWindowAction, bool?>(
-    'isDialog',
-    _$isDialog,
-  );
+  static const ZorphyField<CreateWindowAction, bool?> isDialog =
+      ZorphyField<CreateWindowAction, bool?>(
+        name: 'isDialog',
+        jsonKey: 'isDialog',
+        pointer: CreateWindowAction.isDialogPointer,
+        get: _getIsDialog,
+        set: _setIsDialog,
+      );
 
-  static const windowFeatures = Field<CreateWindowAction, WindowFeatures?>(
-    'windowFeatures',
-    _$windowFeatures,
-  );
+  static const ZorphyField<CreateWindowAction, Object?> windowFeaturesWire =
+      ZorphyField<CreateWindowAction, Object?>(
+        name: 'windowFeaturesWire',
+        jsonKey: 'windowFeatures',
+        pointer: CreateWindowAction.windowFeaturesWirePointer,
+        wireName: 'windowFeatures',
+        get: _getWindowFeaturesWire,
+        set: _setWindowFeaturesWire,
+      );
 
-  static const request = Field<CreateWindowAction, URLRequest>(
-    'request',
-    _$request,
-  );
+  static const ZorphyField<CreateWindowAction, Object?> requestWire =
+      ZorphyField<CreateWindowAction, Object?>(
+        name: 'requestWire',
+        jsonKey: 'request',
+        pointer: CreateWindowAction.requestWirePointer,
+        wireName: 'request',
+        get: _getRequestWire,
+        set: _setRequestWire,
+      );
 
-  static const isForMainFrame = Field<CreateWindowAction, bool>(
-    'isForMainFrame',
-    _$isForMainFrame,
-  );
+  static const ZorphyField<CreateWindowAction, bool> isForMainFrame =
+      ZorphyField<CreateWindowAction, bool>(
+        name: 'isForMainFrame',
+        jsonKey: 'isForMainFrame',
+        pointer: CreateWindowAction.isForMainFramePointer,
+        get: _getIsForMainFrame,
+        set: _setIsForMainFrame,
+      );
 
-  static const hasGesture = Field<CreateWindowAction, bool?>(
-    'hasGesture',
-    _$hasGesture,
-  );
+  static const ZorphyField<CreateWindowAction, bool?> hasGesture =
+      ZorphyField<CreateWindowAction, bool?>(
+        name: 'hasGesture',
+        jsonKey: 'hasGesture',
+        pointer: CreateWindowAction.hasGesturePointer,
+        get: _getHasGesture,
+        set: _setHasGesture,
+      );
 
-  static const isRedirect = Field<CreateWindowAction, bool?>(
-    'isRedirect',
-    _$isRedirect,
-  );
+  static const ZorphyField<CreateWindowAction, bool?> isRedirect =
+      ZorphyField<CreateWindowAction, bool?>(
+        name: 'isRedirect',
+        jsonKey: 'isRedirect',
+        pointer: CreateWindowAction.isRedirectPointer,
+        get: _getIsRedirect,
+        set: _setIsRedirect,
+      );
 
-  static const navigationType = Field<CreateWindowAction, NavigationType?>(
-    'navigationType',
-    _$navigationType,
-  );
+  static const ZorphyField<CreateWindowAction, Object?> navigationTypeWire =
+      ZorphyField<CreateWindowAction, Object?>(
+        name: 'navigationTypeWire',
+        jsonKey: 'navigationType',
+        pointer: CreateWindowAction.navigationTypeWirePointer,
+        wireName: 'navigationType',
+        get: _getNavigationTypeWire,
+        set: _setNavigationTypeWire,
+      );
 
-  static const sourceFrame = Field<CreateWindowAction, FrameInfo?>(
-    'sourceFrame',
-    _$sourceFrame,
-  );
+  static const ZorphyField<CreateWindowAction, Object?> sourceFrameWire =
+      ZorphyField<CreateWindowAction, Object?>(
+        name: 'sourceFrameWire',
+        jsonKey: 'sourceFrame',
+        pointer: CreateWindowAction.sourceFrameWirePointer,
+        wireName: 'sourceFrame',
+        get: _getSourceFrameWire,
+        set: _setSourceFrameWire,
+      );
 
-  static const targetFrame = Field<CreateWindowAction, FrameInfo?>(
-    'targetFrame',
-    _$targetFrame,
-  );
+  static const ZorphyField<CreateWindowAction, Object?> targetFrameWire =
+      ZorphyField<CreateWindowAction, Object?>(
+        name: 'targetFrameWire',
+        jsonKey: 'targetFrame',
+        pointer: CreateWindowAction.targetFrameWirePointer,
+        wireName: 'targetFrame',
+        get: _getTargetFrameWire,
+        set: _setTargetFrameWire,
+      );
 
-  static int _$windowId(CreateWindowAction e) {
-    return e.windowId;
-  }
+  static final List<ZorphyField<CreateWindowAction, Object?>> all =
+      List.unmodifiable([
+        windowId.asObject,
+        isDialog.asObject,
+        windowFeaturesWire.asObject,
+        requestWire.asObject,
+        isForMainFrame.asObject,
+        hasGesture.asObject,
+        isRedirect.asObject,
+        navigationTypeWire.asObject,
+        sourceFrameWire.asObject,
+        targetFrameWire.asObject,
+      ]);
 
-  static bool? _$isDialog(CreateWindowAction e) {
-    return e.isDialog;
-  }
+  static int _getWindowId(CreateWindowAction root) => root.windowId;
 
-  static WindowFeatures? _$windowFeatures(CreateWindowAction e) {
-    return e.windowFeatures;
-  }
+  static CreateWindowAction _setWindowId(CreateWindowAction root, int value) =>
+      root.copyWith(windowId: value);
 
-  static URLRequest _$request(CreateWindowAction e) {
-    return e.request;
-  }
+  static bool? _getIsDialog(CreateWindowAction root) => root.isDialog;
 
-  static bool _$isForMainFrame(CreateWindowAction e) {
-    return e.isForMainFrame;
-  }
+  static CreateWindowAction _setIsDialog(
+    CreateWindowAction root,
+    bool? value,
+  ) => root.copyWith(isDialog: value);
 
-  static bool? _$hasGesture(CreateWindowAction e) {
-    return e.hasGesture;
-  }
+  static Object? _getWindowFeaturesWire(CreateWindowAction root) =>
+      root.windowFeaturesWire;
 
-  static bool? _$isRedirect(CreateWindowAction e) {
-    return e.isRedirect;
-  }
+  static CreateWindowAction _setWindowFeaturesWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(windowFeaturesWire: value);
 
-  static NavigationType? _$navigationType(CreateWindowAction e) {
-    return e.navigationType;
-  }
+  static Object? _getRequestWire(CreateWindowAction root) => root.requestWire;
 
-  static FrameInfo? _$sourceFrame(CreateWindowAction e) {
-    return e.sourceFrame;
-  }
+  static CreateWindowAction _setRequestWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(requestWire: value);
 
-  static FrameInfo? _$targetFrame(CreateWindowAction e) {
-    return e.targetFrame;
-  }
-}
+  static bool _getIsForMainFrame(CreateWindowAction root) =>
+      root.isForMainFrame;
 
-extension CreateWindowActionCompareE on CreateWindowAction {
-  Map<String, dynamic> compareToCreateWindowAction(CreateWindowAction other) {
-    final Map<String, dynamic> diff = {};
+  static CreateWindowAction _setIsForMainFrame(
+    CreateWindowAction root,
+    bool value,
+  ) => root.copyWith(isForMainFrame: value);
 
-    if (windowId != other.windowId) {
-      diff['windowId'] = () => other.windowId;
-    }
+  static bool? _getHasGesture(CreateWindowAction root) => root.hasGesture;
 
-    if (isDialog != other.isDialog) {
-      diff['isDialog'] = () => other.isDialog;
-    }
+  static CreateWindowAction _setHasGesture(
+    CreateWindowAction root,
+    bool? value,
+  ) => root.copyWith(hasGesture: value);
 
-    if (windowFeatures != other.windowFeatures) {
-      diff['windowFeatures'] = () => other.windowFeatures;
-    }
+  static bool? _getIsRedirect(CreateWindowAction root) => root.isRedirect;
 
-    if (request != other.request) {
-      diff['request'] = () => other.request;
-    }
+  static CreateWindowAction _setIsRedirect(
+    CreateWindowAction root,
+    bool? value,
+  ) => root.copyWith(isRedirect: value);
 
-    if (isForMainFrame != other.isForMainFrame) {
-      diff['isForMainFrame'] = () => other.isForMainFrame;
-    }
+  static Object? _getNavigationTypeWire(CreateWindowAction root) =>
+      root.navigationTypeWire;
 
-    if (hasGesture != other.hasGesture) {
-      diff['hasGesture'] = () => other.hasGesture;
-    }
+  static CreateWindowAction _setNavigationTypeWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(navigationTypeWire: value);
 
-    if (isRedirect != other.isRedirect) {
-      diff['isRedirect'] = () => other.isRedirect;
-    }
+  static Object? _getSourceFrameWire(CreateWindowAction root) =>
+      root.sourceFrameWire;
 
-    if (navigationType != other.navigationType) {
-      diff['navigationType'] = () => other.navigationType;
-    }
+  static CreateWindowAction _setSourceFrameWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(sourceFrameWire: value);
 
-    if (sourceFrame != other.sourceFrame) {
-      diff['sourceFrame'] = () => other.sourceFrame;
-    }
+  static Object? _getTargetFrameWire(CreateWindowAction root) =>
+      root.targetFrameWire;
 
-    if (targetFrame != other.targetFrame) {
-      diff['targetFrame'] = () => other.targetFrame;
-    }
-    return diff;
-  }
+  static CreateWindowAction _setTargetFrameWire(
+    CreateWindowAction root,
+    Object? value,
+  ) => root.copyWith(targetFrameWire: value);
 }

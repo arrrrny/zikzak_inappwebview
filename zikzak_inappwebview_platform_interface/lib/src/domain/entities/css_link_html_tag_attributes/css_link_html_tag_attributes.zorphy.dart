@@ -1,40 +1,42 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'css_link_html_tag_attributes.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class CSSLinkHtmlTagAttributes {
-  CSSLinkHtmlTagAttributes({
-    String? this.id,
-    String? this.media,
-    CrossOrigin? this.crossOrigin,
-    String? this.integrity,
-    ReferrerPolicy? this.referrerPolicy,
-    bool? this.disabled,
-    bool? this.alternate,
-    String? this.title,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class CSSLinkHtmlTagAttributes
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$CSSLinkHtmlTagAttributesRich {
+  const CSSLinkHtmlTagAttributes.fromTrusted({
+    this.id,
+    this.media,
+    this.crossOriginWire,
+    this.integrity,
+    this.referrerPolicyWire,
+    this.disabled,
+    this.alternate,
+    this.title,
   });
-
-  factory CSSLinkHtmlTagAttributes.fromJson(Map<String, dynamic> json) =>
-      _$CSSLinkHtmlTagAttributesFromJson(json);
 
   final String? id;
 
   final String? media;
 
-  @JsonKey(toJson: _crossOriginToJson, fromJson: _crossOriginFromJson)
-  final CrossOrigin? crossOrigin;
+  final Object? crossOriginWire;
 
   final String? integrity;
 
-  @JsonKey(toJson: _referrerPolicyToJson, fromJson: _referrerPolicyFromJson)
-  final ReferrerPolicy? referrerPolicy;
+  final Object? referrerPolicyWire;
 
   final bool? disabled;
 
@@ -42,568 +44,694 @@ class CSSLinkHtmlTagAttributes {
 
   final String? title;
 
-  CSSLinkHtmlTagAttributes copyWith({
-    String? id,
-    String? media,
-    CrossOrigin? crossOrigin,
-    String? integrity,
-    ReferrerPolicy? referrerPolicy,
-    bool? disabled,
-    bool? alternate,
-    String? title,
-  }) {
-    return CSSLinkHtmlTagAttributes(
-      id: id ?? this.id,
-      media: media ?? this.media,
-      crossOrigin: crossOrigin ?? this.crossOrigin,
-      integrity: integrity ?? this.integrity,
-      referrerPolicy: referrerPolicy ?? this.referrerPolicy,
-      disabled: disabled ?? this.disabled,
-      alternate: alternate ?? this.alternate,
-      title: title ?? this.title,
-    );
-  }
+  static const CSSLinkHtmlTagAttributesLenses lenses =
+      CSSLinkHtmlTagAttributesLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  CSSLinkHtmlTagAttributes copyWithField<T>(
-    Field<CSSLinkHtmlTagAttributes, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'id':
-        return copyWith(id: value as String?);
-      case 'media':
-        return copyWith(media: value as String?);
-      case 'crossOrigin':
-        return copyWith(crossOrigin: value as CrossOrigin?);
-      case 'integrity':
-        return copyWith(integrity: value as String?);
-      case 'referrerPolicy':
-        return copyWith(referrerPolicy: value as ReferrerPolicy?);
-      case 'disabled':
-        return copyWith(disabled: value as bool?);
-      case 'alternate':
-        return copyWith(alternate: value as bool?);
-      case 'title':
-        return copyWith(title: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'CSSLinkHtmlTagAttributes has no settable field with this name',
-        );
-    }
-  }
+  static const String idPointer = '/id';
 
-  CSSLinkHtmlTagAttributes copyWithCSSLinkHtmlTagAttributes({
-    String? id,
-    String? media,
-    CrossOrigin? crossOrigin,
-    String? integrity,
-    ReferrerPolicy? referrerPolicy,
-    bool? disabled,
-    bool? alternate,
-    String? title,
-  }) {
-    return copyWith(
-      id: id,
-      media: media,
-      crossOrigin: crossOrigin,
-      integrity: integrity,
-      referrerPolicy: referrerPolicy,
-      disabled: disabled,
-      alternate: alternate,
-      title: title,
-    );
-  }
+  static const String mediaPointer = '/media';
 
-  CSSLinkHtmlTagAttributes patchWithCSSLinkHtmlTagAttributes([
-    CSSLinkHtmlTagAttributesPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? CSSLinkHtmlTagAttributesPatch();
-    final _patchMap = _patcher.patchMap;
-    return CSSLinkHtmlTagAttributes(
-      id: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.id)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.id] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.id](this.id)
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.id] is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.id].applyTo(this.id)
-                    : _patchMap[CSSLinkHtmlTagAttributes$.id])
-                as String?
-          : this.id,
-      media: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.media)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.media] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.media](this.media)
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.media] is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.media].applyTo(
-                        this.media,
-                      )
-                    : _patchMap[CSSLinkHtmlTagAttributes$.media])
-                as String?
-          : this.media,
-      crossOrigin: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.crossOrigin)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.crossOrigin] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.crossOrigin](
-                        this.crossOrigin,
-                      )
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.crossOrigin]
-                          is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.crossOrigin].applyTo(
-                        this.crossOrigin,
-                      )
-                    : _patchMap[CSSLinkHtmlTagAttributes$.crossOrigin])
-                as CrossOrigin?
-          : this.crossOrigin,
-      integrity: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.integrity)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.integrity] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.integrity](
-                        this.integrity,
-                      )
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.integrity] is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.integrity].applyTo(
-                        this.integrity,
-                      )
-                    : _patchMap[CSSLinkHtmlTagAttributes$.integrity])
-                as String?
-          : this.integrity,
-      referrerPolicy:
-          _patchMap.containsKey(CSSLinkHtmlTagAttributes$.referrerPolicy)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.referrerPolicy] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.referrerPolicy](
-                        this.referrerPolicy,
-                      )
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.referrerPolicy]
-                          is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.referrerPolicy]
-                          .applyTo(this.referrerPolicy)
-                    : _patchMap[CSSLinkHtmlTagAttributes$.referrerPolicy])
-                as ReferrerPolicy?
-          : this.referrerPolicy,
-      disabled: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.disabled)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.disabled] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.disabled](
-                        this.disabled,
-                      )
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.disabled] is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.disabled].applyTo(
-                        this.disabled,
-                      )
-                    : _patchMap[CSSLinkHtmlTagAttributes$.disabled])
-                as bool?
-          : this.disabled,
-      alternate: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.alternate)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.alternate] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.alternate](
-                        this.alternate,
-                      )
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.alternate] is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.alternate].applyTo(
-                        this.alternate,
-                      )
-                    : _patchMap[CSSLinkHtmlTagAttributes$.alternate])
-                as bool?
-          : this.alternate,
-      title: _patchMap.containsKey(CSSLinkHtmlTagAttributes$.title)
-          ? ((_patchMap[CSSLinkHtmlTagAttributes$.title] is Function)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.title](this.title)
-                    : (_patchMap[CSSLinkHtmlTagAttributes$.title] is Patch)
-                    ? _patchMap[CSSLinkHtmlTagAttributes$.title].applyTo(
-                        this.title,
-                      )
-                    : _patchMap[CSSLinkHtmlTagAttributes$.title])
-                as String?
-          : this.title,
-    );
-  }
+  static const String crossOriginWirePointer = '/crossOrigin';
+
+  static const String integrityPointer = '/integrity';
+
+  static const String referrerPolicyWirePointer = '/referrerPolicy';
+
+  static const String disabledPointer = '/disabled';
+
+  static const String alternatePointer = '/alternate';
+
+  static const String titlePointer = '/title';
+
+  CSSLinkHtmlTagAttributesCopyWith get copyWith =>
+      _CSSLinkHtmlTagAttributesCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is CSSLinkHtmlTagAttributes &&
-        id == other.id &&
-        media == other.media &&
-        crossOrigin == other.crossOrigin &&
-        integrity == other.integrity &&
-        referrerPolicy == other.referrerPolicy &&
-        disabled == other.disabled &&
-        alternate == other.alternate &&
-        title == other.title;
+        this.id == other.id &&
+        this.media == other.media &&
+        this.crossOriginWire == other.crossOriginWire &&
+        this.integrity == other.integrity &&
+        this.referrerPolicyWire == other.referrerPolicyWire &&
+        this.disabled == other.disabled &&
+        this.alternate == other.alternate &&
+        this.title == other.title;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.id,
-      this.media,
-      this.crossOrigin,
-      this.integrity,
-      this.referrerPolicy,
-      this.disabled,
-      this.alternate,
-      this.title,
+  int get hashCode => Object.hashAll([
+    id,
+    media,
+    crossOriginWire,
+    integrity,
+    referrerPolicyWire,
+    disabled,
+    alternate,
+    title,
+  ]);
+
+  @override
+  String toString() =>
+      'CSSLinkHtmlTagAttributes(id: ${id}, media: ${media}, crossOriginWire: ${crossOriginWire}, integrity: ${integrity}, referrerPolicyWire: ${referrerPolicyWire}, disabled: ${disabled}, alternate: ${alternate}, title: ${title})';
+
+  CrossOrigin? get crossOrigin => _crossOriginFromJson(crossOriginWire);
+
+  ReferrerPolicy? get referrerPolicy =>
+      _referrerPolicyFromJson(referrerPolicyWire);
+
+  static ZorphyBoundaryResult<CSSLinkHtmlTagAttributes> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<CSSLinkHtmlTagAttributes>(
+        targetType: 'CSSLinkHtmlTagAttributes',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'id',
+          'media',
+          'crossOrigin',
+          'integrity',
+          'referrerPolicy',
+          'disabled',
+          'alternate',
+          'title',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    String? _id;
+    if (raw_id != null) {
+      _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    }
+    final Object? raw_media = rawMap['media'];
+    String? _media;
+    if (raw_media != null) {
+      _media = _boundaryAs<String>(raw_media, mediaPointer, violations);
+    }
+    final Object? raw_crossOriginWire = rawMap['crossOrigin'];
+    Object? _crossOriginWire;
+    if (raw_crossOriginWire != null) {
+      _crossOriginWire = _boundaryAs<Object>(
+        raw_crossOriginWire,
+        crossOriginWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_integrity = rawMap['integrity'];
+    String? _integrity;
+    if (raw_integrity != null) {
+      _integrity = _boundaryAs<String>(
+        raw_integrity,
+        integrityPointer,
+        violations,
+      );
+    }
+    final Object? raw_referrerPolicyWire = rawMap['referrerPolicy'];
+    Object? _referrerPolicyWire;
+    if (raw_referrerPolicyWire != null) {
+      _referrerPolicyWire = _boundaryAs<Object>(
+        raw_referrerPolicyWire,
+        referrerPolicyWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_disabled = rawMap['disabled'];
+    bool? _disabled;
+    if (raw_disabled != null) {
+      _disabled = _boundaryAs<bool>(raw_disabled, disabledPointer, violations);
+    }
+    final Object? raw_alternate = rawMap['alternate'];
+    bool? _alternate;
+    if (raw_alternate != null) {
+      _alternate = _boundaryAs<bool>(
+        raw_alternate,
+        alternatePointer,
+        violations,
+      );
+    }
+    final Object? raw_title = rawMap['title'];
+    String? _title;
+    if (raw_title != null) {
+      _title = _boundaryAs<String>(raw_title, titlePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<CSSLinkHtmlTagAttributes>(
+        targetType: 'CSSLinkHtmlTagAttributes',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<CSSLinkHtmlTagAttributes>(
+      CSSLinkHtmlTagAttributes.fromTrusted(
+        id: _id,
+        media: _media,
+        crossOriginWire: _crossOriginWire,
+        integrity: _integrity,
+        referrerPolicyWire: _referrerPolicyWire,
+        disabled: _disabled,
+        alternate: _alternate,
+        title: _title,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'CSSLinkHtmlTagAttributes(' +
-        'id: ${id}' +
-        ', ' +
-        'media: ${media}' +
-        ', ' +
-        'crossOrigin: ${crossOrigin}' +
-        ', ' +
-        'integrity: ${integrity}' +
-        ', ' +
-        'referrerPolicy: ${referrerPolicy}' +
-        ', ' +
-        'disabled: ${disabled}' +
-        ', ' +
-        'alternate: ${alternate}' +
-        ', ' +
-        'title: ${title})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$CSSLinkHtmlTagAttributesToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding CSSLinkHtmlTagAttributes',
+      );
     }
-    return json;
-  }
-}
-
-extension CSSLinkHtmlTagAttributesPropertyHelpers on CSSLinkHtmlTagAttributes {
-  bool get hasId {
-    return this.id?.isNotEmpty == true;
-  }
-
-  bool get noId {
-    return this.id?.isEmpty ?? true;
-  }
-
-  String get idRequired {
-    return this.id ?? (throw StateError('id is required but was null'));
-  }
-
-  bool get hasMedia {
-    return this.media?.isNotEmpty == true;
-  }
-
-  bool get noMedia {
-    return this.media?.isEmpty ?? true;
-  }
-
-  String get mediaRequired {
-    return this.media ?? (throw StateError('media is required but was null'));
-  }
-
-  bool get hasCrossOrigin {
-    return this.crossOrigin != null;
-  }
-
-  bool get noCrossOrigin {
-    return this.crossOrigin == null;
-  }
-
-  CrossOrigin get crossOriginRequired {
-    return this.crossOrigin ??
-        (throw StateError('crossOrigin is required but was null'));
+    final map = <String, Object?>{};
+    final _id = this.id;
+    if (_id != null) {
+      map['id'] = _id;
+    }
+    final _media = this.media;
+    if (_media != null) {
+      map['media'] = _media;
+    }
+    final _crossOriginWire = this.crossOriginWire;
+    if (_crossOriginWire != null) {
+      map['crossOrigin'] = _crossOriginWire;
+    }
+    final _integrity = this.integrity;
+    if (_integrity != null) {
+      map['integrity'] = _integrity;
+    }
+    final _referrerPolicyWire = this.referrerPolicyWire;
+    if (_referrerPolicyWire != null) {
+      map['referrerPolicy'] = _referrerPolicyWire;
+    }
+    final _disabled = this.disabled;
+    if (_disabled != null) {
+      map['disabled'] = _disabled;
+    }
+    final _alternate = this.alternate;
+    if (_alternate != null) {
+      map['alternate'] = _alternate;
+    }
+    final _title = this.title;
+    if (_title != null) {
+      map['title'] = _title;
+    }
+    return map;
   }
 
-  bool get isCrossOriginANONYMOUS {
-    return this.crossOrigin == CrossOrigin.ANONYMOUS;
+  static ZorphyBoundaryResult<CSSLinkHtmlTagAttributes> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return CSSLinkHtmlTagAttributes.fromWire(json);
   }
 
-  bool get isCrossOriginUSE_CREDENTIALS {
-    return this.crossOrigin == CrossOrigin.USE_CREDENTIALS;
-  }
-
-  bool get hasIntegrity {
-    return this.integrity?.isNotEmpty == true;
-  }
-
-  bool get noIntegrity {
-    return this.integrity?.isEmpty ?? true;
-  }
-
-  String get integrityRequired {
-    return this.integrity ??
-        (throw StateError('integrity is required but was null'));
-  }
-
-  bool get hasReferrerPolicy {
-    return this.referrerPolicy != null;
-  }
-
-  bool get noReferrerPolicy {
-    return this.referrerPolicy == null;
-  }
-
-  ReferrerPolicy get referrerPolicyRequired {
-    return this.referrerPolicy ??
-        (throw StateError('referrerPolicy is required but was null'));
-  }
-
-  bool get isReferrerPolicyNO_REFERRER {
-    return this.referrerPolicy == ReferrerPolicy.NO_REFERRER;
-  }
-
-  bool get isReferrerPolicyNO_REFERRER_WHEN_DOWNGRADE {
-    return this.referrerPolicy == ReferrerPolicy.NO_REFERRER_WHEN_DOWNGRADE;
-  }
-
-  bool get isReferrerPolicyORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.ORIGIN;
-  }
-
-  bool get isReferrerPolicyORIGIN_WHEN_CROSS_ORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.ORIGIN_WHEN_CROSS_ORIGIN;
-  }
-
-  bool get isReferrerPolicySAME_ORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.SAME_ORIGIN;
-  }
-
-  bool get isReferrerPolicySTRICT_ORIGIN {
-    return this.referrerPolicy == ReferrerPolicy.STRICT_ORIGIN;
-  }
-
-  bool get isReferrerPolicySTRICT_ORIGIN_WHEN_CROSS_ORIGIN {
-    return this.referrerPolicy ==
-        ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN;
-  }
-
-  bool get isReferrerPolicyUNSAFE_URL {
-    return this.referrerPolicy == ReferrerPolicy.UNSAFE_URL;
-  }
-
-  bool get hasDisabled {
-    return this.disabled != null;
-  }
-
-  bool get noDisabled {
-    return this.disabled == null;
-  }
-
-  bool get disabledRequired {
-    return this.disabled ??
-        (throw StateError('disabled is required but was null'));
-  }
-
-  bool get hasAlternate {
-    return this.alternate != null;
-  }
-
-  bool get noAlternate {
-    return this.alternate == null;
-  }
-
-  bool get alternateRequired {
-    return this.alternate ??
-        (throw StateError('alternate is required but was null'));
-  }
-
-  bool get hasTitle {
-    return this.title?.isNotEmpty == true;
-  }
-
-  bool get noTitle {
-    return this.title?.isEmpty ?? true;
-  }
-
-  String get titleRequired {
-    return this.title ?? (throw StateError('title is required but was null'));
-  }
-}
-
-extension CSSLinkHtmlTagAttributesSerialization on CSSLinkHtmlTagAttributes {
   Map<String, dynamic> toJson() {
-    return _$CSSLinkHtmlTagAttributesToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CSSLinkHtmlTagAttributes].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CSSLinkHtmlTagAttributes, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      idPointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String?),
+      ),
+      mediaPointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: mediaPointer,
+        get: (root) => root.media,
+        set: (root, value) => root.copyWith(media: value as String?),
+      ),
+      crossOriginWirePointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: crossOriginWirePointer,
+        get: (root) => root.crossOriginWire,
+        set: (root, value) => root.copyWith(crossOriginWire: value as Object?),
+      ),
+      integrityPointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: integrityPointer,
+        get: (root) => root.integrity,
+        set: (root, value) => root.copyWith(integrity: value as String?),
+      ),
+      referrerPolicyWirePointer =>
+        ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+          path: referrerPolicyWirePointer,
+          get: (root) => root.referrerPolicyWire,
+          set: (root, value) =>
+              root.copyWith(referrerPolicyWire: value as Object?),
+        ),
+      disabledPointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: disabledPointer,
+        get: (root) => root.disabled,
+        set: (root, value) => root.copyWith(disabled: value as bool?),
+      ),
+      alternatePointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: alternatePointer,
+        get: (root) => root.alternate,
+        set: (root, value) => root.copyWith(alternate: value as bool?),
+      ),
+      titlePointer => ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum CSSLinkHtmlTagAttributes$ {
-  id,
-  media,
-  crossOrigin,
-  integrity,
-  referrerPolicy,
-  disabled,
-  alternate,
-  title,
+abstract interface class CSSLinkHtmlTagAttributesCopyWith {
+  CSSLinkHtmlTagAttributes call({
+    String? id,
+    String? media,
+    Object? crossOriginWire,
+    String? integrity,
+    Object? referrerPolicyWire,
+    bool? disabled,
+    bool? alternate,
+    String? title,
+  });
 }
 
-class CSSLinkHtmlTagAttributesPatch
-    extends PatchBase<CSSLinkHtmlTagAttributes, CSSLinkHtmlTagAttributes$> {
-  CSSLinkHtmlTagAttributes applyTo(CSSLinkHtmlTagAttributes entity) {
-    return entity.patchWithCSSLinkHtmlTagAttributes(this);
-  }
+final class _CSSLinkHtmlTagAttributesCopyWith
+    implements CSSLinkHtmlTagAttributesCopyWith {
+  const _CSSLinkHtmlTagAttributesCopyWith(this._value);
 
-  CSSLinkHtmlTagAttributesPatch withId(String? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.id] = value;
-    return this;
-  }
+  final CSSLinkHtmlTagAttributes _value;
 
-  CSSLinkHtmlTagAttributesPatch withMedia(String? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.media] = value;
-    return this;
-  }
-
-  CSSLinkHtmlTagAttributesPatch withCrossOrigin(CrossOrigin? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.crossOrigin] = value;
-    return this;
-  }
-
-  CSSLinkHtmlTagAttributesPatch withIntegrity(String? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.integrity] = value;
-    return this;
-  }
-
-  CSSLinkHtmlTagAttributesPatch withReferrerPolicy(ReferrerPolicy? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.referrerPolicy] = value;
-    return this;
-  }
-
-  CSSLinkHtmlTagAttributesPatch withDisabled(bool? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.disabled] = value;
-    return this;
-  }
-
-  CSSLinkHtmlTagAttributesPatch withAlternate(bool? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.alternate] = value;
-    return this;
-  }
-
-  CSSLinkHtmlTagAttributesPatch withTitle(String? value) {
-    patchMap[CSSLinkHtmlTagAttributes$.title] = value;
-    return this;
+  @override
+  CSSLinkHtmlTagAttributes call({
+    Object? id = _sentinel,
+    Object? media = _sentinel,
+    Object? crossOriginWire = _sentinel,
+    Object? integrity = _sentinel,
+    Object? referrerPolicyWire = _sentinel,
+    Object? disabled = _sentinel,
+    Object? alternate = _sentinel,
+    Object? title = _sentinel,
+  }) {
+    _value;
+    return CSSLinkHtmlTagAttributes.fromTrusted(
+      id: _zorphyCopyWithIdentical(id, _sentinel) ? _value.id : id as String?,
+      media: _zorphyCopyWithIdentical(media, _sentinel)
+          ? _value.media
+          : media as String?,
+      crossOriginWire: _zorphyCopyWithIdentical(crossOriginWire, _sentinel)
+          ? _value.crossOriginWire
+          : crossOriginWire as Object?,
+      integrity: _zorphyCopyWithIdentical(integrity, _sentinel)
+          ? _value.integrity
+          : integrity as String?,
+      referrerPolicyWire:
+          _zorphyCopyWithIdentical(referrerPolicyWire, _sentinel)
+          ? _value.referrerPolicyWire
+          : referrerPolicyWire as Object?,
+      disabled: _zorphyCopyWithIdentical(disabled, _sentinel)
+          ? _value.disabled
+          : disabled as bool?,
+      alternate: _zorphyCopyWithIdentical(alternate, _sentinel)
+          ? _value.alternate
+          : alternate as bool?,
+      title: _zorphyCopyWithIdentical(title, _sentinel)
+          ? _value.title
+          : title as String?,
+    );
   }
 }
 
-/// Field descriptors for [CSSLinkHtmlTagAttributes] query construction
-abstract final class CSSLinkHtmlTagAttributesFields {
-  static const id = Field<CSSLinkHtmlTagAttributes, String?>('id', _$id);
+class CSSLinkHtmlTagAttributesMockData {
+  CSSLinkHtmlTagAttributesMockData._();
 
-  static const media = Field<CSSLinkHtmlTagAttributes, String?>(
-    'media',
-    _$media,
+  static CSSLinkHtmlTagAttributes single({int seed = 0, int depth = 0}) {
+    return CSSLinkHtmlTagAttributes.fromTrusted(
+      id: 'id-${seed}',
+      media: 'media-${seed}',
+      integrity: 'integrity-${seed}',
+      disabled: seed.isEven,
+      alternate: seed.isEven,
+      title: 'title-${seed}',
+    );
+  }
+
+  static CSSLinkHtmlTagAttributes? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<CSSLinkHtmlTagAttributes> list({int count = 10}) {
+    return List<CSSLinkHtmlTagAttributes>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
+  return null;
+}
 
-  static const crossOrigin = Field<CSSLinkHtmlTagAttributes, CrossOrigin?>(
-    'crossOrigin',
-    _$crossOrigin,
-  );
+/// Typed lenses over [CSSLinkHtmlTagAttributes] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CSSLinkHtmlTagAttributes.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CSSLinkHtmlTagAttributesLenses {
+  const CSSLinkHtmlTagAttributesLenses();
 
-  static const integrity = Field<CSSLinkHtmlTagAttributes, String?>(
-    'integrity',
-    _$integrity,
-  );
-
-  static const referrerPolicy =
-      Field<CSSLinkHtmlTagAttributes, ReferrerPolicy?>(
-        'referrerPolicy',
-        _$referrerPolicy,
+  ZorphyLens<CSSLinkHtmlTagAttributes, String?> get id =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, String?>(
+        path: CSSLinkHtmlTagAttributes.idPointer,
+        get: _getId,
+        set: _setId,
       );
 
-  static const disabled = Field<CSSLinkHtmlTagAttributes, bool?>(
-    'disabled',
-    _$disabled,
-  );
+  static String? _getId(CSSLinkHtmlTagAttributes root) => root.id;
 
-  static const alternate = Field<CSSLinkHtmlTagAttributes, bool?>(
-    'alternate',
-    _$alternate,
-  );
+  static CSSLinkHtmlTagAttributes _setId(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(id: value);
 
-  static const title = Field<CSSLinkHtmlTagAttributes, String?>(
-    'title',
-    _$title,
-  );
+  ZorphyLens<CSSLinkHtmlTagAttributes, String?> get media =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, String?>(
+        path: CSSLinkHtmlTagAttributes.mediaPointer,
+        get: _getMedia,
+        set: _setMedia,
+      );
 
-  static String? _$id(CSSLinkHtmlTagAttributes e) {
-    return e.id;
-  }
+  static String? _getMedia(CSSLinkHtmlTagAttributes root) => root.media;
 
-  static String? _$media(CSSLinkHtmlTagAttributes e) {
-    return e.media;
-  }
+  static CSSLinkHtmlTagAttributes _setMedia(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(media: value);
 
-  static CrossOrigin? _$crossOrigin(CSSLinkHtmlTagAttributes e) {
-    return e.crossOrigin;
-  }
+  ZorphyLens<CSSLinkHtmlTagAttributes, Object?> get crossOriginWire =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: CSSLinkHtmlTagAttributes.crossOriginWirePointer,
+        get: _getCrossOriginWire,
+        set: _setCrossOriginWire,
+      );
 
-  static String? _$integrity(CSSLinkHtmlTagAttributes e) {
-    return e.integrity;
-  }
+  static Object? _getCrossOriginWire(CSSLinkHtmlTagAttributes root) =>
+      root.crossOriginWire;
 
-  static ReferrerPolicy? _$referrerPolicy(CSSLinkHtmlTagAttributes e) {
-    return e.referrerPolicy;
-  }
+  static CSSLinkHtmlTagAttributes _setCrossOriginWire(
+    CSSLinkHtmlTagAttributes root,
+    Object? value,
+  ) => root.copyWith(crossOriginWire: value);
 
-  static bool? _$disabled(CSSLinkHtmlTagAttributes e) {
-    return e.disabled;
-  }
+  ZorphyLens<CSSLinkHtmlTagAttributes, String?> get integrity =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, String?>(
+        path: CSSLinkHtmlTagAttributes.integrityPointer,
+        get: _getIntegrity,
+        set: _setIntegrity,
+      );
 
-  static bool? _$alternate(CSSLinkHtmlTagAttributes e) {
-    return e.alternate;
-  }
+  static String? _getIntegrity(CSSLinkHtmlTagAttributes root) => root.integrity;
 
-  static String? _$title(CSSLinkHtmlTagAttributes e) {
-    return e.title;
-  }
+  static CSSLinkHtmlTagAttributes _setIntegrity(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(integrity: value);
+
+  ZorphyLens<CSSLinkHtmlTagAttributes, Object?> get referrerPolicyWire =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, Object?>(
+        path: CSSLinkHtmlTagAttributes.referrerPolicyWirePointer,
+        get: _getReferrerPolicyWire,
+        set: _setReferrerPolicyWire,
+      );
+
+  static Object? _getReferrerPolicyWire(CSSLinkHtmlTagAttributes root) =>
+      root.referrerPolicyWire;
+
+  static CSSLinkHtmlTagAttributes _setReferrerPolicyWire(
+    CSSLinkHtmlTagAttributes root,
+    Object? value,
+  ) => root.copyWith(referrerPolicyWire: value);
+
+  ZorphyLens<CSSLinkHtmlTagAttributes, bool?> get disabled =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, bool?>(
+        path: CSSLinkHtmlTagAttributes.disabledPointer,
+        get: _getDisabled,
+        set: _setDisabled,
+      );
+
+  static bool? _getDisabled(CSSLinkHtmlTagAttributes root) => root.disabled;
+
+  static CSSLinkHtmlTagAttributes _setDisabled(
+    CSSLinkHtmlTagAttributes root,
+    bool? value,
+  ) => root.copyWith(disabled: value);
+
+  ZorphyLens<CSSLinkHtmlTagAttributes, bool?> get alternate =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, bool?>(
+        path: CSSLinkHtmlTagAttributes.alternatePointer,
+        get: _getAlternate,
+        set: _setAlternate,
+      );
+
+  static bool? _getAlternate(CSSLinkHtmlTagAttributes root) => root.alternate;
+
+  static CSSLinkHtmlTagAttributes _setAlternate(
+    CSSLinkHtmlTagAttributes root,
+    bool? value,
+  ) => root.copyWith(alternate: value);
+
+  ZorphyLens<CSSLinkHtmlTagAttributes, String?> get title =>
+      const ZorphyLens<CSSLinkHtmlTagAttributes, String?>(
+        path: CSSLinkHtmlTagAttributes.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String? _getTitle(CSSLinkHtmlTagAttributes root) => root.title;
+
+  static CSSLinkHtmlTagAttributes _setTitle(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(title: value);
 }
 
-extension CSSLinkHtmlTagAttributesCompareE on CSSLinkHtmlTagAttributes {
-  Map<String, dynamic> compareToCSSLinkHtmlTagAttributes(
-    CSSLinkHtmlTagAttributes other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [CSSLinkHtmlTagAttributes] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `CSSLinkHtmlTagAttributesFields.all`.
+abstract final class CSSLinkHtmlTagAttributesFields {
+  static const ZorphyField<CSSLinkHtmlTagAttributes, String?> id =
+      ZorphyField<CSSLinkHtmlTagAttributes, String?>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: CSSLinkHtmlTagAttributes.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, String?> media =
+      ZorphyField<CSSLinkHtmlTagAttributes, String?>(
+        name: 'media',
+        jsonKey: 'media',
+        pointer: CSSLinkHtmlTagAttributes.mediaPointer,
+        get: _getMedia,
+        set: _setMedia,
+      );
 
-    if (media != other.media) {
-      diff['media'] = () => other.media;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, Object?> crossOriginWire =
+      ZorphyField<CSSLinkHtmlTagAttributes, Object?>(
+        name: 'crossOriginWire',
+        jsonKey: 'crossOrigin',
+        pointer: CSSLinkHtmlTagAttributes.crossOriginWirePointer,
+        wireName: 'crossOrigin',
+        get: _getCrossOriginWire,
+        set: _setCrossOriginWire,
+      );
 
-    if (crossOrigin != other.crossOrigin) {
-      diff['crossOrigin'] = () => other.crossOrigin;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, String?> integrity =
+      ZorphyField<CSSLinkHtmlTagAttributes, String?>(
+        name: 'integrity',
+        jsonKey: 'integrity',
+        pointer: CSSLinkHtmlTagAttributes.integrityPointer,
+        get: _getIntegrity,
+        set: _setIntegrity,
+      );
 
-    if (integrity != other.integrity) {
-      diff['integrity'] = () => other.integrity;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, Object?>
+  referrerPolicyWire = ZorphyField<CSSLinkHtmlTagAttributes, Object?>(
+    name: 'referrerPolicyWire',
+    jsonKey: 'referrerPolicy',
+    pointer: CSSLinkHtmlTagAttributes.referrerPolicyWirePointer,
+    wireName: 'referrerPolicy',
+    get: _getReferrerPolicyWire,
+    set: _setReferrerPolicyWire,
+  );
 
-    if (referrerPolicy != other.referrerPolicy) {
-      diff['referrerPolicy'] = () => other.referrerPolicy;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, bool?> disabled =
+      ZorphyField<CSSLinkHtmlTagAttributes, bool?>(
+        name: 'disabled',
+        jsonKey: 'disabled',
+        pointer: CSSLinkHtmlTagAttributes.disabledPointer,
+        get: _getDisabled,
+        set: _setDisabled,
+      );
 
-    if (disabled != other.disabled) {
-      diff['disabled'] = () => other.disabled;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, bool?> alternate =
+      ZorphyField<CSSLinkHtmlTagAttributes, bool?>(
+        name: 'alternate',
+        jsonKey: 'alternate',
+        pointer: CSSLinkHtmlTagAttributes.alternatePointer,
+        get: _getAlternate,
+        set: _setAlternate,
+      );
 
-    if (alternate != other.alternate) {
-      diff['alternate'] = () => other.alternate;
-    }
+  static const ZorphyField<CSSLinkHtmlTagAttributes, String?> title =
+      ZorphyField<CSSLinkHtmlTagAttributes, String?>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: CSSLinkHtmlTagAttributes.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
 
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<CSSLinkHtmlTagAttributes, Object?>> all =
+      List.unmodifiable([
+        id.asObject,
+        media.asObject,
+        crossOriginWire.asObject,
+        integrity.asObject,
+        referrerPolicyWire.asObject,
+        disabled.asObject,
+        alternate.asObject,
+        title.asObject,
+      ]);
+
+  static String? _getId(CSSLinkHtmlTagAttributes root) => root.id;
+
+  static CSSLinkHtmlTagAttributes _setId(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(id: value);
+
+  static String? _getMedia(CSSLinkHtmlTagAttributes root) => root.media;
+
+  static CSSLinkHtmlTagAttributes _setMedia(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(media: value);
+
+  static Object? _getCrossOriginWire(CSSLinkHtmlTagAttributes root) =>
+      root.crossOriginWire;
+
+  static CSSLinkHtmlTagAttributes _setCrossOriginWire(
+    CSSLinkHtmlTagAttributes root,
+    Object? value,
+  ) => root.copyWith(crossOriginWire: value);
+
+  static String? _getIntegrity(CSSLinkHtmlTagAttributes root) => root.integrity;
+
+  static CSSLinkHtmlTagAttributes _setIntegrity(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(integrity: value);
+
+  static Object? _getReferrerPolicyWire(CSSLinkHtmlTagAttributes root) =>
+      root.referrerPolicyWire;
+
+  static CSSLinkHtmlTagAttributes _setReferrerPolicyWire(
+    CSSLinkHtmlTagAttributes root,
+    Object? value,
+  ) => root.copyWith(referrerPolicyWire: value);
+
+  static bool? _getDisabled(CSSLinkHtmlTagAttributes root) => root.disabled;
+
+  static CSSLinkHtmlTagAttributes _setDisabled(
+    CSSLinkHtmlTagAttributes root,
+    bool? value,
+  ) => root.copyWith(disabled: value);
+
+  static bool? _getAlternate(CSSLinkHtmlTagAttributes root) => root.alternate;
+
+  static CSSLinkHtmlTagAttributes _setAlternate(
+    CSSLinkHtmlTagAttributes root,
+    bool? value,
+  ) => root.copyWith(alternate: value);
+
+  static String? _getTitle(CSSLinkHtmlTagAttributes root) => root.title;
+
+  static CSSLinkHtmlTagAttributes _setTitle(
+    CSSLinkHtmlTagAttributes root,
+    String? value,
+  ) => root.copyWith(title: value);
 }

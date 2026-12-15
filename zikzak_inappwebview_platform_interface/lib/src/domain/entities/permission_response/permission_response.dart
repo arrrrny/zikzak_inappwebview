@@ -9,32 +9,30 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'permission_response.zorphy.dart';
-part 'permission_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onPermissionRequest] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $PermissionResponse {
+abstract interface class _$PermissionResponseRich {
+  List<PermissionResourceType>? get resources;
+  PermissionResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $PermissionResponse implements _$PermissionResponseRich {
   ///Resources granted to be accessed by origin.
   ///
   ///**NOTE for iOS**: not used. The [action] taken is based on the [PermissionRequest.resources].
-  @JsonKey(
-    defaultValue: [],
-    fromJson: _resourcesFromJson,
-    toJson: _resourcesToJson,
-  )
-  List<PermissionResourceType>? get resources;
+  @ZorphyField(wireName: 'resources')
+  Object? get resourcesWire;
+
+  @override
+  List<PermissionResourceType>? get resources => resourcesWire == null ? [] : _resourcesFromJson(resourcesWire);
 
   ///Indicate the [PermissionResponseAction] to take in response of a permission request.
-  @JsonKey(
-    defaultValue: PermissionResponseAction.DENY,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  PermissionResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  PermissionResponseAction? get action => actionWire == null ? PermissionResponseAction.DENY : _actionFromJson(actionWire);
 }
 
 List<PermissionResourceType>? _resourcesFromJson(Object? value) {
@@ -45,9 +43,6 @@ List<PermissionResourceType>? _resourcesFromJson(Object? value) {
       .toList();
 }
 
-Object? _resourcesToJson(List<PermissionResourceType>? resources) =>
-    resources?.map(_resourceTypeToNative).toList();
-
 PermissionResponseAction? _actionFromJson(Object? value) {
   if (value is! int) return null;
   final index = value;
@@ -55,8 +50,6 @@ PermissionResponseAction? _actionFromJson(Object? value) {
       ? PermissionResponseAction.values[index]
       : null;
 }
-
-Object? _actionToJson(PermissionResponseAction? action) => action?.index;
 
 ///PermissionResourceType native values are platform-dependent (the old
 ///ExchangeableEnum codegen dispatched on `defaultTargetPlatform`): Android
@@ -101,42 +94,3 @@ PermissionResourceType? _resourceTypeFromNative(Object? value) {
   return null;
 }
 
-Object? _resourceTypeToNative(PermissionResourceType type) {
-  switch (defaultTargetPlatform) {
-    case TargetPlatform.android:
-      switch (type) {
-        case PermissionResourceType.CAMERA:
-          return 'android.webkit.resource.VIDEO_CAPTURE';
-        case PermissionResourceType.MICROPHONE:
-          return 'android.webkit.resource.AUDIO_CAPTURE';
-        case PermissionResourceType.MIDI_SYSEX:
-          return 'android.webkit.resource.MIDI_SYSEX';
-        case PermissionResourceType.PROTECTED_MEDIA_ID:
-          return 'android.webkit.resource.PROTECTED_MEDIA_ID';
-        case PermissionResourceType.NOTIFICATIONS:
-          return 'android.webkit.resource.NOTIFICATIONS';
-        case PermissionResourceType.CAMERA_AND_MICROPHONE:
-        case PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION:
-          return null;
-      }
-    case TargetPlatform.iOS:
-    case TargetPlatform.macOS:
-      switch (type) {
-        case PermissionResourceType.CAMERA:
-          return 0;
-        case PermissionResourceType.MICROPHONE:
-          return 1;
-        case PermissionResourceType.CAMERA_AND_MICROPHONE:
-          return 2;
-        case PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION:
-          return 'deviceOrientationAndMotion';
-        case PermissionResourceType.NOTIFICATIONS:
-          return 'notifications';
-        case PermissionResourceType.MIDI_SYSEX:
-        case PermissionResourceType.PROTECTED_MEDIA_ID:
-          return null;
-      }
-    default:
-      return null;
-  }
-}

@@ -1,46 +1,46 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'ajax_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class AjaxRequest {
-  AjaxRequest({
-    dynamic this.data,
-    String? this.method,
-    WebUri? this.url,
-    bool? this.isAsync,
-    String? this.user,
-    String? this.password,
-    bool? this.withCredentials,
-    AjaxRequestHeaders? this.headers,
-    AjaxRequestReadyState? this.readyState,
-    int? this.status,
-    WebUri? this.responseURL,
-    String? this.responseType,
-    dynamic this.response,
-    String? this.responseText,
-    String? this.responseXML,
-    String? this.statusText,
-    Map<String, dynamic>? this.responseHeaders,
-    AjaxRequestEvent? this.event,
-    AjaxRequestAction? action,
-  }) : this.action = action ?? AjaxRequestAction.PROCEED;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory AjaxRequest.fromJson(Map<String, dynamic> json) =>
-      _$AjaxRequestFromJson(json);
+final class AjaxRequest
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable, _$AjaxRequestRich {
+  const AjaxRequest.fromTrusted({
+    this.dataWire,
+    this.method,
+    this.urlWire,
+    this.isAsync,
+    this.user,
+    this.password,
+    this.withCredentials,
+    this.headersWire,
+    this.readyStateWire,
+    this.status,
+    this.responseURLWire,
+    this.responseType,
+    this.responseWire,
+    this.responseText,
+    this.responseXML,
+    this.statusText,
+    this.responseHeadersWire,
+    this.eventWire,
+    this.actionWire,
+  });
 
-  final dynamic data;
+  final Object? dataWire;
 
   final String? method;
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final bool? isAsync;
 
@@ -50,20 +50,17 @@ class AjaxRequest {
 
   final bool? withCredentials;
 
-  @JsonKey(toJson: _headersToJson, fromJson: _headersFromJson)
-  final AjaxRequestHeaders? headers;
+  final Object? headersWire;
 
-  @JsonKey(toJson: _readyStateToJson, fromJson: _readyStateFromJson)
-  final AjaxRequestReadyState? readyState;
+  final Object? readyStateWire;
 
   final int? status;
 
-  @JsonKey(toJson: _responseURLToJson, fromJson: _responseURLFromJson)
-  final WebUri? responseURL;
+  final Object? responseURLWire;
 
   final String? responseType;
 
-  final dynamic response;
+  final Object? responseWire;
 
   final String? responseText;
 
@@ -71,1065 +68,1295 @@ class AjaxRequest {
 
   final String? statusText;
 
-  @JsonKey(toJson: _responseHeadersToJson, fromJson: _responseHeadersFromJson)
-  final Map<String, dynamic>? responseHeaders;
+  final Object? responseHeadersWire;
 
-  @JsonKey(toJson: _eventToJson, fromJson: _eventFromJson)
-  final AjaxRequestEvent? event;
+  final Object? eventWire;
 
-  @JsonKey(
-    defaultValue: AjaxRequestAction.PROCEED,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final AjaxRequestAction? action;
+  final Object? actionWire;
 
-  AjaxRequest copyWith({
-    dynamic data,
-    String? method,
-    WebUri? url,
-    bool? isAsync,
-    String? user,
-    String? password,
-    bool? withCredentials,
-    AjaxRequestHeaders? headers,
-    AjaxRequestReadyState? readyState,
-    int? status,
-    WebUri? responseURL,
-    String? responseType,
-    dynamic response,
-    String? responseText,
-    String? responseXML,
-    String? statusText,
-    Map<String, dynamic>? responseHeaders,
-    AjaxRequestEvent? event,
-    AjaxRequestAction? action,
-  }) {
-    return AjaxRequest(
-      data: data ?? this.data,
-      method: method ?? this.method,
-      url: url ?? this.url,
-      isAsync: isAsync ?? this.isAsync,
-      user: user ?? this.user,
-      password: password ?? this.password,
-      withCredentials: withCredentials ?? this.withCredentials,
-      headers: headers ?? this.headers,
-      readyState: readyState ?? this.readyState,
-      status: status ?? this.status,
-      responseURL: responseURL ?? this.responseURL,
-      responseType: responseType ?? this.responseType,
-      response: response ?? this.response,
-      responseText: responseText ?? this.responseText,
-      responseXML: responseXML ?? this.responseXML,
-      statusText: statusText ?? this.statusText,
-      responseHeaders: responseHeaders ?? this.responseHeaders,
-      event: event ?? this.event,
-      action: action ?? this.action,
-    );
-  }
+  static const AjaxRequestLenses lenses = AjaxRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  AjaxRequest copyWithField<T>(Field<AjaxRequest, T> field, T value) {
-    switch (field.name) {
-      case 'data':
-        return copyWith(data: value as dynamic);
-      case 'method':
-        return copyWith(method: value as String?);
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'isAsync':
-        return copyWith(isAsync: value as bool?);
-      case 'user':
-        return copyWith(user: value as String?);
-      case 'password':
-        return copyWith(password: value as String?);
-      case 'withCredentials':
-        return copyWith(withCredentials: value as bool?);
-      case 'headers':
-        return copyWith(headers: value as AjaxRequestHeaders?);
-      case 'readyState':
-        return copyWith(readyState: value as AjaxRequestReadyState?);
-      case 'status':
-        return copyWith(status: value as int?);
-      case 'responseURL':
-        return copyWith(responseURL: value as WebUri?);
-      case 'responseType':
-        return copyWith(responseType: value as String?);
-      case 'response':
-        return copyWith(response: value as dynamic);
-      case 'responseText':
-        return copyWith(responseText: value as String?);
-      case 'responseXML':
-        return copyWith(responseXML: value as String?);
-      case 'statusText':
-        return copyWith(statusText: value as String?);
-      case 'responseHeaders':
-        return copyWith(responseHeaders: value as Map<String, dynamic>?);
-      case 'event':
-        return copyWith(event: value as AjaxRequestEvent?);
-      case 'action':
-        return copyWith(action: value as AjaxRequestAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'AjaxRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String dataWirePointer = '/data';
 
-  AjaxRequest copyWithAjaxRequest({
-    dynamic data,
-    String? method,
-    WebUri? url,
-    bool? isAsync,
-    String? user,
-    String? password,
-    bool? withCredentials,
-    AjaxRequestHeaders? headers,
-    AjaxRequestReadyState? readyState,
-    int? status,
-    WebUri? responseURL,
-    String? responseType,
-    dynamic response,
-    String? responseText,
-    String? responseXML,
-    String? statusText,
-    Map<String, dynamic>? responseHeaders,
-    AjaxRequestEvent? event,
-    AjaxRequestAction? action,
-  }) {
-    return copyWith(
-      data: data,
-      method: method,
-      url: url,
-      isAsync: isAsync,
-      user: user,
-      password: password,
-      withCredentials: withCredentials,
-      headers: headers,
-      readyState: readyState,
-      status: status,
-      responseURL: responseURL,
-      responseType: responseType,
-      response: response,
-      responseText: responseText,
-      responseXML: responseXML,
-      statusText: statusText,
-      responseHeaders: responseHeaders,
-      event: event,
-      action: action,
-    );
-  }
+  static const String methodPointer = '/method';
 
-  AjaxRequest patchWithAjaxRequest([AjaxRequestPatch? patchInput]) {
-    final _patcher = patchInput ?? AjaxRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return AjaxRequest(
-      data: _patchMap.containsKey(AjaxRequest$.data)
-          ? ((_patchMap[AjaxRequest$.data] is Function)
-                    ? _patchMap[AjaxRequest$.data](this.data)
-                    : (_patchMap[AjaxRequest$.data] is Patch)
-                    ? _patchMap[AjaxRequest$.data].applyTo(this.data)
-                    : _patchMap[AjaxRequest$.data])
-                as dynamic
-          : this.data,
-      method: _patchMap.containsKey(AjaxRequest$.method)
-          ? ((_patchMap[AjaxRequest$.method] is Function)
-                    ? _patchMap[AjaxRequest$.method](this.method)
-                    : (_patchMap[AjaxRequest$.method] is Patch)
-                    ? _patchMap[AjaxRequest$.method].applyTo(this.method)
-                    : _patchMap[AjaxRequest$.method])
-                as String?
-          : this.method,
-      url: _patchMap.containsKey(AjaxRequest$.url)
-          ? ((_patchMap[AjaxRequest$.url] is Function)
-                    ? _patchMap[AjaxRequest$.url](this.url)
-                    : (_patchMap[AjaxRequest$.url] is Patch)
-                    ? _patchMap[AjaxRequest$.url].applyTo(this.url)
-                    : _patchMap[AjaxRequest$.url])
-                as WebUri?
-          : this.url,
-      isAsync: _patchMap.containsKey(AjaxRequest$.isAsync)
-          ? ((_patchMap[AjaxRequest$.isAsync] is Function)
-                    ? _patchMap[AjaxRequest$.isAsync](this.isAsync)
-                    : (_patchMap[AjaxRequest$.isAsync] is Patch)
-                    ? _patchMap[AjaxRequest$.isAsync].applyTo(this.isAsync)
-                    : _patchMap[AjaxRequest$.isAsync])
-                as bool?
-          : this.isAsync,
-      user: _patchMap.containsKey(AjaxRequest$.user)
-          ? ((_patchMap[AjaxRequest$.user] is Function)
-                    ? _patchMap[AjaxRequest$.user](this.user)
-                    : (_patchMap[AjaxRequest$.user] is Patch)
-                    ? _patchMap[AjaxRequest$.user].applyTo(this.user)
-                    : _patchMap[AjaxRequest$.user])
-                as String?
-          : this.user,
-      password: _patchMap.containsKey(AjaxRequest$.password)
-          ? ((_patchMap[AjaxRequest$.password] is Function)
-                    ? _patchMap[AjaxRequest$.password](this.password)
-                    : (_patchMap[AjaxRequest$.password] is Patch)
-                    ? _patchMap[AjaxRequest$.password].applyTo(this.password)
-                    : _patchMap[AjaxRequest$.password])
-                as String?
-          : this.password,
-      withCredentials: _patchMap.containsKey(AjaxRequest$.withCredentials)
-          ? ((_patchMap[AjaxRequest$.withCredentials] is Function)
-                    ? _patchMap[AjaxRequest$.withCredentials](
-                        this.withCredentials,
-                      )
-                    : (_patchMap[AjaxRequest$.withCredentials] is Patch)
-                    ? _patchMap[AjaxRequest$.withCredentials].applyTo(
-                        this.withCredentials,
-                      )
-                    : _patchMap[AjaxRequest$.withCredentials])
-                as bool?
-          : this.withCredentials,
-      headers: _patchMap.containsKey(AjaxRequest$.headers)
-          ? ((_patchMap[AjaxRequest$.headers] is Function)
-                    ? _patchMap[AjaxRequest$.headers](this.headers)
-                    : (_patchMap[AjaxRequest$.headers] is Patch)
-                    ? _patchMap[AjaxRequest$.headers].applyTo(this.headers)
-                    : _patchMap[AjaxRequest$.headers])
-                as AjaxRequestHeaders?
-          : this.headers,
-      readyState: _patchMap.containsKey(AjaxRequest$.readyState)
-          ? ((_patchMap[AjaxRequest$.readyState] is Function)
-                    ? _patchMap[AjaxRequest$.readyState](this.readyState)
-                    : (_patchMap[AjaxRequest$.readyState] is Patch)
-                    ? _patchMap[AjaxRequest$.readyState].applyTo(
-                        this.readyState,
-                      )
-                    : _patchMap[AjaxRequest$.readyState])
-                as AjaxRequestReadyState?
-          : this.readyState,
-      status: _patchMap.containsKey(AjaxRequest$.status)
-          ? ((_patchMap[AjaxRequest$.status] is Function)
-                    ? _patchMap[AjaxRequest$.status](this.status)
-                    : (_patchMap[AjaxRequest$.status] is Patch)
-                    ? _patchMap[AjaxRequest$.status].applyTo(this.status)
-                    : _patchMap[AjaxRequest$.status])
-                as int?
-          : this.status,
-      responseURL: _patchMap.containsKey(AjaxRequest$.responseURL)
-          ? ((_patchMap[AjaxRequest$.responseURL] is Function)
-                    ? _patchMap[AjaxRequest$.responseURL](this.responseURL)
-                    : (_patchMap[AjaxRequest$.responseURL] is Patch)
-                    ? _patchMap[AjaxRequest$.responseURL].applyTo(
-                        this.responseURL,
-                      )
-                    : _patchMap[AjaxRequest$.responseURL])
-                as WebUri?
-          : this.responseURL,
-      responseType: _patchMap.containsKey(AjaxRequest$.responseType)
-          ? ((_patchMap[AjaxRequest$.responseType] is Function)
-                    ? _patchMap[AjaxRequest$.responseType](this.responseType)
-                    : (_patchMap[AjaxRequest$.responseType] is Patch)
-                    ? _patchMap[AjaxRequest$.responseType].applyTo(
-                        this.responseType,
-                      )
-                    : _patchMap[AjaxRequest$.responseType])
-                as String?
-          : this.responseType,
-      response: _patchMap.containsKey(AjaxRequest$.response)
-          ? ((_patchMap[AjaxRequest$.response] is Function)
-                    ? _patchMap[AjaxRequest$.response](this.response)
-                    : (_patchMap[AjaxRequest$.response] is Patch)
-                    ? _patchMap[AjaxRequest$.response].applyTo(this.response)
-                    : _patchMap[AjaxRequest$.response])
-                as dynamic
-          : this.response,
-      responseText: _patchMap.containsKey(AjaxRequest$.responseText)
-          ? ((_patchMap[AjaxRequest$.responseText] is Function)
-                    ? _patchMap[AjaxRequest$.responseText](this.responseText)
-                    : (_patchMap[AjaxRequest$.responseText] is Patch)
-                    ? _patchMap[AjaxRequest$.responseText].applyTo(
-                        this.responseText,
-                      )
-                    : _patchMap[AjaxRequest$.responseText])
-                as String?
-          : this.responseText,
-      responseXML: _patchMap.containsKey(AjaxRequest$.responseXML)
-          ? ((_patchMap[AjaxRequest$.responseXML] is Function)
-                    ? _patchMap[AjaxRequest$.responseXML](this.responseXML)
-                    : (_patchMap[AjaxRequest$.responseXML] is Patch)
-                    ? _patchMap[AjaxRequest$.responseXML].applyTo(
-                        this.responseXML,
-                      )
-                    : _patchMap[AjaxRequest$.responseXML])
-                as String?
-          : this.responseXML,
-      statusText: _patchMap.containsKey(AjaxRequest$.statusText)
-          ? ((_patchMap[AjaxRequest$.statusText] is Function)
-                    ? _patchMap[AjaxRequest$.statusText](this.statusText)
-                    : (_patchMap[AjaxRequest$.statusText] is Patch)
-                    ? _patchMap[AjaxRequest$.statusText].applyTo(
-                        this.statusText,
-                      )
-                    : _patchMap[AjaxRequest$.statusText])
-                as String?
-          : this.statusText,
-      responseHeaders: _patchMap.containsKey(AjaxRequest$.responseHeaders)
-          ? ((_patchMap[AjaxRequest$.responseHeaders] is Function)
-                    ? _patchMap[AjaxRequest$.responseHeaders](
-                        this.responseHeaders,
-                      )
-                    : (_patchMap[AjaxRequest$.responseHeaders] is Patch)
-                    ? _patchMap[AjaxRequest$.responseHeaders].applyTo(
-                        this.responseHeaders,
-                      )
-                    : _patchMap[AjaxRequest$.responseHeaders])
-                as Map<String, dynamic>?
-          : this.responseHeaders,
-      event: _patchMap.containsKey(AjaxRequest$.event)
-          ? ((_patchMap[AjaxRequest$.event] is Function)
-                    ? _patchMap[AjaxRequest$.event](this.event)
-                    : (_patchMap[AjaxRequest$.event] is Patch)
-                    ? _patchMap[AjaxRequest$.event].applyTo(this.event)
-                    : _patchMap[AjaxRequest$.event])
-                as AjaxRequestEvent?
-          : this.event,
-      action: _patchMap.containsKey(AjaxRequest$.action)
-          ? ((_patchMap[AjaxRequest$.action] is Function)
-                    ? _patchMap[AjaxRequest$.action](this.action)
-                    : (_patchMap[AjaxRequest$.action] is Patch)
-                    ? _patchMap[AjaxRequest$.action].applyTo(this.action)
-                    : _patchMap[AjaxRequest$.action])
-                as AjaxRequestAction?
-          : this.action,
-    );
-  }
+  static const String urlWirePointer = '/url';
+
+  static const String isAsyncPointer = '/isAsync';
+
+  static const String userPointer = '/user';
+
+  static const String passwordPointer = '/password';
+
+  static const String withCredentialsPointer = '/withCredentials';
+
+  static const String headersWirePointer = '/headers';
+
+  static const String readyStateWirePointer = '/readyState';
+
+  static const String statusPointer = '/status';
+
+  static const String responseURLWirePointer = '/responseURL';
+
+  static const String responseTypePointer = '/responseType';
+
+  static const String responseWirePointer = '/response';
+
+  static const String responseTextPointer = '/responseText';
+
+  static const String responseXMLPointer = '/responseXML';
+
+  static const String statusTextPointer = '/statusText';
+
+  static const String responseHeadersWirePointer = '/responseHeaders';
+
+  static const String eventWirePointer = '/event';
+
+  static const String actionWirePointer = '/action';
+
+  AjaxRequestCopyWith get copyWith => _AjaxRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is AjaxRequest &&
-        data == other.data &&
-        method == other.method &&
-        url == other.url &&
-        isAsync == other.isAsync &&
-        user == other.user &&
-        password == other.password &&
-        withCredentials == other.withCredentials &&
-        headers == other.headers &&
-        readyState == other.readyState &&
-        status == other.status &&
-        responseURL == other.responseURL &&
-        responseType == other.responseType &&
-        response == other.response &&
-        responseText == other.responseText &&
-        responseXML == other.responseXML &&
-        statusText == other.statusText &&
-        responseHeaders == other.responseHeaders &&
-        event == other.event &&
-        action == other.action;
+        this.dataWire == other.dataWire &&
+        this.method == other.method &&
+        this.urlWire == other.urlWire &&
+        this.isAsync == other.isAsync &&
+        this.user == other.user &&
+        this.password == other.password &&
+        this.withCredentials == other.withCredentials &&
+        this.headersWire == other.headersWire &&
+        this.readyStateWire == other.readyStateWire &&
+        this.status == other.status &&
+        this.responseURLWire == other.responseURLWire &&
+        this.responseType == other.responseType &&
+        this.responseWire == other.responseWire &&
+        this.responseText == other.responseText &&
+        this.responseXML == other.responseXML &&
+        this.statusText == other.statusText &&
+        this.responseHeadersWire == other.responseHeadersWire &&
+        this.eventWire == other.eventWire &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.data,
-      this.method,
-      this.url,
-      this.isAsync,
-      this.user,
-      this.password,
-      this.withCredentials,
-      this.headers,
-      this.readyState,
-      this.status,
-      this.responseURL,
-      this.responseType,
-      this.response,
-      this.responseText,
-      this.responseXML,
-      this.statusText,
-      this.responseHeaders,
-      this.event,
-      this.action,
+  int get hashCode => Object.hashAll([
+    dataWire,
+    method,
+    urlWire,
+    isAsync,
+    user,
+    password,
+    withCredentials,
+    headersWire,
+    readyStateWire,
+    status,
+    responseURLWire,
+    responseType,
+    responseWire,
+    responseText,
+    responseXML,
+    statusText,
+    responseHeadersWire,
+    eventWire,
+    actionWire,
+  ]);
+
+  @override
+  String toString() =>
+      'AjaxRequest(dataWire: ${dataWire}, method: ${method}, urlWire: ${urlWire}, isAsync: ${isAsync}, user: ${user}, password: ${password}, withCredentials: ${withCredentials}, headersWire: ${headersWire}, readyStateWire: ${readyStateWire}, status: ${status}, responseURLWire: ${responseURLWire}, responseType: ${responseType}, responseWire: ${responseWire}, responseText: ${responseText}, responseXML: ${responseXML}, statusText: ${statusText}, responseHeadersWire: ${responseHeadersWire}, eventWire: ${eventWire}, actionWire: ${actionWire})';
+
+  dynamic get data => dataWire;
+
+  WebUri? get url => _urlFromJson(urlWire);
+
+  AjaxRequestHeaders? get headers => _headersFromJson(headersWire);
+
+  AjaxRequestReadyState? get readyState => _readyStateFromJson(readyStateWire);
+
+  WebUri? get responseURL => _responseURLFromJson(responseURLWire);
+
+  dynamic get response => responseWire;
+
+  Map<String, dynamic>? get responseHeaders =>
+      _responseHeadersFromJson(responseHeadersWire);
+
+  AjaxRequestEvent? get event => _eventFromJson(eventWire);
+
+  AjaxRequestAction? get action => actionWire == null
+      ? AjaxRequestAction.PROCEED
+      : _actionFromJson(actionWire);
+
+  static ZorphyBoundaryResult<AjaxRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<AjaxRequest>(
+        targetType: 'AjaxRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'data',
+          'method',
+          'url',
+          'isAsync',
+          'user',
+          'password',
+          'withCredentials',
+          'headers',
+          'readyState',
+          'status',
+          'responseURL',
+          'responseType',
+          'response',
+          'responseText',
+          'responseXML',
+          'statusText',
+          'responseHeaders',
+          'event',
+          'action',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_dataWire = rawMap['data'];
+    Object? _dataWire;
+    if (raw_dataWire != null) {
+      _dataWire = _boundaryAs<Object>(
+        raw_dataWire,
+        dataWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_method = rawMap['method'];
+    String? _method;
+    if (raw_method != null) {
+      _method = _boundaryAs<String>(raw_method, methodPointer, violations);
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_isAsync = rawMap['isAsync'];
+    bool? _isAsync;
+    if (raw_isAsync != null) {
+      _isAsync = _boundaryAs<bool>(raw_isAsync, isAsyncPointer, violations);
+    }
+    final Object? raw_user = rawMap['user'];
+    String? _user;
+    if (raw_user != null) {
+      _user = _boundaryAs<String>(raw_user, userPointer, violations);
+    }
+    final Object? raw_password = rawMap['password'];
+    String? _password;
+    if (raw_password != null) {
+      _password = _boundaryAs<String>(
+        raw_password,
+        passwordPointer,
+        violations,
+      );
+    }
+    final Object? raw_withCredentials = rawMap['withCredentials'];
+    bool? _withCredentials;
+    if (raw_withCredentials != null) {
+      _withCredentials = _boundaryAs<bool>(
+        raw_withCredentials,
+        withCredentialsPointer,
+        violations,
+      );
+    }
+    final Object? raw_headersWire = rawMap['headers'];
+    Object? _headersWire;
+    if (raw_headersWire != null) {
+      _headersWire = _boundaryAs<Object>(
+        raw_headersWire,
+        headersWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_readyStateWire = rawMap['readyState'];
+    Object? _readyStateWire;
+    if (raw_readyStateWire != null) {
+      _readyStateWire = _boundaryAs<Object>(
+        raw_readyStateWire,
+        readyStateWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_status = rawMap['status'];
+    int? _status;
+    if (raw_status != null) {
+      _status = _boundaryAs<int>(raw_status, statusPointer, violations);
+    }
+    final Object? raw_responseURLWire = rawMap['responseURL'];
+    Object? _responseURLWire;
+    if (raw_responseURLWire != null) {
+      _responseURLWire = _boundaryAs<Object>(
+        raw_responseURLWire,
+        responseURLWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_responseType = rawMap['responseType'];
+    String? _responseType;
+    if (raw_responseType != null) {
+      _responseType = _boundaryAs<String>(
+        raw_responseType,
+        responseTypePointer,
+        violations,
+      );
+    }
+    final Object? raw_responseWire = rawMap['response'];
+    Object? _responseWire;
+    if (raw_responseWire != null) {
+      _responseWire = _boundaryAs<Object>(
+        raw_responseWire,
+        responseWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_responseText = rawMap['responseText'];
+    String? _responseText;
+    if (raw_responseText != null) {
+      _responseText = _boundaryAs<String>(
+        raw_responseText,
+        responseTextPointer,
+        violations,
+      );
+    }
+    final Object? raw_responseXML = rawMap['responseXML'];
+    String? _responseXML;
+    if (raw_responseXML != null) {
+      _responseXML = _boundaryAs<String>(
+        raw_responseXML,
+        responseXMLPointer,
+        violations,
+      );
+    }
+    final Object? raw_statusText = rawMap['statusText'];
+    String? _statusText;
+    if (raw_statusText != null) {
+      _statusText = _boundaryAs<String>(
+        raw_statusText,
+        statusTextPointer,
+        violations,
+      );
+    }
+    final Object? raw_responseHeadersWire = rawMap['responseHeaders'];
+    Object? _responseHeadersWire;
+    if (raw_responseHeadersWire != null) {
+      _responseHeadersWire = _boundaryAs<Object>(
+        raw_responseHeadersWire,
+        responseHeadersWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_eventWire = rawMap['event'];
+    Object? _eventWire;
+    if (raw_eventWire != null) {
+      _eventWire = _boundaryAs<Object>(
+        raw_eventWire,
+        eventWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<AjaxRequest>(
+        targetType: 'AjaxRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<AjaxRequest>(
+      AjaxRequest.fromTrusted(
+        dataWire: _dataWire,
+        method: _method,
+        urlWire: _urlWire,
+        isAsync: _isAsync,
+        user: _user,
+        password: _password,
+        withCredentials: _withCredentials,
+        headersWire: _headersWire,
+        readyStateWire: _readyStateWire,
+        status: _status,
+        responseURLWire: _responseURLWire,
+        responseType: _responseType,
+        responseWire: _responseWire,
+        responseText: _responseText,
+        responseXML: _responseXML,
+        statusText: _statusText,
+        responseHeadersWire: _responseHeadersWire,
+        eventWire: _eventWire,
+        actionWire: _actionWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'AjaxRequest(' +
-        'data: ${data}' +
-        ', ' +
-        'method: ${method}' +
-        ', ' +
-        'url: ${url}' +
-        ', ' +
-        'isAsync: ${isAsync}' +
-        ', ' +
-        'user: ${user}' +
-        ', ' +
-        'password: ${password}' +
-        ', ' +
-        'withCredentials: ${withCredentials}' +
-        ', ' +
-        'headers: ${headers}' +
-        ', ' +
-        'readyState: ${readyState}' +
-        ', ' +
-        'status: ${status}' +
-        ', ' +
-        'responseURL: ${responseURL}' +
-        ', ' +
-        'responseType: ${responseType}' +
-        ', ' +
-        'response: ${response}' +
-        ', ' +
-        'responseText: ${responseText}' +
-        ', ' +
-        'responseXML: ${responseXML}' +
-        ', ' +
-        'statusText: ${statusText}' +
-        ', ' +
-        'responseHeaders: ${responseHeaders}' +
-        ', ' +
-        'event: ${event}' +
-        ', ' +
-        'action: ${action})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$AjaxRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding AjaxRequest',
+      );
     }
-    return json;
-  }
-}
-
-extension AjaxRequestPropertyHelpers on AjaxRequest {
-  bool get hasMethod {
-    return this.method?.isNotEmpty == true;
-  }
-
-  bool get noMethod {
-    return this.method?.isEmpty ?? true;
-  }
-
-  String get methodRequired {
-    return this.method ?? (throw StateError('method is required but was null'));
-  }
-
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasIsAsync {
-    return this.isAsync != null;
-  }
-
-  bool get noIsAsync {
-    return this.isAsync == null;
-  }
-
-  bool get isAsyncRequired {
-    return this.isAsync ??
-        (throw StateError('isAsync is required but was null'));
-  }
-
-  bool get hasUser {
-    return this.user?.isNotEmpty == true;
-  }
-
-  bool get noUser {
-    return this.user?.isEmpty ?? true;
-  }
-
-  String get userRequired {
-    return this.user ?? (throw StateError('user is required but was null'));
-  }
-
-  bool get hasPassword {
-    return this.password?.isNotEmpty == true;
-  }
-
-  bool get noPassword {
-    return this.password?.isEmpty ?? true;
-  }
-
-  String get passwordRequired {
-    return this.password ??
-        (throw StateError('password is required but was null'));
-  }
-
-  bool get hasWithCredentials {
-    return this.withCredentials != null;
-  }
-
-  bool get noWithCredentials {
-    return this.withCredentials == null;
-  }
-
-  bool get withCredentialsRequired {
-    return this.withCredentials ??
-        (throw StateError('withCredentials is required but was null'));
-  }
-
-  bool get hasHeaders {
-    return this.headers != null;
+    final map = <String, Object?>{};
+    final _dataWire = this.dataWire;
+    if (_dataWire != null) {
+      map['data'] = _dataWire;
+    }
+    final _method = this.method;
+    if (_method != null) {
+      map['method'] = _method;
+    }
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _isAsync = this.isAsync;
+    if (_isAsync != null) {
+      map['isAsync'] = _isAsync;
+    }
+    final _user = this.user;
+    if (_user != null) {
+      map['user'] = _user;
+    }
+    final _password = this.password;
+    if (_password != null) {
+      map['password'] = _password;
+    }
+    final _withCredentials = this.withCredentials;
+    if (_withCredentials != null) {
+      map['withCredentials'] = _withCredentials;
+    }
+    final _headersWire = this.headersWire;
+    if (_headersWire != null) {
+      map['headers'] = _headersWire;
+    }
+    final _readyStateWire = this.readyStateWire;
+    if (_readyStateWire != null) {
+      map['readyState'] = _readyStateWire;
+    }
+    final _status = this.status;
+    if (_status != null) {
+      map['status'] = _status;
+    }
+    final _responseURLWire = this.responseURLWire;
+    if (_responseURLWire != null) {
+      map['responseURL'] = _responseURLWire;
+    }
+    final _responseType = this.responseType;
+    if (_responseType != null) {
+      map['responseType'] = _responseType;
+    }
+    final _responseWire = this.responseWire;
+    if (_responseWire != null) {
+      map['response'] = _responseWire;
+    }
+    final _responseText = this.responseText;
+    if (_responseText != null) {
+      map['responseText'] = _responseText;
+    }
+    final _responseXML = this.responseXML;
+    if (_responseXML != null) {
+      map['responseXML'] = _responseXML;
+    }
+    final _statusText = this.statusText;
+    if (_statusText != null) {
+      map['statusText'] = _statusText;
+    }
+    final _responseHeadersWire = this.responseHeadersWire;
+    if (_responseHeadersWire != null) {
+      map['responseHeaders'] = _responseHeadersWire;
+    }
+    final _eventWire = this.eventWire;
+    if (_eventWire != null) {
+      map['event'] = _eventWire;
+    }
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get noHeaders {
-    return this.headers == null;
+  static ZorphyBoundaryResult<AjaxRequest> fromJson(Map<String, dynamic> json) {
+    return AjaxRequest.fromWire(json);
   }
 
-  AjaxRequestHeaders get headersRequired {
-    return this.headers ??
-        (throw StateError('headers is required but was null'));
-  }
-
-  bool get hasReadyState {
-    return this.readyState != null;
-  }
-
-  bool get noReadyState {
-    return this.readyState == null;
-  }
-
-  AjaxRequestReadyState get readyStateRequired {
-    return this.readyState ??
-        (throw StateError('readyState is required but was null'));
-  }
-
-  bool get isReadyStateUNSENT {
-    return this.readyState == AjaxRequestReadyState.UNSENT;
-  }
-
-  bool get isReadyStateOPENED {
-    return this.readyState == AjaxRequestReadyState.OPENED;
-  }
-
-  bool get isReadyStateHEADERS_RECEIVED {
-    return this.readyState == AjaxRequestReadyState.HEADERS_RECEIVED;
-  }
-
-  bool get isReadyStateLOADING {
-    return this.readyState == AjaxRequestReadyState.LOADING;
-  }
-
-  bool get isReadyStateDONE {
-    return this.readyState == AjaxRequestReadyState.DONE;
-  }
-
-  bool get hasStatus {
-    return this.status != null;
-  }
-
-  bool get noStatus {
-    return this.status == null;
-  }
-
-  int get statusRequired {
-    return this.status ?? (throw StateError('status is required but was null'));
-  }
-
-  bool get hasResponseURL {
-    return this.responseURL != null;
-  }
-
-  bool get noResponseURL {
-    return this.responseURL == null;
-  }
-
-  WebUri get responseURLRequired {
-    return this.responseURL ??
-        (throw StateError('responseURL is required but was null'));
-  }
-
-  bool get hasResponseType {
-    return this.responseType?.isNotEmpty == true;
-  }
-
-  bool get noResponseType {
-    return this.responseType?.isEmpty ?? true;
-  }
-
-  String get responseTypeRequired {
-    return this.responseType ??
-        (throw StateError('responseType is required but was null'));
-  }
-
-  bool get hasResponseText {
-    return this.responseText?.isNotEmpty == true;
-  }
-
-  bool get noResponseText {
-    return this.responseText?.isEmpty ?? true;
-  }
-
-  String get responseTextRequired {
-    return this.responseText ??
-        (throw StateError('responseText is required but was null'));
-  }
-
-  bool get hasResponseXML {
-    return this.responseXML?.isNotEmpty == true;
-  }
-
-  bool get noResponseXML {
-    return this.responseXML?.isEmpty ?? true;
-  }
-
-  String get responseXMLRequired {
-    return this.responseXML ??
-        (throw StateError('responseXML is required but was null'));
-  }
-
-  bool get hasStatusText {
-    return this.statusText?.isNotEmpty == true;
-  }
-
-  bool get noStatusText {
-    return this.statusText?.isEmpty ?? true;
-  }
-
-  String get statusTextRequired {
-    return this.statusText ??
-        (throw StateError('statusText is required but was null'));
-  }
-
-  Map<String, dynamic> get responseHeadersRequired {
-    return this.responseHeaders ??
-        (throw StateError('responseHeaders is required but was null'));
-  }
-
-  bool get hasResponseHeaders {
-    return this.responseHeaders?.isNotEmpty ?? false;
-  }
-
-  bool get noResponseHeaders {
-    return this.responseHeaders?.isEmpty ?? true;
-  }
-
-  bool get hasEvent {
-    return this.event != null;
-  }
-
-  bool get noEvent {
-    return this.event == null;
-  }
-
-  AjaxRequestEvent get eventRequired {
-    return this.event ?? (throw StateError('event is required but was null'));
-  }
-
-  bool get hasAction {
-    return this.action != null;
-  }
-
-  bool get noAction {
-    return this.action == null;
-  }
-
-  AjaxRequestAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionABORT {
-    return this.action == AjaxRequestAction.ABORT;
-  }
-
-  bool get isActionPROCEED {
-    return this.action == AjaxRequestAction.PROCEED;
-  }
-}
-
-extension AjaxRequestSerialization on AjaxRequest {
   Map<String, dynamic> toJson() {
-    return _$AjaxRequestToJson(this);
-  }
-}
-
-enum AjaxRequest$ {
-  data,
-  method,
-  url,
-  isAsync,
-  user,
-  password,
-  withCredentials,
-  headers,
-  readyState,
-  status,
-  responseURL,
-  responseType,
-  response,
-  responseText,
-  responseXML,
-  statusText,
-  responseHeaders,
-  event,
-  action,
-}
-
-class AjaxRequestPatch extends PatchBase<AjaxRequest, AjaxRequest$> {
-  AjaxRequest applyTo(AjaxRequest entity) {
-    return entity.patchWithAjaxRequest(this);
+    return toWire();
   }
 
-  AjaxRequestPatch withData(dynamic value) {
-    patchMap[AjaxRequest$.data] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withMethod(String? value) {
-    patchMap[AjaxRequest$.method] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withUrl(WebUri? value) {
-    patchMap[AjaxRequest$.url] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withIsAsync(bool? value) {
-    patchMap[AjaxRequest$.isAsync] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withUser(String? value) {
-    patchMap[AjaxRequest$.user] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withPassword(String? value) {
-    patchMap[AjaxRequest$.password] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withWithCredentials(bool? value) {
-    patchMap[AjaxRequest$.withCredentials] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withHeaders(AjaxRequestHeaders? value) {
-    patchMap[AjaxRequest$.headers] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withReadyState(AjaxRequestReadyState? value) {
-    patchMap[AjaxRequest$.readyState] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withStatus(int? value) {
-    patchMap[AjaxRequest$.status] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withResponseURL(WebUri? value) {
-    patchMap[AjaxRequest$.responseURL] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withResponseType(String? value) {
-    patchMap[AjaxRequest$.responseType] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withResponse(dynamic value) {
-    patchMap[AjaxRequest$.response] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withResponseText(String? value) {
-    patchMap[AjaxRequest$.responseText] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withResponseXML(String? value) {
-    patchMap[AjaxRequest$.responseXML] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withStatusText(String? value) {
-    patchMap[AjaxRequest$.statusText] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withResponseHeaders(Map<String, dynamic>? value) {
-    patchMap[AjaxRequest$.responseHeaders] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withEvent(AjaxRequestEvent? value) {
-    patchMap[AjaxRequest$.event] = value;
-    return this;
-  }
-
-  AjaxRequestPatch withEventPatch(AjaxRequestEventPatch patch) {
-    patchMap[AjaxRequest$.event] = patch;
-    return this;
-  }
-
-  AjaxRequestPatch withEventPatchFunc(
-    AjaxRequestEventPatch Function(AjaxRequestEventPatch) patch,
-  ) {
-    patchMap[AjaxRequest$.event] = (dynamic current) {
-      var currentPatch = AjaxRequestEventPatch();
-      return patch(currentPatch).applyTo(current as AjaxRequestEvent);
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AjaxRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AjaxRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dataWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: dataWirePointer,
+        get: (root) => root.dataWire,
+        set: (root, value) => root.copyWith(dataWire: value as Object?),
+      ),
+      methodPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: methodPointer,
+        get: (root) => root.method,
+        set: (root, value) => root.copyWith(method: value as String?),
+      ),
+      urlWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      isAsyncPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: isAsyncPointer,
+        get: (root) => root.isAsync,
+        set: (root, value) => root.copyWith(isAsync: value as bool?),
+      ),
+      userPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: userPointer,
+        get: (root) => root.user,
+        set: (root, value) => root.copyWith(user: value as String?),
+      ),
+      passwordPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: passwordPointer,
+        get: (root) => root.password,
+        set: (root, value) => root.copyWith(password: value as String?),
+      ),
+      withCredentialsPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: withCredentialsPointer,
+        get: (root) => root.withCredentials,
+        set: (root, value) => root.copyWith(withCredentials: value as bool?),
+      ),
+      headersWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: headersWirePointer,
+        get: (root) => root.headersWire,
+        set: (root, value) => root.copyWith(headersWire: value as Object?),
+      ),
+      readyStateWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: readyStateWirePointer,
+        get: (root) => root.readyStateWire,
+        set: (root, value) => root.copyWith(readyStateWire: value as Object?),
+      ),
+      statusPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: statusPointer,
+        get: (root) => root.status,
+        set: (root, value) => root.copyWith(status: value as int?),
+      ),
+      responseURLWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: responseURLWirePointer,
+        get: (root) => root.responseURLWire,
+        set: (root, value) => root.copyWith(responseURLWire: value as Object?),
+      ),
+      responseTypePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: responseTypePointer,
+        get: (root) => root.responseType,
+        set: (root, value) => root.copyWith(responseType: value as String?),
+      ),
+      responseWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: responseWirePointer,
+        get: (root) => root.responseWire,
+        set: (root, value) => root.copyWith(responseWire: value as Object?),
+      ),
+      responseTextPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: responseTextPointer,
+        get: (root) => root.responseText,
+        set: (root, value) => root.copyWith(responseText: value as String?),
+      ),
+      responseXMLPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: responseXMLPointer,
+        get: (root) => root.responseXML,
+        set: (root, value) => root.copyWith(responseXML: value as String?),
+      ),
+      statusTextPointer => ZorphyLens<AjaxRequest, Object?>(
+        path: statusTextPointer,
+        get: (root) => root.statusText,
+        set: (root, value) => root.copyWith(statusText: value as String?),
+      ),
+      responseHeadersWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: responseHeadersWirePointer,
+        get: (root) => root.responseHeadersWire,
+        set: (root, value) =>
+            root.copyWith(responseHeadersWire: value as Object?),
+      ),
+      eventWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: eventWirePointer,
+        get: (root) => root.eventWire,
+        set: (root, value) => root.copyWith(eventWire: value as Object?),
+      ),
+      actionWirePointer => ZorphyLens<AjaxRequest, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  AjaxRequestPatch withAction(AjaxRequestAction? value) {
-    patchMap[AjaxRequest$.action] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [AjaxRequest] query construction
+abstract interface class AjaxRequestCopyWith {
+  AjaxRequest call({
+    Object? dataWire,
+    String? method,
+    Object? urlWire,
+    bool? isAsync,
+    String? user,
+    String? password,
+    bool? withCredentials,
+    Object? headersWire,
+    Object? readyStateWire,
+    int? status,
+    Object? responseURLWire,
+    String? responseType,
+    Object? responseWire,
+    String? responseText,
+    String? responseXML,
+    String? statusText,
+    Object? responseHeadersWire,
+    Object? eventWire,
+    Object? actionWire,
+  });
+}
+
+final class _AjaxRequestCopyWith implements AjaxRequestCopyWith {
+  const _AjaxRequestCopyWith(this._value);
+
+  final AjaxRequest _value;
+
+  @override
+  AjaxRequest call({
+    Object? dataWire = _sentinel,
+    Object? method = _sentinel,
+    Object? urlWire = _sentinel,
+    Object? isAsync = _sentinel,
+    Object? user = _sentinel,
+    Object? password = _sentinel,
+    Object? withCredentials = _sentinel,
+    Object? headersWire = _sentinel,
+    Object? readyStateWire = _sentinel,
+    Object? status = _sentinel,
+    Object? responseURLWire = _sentinel,
+    Object? responseType = _sentinel,
+    Object? responseWire = _sentinel,
+    Object? responseText = _sentinel,
+    Object? responseXML = _sentinel,
+    Object? statusText = _sentinel,
+    Object? responseHeadersWire = _sentinel,
+    Object? eventWire = _sentinel,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return AjaxRequest.fromTrusted(
+      dataWire: _zorphyCopyWithIdentical(dataWire, _sentinel)
+          ? _value.dataWire
+          : dataWire as Object?,
+      method: _zorphyCopyWithIdentical(method, _sentinel)
+          ? _value.method
+          : method as String?,
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      isAsync: _zorphyCopyWithIdentical(isAsync, _sentinel)
+          ? _value.isAsync
+          : isAsync as bool?,
+      user: _zorphyCopyWithIdentical(user, _sentinel)
+          ? _value.user
+          : user as String?,
+      password: _zorphyCopyWithIdentical(password, _sentinel)
+          ? _value.password
+          : password as String?,
+      withCredentials: _zorphyCopyWithIdentical(withCredentials, _sentinel)
+          ? _value.withCredentials
+          : withCredentials as bool?,
+      headersWire: _zorphyCopyWithIdentical(headersWire, _sentinel)
+          ? _value.headersWire
+          : headersWire as Object?,
+      readyStateWire: _zorphyCopyWithIdentical(readyStateWire, _sentinel)
+          ? _value.readyStateWire
+          : readyStateWire as Object?,
+      status: _zorphyCopyWithIdentical(status, _sentinel)
+          ? _value.status
+          : status as int?,
+      responseURLWire: _zorphyCopyWithIdentical(responseURLWire, _sentinel)
+          ? _value.responseURLWire
+          : responseURLWire as Object?,
+      responseType: _zorphyCopyWithIdentical(responseType, _sentinel)
+          ? _value.responseType
+          : responseType as String?,
+      responseWire: _zorphyCopyWithIdentical(responseWire, _sentinel)
+          ? _value.responseWire
+          : responseWire as Object?,
+      responseText: _zorphyCopyWithIdentical(responseText, _sentinel)
+          ? _value.responseText
+          : responseText as String?,
+      responseXML: _zorphyCopyWithIdentical(responseXML, _sentinel)
+          ? _value.responseXML
+          : responseXML as String?,
+      statusText: _zorphyCopyWithIdentical(statusText, _sentinel)
+          ? _value.statusText
+          : statusText as String?,
+      responseHeadersWire:
+          _zorphyCopyWithIdentical(responseHeadersWire, _sentinel)
+          ? _value.responseHeadersWire
+          : responseHeadersWire as Object?,
+      eventWire: _zorphyCopyWithIdentical(eventWire, _sentinel)
+          ? _value.eventWire
+          : eventWire as Object?,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
+  }
+}
+
+class AjaxRequestMockData {
+  AjaxRequestMockData._();
+
+  static AjaxRequest single({int seed = 0, int depth = 0}) {
+    return AjaxRequest.fromTrusted(
+      method: 'method-${seed}',
+      isAsync: seed.isEven,
+      user: 'user-${seed}',
+      password: 'password-${seed}',
+      withCredentials: seed.isEven,
+      status: seed % 97 + 746,
+      responseType: 'responsetype-${seed}',
+      responseText: 'responsetext-${seed}',
+      responseXML: 'responsexml-${seed}',
+      statusText: 'statustext-${seed}',
+    );
+  }
+
+  static AjaxRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<AjaxRequest> list({int count = 10}) {
+    return List<AjaxRequest>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [AjaxRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AjaxRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AjaxRequestLenses {
+  const AjaxRequestLenses();
+
+  ZorphyLens<AjaxRequest, Object?> get dataWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.dataWirePointer,
+        get: _getDataWire,
+        set: _setDataWire,
+      );
+
+  static Object? _getDataWire(AjaxRequest root) => root.dataWire;
+
+  static AjaxRequest _setDataWire(AjaxRequest root, Object? value) =>
+      root.copyWith(dataWire: value);
+
+  ZorphyLens<AjaxRequest, String?> get method =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
+
+  static String? _getMethod(AjaxRequest root) => root.method;
+
+  static AjaxRequest _setMethod(AjaxRequest root, String? value) =>
+      root.copyWith(method: value);
+
+  ZorphyLens<AjaxRequest, Object?> get urlWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(AjaxRequest root) => root.urlWire;
+
+  static AjaxRequest _setUrlWire(AjaxRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<AjaxRequest, bool?> get isAsync =>
+      const ZorphyLens<AjaxRequest, bool?>(
+        path: AjaxRequest.isAsyncPointer,
+        get: _getIsAsync,
+        set: _setIsAsync,
+      );
+
+  static bool? _getIsAsync(AjaxRequest root) => root.isAsync;
+
+  static AjaxRequest _setIsAsync(AjaxRequest root, bool? value) =>
+      root.copyWith(isAsync: value);
+
+  ZorphyLens<AjaxRequest, String?> get user =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.userPointer,
+        get: _getUser,
+        set: _setUser,
+      );
+
+  static String? _getUser(AjaxRequest root) => root.user;
+
+  static AjaxRequest _setUser(AjaxRequest root, String? value) =>
+      root.copyWith(user: value);
+
+  ZorphyLens<AjaxRequest, String?> get password =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
+
+  static String? _getPassword(AjaxRequest root) => root.password;
+
+  static AjaxRequest _setPassword(AjaxRequest root, String? value) =>
+      root.copyWith(password: value);
+
+  ZorphyLens<AjaxRequest, bool?> get withCredentials =>
+      const ZorphyLens<AjaxRequest, bool?>(
+        path: AjaxRequest.withCredentialsPointer,
+        get: _getWithCredentials,
+        set: _setWithCredentials,
+      );
+
+  static bool? _getWithCredentials(AjaxRequest root) => root.withCredentials;
+
+  static AjaxRequest _setWithCredentials(AjaxRequest root, bool? value) =>
+      root.copyWith(withCredentials: value);
+
+  ZorphyLens<AjaxRequest, Object?> get headersWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.headersWirePointer,
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
+
+  static Object? _getHeadersWire(AjaxRequest root) => root.headersWire;
+
+  static AjaxRequest _setHeadersWire(AjaxRequest root, Object? value) =>
+      root.copyWith(headersWire: value);
+
+  ZorphyLens<AjaxRequest, Object?> get readyStateWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.readyStateWirePointer,
+        get: _getReadyStateWire,
+        set: _setReadyStateWire,
+      );
+
+  static Object? _getReadyStateWire(AjaxRequest root) => root.readyStateWire;
+
+  static AjaxRequest _setReadyStateWire(AjaxRequest root, Object? value) =>
+      root.copyWith(readyStateWire: value);
+
+  ZorphyLens<AjaxRequest, int?> get status =>
+      const ZorphyLens<AjaxRequest, int?>(
+        path: AjaxRequest.statusPointer,
+        get: _getStatus,
+        set: _setStatus,
+      );
+
+  static int? _getStatus(AjaxRequest root) => root.status;
+
+  static AjaxRequest _setStatus(AjaxRequest root, int? value) =>
+      root.copyWith(status: value);
+
+  ZorphyLens<AjaxRequest, Object?> get responseURLWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.responseURLWirePointer,
+        get: _getResponseURLWire,
+        set: _setResponseURLWire,
+      );
+
+  static Object? _getResponseURLWire(AjaxRequest root) => root.responseURLWire;
+
+  static AjaxRequest _setResponseURLWire(AjaxRequest root, Object? value) =>
+      root.copyWith(responseURLWire: value);
+
+  ZorphyLens<AjaxRequest, String?> get responseType =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.responseTypePointer,
+        get: _getResponseType,
+        set: _setResponseType,
+      );
+
+  static String? _getResponseType(AjaxRequest root) => root.responseType;
+
+  static AjaxRequest _setResponseType(AjaxRequest root, String? value) =>
+      root.copyWith(responseType: value);
+
+  ZorphyLens<AjaxRequest, Object?> get responseWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.responseWirePointer,
+        get: _getResponseWire,
+        set: _setResponseWire,
+      );
+
+  static Object? _getResponseWire(AjaxRequest root) => root.responseWire;
+
+  static AjaxRequest _setResponseWire(AjaxRequest root, Object? value) =>
+      root.copyWith(responseWire: value);
+
+  ZorphyLens<AjaxRequest, String?> get responseText =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.responseTextPointer,
+        get: _getResponseText,
+        set: _setResponseText,
+      );
+
+  static String? _getResponseText(AjaxRequest root) => root.responseText;
+
+  static AjaxRequest _setResponseText(AjaxRequest root, String? value) =>
+      root.copyWith(responseText: value);
+
+  ZorphyLens<AjaxRequest, String?> get responseXML =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.responseXMLPointer,
+        get: _getResponseXML,
+        set: _setResponseXML,
+      );
+
+  static String? _getResponseXML(AjaxRequest root) => root.responseXML;
+
+  static AjaxRequest _setResponseXML(AjaxRequest root, String? value) =>
+      root.copyWith(responseXML: value);
+
+  ZorphyLens<AjaxRequest, String?> get statusText =>
+      const ZorphyLens<AjaxRequest, String?>(
+        path: AjaxRequest.statusTextPointer,
+        get: _getStatusText,
+        set: _setStatusText,
+      );
+
+  static String? _getStatusText(AjaxRequest root) => root.statusText;
+
+  static AjaxRequest _setStatusText(AjaxRequest root, String? value) =>
+      root.copyWith(statusText: value);
+
+  ZorphyLens<AjaxRequest, Object?> get responseHeadersWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.responseHeadersWirePointer,
+        get: _getResponseHeadersWire,
+        set: _setResponseHeadersWire,
+      );
+
+  static Object? _getResponseHeadersWire(AjaxRequest root) =>
+      root.responseHeadersWire;
+
+  static AjaxRequest _setResponseHeadersWire(AjaxRequest root, Object? value) =>
+      root.copyWith(responseHeadersWire: value);
+
+  ZorphyLens<AjaxRequest, Object?> get eventWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.eventWirePointer,
+        get: _getEventWire,
+        set: _setEventWire,
+      );
+
+  static Object? _getEventWire(AjaxRequest root) => root.eventWire;
+
+  static AjaxRequest _setEventWire(AjaxRequest root, Object? value) =>
+      root.copyWith(eventWire: value);
+
+  ZorphyLens<AjaxRequest, Object?> get actionWire =>
+      const ZorphyLens<AjaxRequest, Object?>(
+        path: AjaxRequest.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(AjaxRequest root) => root.actionWire;
+
+  static AjaxRequest _setActionWire(AjaxRequest root, Object? value) =>
+      root.copyWith(actionWire: value);
+}
+
+/// Typed field descriptors over [AjaxRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `AjaxRequestFields.all`.
 abstract final class AjaxRequestFields {
-  static const data = Field<AjaxRequest, dynamic>('data', _$data);
+  static const ZorphyField<AjaxRequest, Object?> dataWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'dataWire',
+        jsonKey: 'data',
+        pointer: AjaxRequest.dataWirePointer,
+        wireName: 'data',
+        get: _getDataWire,
+        set: _setDataWire,
+      );
 
-  static const method = Field<AjaxRequest, String?>('method', _$method);
+  static const ZorphyField<AjaxRequest, String?> method =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'method',
+        jsonKey: 'method',
+        pointer: AjaxRequest.methodPointer,
+        get: _getMethod,
+        set: _setMethod,
+      );
 
-  static const url = Field<AjaxRequest, WebUri?>('url', _$url);
+  static const ZorphyField<AjaxRequest, Object?> urlWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: AjaxRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-  static const isAsync = Field<AjaxRequest, bool?>('isAsync', _$isAsync);
+  static const ZorphyField<AjaxRequest, bool?> isAsync =
+      ZorphyField<AjaxRequest, bool?>(
+        name: 'isAsync',
+        jsonKey: 'isAsync',
+        pointer: AjaxRequest.isAsyncPointer,
+        get: _getIsAsync,
+        set: _setIsAsync,
+      );
 
-  static const user = Field<AjaxRequest, String?>('user', _$user);
+  static const ZorphyField<AjaxRequest, String?> user =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'user',
+        jsonKey: 'user',
+        pointer: AjaxRequest.userPointer,
+        get: _getUser,
+        set: _setUser,
+      );
 
-  static const password = Field<AjaxRequest, String?>('password', _$password);
+  static const ZorphyField<AjaxRequest, String?> password =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'password',
+        jsonKey: 'password',
+        pointer: AjaxRequest.passwordPointer,
+        get: _getPassword,
+        set: _setPassword,
+      );
 
-  static const withCredentials = Field<AjaxRequest, bool?>(
-    'withCredentials',
-    _$withCredentials,
-  );
+  static const ZorphyField<AjaxRequest, bool?> withCredentials =
+      ZorphyField<AjaxRequest, bool?>(
+        name: 'withCredentials',
+        jsonKey: 'withCredentials',
+        pointer: AjaxRequest.withCredentialsPointer,
+        get: _getWithCredentials,
+        set: _setWithCredentials,
+      );
 
-  static const headers = Field<AjaxRequest, AjaxRequestHeaders?>(
-    'headers',
-    _$headers,
-  );
+  static const ZorphyField<AjaxRequest, Object?> headersWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'headersWire',
+        jsonKey: 'headers',
+        pointer: AjaxRequest.headersWirePointer,
+        wireName: 'headers',
+        get: _getHeadersWire,
+        set: _setHeadersWire,
+      );
 
-  static const readyState = Field<AjaxRequest, AjaxRequestReadyState?>(
-    'readyState',
-    _$readyState,
-  );
+  static const ZorphyField<AjaxRequest, Object?> readyStateWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'readyStateWire',
+        jsonKey: 'readyState',
+        pointer: AjaxRequest.readyStateWirePointer,
+        wireName: 'readyState',
+        get: _getReadyStateWire,
+        set: _setReadyStateWire,
+      );
 
-  static const status = Field<AjaxRequest, int?>('status', _$status);
+  static const ZorphyField<AjaxRequest, int?> status =
+      ZorphyField<AjaxRequest, int?>(
+        name: 'status',
+        jsonKey: 'status',
+        pointer: AjaxRequest.statusPointer,
+        get: _getStatus,
+        set: _setStatus,
+      );
 
-  static const responseURL = Field<AjaxRequest, WebUri?>(
-    'responseURL',
-    _$responseURL,
-  );
+  static const ZorphyField<AjaxRequest, Object?> responseURLWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'responseURLWire',
+        jsonKey: 'responseURL',
+        pointer: AjaxRequest.responseURLWirePointer,
+        wireName: 'responseURL',
+        get: _getResponseURLWire,
+        set: _setResponseURLWire,
+      );
 
-  static const responseType = Field<AjaxRequest, String?>(
-    'responseType',
-    _$responseType,
-  );
+  static const ZorphyField<AjaxRequest, String?> responseType =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'responseType',
+        jsonKey: 'responseType',
+        pointer: AjaxRequest.responseTypePointer,
+        get: _getResponseType,
+        set: _setResponseType,
+      );
 
-  static const response = Field<AjaxRequest, dynamic>('response', _$response);
+  static const ZorphyField<AjaxRequest, Object?> responseWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'responseWire',
+        jsonKey: 'response',
+        pointer: AjaxRequest.responseWirePointer,
+        wireName: 'response',
+        get: _getResponseWire,
+        set: _setResponseWire,
+      );
 
-  static const responseText = Field<AjaxRequest, String?>(
-    'responseText',
-    _$responseText,
-  );
+  static const ZorphyField<AjaxRequest, String?> responseText =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'responseText',
+        jsonKey: 'responseText',
+        pointer: AjaxRequest.responseTextPointer,
+        get: _getResponseText,
+        set: _setResponseText,
+      );
 
-  static const responseXML = Field<AjaxRequest, String?>(
-    'responseXML',
-    _$responseXML,
-  );
+  static const ZorphyField<AjaxRequest, String?> responseXML =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'responseXML',
+        jsonKey: 'responseXML',
+        pointer: AjaxRequest.responseXMLPointer,
+        get: _getResponseXML,
+        set: _setResponseXML,
+      );
 
-  static const statusText = Field<AjaxRequest, String?>(
-    'statusText',
-    _$statusText,
-  );
+  static const ZorphyField<AjaxRequest, String?> statusText =
+      ZorphyField<AjaxRequest, String?>(
+        name: 'statusText',
+        jsonKey: 'statusText',
+        pointer: AjaxRequest.statusTextPointer,
+        get: _getStatusText,
+        set: _setStatusText,
+      );
 
-  static const responseHeaders = Field<AjaxRequest, Map<String, dynamic>?>(
-    'responseHeaders',
-    _$responseHeaders,
-  );
+  static const ZorphyField<AjaxRequest, Object?> responseHeadersWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'responseHeadersWire',
+        jsonKey: 'responseHeaders',
+        pointer: AjaxRequest.responseHeadersWirePointer,
+        wireName: 'responseHeaders',
+        get: _getResponseHeadersWire,
+        set: _setResponseHeadersWire,
+      );
 
-  static const event = Field<AjaxRequest, AjaxRequestEvent?>('event', _$event);
+  static const ZorphyField<AjaxRequest, Object?> eventWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'eventWire',
+        jsonKey: 'event',
+        pointer: AjaxRequest.eventWirePointer,
+        wireName: 'event',
+        get: _getEventWire,
+        set: _setEventWire,
+      );
 
-  static const action = Field<AjaxRequest, AjaxRequestAction?>(
-    'action',
-    _$action,
-  );
+  static const ZorphyField<AjaxRequest, Object?> actionWire =
+      ZorphyField<AjaxRequest, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: AjaxRequest.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
 
-  static dynamic _$data(AjaxRequest e) {
-    return e.data;
-  }
+  static final List<ZorphyField<AjaxRequest, Object?>> all = List.unmodifiable([
+    dataWire.asObject,
+    method.asObject,
+    urlWire.asObject,
+    isAsync.asObject,
+    user.asObject,
+    password.asObject,
+    withCredentials.asObject,
+    headersWire.asObject,
+    readyStateWire.asObject,
+    status.asObject,
+    responseURLWire.asObject,
+    responseType.asObject,
+    responseWire.asObject,
+    responseText.asObject,
+    responseXML.asObject,
+    statusText.asObject,
+    responseHeadersWire.asObject,
+    eventWire.asObject,
+    actionWire.asObject,
+  ]);
 
-  static String? _$method(AjaxRequest e) {
-    return e.method;
-  }
+  static Object? _getDataWire(AjaxRequest root) => root.dataWire;
 
-  static WebUri? _$url(AjaxRequest e) {
-    return e.url;
-  }
+  static AjaxRequest _setDataWire(AjaxRequest root, Object? value) =>
+      root.copyWith(dataWire: value);
 
-  static bool? _$isAsync(AjaxRequest e) {
-    return e.isAsync;
-  }
+  static String? _getMethod(AjaxRequest root) => root.method;
 
-  static String? _$user(AjaxRequest e) {
-    return e.user;
-  }
+  static AjaxRequest _setMethod(AjaxRequest root, String? value) =>
+      root.copyWith(method: value);
 
-  static String? _$password(AjaxRequest e) {
-    return e.password;
-  }
+  static Object? _getUrlWire(AjaxRequest root) => root.urlWire;
 
-  static bool? _$withCredentials(AjaxRequest e) {
-    return e.withCredentials;
-  }
+  static AjaxRequest _setUrlWire(AjaxRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
 
-  static AjaxRequestHeaders? _$headers(AjaxRequest e) {
-    return e.headers;
-  }
+  static bool? _getIsAsync(AjaxRequest root) => root.isAsync;
 
-  static AjaxRequestReadyState? _$readyState(AjaxRequest e) {
-    return e.readyState;
-  }
+  static AjaxRequest _setIsAsync(AjaxRequest root, bool? value) =>
+      root.copyWith(isAsync: value);
 
-  static int? _$status(AjaxRequest e) {
-    return e.status;
-  }
+  static String? _getUser(AjaxRequest root) => root.user;
 
-  static WebUri? _$responseURL(AjaxRequest e) {
-    return e.responseURL;
-  }
+  static AjaxRequest _setUser(AjaxRequest root, String? value) =>
+      root.copyWith(user: value);
 
-  static String? _$responseType(AjaxRequest e) {
-    return e.responseType;
-  }
+  static String? _getPassword(AjaxRequest root) => root.password;
 
-  static dynamic _$response(AjaxRequest e) {
-    return e.response;
-  }
+  static AjaxRequest _setPassword(AjaxRequest root, String? value) =>
+      root.copyWith(password: value);
 
-  static String? _$responseText(AjaxRequest e) {
-    return e.responseText;
-  }
+  static bool? _getWithCredentials(AjaxRequest root) => root.withCredentials;
 
-  static String? _$responseXML(AjaxRequest e) {
-    return e.responseXML;
-  }
+  static AjaxRequest _setWithCredentials(AjaxRequest root, bool? value) =>
+      root.copyWith(withCredentials: value);
 
-  static String? _$statusText(AjaxRequest e) {
-    return e.statusText;
-  }
+  static Object? _getHeadersWire(AjaxRequest root) => root.headersWire;
 
-  static Map<String, dynamic>? _$responseHeaders(AjaxRequest e) {
-    return e.responseHeaders;
-  }
+  static AjaxRequest _setHeadersWire(AjaxRequest root, Object? value) =>
+      root.copyWith(headersWire: value);
 
-  static AjaxRequestEvent? _$event(AjaxRequest e) {
-    return e.event;
-  }
+  static Object? _getReadyStateWire(AjaxRequest root) => root.readyStateWire;
 
-  static AjaxRequestAction? _$action(AjaxRequest e) {
-    return e.action;
-  }
-}
+  static AjaxRequest _setReadyStateWire(AjaxRequest root, Object? value) =>
+      root.copyWith(readyStateWire: value);
 
-extension AjaxRequestCompareE on AjaxRequest {
-  Map<String, dynamic> compareToAjaxRequest(AjaxRequest other) {
-    final Map<String, dynamic> diff = {};
+  static int? _getStatus(AjaxRequest root) => root.status;
 
-    if (data != other.data) {
-      diff['data'] = () => other.data;
-    }
+  static AjaxRequest _setStatus(AjaxRequest root, int? value) =>
+      root.copyWith(status: value);
 
-    if (method != other.method) {
-      diff['method'] = () => other.method;
-    }
+  static Object? _getResponseURLWire(AjaxRequest root) => root.responseURLWire;
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  static AjaxRequest _setResponseURLWire(AjaxRequest root, Object? value) =>
+      root.copyWith(responseURLWire: value);
 
-    if (isAsync != other.isAsync) {
-      diff['isAsync'] = () => other.isAsync;
-    }
+  static String? _getResponseType(AjaxRequest root) => root.responseType;
 
-    if (user != other.user) {
-      diff['user'] = () => other.user;
-    }
+  static AjaxRequest _setResponseType(AjaxRequest root, String? value) =>
+      root.copyWith(responseType: value);
 
-    if (password != other.password) {
-      diff['password'] = () => other.password;
-    }
+  static Object? _getResponseWire(AjaxRequest root) => root.responseWire;
 
-    if (withCredentials != other.withCredentials) {
-      diff['withCredentials'] = () => other.withCredentials;
-    }
+  static AjaxRequest _setResponseWire(AjaxRequest root, Object? value) =>
+      root.copyWith(responseWire: value);
 
-    if (headers != other.headers) {
-      diff['headers'] = () => other.headers;
-    }
+  static String? _getResponseText(AjaxRequest root) => root.responseText;
 
-    if (readyState != other.readyState) {
-      diff['readyState'] = () => other.readyState;
-    }
+  static AjaxRequest _setResponseText(AjaxRequest root, String? value) =>
+      root.copyWith(responseText: value);
 
-    if (status != other.status) {
-      diff['status'] = () => other.status;
-    }
+  static String? _getResponseXML(AjaxRequest root) => root.responseXML;
 
-    if (responseURL != other.responseURL) {
-      diff['responseURL'] = () => other.responseURL;
-    }
+  static AjaxRequest _setResponseXML(AjaxRequest root, String? value) =>
+      root.copyWith(responseXML: value);
 
-    if (responseType != other.responseType) {
-      diff['responseType'] = () => other.responseType;
-    }
+  static String? _getStatusText(AjaxRequest root) => root.statusText;
 
-    if (response != other.response) {
-      diff['response'] = () => other.response;
-    }
+  static AjaxRequest _setStatusText(AjaxRequest root, String? value) =>
+      root.copyWith(statusText: value);
 
-    if (responseText != other.responseText) {
-      diff['responseText'] = () => other.responseText;
-    }
+  static Object? _getResponseHeadersWire(AjaxRequest root) =>
+      root.responseHeadersWire;
 
-    if (responseXML != other.responseXML) {
-      diff['responseXML'] = () => other.responseXML;
-    }
+  static AjaxRequest _setResponseHeadersWire(AjaxRequest root, Object? value) =>
+      root.copyWith(responseHeadersWire: value);
 
-    if (statusText != other.statusText) {
-      diff['statusText'] = () => other.statusText;
-    }
+  static Object? _getEventWire(AjaxRequest root) => root.eventWire;
 
-    if (responseHeaders != other.responseHeaders) {
-      diff['responseHeaders'] = () => other.responseHeaders;
-    }
+  static AjaxRequest _setEventWire(AjaxRequest root, Object? value) =>
+      root.copyWith(eventWire: value);
 
-    if (event != other.event) {
-      diff['event'] = () => other.event;
-    }
+  static Object? _getActionWire(AjaxRequest root) => root.actionWire;
 
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static AjaxRequest _setActionWire(AjaxRequest root, Object? value) =>
+      root.copyWith(actionWire: value);
 }

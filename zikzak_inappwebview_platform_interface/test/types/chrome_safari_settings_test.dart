@@ -11,7 +11,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('ChromeSafariBrowserSettings', () {
     test('fork defaults are preserved', () {
-      final settings = ChromeSafariBrowserSettings();
+      final settings = ChromeSafariBrowserSettings.fromTrusted();
       expect(settings.shareState, CustomTabsShareState.SHARE_STATE_DEFAULT);
       expect(settings.showTitle, isTrue);
       expect(settings.enableUrlBarHiding, isFalse);
@@ -26,13 +26,13 @@ void main() {
     });
 
     test('wire round-trip (colors as hex, enums as native ints)', () {
-      final settings = ChromeSafariBrowserSettings(
-        toolbarBackgroundColor: Color_(0xFF112233),
-        navigationBarColor: Color_(0xFF445566),
-        shareState: CustomTabsShareState.SHARE_STATE_ON,
-        dismissButtonStyle: DismissButtonStyle.CLOSE,
-        presentationStyle: ModalPresentationStyle.PAGE_SHEET,
-        transitionStyle: ModalTransitionStyle.FLIP_HORIZONTAL,
+      final settings = ChromeSafariBrowserSettings.fromTrusted(
+        toolbarBackgroundColorWire:  Color_(0xFF112233).toHex(),
+        navigationBarColorWire:  Color_(0xFF445566).toHex(),
+        shareStateWire: CustomTabsShareState.SHARE_STATE_ON,
+        dismissButtonStyleWire: DismissButtonStyle.CLOSE,
+        presentationStyleWire: ModalPresentationStyle.PAGE_SHEET,
+        transitionStyleWire: ModalTransitionStyle.FLIP_HORIZONTAL,
       );
       final map = settings.toJson();
       expect(map['toolbarBackgroundColor'], '#ff112233');
@@ -40,7 +40,7 @@ void main() {
       expect(map['shareState'], isA<int>());
       expect(map['dismissButtonStyle'], isA<int>());
 
-      final restored = ChromeSafariBrowserSettings.fromJson(map);
+      final restored = ChromeSafariBrowserSettings.fromWire(map).getOrThrow();
       expect(restored.toolbarBackgroundColor!.value, 0xFF112233);
       expect(restored.shareState, CustomTabsShareState.SHARE_STATE_ON);
       expect(restored.dismissButtonStyle, DismissButtonStyle.CLOSE);
@@ -49,12 +49,12 @@ void main() {
     });
 
     test('displayMode polymorphic type-key round-trip', () {
-      final settings = ChromeSafariBrowserSettings(
-        displayMode: TrustedWebActivityDefaultDisplayMode(),
+      final settings = ChromeSafariBrowserSettings.fromTrusted(
+        displayModeWire: TrustedWebActivityDefaultDisplayMode(),
       );
       final map = settings.toJson();
       expect(map['displayMode'], isNotNull);
-      final restored = ChromeSafariBrowserSettings.fromJson(map);
+      final restored = ChromeSafariBrowserSettings.fromWire(map).getOrThrow();
       expect(restored.displayMode, isA<TrustedWebActivityDefaultDisplayMode>());
     });
   });

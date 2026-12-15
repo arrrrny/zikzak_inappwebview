@@ -4,18 +4,18 @@ import '../enums/tracing_mode.dart';
 import '../enums/tracing_category.dart';
 
 part 'tracing_settings.zorphy.dart';
-part 'tracing_settings.g.dart';
 
 ///Class that represents the settings used to configure the [PlatformTracingController].
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///- Android native WebView ([Official API - TracingConfig](https://developer.android.com/reference/androidx/webkit/TracingConfig))
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $TracingSettings {
+abstract interface class _$TracingSettingsRich {
+  List<dynamic> get categories;
+  TracingMode? get tracingMode;
+}
+
+@ZorphyValue()
+abstract class $TracingSettings implements _$TracingSettingsRich {
   ///Adds predefined [TracingCategory] and/or custom [String] sets of categories to be included in the trace output.
   ///
   ///Note that the categories are defined by the currently-in-use version of WebView.
@@ -24,13 +24,20 @@ abstract class $TracingSettings {
   ///for more details.
   ///
   ///A category pattern can contain wildcards, e.g. `"blink*"` or full category name e.g. `"renderer.scheduler"`.
-  @JsonKey(fromJson: _deserializeCategories, toJson: _serializeCategories)
-  List<dynamic> get categories;
+  @ZorphyField(wireName: 'categories')
+  Object? get categoriesWire;
+
+  @override
+  List<dynamic> get categories =>
+      _deserializeCategories(categoriesWire as List<dynamic>);
 
   ///The tracing mode for this configuration.
   ///When tracingMode is not set explicitly, the default is [TracingMode.RECORD_CONTINUOUSLY].
-  @JsonKey(fromJson: _tracingModeFromJson, toJson: _tracingModeToJson)
-  TracingMode? get tracingMode;
+  @ZorphyField(wireName: 'tracingMode')
+  Object? get tracingModeWire;
+
+  @override
+  TracingMode? get tracingMode => _tracingModeFromJson(tracingModeWire);
 }
 
 List<dynamic> _deserializeCategories(List<dynamic> categories) {
@@ -48,18 +55,5 @@ List<dynamic> _deserializeCategories(List<dynamic> categories) {
   return deserializedCategories;
 }
 
-List<dynamic> _serializeCategories(List<dynamic> categories) {
-  List<dynamic> serializedCategories = [];
-  for (dynamic category in categories) {
-    if (category is String) {
-      serializedCategories.add(category);
-    } else if (category is TracingCategory) {
-      serializedCategories.add(tracingCategoryToWire(category));
-    }
-  }
-  return serializedCategories;
-}
-
 TracingMode? _tracingModeFromJson(Object? value) => tracingModeFromWire(value);
 
-Object? _tracingModeToJson(TracingMode? value) => tracingModeToWire(value);

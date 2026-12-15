@@ -1,252 +1,385 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'js_alert_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class JsAlertRequest {
-  JsAlertRequest({
-    WebUri? this.url,
-    String? this.message,
-    bool? this.isMainFrame,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class JsAlertRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$JsAlertRequestRich {
+  const JsAlertRequest.fromTrusted({
+    this.urlWire,
+    this.message,
+    this.isMainFrame,
   });
 
-  factory JsAlertRequest.fromJson(Map<String, dynamic> json) =>
-      _$JsAlertRequestFromJson(json);
-
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? message;
 
   final bool? isMainFrame;
 
-  JsAlertRequest copyWith({WebUri? url, String? message, bool? isMainFrame}) {
-    return JsAlertRequest(
-      url: url ?? this.url,
-      message: message ?? this.message,
-      isMainFrame: isMainFrame ?? this.isMainFrame,
-    );
-  }
+  static const JsAlertRequestLenses lenses = JsAlertRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  JsAlertRequest copyWithField<T>(Field<JsAlertRequest, T> field, T value) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'message':
-        return copyWith(message: value as String?);
-      case 'isMainFrame':
-        return copyWith(isMainFrame: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'JsAlertRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  JsAlertRequest copyWithJsAlertRequest({
-    WebUri? url,
-    String? message,
-    bool? isMainFrame,
-  }) {
-    return copyWith(url: url, message: message, isMainFrame: isMainFrame);
-  }
+  static const String messagePointer = '/message';
 
-  JsAlertRequest patchWithJsAlertRequest([JsAlertRequestPatch? patchInput]) {
-    final _patcher = patchInput ?? JsAlertRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return JsAlertRequest(
-      url: _patchMap.containsKey(JsAlertRequest$.url)
-          ? ((_patchMap[JsAlertRequest$.url] is Function)
-                    ? _patchMap[JsAlertRequest$.url](this.url)
-                    : (_patchMap[JsAlertRequest$.url] is Patch)
-                    ? _patchMap[JsAlertRequest$.url].applyTo(this.url)
-                    : _patchMap[JsAlertRequest$.url])
-                as WebUri?
-          : this.url,
-      message: _patchMap.containsKey(JsAlertRequest$.message)
-          ? ((_patchMap[JsAlertRequest$.message] is Function)
-                    ? _patchMap[JsAlertRequest$.message](this.message)
-                    : (_patchMap[JsAlertRequest$.message] is Patch)
-                    ? _patchMap[JsAlertRequest$.message].applyTo(this.message)
-                    : _patchMap[JsAlertRequest$.message])
-                as String?
-          : this.message,
-      isMainFrame: _patchMap.containsKey(JsAlertRequest$.isMainFrame)
-          ? ((_patchMap[JsAlertRequest$.isMainFrame] is Function)
-                    ? _patchMap[JsAlertRequest$.isMainFrame](this.isMainFrame)
-                    : (_patchMap[JsAlertRequest$.isMainFrame] is Patch)
-                    ? _patchMap[JsAlertRequest$.isMainFrame].applyTo(
-                        this.isMainFrame,
-                      )
-                    : _patchMap[JsAlertRequest$.isMainFrame])
-                as bool?
-          : this.isMainFrame,
-    );
-  }
+  static const String isMainFramePointer = '/isMainFrame';
+
+  JsAlertRequestCopyWith get copyWith => _JsAlertRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is JsAlertRequest &&
-        url == other.url &&
-        message == other.message &&
-        isMainFrame == other.isMainFrame;
+        this.urlWire == other.urlWire &&
+        this.message == other.message &&
+        this.isMainFrame == other.isMainFrame;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.url, this.message, this.isMainFrame);
-  }
+  int get hashCode => Object.hashAll([urlWire, message, isMainFrame]);
 
   @override
-  String toString() {
-    return 'JsAlertRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'message: ${message}' +
-        ', ' +
-        'isMainFrame: ${isMainFrame})';
-  }
+  String toString() =>
+      'JsAlertRequest(urlWire: ${urlWire}, message: ${message}, isMainFrame: ${isMainFrame})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$JsAlertRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get url => _urlFromJson(urlWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<JsAlertRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<JsAlertRequest>(
+        targetType: 'JsAlertRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'url', 'message', 'isMainFrame'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (raw_message != null) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    final Object? raw_isMainFrame = rawMap['isMainFrame'];
+    bool? _isMainFrame;
+    if (raw_isMainFrame != null) {
+      _isMainFrame = _boundaryAs<bool>(
+        raw_isMainFrame,
+        isMainFramePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<JsAlertRequest>(
+        targetType: 'JsAlertRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<JsAlertRequest>(
+      JsAlertRequest.fromTrusted(
+        urlWire: _urlWire,
+        message: _message,
+        isMainFrame: _isMainFrame,
+      ),
+    );
   }
-}
 
-extension JsAlertRequestPropertyHelpers on JsAlertRequest {
-  bool get hasUrl {
-    return this.url != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding JsAlertRequest',
+      );
+    }
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _message = this.message;
+    if (_message != null) {
+      map['message'] = _message;
+    }
+    final _isMainFrame = this.isMainFrame;
+    if (_isMainFrame != null) {
+      map['isMainFrame'] = _isMainFrame;
+    }
+    return map;
   }
 
-  bool get noUrl {
-    return this.url == null;
+  static ZorphyBoundaryResult<JsAlertRequest> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return JsAlertRequest.fromWire(json);
   }
 
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasMessage {
-    return this.message?.isNotEmpty == true;
-  }
-
-  bool get noMessage {
-    return this.message?.isEmpty ?? true;
-  }
-
-  String get messageRequired {
-    return this.message ??
-        (throw StateError('message is required but was null'));
-  }
-
-  bool get hasIsMainFrame {
-    return this.isMainFrame != null;
-  }
-
-  bool get noIsMainFrame {
-    return this.isMainFrame == null;
-  }
-
-  bool get isMainFrameRequired {
-    return this.isMainFrame ??
-        (throw StateError('isMainFrame is required but was null'));
-  }
-}
-
-extension JsAlertRequestSerialization on JsAlertRequest {
   Map<String, dynamic> toJson() {
-    return _$JsAlertRequestToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [JsAlertRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<JsAlertRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<JsAlertRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      messagePointer => ZorphyLens<JsAlertRequest, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String?),
+      ),
+      isMainFramePointer => ZorphyLens<JsAlertRequest, Object?>(
+        path: isMainFramePointer,
+        get: (root) => root.isMainFrame,
+        set: (root, value) => root.copyWith(isMainFrame: value as bool?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum JsAlertRequest$ { url, message, isMainFrame }
+abstract interface class JsAlertRequestCopyWith {
+  JsAlertRequest call({Object? urlWire, String? message, bool? isMainFrame});
+}
 
-class JsAlertRequestPatch extends PatchBase<JsAlertRequest, JsAlertRequest$> {
-  JsAlertRequest applyTo(JsAlertRequest entity) {
-    return entity.patchWithJsAlertRequest(this);
-  }
+final class _JsAlertRequestCopyWith implements JsAlertRequestCopyWith {
+  const _JsAlertRequestCopyWith(this._value);
 
-  JsAlertRequestPatch withUrl(WebUri? value) {
-    patchMap[JsAlertRequest$.url] = value;
-    return this;
-  }
+  final JsAlertRequest _value;
 
-  JsAlertRequestPatch withMessage(String? value) {
-    patchMap[JsAlertRequest$.message] = value;
-    return this;
-  }
-
-  JsAlertRequestPatch withIsMainFrame(bool? value) {
-    patchMap[JsAlertRequest$.isMainFrame] = value;
-    return this;
+  @override
+  JsAlertRequest call({
+    Object? urlWire = _sentinel,
+    Object? message = _sentinel,
+    Object? isMainFrame = _sentinel,
+  }) {
+    _value;
+    return JsAlertRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      message: _zorphyCopyWithIdentical(message, _sentinel)
+          ? _value.message
+          : message as String?,
+      isMainFrame: _zorphyCopyWithIdentical(isMainFrame, _sentinel)
+          ? _value.isMainFrame
+          : isMainFrame as bool?,
+    );
   }
 }
 
-/// Field descriptors for [JsAlertRequest] query construction
-abstract final class JsAlertRequestFields {
-  static const url = Field<JsAlertRequest, WebUri?>('url', _$url);
+class JsAlertRequestMockData {
+  JsAlertRequestMockData._();
 
-  static const message = Field<JsAlertRequest, String?>('message', _$message);
+  static JsAlertRequest single({int seed = 0, int depth = 0}) {
+    return JsAlertRequest.fromTrusted(
+      message: 'message-${seed}',
+      isMainFrame: seed.isEven,
+    );
+  }
 
-  static const isMainFrame = Field<JsAlertRequest, bool?>(
-    'isMainFrame',
-    _$isMainFrame,
+  static JsAlertRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<JsAlertRequest> list({int count = 10}) {
+    return List<JsAlertRequest>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
   );
-
-  static WebUri? _$url(JsAlertRequest e) {
-    return e.url;
-  }
-
-  static String? _$message(JsAlertRequest e) {
-    return e.message;
-  }
-
-  static bool? _$isMainFrame(JsAlertRequest e) {
-    return e.isMainFrame;
-  }
+  return null;
 }
 
-extension JsAlertRequestCompareE on JsAlertRequest {
-  Map<String, dynamic> compareToJsAlertRequest(JsAlertRequest other) {
-    final Map<String, dynamic> diff = {};
+/// Typed lenses over [JsAlertRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `JsAlertRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class JsAlertRequestLenses {
+  const JsAlertRequestLenses();
 
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
+  ZorphyLens<JsAlertRequest, Object?> get urlWire =>
+      const ZorphyLens<JsAlertRequest, Object?>(
+        path: JsAlertRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
+  static Object? _getUrlWire(JsAlertRequest root) => root.urlWire;
 
-    if (isMainFrame != other.isMainFrame) {
-      diff['isMainFrame'] = () => other.isMainFrame;
-    }
-    return diff;
-  }
+  static JsAlertRequest _setUrlWire(JsAlertRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  ZorphyLens<JsAlertRequest, String?> get message =>
+      const ZorphyLens<JsAlertRequest, String?>(
+        path: JsAlertRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String? _getMessage(JsAlertRequest root) => root.message;
+
+  static JsAlertRequest _setMessage(JsAlertRequest root, String? value) =>
+      root.copyWith(message: value);
+
+  ZorphyLens<JsAlertRequest, bool?> get isMainFrame =>
+      const ZorphyLens<JsAlertRequest, bool?>(
+        path: JsAlertRequest.isMainFramePointer,
+        get: _getIsMainFrame,
+        set: _setIsMainFrame,
+      );
+
+  static bool? _getIsMainFrame(JsAlertRequest root) => root.isMainFrame;
+
+  static JsAlertRequest _setIsMainFrame(JsAlertRequest root, bool? value) =>
+      root.copyWith(isMainFrame: value);
+}
+
+/// Typed field descriptors over [JsAlertRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `JsAlertRequestFields.all`.
+abstract final class JsAlertRequestFields {
+  static const ZorphyField<JsAlertRequest, Object?> urlWire =
+      ZorphyField<JsAlertRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: JsAlertRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<JsAlertRequest, String?> message =
+      ZorphyField<JsAlertRequest, String?>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: JsAlertRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static const ZorphyField<JsAlertRequest, bool?> isMainFrame =
+      ZorphyField<JsAlertRequest, bool?>(
+        name: 'isMainFrame',
+        jsonKey: 'isMainFrame',
+        pointer: JsAlertRequest.isMainFramePointer,
+        get: _getIsMainFrame,
+        set: _setIsMainFrame,
+      );
+
+  static final List<ZorphyField<JsAlertRequest, Object?>> all =
+      List.unmodifiable([
+        urlWire.asObject,
+        message.asObject,
+        isMainFrame.asObject,
+      ]);
+
+  static Object? _getUrlWire(JsAlertRequest root) => root.urlWire;
+
+  static JsAlertRequest _setUrlWire(JsAlertRequest root, Object? value) =>
+      root.copyWith(urlWire: value);
+
+  static String? _getMessage(JsAlertRequest root) => root.message;
+
+  static JsAlertRequest _setMessage(JsAlertRequest root, String? value) =>
+      root.copyWith(message: value);
+
+  static bool? _getIsMainFrame(JsAlertRequest root) => root.isMainFrame;
+
+  static JsAlertRequest _setIsMainFrame(JsAlertRequest root, bool? value) =>
+      root.copyWith(isMainFrame: value);
 }

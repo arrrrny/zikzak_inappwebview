@@ -3,18 +3,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'request_focus_node_href_result.zorphy.dart';
-part 'request_focus_node_href_result.g.dart';
 
 ///Class that represents the result used by the [PlatformInAppWebViewController.requestFocusNodeHref] method.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $RequestFocusNodeHrefResult {
-  ///The anchor's href attribute.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$RequestFocusNodeHrefResultRich {
   WebUri? get url;
+}
+
+@ZorphyValue()
+abstract class $RequestFocusNodeHrefResult implements _$RequestFocusNodeHrefResultRich {
+  ///The anchor's href attribute.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///The anchor's text.
   String? get title;
@@ -26,4 +28,3 @@ abstract class $RequestFocusNodeHrefResult {
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();

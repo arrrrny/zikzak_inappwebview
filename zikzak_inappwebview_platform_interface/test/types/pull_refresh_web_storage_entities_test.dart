@@ -15,7 +15,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('PullToRefreshSettings', () {
     test('enabled defaults to true', () {
-      final settings = PullToRefreshSettings();
+      final settings = PullToRefreshSettings.fromTrusted();
       expect(settings.enabled, isTrue);
     });
 
@@ -23,48 +23,48 @@ void main() {
       expect(pullToRefreshSizeToWire(PullToRefreshSize.DEFAULT), 1);
       expect(pullToRefreshSizeToWire(PullToRefreshSize.LARGE), 0);
 
-      final settings = PullToRefreshSettings(size: PullToRefreshSize.LARGE);
+      final settings = PullToRefreshSettings.fromTrusted(sizeWire:  pullToRefreshSizeToWire(PullToRefreshSize.LARGE));
       expect(settings.toJson()['size'], 0);
 
-      final restored = PullToRefreshSettings.fromJson({'size': 1});
+      final restored = PullToRefreshSettings.fromWire({'size': 1}).getOrThrow();
       expect(restored.size, PullToRefreshSize.DEFAULT);
     });
 
     test('color round-trips as hex string', () {
-      final settings = PullToRefreshSettings(
-        color: Color_(0xFF112233),
-        backgroundColor: Color_(0xFF445566),
+      final settings = PullToRefreshSettings.fromTrusted(
+        colorWire:  Color_(0xFF112233).toHex(),
+        backgroundColorWire:  Color_(0xFF445566).toHex(),
       );
       final map = settings.toJson();
       expect(map['color'], '#ff112233');
       expect(map['backgroundColor'], '#ff445566');
 
-      final restored = PullToRefreshSettings.fromJson(map);
+      final restored = PullToRefreshSettings.fromWire(map).getOrThrow();
       expect(restored.color, isNotNull);
       expect(restored.color!.value, 0xFF112233);
       expect(restored.backgroundColor!.value, 0xFF445566);
     });
 
     test('attributedTitle round-trips as nested map', () {
-      final settings = PullToRefreshSettings(
-        attributedTitle: AttributedString(string: 'Pull to refresh'),
+      final settings = PullToRefreshSettings.fromTrusted(
+        attributedTitleWire:  AttributedString.fromTrusted(string: 'Pull to refresh').toWire(),
       );
       final map = settings.toJson();
       expect((map['attributedTitle'] as Map)['string'], 'Pull to refresh');
 
-      final restored = PullToRefreshSettings.fromJson(map);
+      final restored = PullToRefreshSettings.fromWire(map).getOrThrow();
       expect(restored.attributedTitle!.string, 'Pull to refresh');
     });
   });
 
   group('WebStorageItem', () {
     test('key/value round-trip (dynamic value)', () {
-      final item = WebStorageItem(key: 'k', value: 'v');
+      final item = WebStorageItem.fromTrusted(key: 'k', valueWire: 'v');
       final map = item.toJson();
       expect(map['key'], 'k');
       expect(map['value'], 'v');
 
-      final restored = WebStorageItem.fromJson(map);
+      final restored = WebStorageItem.fromWire(map).getOrThrow();
       expect(restored.key, 'k');
       expect(restored.value, 'v');
     });
@@ -72,7 +72,7 @@ void main() {
 
   group('WebStorageOrigin', () {
     test('origin/quota/usage round-trip', () {
-      final origin = WebStorageOrigin(
+      final origin = WebStorageOrigin.fromTrusted(
         origin: 'https://example.com',
         quota: 100,
         usage: 42,
@@ -82,7 +82,7 @@ void main() {
       expect(map['quota'], 100);
       expect(map['usage'], 42);
 
-      final restored = WebStorageOrigin.fromJson(map);
+      final restored = WebStorageOrigin.fromWire(map).getOrThrow();
       expect(restored.usage, 42);
     });
   });

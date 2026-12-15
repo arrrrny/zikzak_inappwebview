@@ -122,15 +122,15 @@ void main() {
 
   group('AndroidResource static factories', () {
     test('anim/layout/id/drawable factories exist on the concrete class', () {
-      expect(AndroidResource.anim(name: 'fade_in').defType, 'anim');
-      expect(AndroidResource.layout(name: 'activity_main').defType, 'layout');
-      expect(AndroidResource.id(name: 'webview').defType, 'id');
-      expect(AndroidResource.drawable(name: 'ic_launcher').defType, 'drawable');
+      expect(androidResourceAnim(name: 'fade_in').defType, 'anim');
+      expect(androidResourceLayout(name: 'activity_main').defType, 'layout');
+      expect(androidResourceId(name: 'webview').defType, 'id');
+      expect(androidResourceDrawable(name: 'ic_launcher').defType, 'drawable');
     });
 
     test('factories forward defPackage', () {
       expect(
-        AndroidResource.drawable(
+        androidResourceDrawable(
           name: 'abc',
           defPackage: 'com.example.app',
         ).defPackage,

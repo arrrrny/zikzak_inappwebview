@@ -1,14 +1,9 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'window_features.zorphy.dart';
-part 'window_features.g.dart';
 
 ///Class that specifies optional attributes for the containing window when a new web view is requested.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $WindowFeatures {
   ///A Boolean value indicating whether the containing window should be resizable, or `null` if resizability is not specified.
   bool? get allowsResizing;

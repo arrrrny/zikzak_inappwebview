@@ -1,24 +1,16 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'in_app_webview_rect.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class InAppWebViewRect {
-  InAppWebViewRect({
-    required double this.x,
-    required double this.y,
-    required double this.width,
-    required double this.height,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class InAppWebViewRect
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const InAppWebViewRect.fromTrusted({
+    required this.x,
+    required this.y,
+    required this.width,
+    required this.height,
   });
-
-  factory InAppWebViewRect.fromJson(Map<String, dynamic> json) =>
-      _$InAppWebViewRectFromJson(json);
 
   final double x;
 
@@ -28,222 +20,376 @@ class InAppWebViewRect {
 
   final double height;
 
-  InAppWebViewRect copyWith({
-    double? x,
-    double? y,
-    double? width,
-    double? height,
-  }) {
-    return InAppWebViewRect(
-      x: x ?? this.x,
-      y: y ?? this.y,
-      width: width ?? this.width,
-      height: height ?? this.height,
-    );
-  }
+  static const InAppWebViewRectLenses lenses = InAppWebViewRectLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  InAppWebViewRect copyWithField<T>(Field<InAppWebViewRect, T> field, T value) {
-    switch (field.name) {
-      case 'x':
-        return copyWith(x: value as double);
-      case 'y':
-        return copyWith(y: value as double);
-      case 'width':
-        return copyWith(width: value as double);
-      case 'height':
-        return copyWith(height: value as double);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'InAppWebViewRect has no settable field with this name',
-        );
-    }
-  }
+  static const String xPointer = '/x';
 
-  InAppWebViewRect copyWithInAppWebViewRect({
-    double? x,
-    double? y,
-    double? width,
-    double? height,
-  }) {
-    return copyWith(x: x, y: y, width: width, height: height);
-  }
+  static const String yPointer = '/y';
 
-  InAppWebViewRect patchWithInAppWebViewRect([
-    InAppWebViewRectPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? InAppWebViewRectPatch();
-    final _patchMap = _patcher.patchMap;
-    return InAppWebViewRect(
-      x: _patchMap.containsKey(InAppWebViewRect$.x)
-          ? ((_patchMap[InAppWebViewRect$.x] is Function)
-                    ? _patchMap[InAppWebViewRect$.x](this.x)
-                    : (_patchMap[InAppWebViewRect$.x] is Patch)
-                    ? _patchMap[InAppWebViewRect$.x].applyTo(this.x)
-                    : _patchMap[InAppWebViewRect$.x])
-                as double
-          : this.x,
-      y: _patchMap.containsKey(InAppWebViewRect$.y)
-          ? ((_patchMap[InAppWebViewRect$.y] is Function)
-                    ? _patchMap[InAppWebViewRect$.y](this.y)
-                    : (_patchMap[InAppWebViewRect$.y] is Patch)
-                    ? _patchMap[InAppWebViewRect$.y].applyTo(this.y)
-                    : _patchMap[InAppWebViewRect$.y])
-                as double
-          : this.y,
-      width: _patchMap.containsKey(InAppWebViewRect$.width)
-          ? ((_patchMap[InAppWebViewRect$.width] is Function)
-                    ? _patchMap[InAppWebViewRect$.width](this.width)
-                    : (_patchMap[InAppWebViewRect$.width] is Patch)
-                    ? _patchMap[InAppWebViewRect$.width].applyTo(this.width)
-                    : _patchMap[InAppWebViewRect$.width])
-                as double
-          : this.width,
-      height: _patchMap.containsKey(InAppWebViewRect$.height)
-          ? ((_patchMap[InAppWebViewRect$.height] is Function)
-                    ? _patchMap[InAppWebViewRect$.height](this.height)
-                    : (_patchMap[InAppWebViewRect$.height] is Patch)
-                    ? _patchMap[InAppWebViewRect$.height].applyTo(this.height)
-                    : _patchMap[InAppWebViewRect$.height])
-                as double
-          : this.height,
-    );
-  }
+  static const String widthPointer = '/width';
+
+  static const String heightPointer = '/height';
+
+  InAppWebViewRectCopyWith get copyWith => _InAppWebViewRectCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is InAppWebViewRect &&
-        x == other.x &&
-        y == other.y &&
-        width == other.width &&
-        height == other.height;
+        this.x == other.x &&
+        this.y == other.y &&
+        this.width == other.width &&
+        this.height == other.height;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.x, this.y, this.width, this.height);
-  }
+  int get hashCode => Object.hashAll([x, y, width, height]);
 
   @override
-  String toString() {
-    return 'InAppWebViewRect(' +
-        'x: ${x}' +
-        ', ' +
-        'y: ${y}' +
-        ', ' +
-        'width: ${width}' +
-        ', ' +
-        'height: ${height})';
-  }
+  String toString() =>
+      'InAppWebViewRect(x: ${x}, y: ${y}, width: ${width}, height: ${height})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$InAppWebViewRectToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<InAppWebViewRect> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<InAppWebViewRect>(
+        targetType: 'InAppWebViewRect',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'x', 'y', 'width', 'height'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_x = rawMap['x'];
+    final double? _x = _boundaryDouble(raw_x, xPointer, violations);
+    final Object? raw_y = rawMap['y'];
+    final double? _y = _boundaryDouble(raw_y, yPointer, violations);
+    final Object? raw_width = rawMap['width'];
+    final double? _width = _boundaryDouble(raw_width, widthPointer, violations);
+    final Object? raw_height = rawMap['height'];
+    final double? _height = _boundaryDouble(
+      raw_height,
+      heightPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<InAppWebViewRect>(
+        targetType: 'InAppWebViewRect',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<InAppWebViewRect>(
+      InAppWebViewRect.fromTrusted(
+        x: _x!,
+        y: _y!,
+        width: _width!,
+        height: _height!,
+      ),
+    );
   }
-}
 
-extension InAppWebViewRectPropertyHelpers on InAppWebViewRect {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding InAppWebViewRect',
+      );
+    }
+    final map = <String, Object?>{};
+    map['x'] = this.x;
+    map['y'] = this.y;
+    map['width'] = this.width;
+    map['height'] = this.height;
+    return map;
+  }
 
-extension InAppWebViewRectSerialization on InAppWebViewRect {
+  static ZorphyBoundaryResult<InAppWebViewRect> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return InAppWebViewRect.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$InAppWebViewRectToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [InAppWebViewRect].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<InAppWebViewRect, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      xPointer => ZorphyLens<InAppWebViewRect, Object?>(
+        path: xPointer,
+        get: (root) => root.x,
+        set: (root, value) => root.copyWith(x: value as double),
+      ),
+      yPointer => ZorphyLens<InAppWebViewRect, Object?>(
+        path: yPointer,
+        get: (root) => root.y,
+        set: (root, value) => root.copyWith(y: value as double),
+      ),
+      widthPointer => ZorphyLens<InAppWebViewRect, Object?>(
+        path: widthPointer,
+        get: (root) => root.width,
+        set: (root, value) => root.copyWith(width: value as double),
+      ),
+      heightPointer => ZorphyLens<InAppWebViewRect, Object?>(
+        path: heightPointer,
+        get: (root) => root.height,
+        set: (root, value) => root.copyWith(height: value as double),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum InAppWebViewRect$ { x, y, width, height }
+abstract interface class InAppWebViewRectCopyWith {
+  InAppWebViewRect call({double? x, double? y, double? width, double? height});
+}
 
-class InAppWebViewRectPatch
-    extends PatchBase<InAppWebViewRect, InAppWebViewRect$> {
-  InAppWebViewRect applyTo(InAppWebViewRect entity) {
-    return entity.patchWithInAppWebViewRect(this);
-  }
+final class _InAppWebViewRectCopyWith implements InAppWebViewRectCopyWith {
+  const _InAppWebViewRectCopyWith(this._value);
 
-  InAppWebViewRectPatch withX(double? value) {
-    patchMap[InAppWebViewRect$.x] = value;
-    return this;
-  }
+  final InAppWebViewRect _value;
 
-  InAppWebViewRectPatch withY(double? value) {
-    patchMap[InAppWebViewRect$.y] = value;
-    return this;
-  }
-
-  InAppWebViewRectPatch withWidth(double? value) {
-    patchMap[InAppWebViewRect$.width] = value;
-    return this;
-  }
-
-  InAppWebViewRectPatch withHeight(double? value) {
-    patchMap[InAppWebViewRect$.height] = value;
-    return this;
+  @override
+  InAppWebViewRect call({Object? x, Object? y, Object? width, Object? height}) {
+    _value;
+    return InAppWebViewRect.fromTrusted(
+      x: x == null ? _value.x : x as double,
+      y: y == null ? _value.y : y as double,
+      width: width == null ? _value.width : width as double,
+      height: height == null ? _value.height : height as double,
+    );
   }
 }
 
-/// Field descriptors for [InAppWebViewRect] query construction
+class InAppWebViewRectMockData {
+  InAppWebViewRectMockData._();
+
+  static InAppWebViewRect single({int seed = 0, int depth = 0}) {
+    return InAppWebViewRect.fromTrusted(
+      x: (seed % 97 + 120).toDouble() + 0.5,
+      y: (seed % 97 + 121).toDouble() + 0.5,
+      width: (seed % 97 + 854).toDouble() + 0.5,
+      height: (seed % 97 + 703).toDouble() + 0.5,
+    );
+  }
+
+  static InAppWebViewRect? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<InAppWebViewRect> list({int count = 10}) {
+    return List<InAppWebViewRect>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [InAppWebViewRect] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `InAppWebViewRect.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class InAppWebViewRectLenses {
+  const InAppWebViewRectLenses();
+
+  ZorphyLens<InAppWebViewRect, double> get x =>
+      const ZorphyLens<InAppWebViewRect, double>(
+        path: InAppWebViewRect.xPointer,
+        get: _getX,
+        set: _setX,
+      );
+
+  static double _getX(InAppWebViewRect root) => root.x;
+
+  static InAppWebViewRect _setX(InAppWebViewRect root, double value) =>
+      root.copyWith(x: value);
+
+  ZorphyLens<InAppWebViewRect, double> get y =>
+      const ZorphyLens<InAppWebViewRect, double>(
+        path: InAppWebViewRect.yPointer,
+        get: _getY,
+        set: _setY,
+      );
+
+  static double _getY(InAppWebViewRect root) => root.y;
+
+  static InAppWebViewRect _setY(InAppWebViewRect root, double value) =>
+      root.copyWith(y: value);
+
+  ZorphyLens<InAppWebViewRect, double> get width =>
+      const ZorphyLens<InAppWebViewRect, double>(
+        path: InAppWebViewRect.widthPointer,
+        get: _getWidth,
+        set: _setWidth,
+      );
+
+  static double _getWidth(InAppWebViewRect root) => root.width;
+
+  static InAppWebViewRect _setWidth(InAppWebViewRect root, double value) =>
+      root.copyWith(width: value);
+
+  ZorphyLens<InAppWebViewRect, double> get height =>
+      const ZorphyLens<InAppWebViewRect, double>(
+        path: InAppWebViewRect.heightPointer,
+        get: _getHeight,
+        set: _setHeight,
+      );
+
+  static double _getHeight(InAppWebViewRect root) => root.height;
+
+  static InAppWebViewRect _setHeight(InAppWebViewRect root, double value) =>
+      root.copyWith(height: value);
+}
+
+/// Typed field descriptors over [InAppWebViewRect] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `InAppWebViewRectFields.all`.
 abstract final class InAppWebViewRectFields {
-  static const x = Field<InAppWebViewRect, double>('x', _$x);
+  static const ZorphyField<InAppWebViewRect, double> x =
+      ZorphyField<InAppWebViewRect, double>(
+        name: 'x',
+        jsonKey: 'x',
+        pointer: InAppWebViewRect.xPointer,
+        get: _getX,
+        set: _setX,
+      );
 
-  static const y = Field<InAppWebViewRect, double>('y', _$y);
+  static const ZorphyField<InAppWebViewRect, double> y =
+      ZorphyField<InAppWebViewRect, double>(
+        name: 'y',
+        jsonKey: 'y',
+        pointer: InAppWebViewRect.yPointer,
+        get: _getY,
+        set: _setY,
+      );
 
-  static const width = Field<InAppWebViewRect, double>('width', _$width);
+  static const ZorphyField<InAppWebViewRect, double> width =
+      ZorphyField<InAppWebViewRect, double>(
+        name: 'width',
+        jsonKey: 'width',
+        pointer: InAppWebViewRect.widthPointer,
+        get: _getWidth,
+        set: _setWidth,
+      );
 
-  static const height = Field<InAppWebViewRect, double>('height', _$height);
+  static const ZorphyField<InAppWebViewRect, double> height =
+      ZorphyField<InAppWebViewRect, double>(
+        name: 'height',
+        jsonKey: 'height',
+        pointer: InAppWebViewRect.heightPointer,
+        get: _getHeight,
+        set: _setHeight,
+      );
 
-  static double _$x(InAppWebViewRect e) {
-    return e.x;
-  }
+  static final List<ZorphyField<InAppWebViewRect, Object?>> all =
+      List.unmodifiable([
+        x.asObject,
+        y.asObject,
+        width.asObject,
+        height.asObject,
+      ]);
 
-  static double _$y(InAppWebViewRect e) {
-    return e.y;
-  }
+  static double _getX(InAppWebViewRect root) => root.x;
 
-  static double _$width(InAppWebViewRect e) {
-    return e.width;
-  }
+  static InAppWebViewRect _setX(InAppWebViewRect root, double value) =>
+      root.copyWith(x: value);
 
-  static double _$height(InAppWebViewRect e) {
-    return e.height;
-  }
-}
+  static double _getY(InAppWebViewRect root) => root.y;
 
-extension InAppWebViewRectCompareE on InAppWebViewRect {
-  Map<String, dynamic> compareToInAppWebViewRect(InAppWebViewRect other) {
-    final Map<String, dynamic> diff = {};
+  static InAppWebViewRect _setY(InAppWebViewRect root, double value) =>
+      root.copyWith(y: value);
 
-    if (x != other.x) {
-      diff['x'] = () => other.x;
-    }
+  static double _getWidth(InAppWebViewRect root) => root.width;
 
-    if (y != other.y) {
-      diff['y'] = () => other.y;
-    }
+  static InAppWebViewRect _setWidth(InAppWebViewRect root, double value) =>
+      root.copyWith(width: value);
 
-    if (width != other.width) {
-      diff['width'] = () => other.width;
-    }
+  static double _getHeight(InAppWebViewRect root) => root.height;
 
-    if (height != other.height) {
-      diff['height'] = () => other.height;
-    }
-    return diff;
-  }
+  static InAppWebViewRect _setHeight(InAppWebViewRect root, double value) =>
+      root.copyWith(height: value);
 }

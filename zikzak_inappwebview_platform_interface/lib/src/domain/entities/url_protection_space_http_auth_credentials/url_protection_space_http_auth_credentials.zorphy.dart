@@ -1,297 +1,379 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'url_protection_space_http_auth_credentials.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class URLProtectionSpaceHttpAuthCredentials {
-  URLProtectionSpaceHttpAuthCredentials({
-    URLProtectionSpace? this.protectionSpace,
-    List<URLCredential>? this.credentials,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class URLProtectionSpaceHttpAuthCredentials
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$URLProtectionSpaceHttpAuthCredentialsRich {
+  const URLProtectionSpaceHttpAuthCredentials.fromTrusted({
+    this.protectionSpaceWire,
+    this.credentialsWire,
   });
 
-  factory URLProtectionSpaceHttpAuthCredentials.fromJson(
-    Map<String, dynamic> json,
-  ) => _$URLProtectionSpaceHttpAuthCredentialsFromJson(json);
+  final Object? protectionSpaceWire;
 
-  @JsonKey(toJson: _protectionSpaceToJson, fromJson: _protectionSpaceFromJson)
-  final URLProtectionSpace? protectionSpace;
+  final Object? credentialsWire;
 
-  @JsonKey(toJson: _credentialsToJson, fromJson: _credentialsFromJson)
-  final List<URLCredential>? credentials;
+  static const URLProtectionSpaceHttpAuthCredentialsLenses lenses =
+      URLProtectionSpaceHttpAuthCredentialsLenses();
 
-  URLProtectionSpaceHttpAuthCredentials copyWith({
-    URLProtectionSpace? protectionSpace,
-    List<URLCredential>? credentials,
-  }) {
-    return URLProtectionSpaceHttpAuthCredentials(
-      protectionSpace: protectionSpace ?? this.protectionSpace,
-      credentials: credentials ?? this.credentials,
-    );
-  }
+  static const String protectionSpaceWirePointer = '/protectionSpace';
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  URLProtectionSpaceHttpAuthCredentials copyWithField<T>(
-    Field<URLProtectionSpaceHttpAuthCredentials, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'protectionSpace':
-        return copyWith(protectionSpace: value as URLProtectionSpace?);
-      case 'credentials':
-        return copyWith(credentials: value as List<URLCredential>?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'URLProtectionSpaceHttpAuthCredentials has no settable field with this name',
-        );
-    }
-  }
+  static const String credentialsWirePointer = '/credentials';
 
-  URLProtectionSpaceHttpAuthCredentials
-  copyWithURLProtectionSpaceHttpAuthCredentials({
-    URLProtectionSpace? protectionSpace,
-    List<URLCredential>? credentials,
-  }) {
-    return copyWith(protectionSpace: protectionSpace, credentials: credentials);
-  }
-
-  URLProtectionSpaceHttpAuthCredentials
-  patchWithURLProtectionSpaceHttpAuthCredentials([
-    URLProtectionSpaceHttpAuthCredentialsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? URLProtectionSpaceHttpAuthCredentialsPatch();
-    final _patchMap = _patcher.patchMap;
-    return URLProtectionSpaceHttpAuthCredentials(
-      protectionSpace:
-          _patchMap.containsKey(
-            URLProtectionSpaceHttpAuthCredentials$.protectionSpace,
-          )
-          ? ((_patchMap[URLProtectionSpaceHttpAuthCredentials$.protectionSpace]
-                        is Function)
-                    ? _patchMap[URLProtectionSpaceHttpAuthCredentials$
-                          .protectionSpace](this.protectionSpace)
-                    : (_patchMap[URLProtectionSpaceHttpAuthCredentials$
-                              .protectionSpace]
-                          is Patch)
-                    ? _patchMap[URLProtectionSpaceHttpAuthCredentials$
-                              .protectionSpace]
-                          .applyTo(this.protectionSpace)
-                    : _patchMap[URLProtectionSpaceHttpAuthCredentials$
-                          .protectionSpace])
-                as URLProtectionSpace?
-          : this.protectionSpace,
-      credentials:
-          _patchMap.containsKey(
-            URLProtectionSpaceHttpAuthCredentials$.credentials,
-          )
-          ? ((_patchMap[URLProtectionSpaceHttpAuthCredentials$.credentials]
-                        is Function)
-                    ? _patchMap[URLProtectionSpaceHttpAuthCredentials$
-                          .credentials](this.credentials)
-                    : (_patchMap[URLProtectionSpaceHttpAuthCredentials$
-                              .credentials]
-                          is Patch)
-                    ? _patchMap[URLProtectionSpaceHttpAuthCredentials$
-                              .credentials]
-                          .applyTo(this.credentials)
-                    : _patchMap[URLProtectionSpaceHttpAuthCredentials$
-                          .credentials])
-                as List<URLCredential>?
-          : this.credentials,
-    );
-  }
+  URLProtectionSpaceHttpAuthCredentialsCopyWith get copyWith =>
+      _URLProtectionSpaceHttpAuthCredentialsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is URLProtectionSpaceHttpAuthCredentials &&
-        protectionSpace == other.protectionSpace &&
-        credentials == other.credentials;
+        this.protectionSpaceWire == other.protectionSpaceWire &&
+        this.credentialsWire == other.credentialsWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.protectionSpace, this.credentials);
-  }
+  int get hashCode => Object.hashAll([protectionSpaceWire, credentialsWire]);
 
   @override
-  String toString() {
-    return 'URLProtectionSpaceHttpAuthCredentials(' +
-        'protectionSpace: ${protectionSpace}' +
-        ', ' +
-        'credentials: ${credentials})';
-  }
+  String toString() =>
+      'URLProtectionSpaceHttpAuthCredentials(protectionSpaceWire: ${protectionSpaceWire}, credentialsWire: ${credentialsWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data =
-        _$URLProtectionSpaceHttpAuthCredentialsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  URLProtectionSpace? get protectionSpace =>
+      _protectionSpaceFromJson(protectionSpaceWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  List<URLCredential>? get credentials => _credentialsFromJson(credentialsWire);
+
+  static ZorphyBoundaryResult<URLProtectionSpaceHttpAuthCredentials> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<URLProtectionSpaceHttpAuthCredentials>(
+        targetType: 'URLProtectionSpaceHttpAuthCredentials',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'protectionSpace', 'credentials'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_protectionSpaceWire = rawMap['protectionSpace'];
+    Object? _protectionSpaceWire;
+    if (raw_protectionSpaceWire != null) {
+      _protectionSpaceWire = _boundaryAs<Object>(
+        raw_protectionSpaceWire,
+        protectionSpaceWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_credentialsWire = rawMap['credentials'];
+    Object? _credentialsWire;
+    if (raw_credentialsWire != null) {
+      _credentialsWire = _boundaryAs<Object>(
+        raw_credentialsWire,
+        credentialsWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<URLProtectionSpaceHttpAuthCredentials>(
+        targetType: 'URLProtectionSpaceHttpAuthCredentials',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<URLProtectionSpaceHttpAuthCredentials>(
+      URLProtectionSpaceHttpAuthCredentials.fromTrusted(
+        protectionSpaceWire: _protectionSpaceWire,
+        credentialsWire: _credentialsWire,
+      ),
+    );
   }
-}
 
-extension URLProtectionSpaceHttpAuthCredentialsPropertyHelpers
-    on URLProtectionSpaceHttpAuthCredentials {
-  bool get hasProtectionSpace {
-    return this.protectionSpace != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding URLProtectionSpaceHttpAuthCredentials',
+      );
+    }
+    final map = <String, Object?>{};
+    final _protectionSpaceWire = this.protectionSpaceWire;
+    if (_protectionSpaceWire != null) {
+      map['protectionSpace'] = _protectionSpaceWire;
+    }
+    final _credentialsWire = this.credentialsWire;
+    if (_credentialsWire != null) {
+      map['credentials'] = _credentialsWire;
+    }
+    return map;
   }
 
-  bool get noProtectionSpace {
-    return this.protectionSpace == null;
+  static ZorphyBoundaryResult<URLProtectionSpaceHttpAuthCredentials> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return URLProtectionSpaceHttpAuthCredentials.fromWire(json);
   }
 
-  URLProtectionSpace get protectionSpaceRequired {
-    return this.protectionSpace ??
-        (throw StateError('protectionSpace is required but was null'));
-  }
-
-  List<URLCredential> get credentialsRequired {
-    return this.credentials ??
-        (throw StateError('credentials is required but was null'));
-  }
-
-  bool get hasCredentials {
-    return this.credentials?.isNotEmpty ?? false;
-  }
-
-  bool get noCredentials {
-    return this.credentials?.isEmpty ?? true;
-  }
-}
-
-extension URLProtectionSpaceHttpAuthCredentialsSerialization
-    on URLProtectionSpaceHttpAuthCredentials {
   Map<String, dynamic> toJson() {
-    return _$URLProtectionSpaceHttpAuthCredentialsToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [URLProtectionSpaceHttpAuthCredentials].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>?
+  resolvePath(String pointer) {
+    return switch (pointer) {
+      protectionSpaceWirePointer =>
+        ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>(
+          path: protectionSpaceWirePointer,
+          get: (root) => root.protectionSpaceWire,
+          set: (root, value) =>
+              root.copyWith(protectionSpaceWire: value as Object?),
+        ),
+      credentialsWirePointer =>
+        ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>(
+          path: credentialsWirePointer,
+          get: (root) => root.credentialsWire,
+          set: (root, value) =>
+              root.copyWith(credentialsWire: value as Object?),
+        ),
+      _ => null,
+    };
   }
 }
 
-enum URLProtectionSpaceHttpAuthCredentials$ { protectionSpace, credentials }
+abstract interface class URLProtectionSpaceHttpAuthCredentialsCopyWith {
+  URLProtectionSpaceHttpAuthCredentials call({
+    Object? protectionSpaceWire,
+    Object? credentialsWire,
+  });
+}
 
-class URLProtectionSpaceHttpAuthCredentialsPatch
-    extends
-        PatchBase<
-          URLProtectionSpaceHttpAuthCredentials,
-          URLProtectionSpaceHttpAuthCredentials$
-        > {
-  URLProtectionSpaceHttpAuthCredentials applyTo(
-    URLProtectionSpaceHttpAuthCredentials entity,
-  ) {
-    return entity.patchWithURLProtectionSpaceHttpAuthCredentials(this);
-  }
+final class _URLProtectionSpaceHttpAuthCredentialsCopyWith
+    implements URLProtectionSpaceHttpAuthCredentialsCopyWith {
+  const _URLProtectionSpaceHttpAuthCredentialsCopyWith(this._value);
 
-  URLProtectionSpaceHttpAuthCredentialsPatch withProtectionSpace(
-    URLProtectionSpace? value,
-  ) {
-    patchMap[URLProtectionSpaceHttpAuthCredentials$.protectionSpace] = value;
-    return this;
-  }
+  final URLProtectionSpaceHttpAuthCredentials _value;
 
-  URLProtectionSpaceHttpAuthCredentialsPatch withProtectionSpacePatch(
-    URLProtectionSpacePatch patch,
-  ) {
-    patchMap[URLProtectionSpaceHttpAuthCredentials$.protectionSpace] = patch;
-    return this;
-  }
-
-  URLProtectionSpaceHttpAuthCredentialsPatch withProtectionSpacePatchFunc(
-    URLProtectionSpacePatch Function(URLProtectionSpacePatch) patch,
-  ) {
-    patchMap[URLProtectionSpaceHttpAuthCredentials$.protectionSpace] =
-        (dynamic current) {
-          var currentPatch = URLProtectionSpacePatch();
-          return patch(currentPatch).applyTo(current as URLProtectionSpace);
-        };
-    return this;
-  }
-
-  URLProtectionSpaceHttpAuthCredentialsPatch withCredentials(
-    List<URLCredential>? value,
-  ) {
-    patchMap[URLProtectionSpaceHttpAuthCredentials$.credentials] = value;
-    return this;
-  }
-
-  URLProtectionSpaceHttpAuthCredentialsPatch updateCredentialsAt(
-    int index,
-    URLCredentialPatch Function(URLCredentialPatch) patch,
-  ) {
-    patchMap[URLProtectionSpaceHttpAuthCredentials$.credentials] =
-        (List<dynamic> list) {
-          var updatedList = List<URLCredential>.from(list);
-          if (index >= 0 && index < updatedList.length) {
-            updatedList[index] = patch(URLCredentialPatch())
-                .applyTo(updatedList[index] as URLCredential);
-          }
-          return updatedList;
-        };
-    return this;
+  @override
+  URLProtectionSpaceHttpAuthCredentials call({
+    Object? protectionSpaceWire = _sentinel,
+    Object? credentialsWire = _sentinel,
+  }) {
+    _value;
+    return URLProtectionSpaceHttpAuthCredentials.fromTrusted(
+      protectionSpaceWire:
+          _zorphyCopyWithIdentical(protectionSpaceWire, _sentinel)
+          ? _value.protectionSpaceWire
+          : protectionSpaceWire as Object?,
+      credentialsWire: _zorphyCopyWithIdentical(credentialsWire, _sentinel)
+          ? _value.credentialsWire
+          : credentialsWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [URLProtectionSpaceHttpAuthCredentials] query construction
+class URLProtectionSpaceHttpAuthCredentialsMockData {
+  URLProtectionSpaceHttpAuthCredentialsMockData._();
+
+  static URLProtectionSpaceHttpAuthCredentials single({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    return URLProtectionSpaceHttpAuthCredentials.fromTrusted();
+  }
+
+  static URLProtectionSpaceHttpAuthCredentials? maybeSingle({
+    int seed = 0,
+    int depth = 0,
+  }) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<URLProtectionSpaceHttpAuthCredentials> list({int count = 10}) {
+    return List<URLProtectionSpaceHttpAuthCredentials>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [URLProtectionSpaceHttpAuthCredentials] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `URLProtectionSpaceHttpAuthCredentials.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class URLProtectionSpaceHttpAuthCredentialsLenses {
+  const URLProtectionSpaceHttpAuthCredentialsLenses();
+
+  ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>
+  get protectionSpaceWire =>
+      const ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>(
+        path: URLProtectionSpaceHttpAuthCredentials.protectionSpaceWirePointer,
+        get: _getProtectionSpaceWire,
+        set: _setProtectionSpaceWire,
+      );
+
+  static Object? _getProtectionSpaceWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+  ) => root.protectionSpaceWire;
+
+  static URLProtectionSpaceHttpAuthCredentials _setProtectionSpaceWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+    Object? value,
+  ) => root.copyWith(protectionSpaceWire: value);
+
+  ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>
+  get credentialsWire =>
+      const ZorphyLens<URLProtectionSpaceHttpAuthCredentials, Object?>(
+        path: URLProtectionSpaceHttpAuthCredentials.credentialsWirePointer,
+        get: _getCredentialsWire,
+        set: _setCredentialsWire,
+      );
+
+  static Object? _getCredentialsWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+  ) => root.credentialsWire;
+
+  static URLProtectionSpaceHttpAuthCredentials _setCredentialsWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+    Object? value,
+  ) => root.copyWith(credentialsWire: value);
+}
+
+/// Typed field descriptors over [URLProtectionSpaceHttpAuthCredentials] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `URLProtectionSpaceHttpAuthCredentialsFields.all`.
 abstract final class URLProtectionSpaceHttpAuthCredentialsFields {
-  static const protectionSpace =
-      Field<URLProtectionSpaceHttpAuthCredentials, URLProtectionSpace?>(
-        'protectionSpace',
-        _$protectionSpace,
+  static const ZorphyField<URLProtectionSpaceHttpAuthCredentials, Object?>
+  protectionSpaceWire =
+      ZorphyField<URLProtectionSpaceHttpAuthCredentials, Object?>(
+        name: 'protectionSpaceWire',
+        jsonKey: 'protectionSpace',
+        pointer:
+            URLProtectionSpaceHttpAuthCredentials.protectionSpaceWirePointer,
+        wireName: 'protectionSpace',
+        get: _getProtectionSpaceWire,
+        set: _setProtectionSpaceWire,
       );
 
-  static const credentials =
-      Field<URLProtectionSpaceHttpAuthCredentials, List<URLCredential>?>(
-        'credentials',
-        _$credentials,
-      );
+  static const ZorphyField<URLProtectionSpaceHttpAuthCredentials, Object?>
+  credentialsWire = ZorphyField<URLProtectionSpaceHttpAuthCredentials, Object?>(
+    name: 'credentialsWire',
+    jsonKey: 'credentials',
+    pointer: URLProtectionSpaceHttpAuthCredentials.credentialsWirePointer,
+    wireName: 'credentials',
+    get: _getCredentialsWire,
+    set: _setCredentialsWire,
+  );
 
-  static URLProtectionSpace? _$protectionSpace(
-    URLProtectionSpaceHttpAuthCredentials e,
-  ) {
-    return e.protectionSpace;
-  }
+  static final List<ZorphyField<URLProtectionSpaceHttpAuthCredentials, Object?>>
+  all = List.unmodifiable([
+    protectionSpaceWire.asObject,
+    credentialsWire.asObject,
+  ]);
 
-  static List<URLCredential>? _$credentials(
-    URLProtectionSpaceHttpAuthCredentials e,
-  ) {
-    return e.credentials;
-  }
-}
+  static Object? _getProtectionSpaceWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+  ) => root.protectionSpaceWire;
 
-extension URLProtectionSpaceHttpAuthCredentialsCompareE
-    on URLProtectionSpaceHttpAuthCredentials {
-  Map<String, dynamic> compareToURLProtectionSpaceHttpAuthCredentials(
-    URLProtectionSpaceHttpAuthCredentials other,
-  ) {
-    final Map<String, dynamic> diff = {};
+  static URLProtectionSpaceHttpAuthCredentials _setProtectionSpaceWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+    Object? value,
+  ) => root.copyWith(protectionSpaceWire: value);
 
-    if (protectionSpace != other.protectionSpace) {
-      diff['protectionSpace'] = () => other.protectionSpace;
-    }
+  static Object? _getCredentialsWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+  ) => root.credentialsWire;
 
-    if (credentials != other.credentials) {
-      diff['credentials'] = () => other.credentials;
-    }
-    return diff;
-  }
+  static URLProtectionSpaceHttpAuthCredentials _setCredentialsWire(
+    URLProtectionSpaceHttpAuthCredentials root,
+    Object? value,
+  ) => root.copyWith(credentialsWire: value);
 }

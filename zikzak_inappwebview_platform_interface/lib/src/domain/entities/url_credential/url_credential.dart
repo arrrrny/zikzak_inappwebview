@@ -11,15 +11,15 @@ import '../../../x509_certificate/x509_certificate.dart';
 import '../enums/url_credential_persistence.dart';
 
 part 'url_credential.zorphy.dart';
-part 'url_credential.g.dart';
 
 ///Class that represents a server or client credential.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $URLCredential {
+abstract interface class _$URLCredentialRich {
+  List<X509Certificate>? get certificates;
+  URLCredentialPersistence? get persistence;
+}
+
+@ZorphyValue()
+abstract class $URLCredential implements _$URLCredentialRich {
   ///The credential’s user name.
   String? get username;
 
@@ -27,12 +27,18 @@ abstract class $URLCredential {
   String? get password;
 
   ///The intermediate certificates of the credential, if it is a client certificate credential.
-  @JsonKey(fromJson: _certificatesFromJson, toJson: _certificatesToJson)
-  List<X509Certificate>? get certificates;
+  @ZorphyField(wireName: 'certificates')
+  Object? get certificatesWire;
+
+  @override
+  List<X509Certificate>? get certificates => _certificatesFromJson(certificatesWire);
 
   ///The credential’s persistence setting.
-  @JsonKey(fromJson: _persistenceFromJson, toJson: _persistenceToJson)
-  URLCredentialPersistence? get persistence;
+  @ZorphyField(wireName: 'persistence')
+  Object? get persistenceWire;
+
+  @override
+  URLCredentialPersistence? get persistence => _persistenceFromJson(persistenceWire);
 }
 
 List<X509Certificate>? _certificatesFromJson(Object? value) {
@@ -49,9 +55,6 @@ List<X509Certificate>? _certificatesFromJson(Object? value) {
   return certificates;
 }
 
-Object? _certificatesToJson(List<X509Certificate>? certificates) =>
-    certificates?.map((e) => e.toMap()).toList();
-
 URLCredentialPersistence? _persistenceFromJson(Object? value) {
   if (value is! int) return null;
   return value >= 0 && value < URLCredentialPersistence.values.length
@@ -59,5 +62,3 @@ URLCredentialPersistence? _persistenceFromJson(Object? value) {
       : null;
 }
 
-Object? _persistenceToJson(URLCredentialPersistence? persistence) =>
-    persistence?.index;

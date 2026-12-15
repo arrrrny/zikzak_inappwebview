@@ -49,9 +49,10 @@ class ContextMenu {
       menuItems: (map['menuItems'] as List? ?? [])
           .map((e) => ContextMenuItem.fromMap(e?.cast<String, dynamic>())!)
           .toList(),
-      settings: ContextMenuSettings.fromJson(
+      // TODO(trust-boundary): handle BoundaryErr
+      settings: ContextMenuSettings.fromWire(
         map['settings']?.cast<String, dynamic>(),
-      ),
+      ).getOrThrow(),
     );
   }
 
@@ -59,7 +60,7 @@ class ContextMenu {
   Map<String, dynamic> toMap() {
     return {
       "menuItems": menuItems.map((e) => e.toMap()).toList(),
-      "settings": settings?.toJson(),
+      "settings": settings?.toWire(),
     };
   }
 

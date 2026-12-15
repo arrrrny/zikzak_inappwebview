@@ -3,18 +3,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'download_start_request.zorphy.dart';
-part 'download_start_request.g.dart';
 
 ///Class representing a download request of the WebView used by the event [PlatformWebViewCreationParams.onDownloadStartRequest].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $DownloadStartRequest {
-  ///The full url to the content that should be downloaded.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$DownloadStartRequestRich {
   WebUri get url;
+}
+
+@ZorphyValue()
+abstract class $DownloadStartRequest implements _$DownloadStartRequestRich {
+  ///The full url to the content that should be downloaded.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri get url => _urlFromJson(urlWire);
 
   ///the user agent to be used for the download.
   String? get userAgent;
@@ -37,4 +39,3 @@ abstract class $DownloadStartRequest {
 
 WebUri _urlFromJson(Object? value) => WebUri(value as String);
 
-Object? _urlToJson(WebUri value) => value.toString();

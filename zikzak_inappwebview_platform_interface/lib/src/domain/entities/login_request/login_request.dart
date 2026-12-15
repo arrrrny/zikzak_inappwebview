@@ -1,14 +1,9 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'login_request.zorphy.dart';
-part 'login_request.g.dart';
 
 ///Class used by [PlatformWebViewCreationParams.onReceivedLoginRequest] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $LoginRequest {
   ///The account realm used to look up accounts.
   String get realm;

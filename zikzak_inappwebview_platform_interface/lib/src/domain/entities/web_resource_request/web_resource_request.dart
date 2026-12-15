@@ -10,24 +10,30 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'web_resource_request.zorphy.dart';
-part 'web_resource_request.g.dart';
 
 ///Class representing a resource request of the `WebView`.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $WebResourceRequest {
-  ///The URL for which the resource request was made.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$WebResourceRequestRich {
   WebUri? get url;
+  Map<String, String>? get headers;
+}
+
+@ZorphyValue()
+abstract class $WebResourceRequest implements _$WebResourceRequestRich {
+  ///The URL for which the resource request was made.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///The headers associated with the request.
   ///
   ///**NOTE**: available on Android 21+. For Android < 21 it will be always `null`.
-  @JsonKey(fromJson: _headersFromJson, toJson: _headersToJson)
-  Map<String, String>? get headers;
+  @ZorphyField(wireName: 'headers')
+  Object? get headersWire;
+
+  @override
+  Map<String, String>? get headers => _headersFromJson(headersWire);
 
   ///The method associated with the request, for example `GET`.
   ///
@@ -56,9 +62,6 @@ abstract class $WebResourceRequest {
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();
-
 Map<String, String>? _headersFromJson(Object? value) =>
     value == null ? null : (value as Map).cast<String, String>();
 
-Object? _headersToJson(Map<String, String>? headers) => headers;

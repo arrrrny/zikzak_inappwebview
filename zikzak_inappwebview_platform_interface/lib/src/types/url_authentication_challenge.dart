@@ -20,15 +20,16 @@ class URLAuthenticationChallenge {
       return null;
     }
     return URLAuthenticationChallenge(
-      protectionSpace: URLProtectionSpace.fromJson(
+      // TODO(trust-boundary): handle BoundaryErr
+      protectionSpace: URLProtectionSpace.fromWire(
         (map['protectionSpace'] as Map).cast<String, dynamic>(),
-      ),
+      ).getOrThrow(),
     );
   }
 
   ///Converts instance to a map.
   Map<String, dynamic> toMap() {
-    return {"protectionSpace": protectionSpace.toJson()};
+    return {"protectionSpace": protectionSpace.toWire()};
   }
 
   ///Gets a possible [URLAuthenticationChallenge] instance from a [Map] value.

@@ -33,8 +33,8 @@ void main() {
     });
 
     test('displayMode round-trips through ChromeSafariBrowserSettings', () {
-      final settings = ChromeSafariBrowserSettings(
-        displayMode: TrustedWebActivityImmersiveDisplayMode(
+      final settings = ChromeSafariBrowserSettings.fromTrusted(
+        displayModeWire: TrustedWebActivityImmersiveDisplayMode(
           isSticky: false,
           displayCutoutMode: LayoutInDisplayCutoutMode.SHORT_EDGES,
         ),
@@ -45,7 +45,7 @@ void main() {
         'isSticky': false,
         'type': 'IMMERSIVE_MODE',
       });
-      final back = ChromeSafariBrowserSettings.fromJson(map);
+      final back = ChromeSafariBrowserSettings.fromWire(map).getOrThrow();
       final mode = back.displayMode;
       expect(mode, isA<TrustedWebActivityImmersiveDisplayMode>());
       expect(
@@ -55,12 +55,12 @@ void main() {
     });
 
     test('displayMode fromJson dispatches on the type key', () {
-      final settings = ChromeSafariBrowserSettings.fromJson({
+      final settings = ChromeSafariBrowserSettings.fromWire({
         'displayMode': {'type': 'DEFAULT_MODE'},
-      });
+      }).getOrThrow();
       expect(settings.displayMode, isA<TrustedWebActivityDefaultDisplayMode>());
 
-      final nullMode = ChromeSafariBrowserSettings.fromJson({});
+      final nullMode = ChromeSafariBrowserSettings.fromWire({}).getOrThrow();
       expect(nullMode.displayMode, isNull);
     });
   });
@@ -72,11 +72,11 @@ void main() {
       expect(TrustedWebActivityScreenOrientation.LANDSCAPE_PRIMARY.index, 3);
       expect(TrustedWebActivityScreenOrientation.LANDSCAPE_SECONDARY.index, 4);
       expect(TrustedWebActivityScreenOrientation.NATURAL.index, 8);
-      final s = ChromeSafariBrowserSettings();
+      final s = ChromeSafariBrowserSettings.fromTrusted();
       expect(s.screenOrientation, TrustedWebActivityScreenOrientation.DEFAULT);
-      final s2 = ChromeSafariBrowserSettings.fromJson({});
+      final s2 = ChromeSafariBrowserSettings.fromWire({}).getOrThrow();
       expect(s2.screenOrientation, TrustedWebActivityScreenOrientation.DEFAULT);
-      final s3 = ChromeSafariBrowserSettings.fromJson({'screenOrientation': 4});
+      final s3 = ChromeSafariBrowserSettings.fromWire({'screenOrientation': 4}).getOrThrow();
       expect(
         s3.screenOrientation,
         TrustedWebActivityScreenOrientation.LANDSCAPE_SECONDARY,

@@ -149,7 +149,6 @@ abstract class InAppWebViewPlatform extends PlatformInterface {
   ///
   /// This function should only be called by the app-facing package.
   /// Look at using [WebAuthenticationSession] in `zikzak_inappwebview` instead.
-  PlatformWebAuthenticationSession
   createPlatformWebAuthenticationSessionStatic() {
     throw UnimplementedError(
       'createPlatformWebAuthenticationSessionStatic is not implemented on the current platform.',
@@ -351,7 +350,6 @@ abstract class InAppWebViewPlatform extends PlatformInterface {
   ///
   /// This function should only be called by the app-facing package.
   /// Look at using [ServiceWorkerController] in `zikzak_inappwebview` instead.
-  PlatformServiceWorkerController
   createPlatformServiceWorkerControllerStatic() {
     throw UnimplementedError(
       'createPlatformServiceWorkerControllerStatic is not implemented on the current platform.',

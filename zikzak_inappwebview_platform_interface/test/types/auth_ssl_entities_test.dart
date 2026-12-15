@@ -31,14 +31,14 @@ void withPlatform(TargetPlatform platform, void Function() fn) {
 void main() {
   group('URLProtectionSpace', () {
     test('toJson emits host/port + NSURL string enum wires', () {
-      final space = URLProtectionSpace(
+      final space = URLProtectionSpace.fromTrusted(
         host: 'example.com',
         protocol: 'https',
         port: 443,
         realm: 'realm',
-        authenticationMethod: URLProtectionSpaceAuthenticationMethod
+        authenticationMethodWire: URLProtectionSpaceAuthenticationMethod
             .NSURL_AUTHENTICATION_METHOD_NTLM,
-        proxyType: URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_HTTP_PROXY,
+        proxyTypeWire: URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_HTTP_PROXY,
       );
       final map = space.toJson();
       expect(map['host'], 'example.com');
@@ -47,7 +47,7 @@ void main() {
       expect(map['authenticationMethod'], 'NSURLAuthenticationMethodNTLM');
       expect(map['proxyType'], 'NSURLProtectionSpaceHTTPProxy');
 
-      final restored = URLProtectionSpace.fromJson(map);
+      final restored = URLProtectionSpace.fromWire(map).getOrThrow();
       expect(restored.host, 'example.com');
       expect(
         restored.authenticationMethod,
@@ -60,13 +60,13 @@ void main() {
     });
 
     test('sslCertificate uses the hand-written SslCertificate glue', () {
-      final space = URLProtectionSpace.fromJson({
+      final space = URLProtectionSpace.fromWire({
         'host': 'example.com',
         'sslCertificate': {
           'issuedBy': {'CName': 'issuer'},
           'validNotAfterDate': 1000,
         },
-      });
+      }).getOrThrow();
       expect(space.sslCertificate, isNotNull);
       expect(space.sslCertificate!.issuedBy!.CName, 'issuer');
       expect(
@@ -80,7 +80,7 @@ void main() {
   group('SslError (platform-native code wire)', () {
     test('iOS wire ints round-trip', () {
       withPlatform(TargetPlatform.iOS, () {
-        final error = SslError.fromJson({'code': 5, 'message': 'msg'});
+        final error = SslError.fromWire({'code': 5, 'message': 'msg'}).getOrThrow();
         expect(error.code, SslErrorType.RECOVERABLE_TRUST_FAILURE);
         expect(error.message, 'msg');
         expect(error.toJson()['code'], 5);
@@ -89,7 +89,7 @@ void main() {
 
     test('Android wire ints round-trip', () {
       withPlatform(TargetPlatform.android, () {
-        final error = SslError.fromJson({'code': 3, 'message': 'msg'});
+        final error = SslError.fromWire({'code': 3, 'message': 'msg'}).getOrThrow();
         expect(error.code, SslErrorType.UNTRUSTED);
         expect(error.toJson()['code'], 3);
       });
@@ -98,16 +98,16 @@ void main() {
 
   group('URLCredential', () {
     test('persistence int wire + defaults', () {
-      final credential = URLCredential(
+      final credential = URLCredential.fromTrusted(
         username: 'user',
         password: 'pass',
-        persistence: URLCredentialPersistence.PERMANENT,
+        persistenceWire:  URLCredentialPersistence.PERMANENT.index,
       );
       final map = credential.toJson();
       expect(map['username'], 'user');
       expect(map['persistence'], 2); // .index
 
-      final restored = URLCredential.fromJson(map);
+      final restored = URLCredential.fromWire(map).getOrThrow();
       expect(restored.persistence, URLCredentialPersistence.PERMANENT);
       expect(restored.certificates, isNull);
     });
@@ -116,11 +116,11 @@ void main() {
   group('challenge hierarchy (flattened wire)', () {
     test('HttpAuthenticationChallenge flattened fields round-trip', () {
       final challenge = HttpAuthenticationChallenge(
-        protectionSpace: URLProtectionSpace(host: 'example.com'),
+        protectionSpace: URLProtectionSpace.fromTrusted(host: 'example.com'),
         previousFailureCount: 2,
-        proposedCredential: URLCredential(username: 'user', password: 'pass'),
-        failureResponse: URLResponse(
-          url: WebUri('https://example.com'),
+        proposedCredential: URLCredential.fromTrusted(username: 'user', password: 'pass'),
+        failureResponse: URLResponse.fromTrusted(
+          urlWire:  WebUri('https://example.com').toString(),
           expectedContentLength: 0,
         ),
       );
@@ -139,7 +139,7 @@ void main() {
 
     test('ClientCertChallenge flattened fields round-trip', () {
       final challenge = ClientCertChallenge(
-        protectionSpace: URLProtectionSpace(host: 'example.com'),
+        protectionSpace: URLProtectionSpace.fromTrusted(host: 'example.com'),
         principals: const ['issuer'],
         keyTypes: const ['RSA'],
       );
@@ -155,7 +155,7 @@ void main() {
 
     test('ServerTrustChallenge round-trip', () {
       final challenge = ServerTrustChallenge(
-        protectionSpace: URLProtectionSpace(host: 'example.com', port: 443),
+        protectionSpace: URLProtectionSpace.fromTrusted(host: 'example.com', port: 443),
       );
       final restored = ServerTrustChallenge.fromJson(challenge.toJson())!;
       expect(restored.protectionSpace.port, 443);
@@ -164,27 +164,27 @@ void main() {
 
   group('auth responses (fork defaults + int-wire action)', () {
     test('HttpAuthResponse defaults + action int wire', () {
-      final response = HttpAuthResponse();
+      final response = HttpAuthResponse.fromTrusted(password: "", permanentPersistence: false, username: "", );
       expect(response.username, '');
       expect(response.password, '');
       expect(response.permanentPersistence, isFalse);
       expect(response.action, HttpAuthResponseAction.CANCEL);
       expect(response.toJson()['action'], 0);
 
-      final proceed = HttpAuthResponse(
+      final proceed = HttpAuthResponse.fromTrusted(permanentPersistence: false, 
         username: 'u',
         password: 'p',
-        action: HttpAuthResponseAction.PROCEED,
+        actionWire: HttpAuthResponseAction.PROCEED,
       );
       expect(proceed.toJson()['action'], 1);
       expect(
-        HttpAuthResponse.fromJson(proceed.toJson()).action,
+        HttpAuthResponse.fromWire(proceed.toJson()).getOrThrow().action,
         HttpAuthResponseAction.PROCEED,
       );
     });
 
     test('ClientCertResponse fork defaults (keyStoreType PKCS12, CANCEL)', () {
-      final response = ClientCertResponse(certificatePath: '/cert.p12');
+      final response = ClientCertResponse.fromTrusted(certificatePath: '/cert.p12');
       expect(response.certificatePath, '/cert.p12');
       expect(response.certificatePassword, '');
       expect(response.keyStoreType, 'PKCS12');
@@ -194,7 +194,7 @@ void main() {
     });
 
     test('ServerTrustAuthResponse default action', () {
-      final response = ServerTrustAuthResponse();
+      final response = ServerTrustAuthResponse.fromTrusted();
       expect(response.action, ServerTrustAuthResponseAction.CANCEL);
       expect(response.toJson()['action'], 0);
     });

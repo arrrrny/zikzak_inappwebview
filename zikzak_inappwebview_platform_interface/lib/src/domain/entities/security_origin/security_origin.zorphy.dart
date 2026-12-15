@@ -1,23 +1,15 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'security_origin.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class SecurityOrigin {
-  SecurityOrigin({
-    required String this.host,
-    required int this.port,
-    required String this.protocol,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class SecurityOrigin
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const SecurityOrigin.fromTrusted({
+    required this.host,
+    required this.port,
+    required this.protocol,
   });
-
-  factory SecurityOrigin.fromJson(Map<String, dynamic> json) =>
-      _$SecurityOriginFromJson(json);
 
   final String host;
 
@@ -25,200 +17,327 @@ class SecurityOrigin {
 
   final String protocol;
 
-  SecurityOrigin copyWith({String? host, int? port, String? protocol}) {
-    return SecurityOrigin(
-      host: host ?? this.host,
-      port: port ?? this.port,
-      protocol: protocol ?? this.protocol,
-    );
-  }
+  static const SecurityOriginLenses lenses = SecurityOriginLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SecurityOrigin copyWithField<T>(Field<SecurityOrigin, T> field, T value) {
-    switch (field.name) {
-      case 'host':
-        return copyWith(host: value as String);
-      case 'port':
-        return copyWith(port: value as int);
-      case 'protocol':
-        return copyWith(protocol: value as String);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SecurityOrigin has no settable field with this name',
-        );
-    }
-  }
+  static const String hostPointer = '/host';
 
-  SecurityOrigin copyWithSecurityOrigin({
-    String? host,
-    int? port,
-    String? protocol,
-  }) {
-    return copyWith(host: host, port: port, protocol: protocol);
-  }
+  static const String portPointer = '/port';
 
-  SecurityOrigin patchWithSecurityOrigin([SecurityOriginPatch? patchInput]) {
-    final _patcher = patchInput ?? SecurityOriginPatch();
-    final _patchMap = _patcher.patchMap;
-    return SecurityOrigin(
-      host: _patchMap.containsKey(SecurityOrigin$.host)
-          ? ((_patchMap[SecurityOrigin$.host] is Function)
-                    ? _patchMap[SecurityOrigin$.host](this.host)
-                    : (_patchMap[SecurityOrigin$.host] is Patch)
-                    ? _patchMap[SecurityOrigin$.host].applyTo(this.host)
-                    : _patchMap[SecurityOrigin$.host])
-                as String
-          : this.host,
-      port: _patchMap.containsKey(SecurityOrigin$.port)
-          ? ((_patchMap[SecurityOrigin$.port] is Function)
-                    ? _patchMap[SecurityOrigin$.port](this.port)
-                    : (_patchMap[SecurityOrigin$.port] is Patch)
-                    ? _patchMap[SecurityOrigin$.port].applyTo(this.port)
-                    : _patchMap[SecurityOrigin$.port])
-                as int
-          : this.port,
-      protocol: _patchMap.containsKey(SecurityOrigin$.protocol)
-          ? ((_patchMap[SecurityOrigin$.protocol] is Function)
-                    ? _patchMap[SecurityOrigin$.protocol](this.protocol)
-                    : (_patchMap[SecurityOrigin$.protocol] is Patch)
-                    ? _patchMap[SecurityOrigin$.protocol].applyTo(this.protocol)
-                    : _patchMap[SecurityOrigin$.protocol])
-                as String
-          : this.protocol,
-    );
-  }
+  static const String protocolPointer = '/protocol';
+
+  SecurityOriginCopyWith get copyWith => _SecurityOriginCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is SecurityOrigin &&
-        host == other.host &&
-        port == other.port &&
-        protocol == other.protocol;
+        this.host == other.host &&
+        this.port == other.port &&
+        this.protocol == other.protocol;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.host, this.port, this.protocol);
-  }
+  int get hashCode => Object.hashAll([host, port, protocol]);
 
   @override
-  String toString() {
-    return 'SecurityOrigin(' +
-        'host: ${host}' +
-        ', ' +
-        'port: ${port}' +
-        ', ' +
-        'protocol: ${protocol})';
-  }
+  String toString() =>
+      'SecurityOrigin(host: ${host}, port: ${port}, protocol: ${protocol})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SecurityOriginToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<SecurityOrigin> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SecurityOrigin>(
+        targetType: 'SecurityOrigin',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'host', 'port', 'protocol'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_host = rawMap['host'];
+    final String? _host = _boundaryAs<String>(
+      raw_host,
+      hostPointer,
+      violations,
+    );
+    final Object? raw_port = rawMap['port'];
+    final int? _port = _boundaryAs<int>(raw_port, portPointer, violations);
+    final Object? raw_protocol = rawMap['protocol'];
+    final String? _protocol = _boundaryAs<String>(
+      raw_protocol,
+      protocolPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SecurityOrigin>(
+        targetType: 'SecurityOrigin',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SecurityOrigin>(
+      SecurityOrigin.fromTrusted(
+        host: _host!,
+        port: _port!,
+        protocol: _protocol!,
+      ),
+    );
   }
-}
 
-extension SecurityOriginPropertyHelpers on SecurityOrigin {
-  bool get hasHost {
-    return this.host.isNotEmpty;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SecurityOrigin',
+      );
+    }
+    final map = <String, Object?>{};
+    map['host'] = this.host;
+    map['port'] = this.port;
+    map['protocol'] = this.protocol;
+    return map;
   }
 
-  bool get noHost {
-    return this.host.isEmpty;
+  static ZorphyBoundaryResult<SecurityOrigin> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return SecurityOrigin.fromWire(json);
   }
 
-  bool get hasProtocol {
-    return this.protocol.isNotEmpty;
-  }
-
-  bool get noProtocol {
-    return this.protocol.isEmpty;
-  }
-}
-
-extension SecurityOriginSerialization on SecurityOrigin {
   Map<String, dynamic> toJson() {
-    return _$SecurityOriginToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SecurityOrigin].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SecurityOrigin, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      hostPointer => ZorphyLens<SecurityOrigin, Object?>(
+        path: hostPointer,
+        get: (root) => root.host,
+        set: (root, value) => root.copyWith(host: value as String),
+      ),
+      portPointer => ZorphyLens<SecurityOrigin, Object?>(
+        path: portPointer,
+        get: (root) => root.port,
+        set: (root, value) => root.copyWith(port: value as int),
+      ),
+      protocolPointer => ZorphyLens<SecurityOrigin, Object?>(
+        path: protocolPointer,
+        get: (root) => root.protocol,
+        set: (root, value) => root.copyWith(protocol: value as String),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum SecurityOrigin$ { host, port, protocol }
+abstract interface class SecurityOriginCopyWith {
+  SecurityOrigin call({String? host, int? port, String? protocol});
+}
 
-class SecurityOriginPatch extends PatchBase<SecurityOrigin, SecurityOrigin$> {
-  SecurityOrigin applyTo(SecurityOrigin entity) {
-    return entity.patchWithSecurityOrigin(this);
-  }
+final class _SecurityOriginCopyWith implements SecurityOriginCopyWith {
+  const _SecurityOriginCopyWith(this._value);
 
-  SecurityOriginPatch withHost(String? value) {
-    patchMap[SecurityOrigin$.host] = value;
-    return this;
-  }
+  final SecurityOrigin _value;
 
-  SecurityOriginPatch withPort(int? value) {
-    patchMap[SecurityOrigin$.port] = value;
-    return this;
-  }
-
-  SecurityOriginPatch withProtocol(String? value) {
-    patchMap[SecurityOrigin$.protocol] = value;
-    return this;
+  @override
+  SecurityOrigin call({Object? host, Object? port, Object? protocol}) {
+    _value;
+    return SecurityOrigin.fromTrusted(
+      host: host == null ? _value.host : host as String,
+      port: port == null ? _value.port : port as int,
+      protocol: protocol == null ? _value.protocol : protocol as String,
+    );
   }
 }
 
-/// Field descriptors for [SecurityOrigin] query construction
+class SecurityOriginMockData {
+  SecurityOriginMockData._();
+
+  static SecurityOrigin single({int seed = 0, int depth = 0}) {
+    return SecurityOrigin.fromTrusted(
+      host: 'host-${seed}',
+      port: seed % 97 + 913,
+      protocol: 'protocol-${seed}',
+    );
+  }
+
+  static SecurityOrigin? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<SecurityOrigin> list({int count = 10}) {
+    return List<SecurityOrigin>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [SecurityOrigin] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SecurityOrigin.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SecurityOriginLenses {
+  const SecurityOriginLenses();
+
+  ZorphyLens<SecurityOrigin, String> get host =>
+      const ZorphyLens<SecurityOrigin, String>(
+        path: SecurityOrigin.hostPointer,
+        get: _getHost,
+        set: _setHost,
+      );
+
+  static String _getHost(SecurityOrigin root) => root.host;
+
+  static SecurityOrigin _setHost(SecurityOrigin root, String value) =>
+      root.copyWith(host: value);
+
+  ZorphyLens<SecurityOrigin, int> get port =>
+      const ZorphyLens<SecurityOrigin, int>(
+        path: SecurityOrigin.portPointer,
+        get: _getPort,
+        set: _setPort,
+      );
+
+  static int _getPort(SecurityOrigin root) => root.port;
+
+  static SecurityOrigin _setPort(SecurityOrigin root, int value) =>
+      root.copyWith(port: value);
+
+  ZorphyLens<SecurityOrigin, String> get protocol =>
+      const ZorphyLens<SecurityOrigin, String>(
+        path: SecurityOrigin.protocolPointer,
+        get: _getProtocol,
+        set: _setProtocol,
+      );
+
+  static String _getProtocol(SecurityOrigin root) => root.protocol;
+
+  static SecurityOrigin _setProtocol(SecurityOrigin root, String value) =>
+      root.copyWith(protocol: value);
+}
+
+/// Typed field descriptors over [SecurityOrigin] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SecurityOriginFields.all`.
 abstract final class SecurityOriginFields {
-  static const host = Field<SecurityOrigin, String>('host', _$host);
+  static const ZorphyField<SecurityOrigin, String> host =
+      ZorphyField<SecurityOrigin, String>(
+        name: 'host',
+        jsonKey: 'host',
+        pointer: SecurityOrigin.hostPointer,
+        get: _getHost,
+        set: _setHost,
+      );
 
-  static const port = Field<SecurityOrigin, int>('port', _$port);
+  static const ZorphyField<SecurityOrigin, int> port =
+      ZorphyField<SecurityOrigin, int>(
+        name: 'port',
+        jsonKey: 'port',
+        pointer: SecurityOrigin.portPointer,
+        get: _getPort,
+        set: _setPort,
+      );
 
-  static const protocol = Field<SecurityOrigin, String>('protocol', _$protocol);
+  static const ZorphyField<SecurityOrigin, String> protocol =
+      ZorphyField<SecurityOrigin, String>(
+        name: 'protocol',
+        jsonKey: 'protocol',
+        pointer: SecurityOrigin.protocolPointer,
+        get: _getProtocol,
+        set: _setProtocol,
+      );
 
-  static String _$host(SecurityOrigin e) {
-    return e.host;
-  }
+  static final List<ZorphyField<SecurityOrigin, Object?>> all =
+      List.unmodifiable([host.asObject, port.asObject, protocol.asObject]);
 
-  static int _$port(SecurityOrigin e) {
-    return e.port;
-  }
+  static String _getHost(SecurityOrigin root) => root.host;
 
-  static String _$protocol(SecurityOrigin e) {
-    return e.protocol;
-  }
-}
+  static SecurityOrigin _setHost(SecurityOrigin root, String value) =>
+      root.copyWith(host: value);
 
-extension SecurityOriginCompareE on SecurityOrigin {
-  Map<String, dynamic> compareToSecurityOrigin(SecurityOrigin other) {
-    final Map<String, dynamic> diff = {};
+  static int _getPort(SecurityOrigin root) => root.port;
 
-    if (host != other.host) {
-      diff['host'] = () => other.host;
-    }
+  static SecurityOrigin _setPort(SecurityOrigin root, int value) =>
+      root.copyWith(port: value);
 
-    if (port != other.port) {
-      diff['port'] = () => other.port;
-    }
+  static String _getProtocol(SecurityOrigin root) => root.protocol;
 
-    if (protocol != other.protocol) {
-      diff['protocol'] = () => other.protocol;
-    }
-    return diff;
-  }
+  static SecurityOrigin _setProtocol(SecurityOrigin root, String value) =>
+      root.copyWith(protocol: value);
 }

@@ -3,7 +3,6 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../ui_image/ui_image.dart';
 
 part 'activity_button.zorphy.dart';
-part 'activity_button.g.dart';
 
 ///Class that represents a custom button to show in `SFSafariViewController`'s toolbar.
 ///When tapped, it will invoke a Share or Action Extension bundled with your app.
@@ -13,21 +12,24 @@ part 'activity_button.g.dart';
 ///
 ///**Officially Supported Platforms/Implementations**:
 ///iOS
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $ActivityButton {
-  ///The name of the image asset or file.
-  @JsonKey(fromJson: _templateImageFromJson, toJson: _templateImageToJson)
+abstract interface class _$ActivityButtonRich {
   UIImage get templateImage;
+}
+
+@ZorphyValue()
+abstract class $ActivityButton implements _$ActivityButtonRich {
+  ///The name of the image asset or file.
+  @ZorphyField(wireName: 'templateImage')
+  Object? get templateImageWire;
+
+  @override
+  UIImage get templateImage => _templateImageFromJson(templateImageWire);
 
   ///The name of the App or Share Extension to be called.
   String get extensionIdentifier;
 }
 
 UIImage _templateImageFromJson(Object? value) =>
-    UIImage.fromJson((value as Map).cast<String, dynamic>());
+    // TODO(trust-boundary): handle BoundaryErr
+    UIImage.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
-Object? _templateImageToJson(UIImage value) => value.toJson();

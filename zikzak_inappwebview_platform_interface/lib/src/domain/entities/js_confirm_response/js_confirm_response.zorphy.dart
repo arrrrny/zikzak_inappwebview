@@ -1,390 +1,559 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'js_confirm_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class JsConfirmResponse {
-  JsConfirmResponse({
-    String? message,
-    String? confirmButtonTitle,
-    String? cancelButtonTitle,
-    bool? handledByClient,
-    JsConfirmResponseAction? action,
-  }) : this.message = message ?? '',
-       this.confirmButtonTitle = confirmButtonTitle ?? '',
-       this.cancelButtonTitle = cancelButtonTitle ?? '',
-       this.handledByClient = handledByClient ?? false,
-       this.action = action ?? JsConfirmResponseAction.CANCEL;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory JsConfirmResponse.fromJson(Map<String, dynamic> json) =>
-      _$JsConfirmResponseFromJson(json);
+final class JsConfirmResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$JsConfirmResponseRich {
+  const JsConfirmResponse.fromTrusted({
+    this.message = '',
+    this.confirmButtonTitle = '',
+    this.cancelButtonTitle = '',
+    this.handledByClient = false,
+    this.actionWire,
+  });
 
-  @JsonKey(defaultValue: '')
   final String message;
 
-  @JsonKey(defaultValue: '')
   final String confirmButtonTitle;
 
-  @JsonKey(defaultValue: '')
   final String cancelButtonTitle;
 
-  @JsonKey(defaultValue: false)
   final bool handledByClient;
 
-  @JsonKey(
-    defaultValue: JsConfirmResponseAction.CANCEL,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final JsConfirmResponseAction? action;
+  final Object? actionWire;
 
-  JsConfirmResponse copyWith({
-    String? message,
-    String? confirmButtonTitle,
-    String? cancelButtonTitle,
-    bool? handledByClient,
-    JsConfirmResponseAction? action,
-  }) {
-    return JsConfirmResponse(
-      message: message ?? this.message,
-      confirmButtonTitle: confirmButtonTitle ?? this.confirmButtonTitle,
-      cancelButtonTitle: cancelButtonTitle ?? this.cancelButtonTitle,
-      handledByClient: handledByClient ?? this.handledByClient,
-      action: action ?? this.action,
-    );
-  }
+  static const JsConfirmResponseLenses lenses = JsConfirmResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  JsConfirmResponse copyWithField<T>(
-    Field<JsConfirmResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'message':
-        return copyWith(message: value as String);
-      case 'confirmButtonTitle':
-        return copyWith(confirmButtonTitle: value as String);
-      case 'cancelButtonTitle':
-        return copyWith(cancelButtonTitle: value as String);
-      case 'handledByClient':
-        return copyWith(handledByClient: value as bool);
-      case 'action':
-        return copyWith(action: value as JsConfirmResponseAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'JsConfirmResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String messagePointer = '/message';
 
-  JsConfirmResponse copyWithJsConfirmResponse({
-    String? message,
-    String? confirmButtonTitle,
-    String? cancelButtonTitle,
-    bool? handledByClient,
-    JsConfirmResponseAction? action,
-  }) {
-    return copyWith(
-      message: message,
-      confirmButtonTitle: confirmButtonTitle,
-      cancelButtonTitle: cancelButtonTitle,
-      handledByClient: handledByClient,
-      action: action,
-    );
-  }
+  static const String confirmButtonTitlePointer = '/confirmButtonTitle';
 
-  JsConfirmResponse patchWithJsConfirmResponse([
-    JsConfirmResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? JsConfirmResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return JsConfirmResponse(
-      message: _patchMap.containsKey(JsConfirmResponse$.message)
-          ? ((_patchMap[JsConfirmResponse$.message] is Function)
-                    ? _patchMap[JsConfirmResponse$.message](this.message)
-                    : (_patchMap[JsConfirmResponse$.message] is Patch)
-                    ? _patchMap[JsConfirmResponse$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[JsConfirmResponse$.message])
-                as String
-          : this.message,
-      confirmButtonTitle:
-          _patchMap.containsKey(JsConfirmResponse$.confirmButtonTitle)
-          ? ((_patchMap[JsConfirmResponse$.confirmButtonTitle] is Function)
-                    ? _patchMap[JsConfirmResponse$.confirmButtonTitle](
-                        this.confirmButtonTitle,
-                      )
-                    : (_patchMap[JsConfirmResponse$.confirmButtonTitle]
-                          is Patch)
-                    ? _patchMap[JsConfirmResponse$.confirmButtonTitle].applyTo(
-                        this.confirmButtonTitle,
-                      )
-                    : _patchMap[JsConfirmResponse$.confirmButtonTitle])
-                as String
-          : this.confirmButtonTitle,
-      cancelButtonTitle:
-          _patchMap.containsKey(JsConfirmResponse$.cancelButtonTitle)
-          ? ((_patchMap[JsConfirmResponse$.cancelButtonTitle] is Function)
-                    ? _patchMap[JsConfirmResponse$.cancelButtonTitle](
-                        this.cancelButtonTitle,
-                      )
-                    : (_patchMap[JsConfirmResponse$.cancelButtonTitle] is Patch)
-                    ? _patchMap[JsConfirmResponse$.cancelButtonTitle].applyTo(
-                        this.cancelButtonTitle,
-                      )
-                    : _patchMap[JsConfirmResponse$.cancelButtonTitle])
-                as String
-          : this.cancelButtonTitle,
-      handledByClient: _patchMap.containsKey(JsConfirmResponse$.handledByClient)
-          ? ((_patchMap[JsConfirmResponse$.handledByClient] is Function)
-                    ? _patchMap[JsConfirmResponse$.handledByClient](
-                        this.handledByClient,
-                      )
-                    : (_patchMap[JsConfirmResponse$.handledByClient] is Patch)
-                    ? _patchMap[JsConfirmResponse$.handledByClient].applyTo(
-                        this.handledByClient,
-                      )
-                    : _patchMap[JsConfirmResponse$.handledByClient])
-                as bool
-          : this.handledByClient,
-      action: _patchMap.containsKey(JsConfirmResponse$.action)
-          ? ((_patchMap[JsConfirmResponse$.action] is Function)
-                    ? _patchMap[JsConfirmResponse$.action](this.action)
-                    : (_patchMap[JsConfirmResponse$.action] is Patch)
-                    ? _patchMap[JsConfirmResponse$.action].applyTo(this.action)
-                    : _patchMap[JsConfirmResponse$.action])
-                as JsConfirmResponseAction?
-          : this.action,
-    );
-  }
+  static const String cancelButtonTitlePointer = '/cancelButtonTitle';
+
+  static const String handledByClientPointer = '/handledByClient';
+
+  static const String actionWirePointer = '/action';
+
+  JsConfirmResponseCopyWith get copyWith => _JsConfirmResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is JsConfirmResponse &&
-        message == other.message &&
-        confirmButtonTitle == other.confirmButtonTitle &&
-        cancelButtonTitle == other.cancelButtonTitle &&
-        handledByClient == other.handledByClient &&
-        action == other.action;
+        this.message == other.message &&
+        this.confirmButtonTitle == other.confirmButtonTitle &&
+        this.cancelButtonTitle == other.cancelButtonTitle &&
+        this.handledByClient == other.handledByClient &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.message,
-      this.confirmButtonTitle,
-      this.cancelButtonTitle,
-      this.handledByClient,
-      this.action,
+  int get hashCode => Object.hashAll([
+    message,
+    confirmButtonTitle,
+    cancelButtonTitle,
+    handledByClient,
+    actionWire,
+  ]);
+
+  @override
+  String toString() =>
+      'JsConfirmResponse(message: ${message}, confirmButtonTitle: ${confirmButtonTitle}, cancelButtonTitle: ${cancelButtonTitle}, handledByClient: ${handledByClient}, actionWire: ${actionWire})';
+
+  JsConfirmResponseAction? get action => actionWire == null
+      ? JsConfirmResponseAction.CANCEL
+      : _actionFromJson(actionWire);
+
+  static ZorphyBoundaryResult<JsConfirmResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<JsConfirmResponse>(
+        targetType: 'JsConfirmResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'message',
+          'confirmButtonTitle',
+          'cancelButtonTitle',
+          'handledByClient',
+          'action',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (rawMap.containsKey('message')) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    final Object? raw_confirmButtonTitle = rawMap['confirmButtonTitle'];
+    String? _confirmButtonTitle;
+    if (rawMap.containsKey('confirmButtonTitle')) {
+      _confirmButtonTitle = _boundaryAs<String>(
+        raw_confirmButtonTitle,
+        confirmButtonTitlePointer,
+        violations,
+      );
+    }
+    final Object? raw_cancelButtonTitle = rawMap['cancelButtonTitle'];
+    String? _cancelButtonTitle;
+    if (rawMap.containsKey('cancelButtonTitle')) {
+      _cancelButtonTitle = _boundaryAs<String>(
+        raw_cancelButtonTitle,
+        cancelButtonTitlePointer,
+        violations,
+      );
+    }
+    final Object? raw_handledByClient = rawMap['handledByClient'];
+    bool? _handledByClient;
+    if (rawMap.containsKey('handledByClient')) {
+      _handledByClient = _boundaryAs<bool>(
+        raw_handledByClient,
+        handledByClientPointer,
+        violations,
+      );
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<JsConfirmResponse>(
+        targetType: 'JsConfirmResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<JsConfirmResponse>(
+      JsConfirmResponse.fromTrusted(
+        message: rawMap.containsKey('message')
+            ? _message!
+            : _zorphyDefault_message(),
+        confirmButtonTitle: rawMap.containsKey('confirmButtonTitle')
+            ? _confirmButtonTitle!
+            : _zorphyDefault_confirmButtonTitle(),
+        cancelButtonTitle: rawMap.containsKey('cancelButtonTitle')
+            ? _cancelButtonTitle!
+            : _zorphyDefault_cancelButtonTitle(),
+        handledByClient: rawMap.containsKey('handledByClient')
+            ? _handledByClient!
+            : _zorphyDefault_handledByClient(),
+        actionWire: _actionWire,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'JsConfirmResponse(' +
-        'message: ${message}' +
-        ', ' +
-        'confirmButtonTitle: ${confirmButtonTitle}' +
-        ', ' +
-        'cancelButtonTitle: ${cancelButtonTitle}' +
-        ', ' +
-        'handledByClient: ${handledByClient}' +
-        ', ' +
-        'action: ${action})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$JsConfirmResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding JsConfirmResponse',
+      );
     }
-    return json;
-  }
-}
-
-extension JsConfirmResponsePropertyHelpers on JsConfirmResponse {
-  bool get hasMessage {
-    return this.message.isNotEmpty;
-  }
-
-  bool get noMessage {
-    return this.message.isEmpty;
-  }
-
-  bool get hasConfirmButtonTitle {
-    return this.confirmButtonTitle.isNotEmpty;
+    final map = <String, Object?>{};
+    map['message'] = this.message;
+    map['confirmButtonTitle'] = this.confirmButtonTitle;
+    map['cancelButtonTitle'] = this.cancelButtonTitle;
+    map['handledByClient'] = this.handledByClient;
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get noConfirmButtonTitle {
-    return this.confirmButtonTitle.isEmpty;
+  static String _zorphyDefault_message() {
+    return '';
   }
 
-  bool get hasCancelButtonTitle {
-    return this.cancelButtonTitle.isNotEmpty;
+  static String _zorphyDefault_confirmButtonTitle() {
+    return '';
   }
 
-  bool get noCancelButtonTitle {
-    return this.cancelButtonTitle.isEmpty;
+  static String _zorphyDefault_cancelButtonTitle() {
+    return '';
   }
 
-  bool get hasAction {
-    return this.action != null;
+  static bool _zorphyDefault_handledByClient() {
+    return false;
   }
 
-  bool get noAction {
-    return this.action == null;
+  static ZorphyBoundaryResult<JsConfirmResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return JsConfirmResponse.fromWire(json);
   }
 
-  JsConfirmResponseAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionCONFIRM {
-    return this.action == JsConfirmResponseAction.CONFIRM;
-  }
-
-  bool get isActionCANCEL {
-    return this.action == JsConfirmResponseAction.CANCEL;
-  }
-}
-
-extension JsConfirmResponseSerialization on JsConfirmResponse {
   Map<String, dynamic> toJson() {
-    return _$JsConfirmResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [JsConfirmResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<JsConfirmResponse, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      messagePointer => ZorphyLens<JsConfirmResponse, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String),
+      ),
+      confirmButtonTitlePointer => ZorphyLens<JsConfirmResponse, Object?>(
+        path: confirmButtonTitlePointer,
+        get: (root) => root.confirmButtonTitle,
+        set: (root, value) =>
+            root.copyWith(confirmButtonTitle: value as String),
+      ),
+      cancelButtonTitlePointer => ZorphyLens<JsConfirmResponse, Object?>(
+        path: cancelButtonTitlePointer,
+        get: (root) => root.cancelButtonTitle,
+        set: (root, value) => root.copyWith(cancelButtonTitle: value as String),
+      ),
+      handledByClientPointer => ZorphyLens<JsConfirmResponse, Object?>(
+        path: handledByClientPointer,
+        get: (root) => root.handledByClient,
+        set: (root, value) => root.copyWith(handledByClient: value as bool),
+      ),
+      actionWirePointer => ZorphyLens<JsConfirmResponse, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum JsConfirmResponse$ {
-  message,
-  confirmButtonTitle,
-  cancelButtonTitle,
-  handledByClient,
-  action,
+abstract interface class JsConfirmResponseCopyWith {
+  JsConfirmResponse call({
+    String? message,
+    String? confirmButtonTitle,
+    String? cancelButtonTitle,
+    bool? handledByClient,
+    Object? actionWire,
+  });
 }
 
-class JsConfirmResponsePatch
-    extends PatchBase<JsConfirmResponse, JsConfirmResponse$> {
-  JsConfirmResponse applyTo(JsConfirmResponse entity) {
-    return entity.patchWithJsConfirmResponse(this);
-  }
+final class _JsConfirmResponseCopyWith implements JsConfirmResponseCopyWith {
+  const _JsConfirmResponseCopyWith(this._value);
 
-  JsConfirmResponsePatch withMessage(String? value) {
-    patchMap[JsConfirmResponse$.message] = value;
-    return this;
-  }
+  final JsConfirmResponse _value;
 
-  JsConfirmResponsePatch withConfirmButtonTitle(String? value) {
-    patchMap[JsConfirmResponse$.confirmButtonTitle] = value;
-    return this;
-  }
-
-  JsConfirmResponsePatch withCancelButtonTitle(String? value) {
-    patchMap[JsConfirmResponse$.cancelButtonTitle] = value;
-    return this;
-  }
-
-  JsConfirmResponsePatch withHandledByClient(bool? value) {
-    patchMap[JsConfirmResponse$.handledByClient] = value;
-    return this;
-  }
-
-  JsConfirmResponsePatch withAction(JsConfirmResponseAction? value) {
-    patchMap[JsConfirmResponse$.action] = value;
-    return this;
+  @override
+  JsConfirmResponse call({
+    Object? message,
+    Object? confirmButtonTitle,
+    Object? cancelButtonTitle,
+    Object? handledByClient,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return JsConfirmResponse.fromTrusted(
+      message: message == null ? _value.message : message as String,
+      confirmButtonTitle: confirmButtonTitle == null
+          ? _value.confirmButtonTitle
+          : confirmButtonTitle as String,
+      cancelButtonTitle: cancelButtonTitle == null
+          ? _value.cancelButtonTitle
+          : cancelButtonTitle as String,
+      handledByClient: handledByClient == null
+          ? _value.handledByClient
+          : handledByClient as bool,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [JsConfirmResponse] query construction
+class JsConfirmResponseMockData {
+  JsConfirmResponseMockData._();
+
+  static JsConfirmResponse single({int seed = 0, int depth = 0}) {
+    return JsConfirmResponse.fromTrusted(
+      message: 'message-${seed}',
+      confirmButtonTitle: 'confirmbuttontitle-${seed}',
+      cancelButtonTitle: 'cancelbuttontitle-${seed}',
+      handledByClient: seed.isEven,
+    );
+  }
+
+  static JsConfirmResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<JsConfirmResponse> list({int count = 10}) {
+    return List<JsConfirmResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [JsConfirmResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `JsConfirmResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class JsConfirmResponseLenses {
+  const JsConfirmResponseLenses();
+
+  ZorphyLens<JsConfirmResponse, String> get message =>
+      const ZorphyLens<JsConfirmResponse, String>(
+        path: JsConfirmResponse.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String _getMessage(JsConfirmResponse root) => root.message;
+
+  static JsConfirmResponse _setMessage(JsConfirmResponse root, String value) =>
+      root.copyWith(message: value);
+
+  ZorphyLens<JsConfirmResponse, String> get confirmButtonTitle =>
+      const ZorphyLens<JsConfirmResponse, String>(
+        path: JsConfirmResponse.confirmButtonTitlePointer,
+        get: _getConfirmButtonTitle,
+        set: _setConfirmButtonTitle,
+      );
+
+  static String _getConfirmButtonTitle(JsConfirmResponse root) =>
+      root.confirmButtonTitle;
+
+  static JsConfirmResponse _setConfirmButtonTitle(
+    JsConfirmResponse root,
+    String value,
+  ) => root.copyWith(confirmButtonTitle: value);
+
+  ZorphyLens<JsConfirmResponse, String> get cancelButtonTitle =>
+      const ZorphyLens<JsConfirmResponse, String>(
+        path: JsConfirmResponse.cancelButtonTitlePointer,
+        get: _getCancelButtonTitle,
+        set: _setCancelButtonTitle,
+      );
+
+  static String _getCancelButtonTitle(JsConfirmResponse root) =>
+      root.cancelButtonTitle;
+
+  static JsConfirmResponse _setCancelButtonTitle(
+    JsConfirmResponse root,
+    String value,
+  ) => root.copyWith(cancelButtonTitle: value);
+
+  ZorphyLens<JsConfirmResponse, bool> get handledByClient =>
+      const ZorphyLens<JsConfirmResponse, bool>(
+        path: JsConfirmResponse.handledByClientPointer,
+        get: _getHandledByClient,
+        set: _setHandledByClient,
+      );
+
+  static bool _getHandledByClient(JsConfirmResponse root) =>
+      root.handledByClient;
+
+  static JsConfirmResponse _setHandledByClient(
+    JsConfirmResponse root,
+    bool value,
+  ) => root.copyWith(handledByClient: value);
+
+  ZorphyLens<JsConfirmResponse, Object?> get actionWire =>
+      const ZorphyLens<JsConfirmResponse, Object?>(
+        path: JsConfirmResponse.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(JsConfirmResponse root) => root.actionWire;
+
+  static JsConfirmResponse _setActionWire(
+    JsConfirmResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
+}
+
+/// Typed field descriptors over [JsConfirmResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `JsConfirmResponseFields.all`.
 abstract final class JsConfirmResponseFields {
-  static const message = Field<JsConfirmResponse, String>('message', _$message);
+  static const ZorphyField<JsConfirmResponse, String> message =
+      ZorphyField<JsConfirmResponse, String>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: JsConfirmResponse.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
 
-  static const confirmButtonTitle = Field<JsConfirmResponse, String>(
-    'confirmButtonTitle',
-    _$confirmButtonTitle,
-  );
+  static const ZorphyField<JsConfirmResponse, String> confirmButtonTitle =
+      ZorphyField<JsConfirmResponse, String>(
+        name: 'confirmButtonTitle',
+        jsonKey: 'confirmButtonTitle',
+        pointer: JsConfirmResponse.confirmButtonTitlePointer,
+        get: _getConfirmButtonTitle,
+        set: _setConfirmButtonTitle,
+      );
 
-  static const cancelButtonTitle = Field<JsConfirmResponse, String>(
-    'cancelButtonTitle',
-    _$cancelButtonTitle,
-  );
+  static const ZorphyField<JsConfirmResponse, String> cancelButtonTitle =
+      ZorphyField<JsConfirmResponse, String>(
+        name: 'cancelButtonTitle',
+        jsonKey: 'cancelButtonTitle',
+        pointer: JsConfirmResponse.cancelButtonTitlePointer,
+        get: _getCancelButtonTitle,
+        set: _setCancelButtonTitle,
+      );
 
-  static const handledByClient = Field<JsConfirmResponse, bool>(
-    'handledByClient',
-    _$handledByClient,
-  );
+  static const ZorphyField<JsConfirmResponse, bool> handledByClient =
+      ZorphyField<JsConfirmResponse, bool>(
+        name: 'handledByClient',
+        jsonKey: 'handledByClient',
+        pointer: JsConfirmResponse.handledByClientPointer,
+        get: _getHandledByClient,
+        set: _setHandledByClient,
+      );
 
-  static const action = Field<JsConfirmResponse, JsConfirmResponseAction?>(
-    'action',
-    _$action,
-  );
+  static const ZorphyField<JsConfirmResponse, Object?> actionWire =
+      ZorphyField<JsConfirmResponse, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: JsConfirmResponse.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
 
-  static String _$message(JsConfirmResponse e) {
-    return e.message;
-  }
+  static final List<ZorphyField<JsConfirmResponse, Object?>> all =
+      List.unmodifiable([
+        message.asObject,
+        confirmButtonTitle.asObject,
+        cancelButtonTitle.asObject,
+        handledByClient.asObject,
+        actionWire.asObject,
+      ]);
 
-  static String _$confirmButtonTitle(JsConfirmResponse e) {
-    return e.confirmButtonTitle;
-  }
+  static String _getMessage(JsConfirmResponse root) => root.message;
 
-  static String _$cancelButtonTitle(JsConfirmResponse e) {
-    return e.cancelButtonTitle;
-  }
+  static JsConfirmResponse _setMessage(JsConfirmResponse root, String value) =>
+      root.copyWith(message: value);
 
-  static bool _$handledByClient(JsConfirmResponse e) {
-    return e.handledByClient;
-  }
+  static String _getConfirmButtonTitle(JsConfirmResponse root) =>
+      root.confirmButtonTitle;
 
-  static JsConfirmResponseAction? _$action(JsConfirmResponse e) {
-    return e.action;
-  }
-}
+  static JsConfirmResponse _setConfirmButtonTitle(
+    JsConfirmResponse root,
+    String value,
+  ) => root.copyWith(confirmButtonTitle: value);
 
-extension JsConfirmResponseCompareE on JsConfirmResponse {
-  Map<String, dynamic> compareToJsConfirmResponse(JsConfirmResponse other) {
-    final Map<String, dynamic> diff = {};
+  static String _getCancelButtonTitle(JsConfirmResponse root) =>
+      root.cancelButtonTitle;
 
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
+  static JsConfirmResponse _setCancelButtonTitle(
+    JsConfirmResponse root,
+    String value,
+  ) => root.copyWith(cancelButtonTitle: value);
 
-    if (confirmButtonTitle != other.confirmButtonTitle) {
-      diff['confirmButtonTitle'] = () => other.confirmButtonTitle;
-    }
+  static bool _getHandledByClient(JsConfirmResponse root) =>
+      root.handledByClient;
 
-    if (cancelButtonTitle != other.cancelButtonTitle) {
-      diff['cancelButtonTitle'] = () => other.cancelButtonTitle;
-    }
+  static JsConfirmResponse _setHandledByClient(
+    JsConfirmResponse root,
+    bool value,
+  ) => root.copyWith(handledByClient: value);
 
-    if (handledByClient != other.handledByClient) {
-      diff['handledByClient'] = () => other.handledByClient;
-    }
+  static Object? _getActionWire(JsConfirmResponse root) => root.actionWire;
 
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static JsConfirmResponse _setActionWire(
+    JsConfirmResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }

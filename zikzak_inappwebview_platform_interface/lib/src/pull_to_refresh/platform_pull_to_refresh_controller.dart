@@ -21,7 +21,7 @@ class PlatformPullToRefreshControllerCreationParams {
     this.settings,
     this.onRefresh,
   }) {
-    settings = settings ?? PullToRefreshSettings();
+    settings = settings ?? PullToRefreshSettings.fromTrusted();
   }
 
   ///{@macro zikzak_inappwebview_platform_interface.PlatformPullToRefreshController.settings}

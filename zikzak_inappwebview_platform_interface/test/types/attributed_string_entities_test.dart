@@ -14,32 +14,32 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('AttributedString', () {
     test('string is required and defaults serialize', () {
-      final a = AttributedString(string: 'hello');
+      final a = AttributedString.fromTrusted(string: 'hello');
       expect(a.string, 'hello');
       expect(a.toJson()['string'], 'hello');
       // fromJson missing required `string` throws (not null-tolerant).
-      expect(() => AttributedString.fromJson({}), throwsA(anything));
+      expect(() => AttributedString.fromWire({}).getOrThrow(), throwsA(anything));
     });
 
     test('colors serialize as #AARRGGBB hex strings', () {
-      final a = AttributedString(
+      final a = AttributedString.fromTrusted(
         string: 's',
-        backgroundColor: Color_(0xFF00FF00),
-        foregroundColor: Color_(0xFF0000FF),
+        backgroundColorWire:  Color_(0xFF00FF00).toHex(),
+        foregroundColorWire:  Color_(0xFF0000FF).toHex(),
       );
       final map = a.toJson();
       expect(map['backgroundColor'], '#ff00ff00');
       expect(map['foregroundColor'], '#ff0000ff');
 
-      final back = AttributedString.fromJson({
+      final back = AttributedString.fromWire({
         'string': 's',
         'backgroundColor': '#ff112233',
-      });
+      }).getOrThrow();
       expect(back.backgroundColor?.toHex(), '#ff112233');
     });
 
     test('double/int fields pass through + round-trip', () {
-      final a = AttributedString(
+      final a = AttributedString.fromTrusted(
         string: 's',
         baselineOffset: 1.5,
         expansion: 0.25,
@@ -56,28 +56,28 @@ void main() {
       expect(map['obliqueness'], -1.0);
       expect(map['strokeWidth'], 3.0);
 
-      final back = AttributedString.fromJson(a.toJson());
+      final back = AttributedString.fromWire(a.toJson()).getOrThrow();
       expect(back.baselineOffset, 1.5);
       expect(back.ligature, 2);
     });
 
     test('strikethroughStyle uses the wire-int helper', () {
-      final a = AttributedString(
+      final a = AttributedString.fromTrusted(
         string: 's',
-        strikethroughStyle: UnderlineStyle.DOUBLE,
+        strikethroughStyleWire: UnderlineStyle.DOUBLE,
       );
       // wire [0,1,2,9,256,...].index of 9 == DOUBLE == 3
       expect(a.toJson()['strikethroughStyle'], 9);
 
-      final back = AttributedString.fromJson({
+      final back = AttributedString.fromWire({
         'string': 's',
         'strikethroughStyle': 9,
-      });
+      }).getOrThrow();
       expect(back.strikethroughStyle, UnderlineStyle.DOUBLE);
     });
 
     test('textEffect + underlineStyle use name-based enum maps', () {
-      final a = AttributedString(
+      final a = AttributedString.fromTrusted(
         string: 's',
         textEffect: AttributedStringTextEffectStyle.LETTERPRESS_STYLE,
         underlineStyle: UnderlineStyle.SINGLE,
@@ -85,11 +85,11 @@ void main() {
       expect(a.toJson()['textEffect'], 'LETTERPRESS_STYLE');
       expect(a.toJson()['underlineStyle'], 'SINGLE');
 
-      final back = AttributedString.fromJson({
+      final back = AttributedString.fromWire({
         'string': 's',
         'textEffect': 'LETTERPRESS_STYLE',
         'underlineStyle': 'SINGLE',
-      });
+      }).getOrThrow();
       expect(
         back.textEffect,
         AttributedStringTextEffectStyle.LETTERPRESS_STYLE,
@@ -98,11 +98,11 @@ void main() {
     });
 
     test('round-trip keeps value + copyWith', () {
-      final a = AttributedString(
+      final a = AttributedString.fromTrusted(
         string: 'hi',
-        foregroundColor: Color_(0xFFFF0000),
+        foregroundColorWire:  Color_(0xFFFF0000).toHex(),
       );
-      final back = AttributedString.fromJson(a.toJson());
+      final back = AttributedString.fromWire(a.toJson()).getOrThrow();
       expect(back.string, 'hi');
       expect(back.foregroundColor?.toHex(), '#ffff0000');
       expect(a.copyWith(string: 'yo').string, 'yo');

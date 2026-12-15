@@ -1,14 +1,9 @@
 import 'package:zorphy_annotation/zorphy_annotation.dart';
 
 part 'android_resource.zorphy.dart';
-part 'android_resource.g.dart';
 
 ///Class that represents an Android resource file.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $AndroidResource {
   ///Android resource name.
   ///
@@ -35,27 +30,45 @@ abstract class $AndroidResource {
   ///
   ///Example: "android" if you want use resources from `android.R.`
   String? get defPackage;
-  static AndroidResource anim({required String name, String? defPackage}) {
-    return AndroidResource(name: name, defType: "anim", defPackage: defPackage);
-  }
 
-  static AndroidResource layout({required String name, String? defPackage}) {
-    return AndroidResource(
-      name: name,
-      defType: "layout",
-      defPackage: defPackage,
-    );
-  }
 
-  static AndroidResource id({required String name, String? defPackage}) {
-    return AndroidResource(name: name, defType: "id", defPackage: defPackage);
-  }
 
-  static AndroidResource drawable({required String name, String? defPackage}) {
-    return AndroidResource(
-      name: name,
-      defType: "drawable",
-      defPackage: defPackage,
-    );
-  }
 }
+
+/// The Android resource factories, as top-level functions: zorphy v3 does not
+/// forward an archetype's static members onto the generated class.
+AndroidResource androidResourceAnim({
+  required String name,
+  String? defPackage,
+}) => AndroidResource.fromTrusted(
+  name: name,
+  defType: "anim",
+  defPackage: defPackage,
+);
+
+AndroidResource androidResourceLayout({
+  required String name,
+  String? defPackage,
+}) => AndroidResource.fromTrusted(
+  name: name,
+  defType: "layout",
+  defPackage: defPackage,
+);
+
+AndroidResource androidResourceId({
+  required String name,
+  String? defPackage,
+}) => AndroidResource.fromTrusted(
+  name: name,
+  defType: "id",
+  defPackage: defPackage,
+);
+
+AndroidResource androidResourceDrawable({
+  required String name,
+  String? defPackage,
+}) => AndroidResource.fromTrusted(
+  name: name,
+  defType: "drawable",
+  defPackage: defPackage,
+);

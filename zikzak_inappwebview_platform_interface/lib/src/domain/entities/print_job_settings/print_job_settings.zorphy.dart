@@ -1,67 +1,71 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'print_job_settings.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class PrintJobSettings {
-  PrintJobSettings({
-    bool? this.handledByClient,
-    String? this.jobName,
-    bool? this.detailedErrorReporting,
-    bool? this.showsPrintPanel,
-    bool? this.showsProgressPanel,
-    WebUri? this.jobSavingURL,
-    PrintJobDisposition? this.jobDisposition,
-    String? this.paperName,
-    PrintJobPaginationMode? this.horizontalPagination,
-    PrintJobPaginationMode? this.verticalPagination,
-    bool? this.isHorizontallyCentered,
-    bool? this.isVerticallyCentered,
-    double? this.maximumContentHeight,
-    double? this.maximumContentWidth,
-    EdgeInsets? this.margins,
-    int? this.firstPage,
-    int? this.lastPage,
-    bool? this.headerAndFooter,
-    double? this.headerHeight,
-    double? this.footerHeight,
-    int? this.time,
-    PrintJobOrientation? this.orientation,
-    PrintJobColorMode? this.colorMode,
-    PrintJobDuplexMode? this.duplexMode,
-    PrintJobMediaSize? this.mediaSize,
-    PrintJobResolution? this.resolution,
-    String? this.faxNumber,
-    int? this.copies,
-    int? this.numberOfPages,
-    bool? this.mustCollate,
-    String? this.pagesAcross,
-    String? this.pagesDown,
-    bool? this.showsPreview,
-    bool? this.showsPrintSelection,
-    bool? this.showsPageRange,
-    bool? this.showsNumberOfCopies,
-    bool? this.showsPaperOrientation,
-    bool? this.showsPaperSelectionForLoadedPapers,
-    bool? this.showsPaperSize,
-    bool? this.showsScaling,
-    bool? this.showsPageSetupAccessory,
-    double? this.scalingFactor,
-    PrintJobRenderingQuality? this.forceRenderingQuality,
-    bool? this.animated,
-    bool? this.canSpawnSeparateThread,
-    PrintJobOutputType? this.outputType,
-    PrintJobPageOrder? this.pageOrder,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class PrintJobSettings
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$PrintJobSettingsRich {
+  const PrintJobSettings.fromTrusted({
+    this.handledByClient,
+    this.jobName,
+    this.detailedErrorReporting,
+    this.showsPrintPanel,
+    this.showsProgressPanel,
+    this.jobSavingURLWire,
+    this.jobDispositionWire,
+    this.paperName,
+    this.horizontalPaginationWire,
+    this.verticalPaginationWire,
+    this.isHorizontallyCentered,
+    this.isVerticallyCentered,
+    this.maximumContentHeight,
+    this.maximumContentWidth,
+    this.marginsWire,
+    this.firstPage,
+    this.lastPage,
+    this.headerAndFooter,
+    this.headerHeight,
+    this.footerHeight,
+    this.time,
+    this.orientationWire,
+    this.colorModeWire,
+    this.duplexModeWire,
+    this.mediaSizeWire,
+    this.resolutionWire,
+    this.faxNumber,
+    this.copies,
+    this.numberOfPages,
+    this.mustCollate,
+    this.pagesAcross,
+    this.pagesDown,
+    this.showsPreview,
+    this.showsPrintSelection,
+    this.showsPageRange,
+    this.showsNumberOfCopies,
+    this.showsPaperOrientation,
+    this.showsPaperSelectionForLoadedPapers,
+    this.showsPaperSize,
+    this.showsScaling,
+    this.showsPageSetupAccessory,
+    this.scalingFactor,
+    this.forceRenderingQualityWire,
+    this.animated,
+    this.canSpawnSeparateThread,
+    this.outputTypeWire,
+    this.pageOrderWire,
   });
-
-  factory PrintJobSettings.fromJson(Map<String, dynamic> json) =>
-      _$PrintJobSettingsFromJson(json);
 
   final bool? handledByClient;
 
@@ -73,25 +77,15 @@ class PrintJobSettings {
 
   final bool? showsProgressPanel;
 
-  @JsonKey(toJson: _jobSavingURLToJson, fromJson: _jobSavingURLFromJson)
-  final WebUri? jobSavingURL;
+  final Object? jobSavingURLWire;
 
-  @JsonKey(toJson: _jobDispositionToJson, fromJson: _jobDispositionFromJson)
-  final PrintJobDisposition? jobDisposition;
+  final Object? jobDispositionWire;
 
   final String? paperName;
 
-  @JsonKey(
-    toJson: _horizontalPaginationToJson,
-    fromJson: _horizontalPaginationFromJson,
-  )
-  final PrintJobPaginationMode? horizontalPagination;
+  final Object? horizontalPaginationWire;
 
-  @JsonKey(
-    toJson: _verticalPaginationToJson,
-    fromJson: _verticalPaginationFromJson,
-  )
-  final PrintJobPaginationMode? verticalPagination;
+  final Object? verticalPaginationWire;
 
   final bool? isHorizontallyCentered;
 
@@ -101,8 +95,7 @@ class PrintJobSettings {
 
   final double? maximumContentWidth;
 
-  @JsonKey(toJson: _marginsToJson, fromJson: _marginsFromJson)
-  final EdgeInsets? margins;
+  final Object? marginsWire;
 
   final int? firstPage;
 
@@ -116,20 +109,15 @@ class PrintJobSettings {
 
   final int? time;
 
-  @JsonKey(toJson: _orientationToJson, fromJson: _orientationFromJson)
-  final PrintJobOrientation? orientation;
+  final Object? orientationWire;
 
-  @JsonKey(toJson: _colorModeToJson, fromJson: _colorModeFromJson)
-  final PrintJobColorMode? colorMode;
+  final Object? colorModeWire;
 
-  @JsonKey(toJson: _duplexModeToJson, fromJson: _duplexModeFromJson)
-  final PrintJobDuplexMode? duplexMode;
+  final Object? duplexModeWire;
 
-  @JsonKey(toJson: _mediaSizeToJson, fromJson: _mediaSizeFromJson)
-  final PrintJobMediaSize? mediaSize;
+  final Object? mediaSizeWire;
 
-  @JsonKey(toJson: _resolutionToJson, fromJson: _resolutionFromJson)
-  final PrintJobResolution? resolution;
+  final Object? resolutionWire;
 
   final String? faxNumber;
 
@@ -163,2788 +151,3163 @@ class PrintJobSettings {
 
   final double? scalingFactor;
 
-  @JsonKey(
-    toJson: _forceRenderingQualityToJson,
-    fromJson: _forceRenderingQualityFromJson,
-  )
-  final PrintJobRenderingQuality? forceRenderingQuality;
+  final Object? forceRenderingQualityWire;
 
   final bool? animated;
 
   final bool? canSpawnSeparateThread;
 
-  @JsonKey(toJson: _outputTypeToJson, fromJson: _outputTypeFromJson)
-  final PrintJobOutputType? outputType;
+  final Object? outputTypeWire;
 
-  @JsonKey(toJson: _pageOrderToJson, fromJson: _pageOrderFromJson)
-  final PrintJobPageOrder? pageOrder;
+  final Object? pageOrderWire;
 
-  PrintJobSettings copyWith({
-    bool? handledByClient,
-    String? jobName,
-    bool? detailedErrorReporting,
-    bool? showsPrintPanel,
-    bool? showsProgressPanel,
-    WebUri? jobSavingURL,
-    PrintJobDisposition? jobDisposition,
-    String? paperName,
-    PrintJobPaginationMode? horizontalPagination,
-    PrintJobPaginationMode? verticalPagination,
-    bool? isHorizontallyCentered,
-    bool? isVerticallyCentered,
-    double? maximumContentHeight,
-    double? maximumContentWidth,
-    EdgeInsets? margins,
-    int? firstPage,
-    int? lastPage,
-    bool? headerAndFooter,
-    double? headerHeight,
-    double? footerHeight,
-    int? time,
-    PrintJobOrientation? orientation,
-    PrintJobColorMode? colorMode,
-    PrintJobDuplexMode? duplexMode,
-    PrintJobMediaSize? mediaSize,
-    PrintJobResolution? resolution,
-    String? faxNumber,
-    int? copies,
-    int? numberOfPages,
-    bool? mustCollate,
-    String? pagesAcross,
-    String? pagesDown,
-    bool? showsPreview,
-    bool? showsPrintSelection,
-    bool? showsPageRange,
-    bool? showsNumberOfCopies,
-    bool? showsPaperOrientation,
-    bool? showsPaperSelectionForLoadedPapers,
-    bool? showsPaperSize,
-    bool? showsScaling,
-    bool? showsPageSetupAccessory,
-    double? scalingFactor,
-    PrintJobRenderingQuality? forceRenderingQuality,
-    bool? animated,
-    bool? canSpawnSeparateThread,
-    PrintJobOutputType? outputType,
-    PrintJobPageOrder? pageOrder,
-  }) {
-    return PrintJobSettings(
-      handledByClient: handledByClient ?? this.handledByClient,
-      jobName: jobName ?? this.jobName,
-      detailedErrorReporting:
-          detailedErrorReporting ?? this.detailedErrorReporting,
-      showsPrintPanel: showsPrintPanel ?? this.showsPrintPanel,
-      showsProgressPanel: showsProgressPanel ?? this.showsProgressPanel,
-      jobSavingURL: jobSavingURL ?? this.jobSavingURL,
-      jobDisposition: jobDisposition ?? this.jobDisposition,
-      paperName: paperName ?? this.paperName,
-      horizontalPagination: horizontalPagination ?? this.horizontalPagination,
-      verticalPagination: verticalPagination ?? this.verticalPagination,
-      isHorizontallyCentered:
-          isHorizontallyCentered ?? this.isHorizontallyCentered,
-      isVerticallyCentered: isVerticallyCentered ?? this.isVerticallyCentered,
-      maximumContentHeight: maximumContentHeight ?? this.maximumContentHeight,
-      maximumContentWidth: maximumContentWidth ?? this.maximumContentWidth,
-      margins: margins ?? this.margins,
-      firstPage: firstPage ?? this.firstPage,
-      lastPage: lastPage ?? this.lastPage,
-      headerAndFooter: headerAndFooter ?? this.headerAndFooter,
-      headerHeight: headerHeight ?? this.headerHeight,
-      footerHeight: footerHeight ?? this.footerHeight,
-      time: time ?? this.time,
-      orientation: orientation ?? this.orientation,
-      colorMode: colorMode ?? this.colorMode,
-      duplexMode: duplexMode ?? this.duplexMode,
-      mediaSize: mediaSize ?? this.mediaSize,
-      resolution: resolution ?? this.resolution,
-      faxNumber: faxNumber ?? this.faxNumber,
-      copies: copies ?? this.copies,
-      numberOfPages: numberOfPages ?? this.numberOfPages,
-      mustCollate: mustCollate ?? this.mustCollate,
-      pagesAcross: pagesAcross ?? this.pagesAcross,
-      pagesDown: pagesDown ?? this.pagesDown,
-      showsPreview: showsPreview ?? this.showsPreview,
-      showsPrintSelection: showsPrintSelection ?? this.showsPrintSelection,
-      showsPageRange: showsPageRange ?? this.showsPageRange,
-      showsNumberOfCopies: showsNumberOfCopies ?? this.showsNumberOfCopies,
-      showsPaperOrientation:
-          showsPaperOrientation ?? this.showsPaperOrientation,
-      showsPaperSelectionForLoadedPapers:
-          showsPaperSelectionForLoadedPapers ??
-          this.showsPaperSelectionForLoadedPapers,
-      showsPaperSize: showsPaperSize ?? this.showsPaperSize,
-      showsScaling: showsScaling ?? this.showsScaling,
-      showsPageSetupAccessory:
-          showsPageSetupAccessory ?? this.showsPageSetupAccessory,
-      scalingFactor: scalingFactor ?? this.scalingFactor,
-      forceRenderingQuality:
-          forceRenderingQuality ?? this.forceRenderingQuality,
-      animated: animated ?? this.animated,
-      canSpawnSeparateThread:
-          canSpawnSeparateThread ?? this.canSpawnSeparateThread,
-      outputType: outputType ?? this.outputType,
-      pageOrder: pageOrder ?? this.pageOrder,
-    );
-  }
+  static const PrintJobSettingsLenses lenses = PrintJobSettingsLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PrintJobSettings copyWithField<T>(Field<PrintJobSettings, T> field, T value) {
-    switch (field.name) {
-      case 'handledByClient':
-        return copyWith(handledByClient: value as bool?);
-      case 'jobName':
-        return copyWith(jobName: value as String?);
-      case 'detailedErrorReporting':
-        return copyWith(detailedErrorReporting: value as bool?);
-      case 'showsPrintPanel':
-        return copyWith(showsPrintPanel: value as bool?);
-      case 'showsProgressPanel':
-        return copyWith(showsProgressPanel: value as bool?);
-      case 'jobSavingURL':
-        return copyWith(jobSavingURL: value as WebUri?);
-      case 'jobDisposition':
-        return copyWith(jobDisposition: value as PrintJobDisposition?);
-      case 'paperName':
-        return copyWith(paperName: value as String?);
-      case 'horizontalPagination':
-        return copyWith(horizontalPagination: value as PrintJobPaginationMode?);
-      case 'verticalPagination':
-        return copyWith(verticalPagination: value as PrintJobPaginationMode?);
-      case 'isHorizontallyCentered':
-        return copyWith(isHorizontallyCentered: value as bool?);
-      case 'isVerticallyCentered':
-        return copyWith(isVerticallyCentered: value as bool?);
-      case 'maximumContentHeight':
-        return copyWith(maximumContentHeight: value as double?);
-      case 'maximumContentWidth':
-        return copyWith(maximumContentWidth: value as double?);
-      case 'margins':
-        return copyWith(margins: value as EdgeInsets?);
-      case 'firstPage':
-        return copyWith(firstPage: value as int?);
-      case 'lastPage':
-        return copyWith(lastPage: value as int?);
-      case 'headerAndFooter':
-        return copyWith(headerAndFooter: value as bool?);
-      case 'headerHeight':
-        return copyWith(headerHeight: value as double?);
-      case 'footerHeight':
-        return copyWith(footerHeight: value as double?);
-      case 'time':
-        return copyWith(time: value as int?);
-      case 'orientation':
-        return copyWith(orientation: value as PrintJobOrientation?);
-      case 'colorMode':
-        return copyWith(colorMode: value as PrintJobColorMode?);
-      case 'duplexMode':
-        return copyWith(duplexMode: value as PrintJobDuplexMode?);
-      case 'mediaSize':
-        return copyWith(mediaSize: value as PrintJobMediaSize?);
-      case 'resolution':
-        return copyWith(resolution: value as PrintJobResolution?);
-      case 'faxNumber':
-        return copyWith(faxNumber: value as String?);
-      case 'copies':
-        return copyWith(copies: value as int?);
-      case 'numberOfPages':
-        return copyWith(numberOfPages: value as int?);
-      case 'mustCollate':
-        return copyWith(mustCollate: value as bool?);
-      case 'pagesAcross':
-        return copyWith(pagesAcross: value as String?);
-      case 'pagesDown':
-        return copyWith(pagesDown: value as String?);
-      case 'showsPreview':
-        return copyWith(showsPreview: value as bool?);
-      case 'showsPrintSelection':
-        return copyWith(showsPrintSelection: value as bool?);
-      case 'showsPageRange':
-        return copyWith(showsPageRange: value as bool?);
-      case 'showsNumberOfCopies':
-        return copyWith(showsNumberOfCopies: value as bool?);
-      case 'showsPaperOrientation':
-        return copyWith(showsPaperOrientation: value as bool?);
-      case 'showsPaperSelectionForLoadedPapers':
-        return copyWith(showsPaperSelectionForLoadedPapers: value as bool?);
-      case 'showsPaperSize':
-        return copyWith(showsPaperSize: value as bool?);
-      case 'showsScaling':
-        return copyWith(showsScaling: value as bool?);
-      case 'showsPageSetupAccessory':
-        return copyWith(showsPageSetupAccessory: value as bool?);
-      case 'scalingFactor':
-        return copyWith(scalingFactor: value as double?);
-      case 'forceRenderingQuality':
-        return copyWith(
-          forceRenderingQuality: value as PrintJobRenderingQuality?,
-        );
-      case 'animated':
-        return copyWith(animated: value as bool?);
-      case 'canSpawnSeparateThread':
-        return copyWith(canSpawnSeparateThread: value as bool?);
-      case 'outputType':
-        return copyWith(outputType: value as PrintJobOutputType?);
-      case 'pageOrder':
-        return copyWith(pageOrder: value as PrintJobPageOrder?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PrintJobSettings has no settable field with this name',
-        );
-    }
-  }
+  static const String handledByClientPointer = '/handledByClient';
 
-  PrintJobSettings copyWithPrintJobSettings({
-    bool? handledByClient,
-    String? jobName,
-    bool? detailedErrorReporting,
-    bool? showsPrintPanel,
-    bool? showsProgressPanel,
-    WebUri? jobSavingURL,
-    PrintJobDisposition? jobDisposition,
-    String? paperName,
-    PrintJobPaginationMode? horizontalPagination,
-    PrintJobPaginationMode? verticalPagination,
-    bool? isHorizontallyCentered,
-    bool? isVerticallyCentered,
-    double? maximumContentHeight,
-    double? maximumContentWidth,
-    EdgeInsets? margins,
-    int? firstPage,
-    int? lastPage,
-    bool? headerAndFooter,
-    double? headerHeight,
-    double? footerHeight,
-    int? time,
-    PrintJobOrientation? orientation,
-    PrintJobColorMode? colorMode,
-    PrintJobDuplexMode? duplexMode,
-    PrintJobMediaSize? mediaSize,
-    PrintJobResolution? resolution,
-    String? faxNumber,
-    int? copies,
-    int? numberOfPages,
-    bool? mustCollate,
-    String? pagesAcross,
-    String? pagesDown,
-    bool? showsPreview,
-    bool? showsPrintSelection,
-    bool? showsPageRange,
-    bool? showsNumberOfCopies,
-    bool? showsPaperOrientation,
-    bool? showsPaperSelectionForLoadedPapers,
-    bool? showsPaperSize,
-    bool? showsScaling,
-    bool? showsPageSetupAccessory,
-    double? scalingFactor,
-    PrintJobRenderingQuality? forceRenderingQuality,
-    bool? animated,
-    bool? canSpawnSeparateThread,
-    PrintJobOutputType? outputType,
-    PrintJobPageOrder? pageOrder,
-  }) {
-    return copyWith(
-      handledByClient: handledByClient,
-      jobName: jobName,
-      detailedErrorReporting: detailedErrorReporting,
-      showsPrintPanel: showsPrintPanel,
-      showsProgressPanel: showsProgressPanel,
-      jobSavingURL: jobSavingURL,
-      jobDisposition: jobDisposition,
-      paperName: paperName,
-      horizontalPagination: horizontalPagination,
-      verticalPagination: verticalPagination,
-      isHorizontallyCentered: isHorizontallyCentered,
-      isVerticallyCentered: isVerticallyCentered,
-      maximumContentHeight: maximumContentHeight,
-      maximumContentWidth: maximumContentWidth,
-      margins: margins,
-      firstPage: firstPage,
-      lastPage: lastPage,
-      headerAndFooter: headerAndFooter,
-      headerHeight: headerHeight,
-      footerHeight: footerHeight,
-      time: time,
-      orientation: orientation,
-      colorMode: colorMode,
-      duplexMode: duplexMode,
-      mediaSize: mediaSize,
-      resolution: resolution,
-      faxNumber: faxNumber,
-      copies: copies,
-      numberOfPages: numberOfPages,
-      mustCollate: mustCollate,
-      pagesAcross: pagesAcross,
-      pagesDown: pagesDown,
-      showsPreview: showsPreview,
-      showsPrintSelection: showsPrintSelection,
-      showsPageRange: showsPageRange,
-      showsNumberOfCopies: showsNumberOfCopies,
-      showsPaperOrientation: showsPaperOrientation,
-      showsPaperSelectionForLoadedPapers: showsPaperSelectionForLoadedPapers,
-      showsPaperSize: showsPaperSize,
-      showsScaling: showsScaling,
-      showsPageSetupAccessory: showsPageSetupAccessory,
-      scalingFactor: scalingFactor,
-      forceRenderingQuality: forceRenderingQuality,
-      animated: animated,
-      canSpawnSeparateThread: canSpawnSeparateThread,
-      outputType: outputType,
-      pageOrder: pageOrder,
-    );
-  }
+  static const String jobNamePointer = '/jobName';
 
-  PrintJobSettings patchWithPrintJobSettings([
-    PrintJobSettingsPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PrintJobSettingsPatch();
-    final _patchMap = _patcher.patchMap;
-    return PrintJobSettings(
-      handledByClient: _patchMap.containsKey(PrintJobSettings$.handledByClient)
-          ? ((_patchMap[PrintJobSettings$.handledByClient] is Function)
-                    ? _patchMap[PrintJobSettings$.handledByClient](
-                        this.handledByClient,
-                      )
-                    : (_patchMap[PrintJobSettings$.handledByClient] is Patch)
-                    ? _patchMap[PrintJobSettings$.handledByClient].applyTo(
-                        this.handledByClient,
-                      )
-                    : _patchMap[PrintJobSettings$.handledByClient])
-                as bool?
-          : this.handledByClient,
-      jobName: _patchMap.containsKey(PrintJobSettings$.jobName)
-          ? ((_patchMap[PrintJobSettings$.jobName] is Function)
-                    ? _patchMap[PrintJobSettings$.jobName](this.jobName)
-                    : (_patchMap[PrintJobSettings$.jobName] is Patch)
-                    ? _patchMap[PrintJobSettings$.jobName].applyTo(this.jobName)
-                    : _patchMap[PrintJobSettings$.jobName])
-                as String?
-          : this.jobName,
-      detailedErrorReporting:
-          _patchMap.containsKey(PrintJobSettings$.detailedErrorReporting)
-          ? ((_patchMap[PrintJobSettings$.detailedErrorReporting] is Function)
-                    ? _patchMap[PrintJobSettings$.detailedErrorReporting](
-                        this.detailedErrorReporting,
-                      )
-                    : (_patchMap[PrintJobSettings$.detailedErrorReporting]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.detailedErrorReporting]
-                          .applyTo(this.detailedErrorReporting)
-                    : _patchMap[PrintJobSettings$.detailedErrorReporting])
-                as bool?
-          : this.detailedErrorReporting,
-      showsPrintPanel: _patchMap.containsKey(PrintJobSettings$.showsPrintPanel)
-          ? ((_patchMap[PrintJobSettings$.showsPrintPanel] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPrintPanel](
-                        this.showsPrintPanel,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPrintPanel] is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPrintPanel].applyTo(
-                        this.showsPrintPanel,
-                      )
-                    : _patchMap[PrintJobSettings$.showsPrintPanel])
-                as bool?
-          : this.showsPrintPanel,
-      showsProgressPanel:
-          _patchMap.containsKey(PrintJobSettings$.showsProgressPanel)
-          ? ((_patchMap[PrintJobSettings$.showsProgressPanel] is Function)
-                    ? _patchMap[PrintJobSettings$.showsProgressPanel](
-                        this.showsProgressPanel,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsProgressPanel] is Patch)
-                    ? _patchMap[PrintJobSettings$.showsProgressPanel].applyTo(
-                        this.showsProgressPanel,
-                      )
-                    : _patchMap[PrintJobSettings$.showsProgressPanel])
-                as bool?
-          : this.showsProgressPanel,
-      jobSavingURL: _patchMap.containsKey(PrintJobSettings$.jobSavingURL)
-          ? ((_patchMap[PrintJobSettings$.jobSavingURL] is Function)
-                    ? _patchMap[PrintJobSettings$.jobSavingURL](
-                        this.jobSavingURL,
-                      )
-                    : (_patchMap[PrintJobSettings$.jobSavingURL] is Patch)
-                    ? _patchMap[PrintJobSettings$.jobSavingURL].applyTo(
-                        this.jobSavingURL,
-                      )
-                    : _patchMap[PrintJobSettings$.jobSavingURL])
-                as WebUri?
-          : this.jobSavingURL,
-      jobDisposition: _patchMap.containsKey(PrintJobSettings$.jobDisposition)
-          ? ((_patchMap[PrintJobSettings$.jobDisposition] is Function)
-                    ? _patchMap[PrintJobSettings$.jobDisposition](
-                        this.jobDisposition,
-                      )
-                    : (_patchMap[PrintJobSettings$.jobDisposition] is Patch)
-                    ? _patchMap[PrintJobSettings$.jobDisposition].applyTo(
-                        this.jobDisposition,
-                      )
-                    : _patchMap[PrintJobSettings$.jobDisposition])
-                as PrintJobDisposition?
-          : this.jobDisposition,
-      paperName: _patchMap.containsKey(PrintJobSettings$.paperName)
-          ? ((_patchMap[PrintJobSettings$.paperName] is Function)
-                    ? _patchMap[PrintJobSettings$.paperName](this.paperName)
-                    : (_patchMap[PrintJobSettings$.paperName] is Patch)
-                    ? _patchMap[PrintJobSettings$.paperName].applyTo(
-                        this.paperName,
-                      )
-                    : _patchMap[PrintJobSettings$.paperName])
-                as String?
-          : this.paperName,
-      horizontalPagination:
-          _patchMap.containsKey(PrintJobSettings$.horizontalPagination)
-          ? ((_patchMap[PrintJobSettings$.horizontalPagination] is Function)
-                    ? _patchMap[PrintJobSettings$.horizontalPagination](
-                        this.horizontalPagination,
-                      )
-                    : (_patchMap[PrintJobSettings$.horizontalPagination]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.horizontalPagination].applyTo(
-                        this.horizontalPagination,
-                      )
-                    : _patchMap[PrintJobSettings$.horizontalPagination])
-                as PrintJobPaginationMode?
-          : this.horizontalPagination,
-      verticalPagination:
-          _patchMap.containsKey(PrintJobSettings$.verticalPagination)
-          ? ((_patchMap[PrintJobSettings$.verticalPagination] is Function)
-                    ? _patchMap[PrintJobSettings$.verticalPagination](
-                        this.verticalPagination,
-                      )
-                    : (_patchMap[PrintJobSettings$.verticalPagination] is Patch)
-                    ? _patchMap[PrintJobSettings$.verticalPagination].applyTo(
-                        this.verticalPagination,
-                      )
-                    : _patchMap[PrintJobSettings$.verticalPagination])
-                as PrintJobPaginationMode?
-          : this.verticalPagination,
-      isHorizontallyCentered:
-          _patchMap.containsKey(PrintJobSettings$.isHorizontallyCentered)
-          ? ((_patchMap[PrintJobSettings$.isHorizontallyCentered] is Function)
-                    ? _patchMap[PrintJobSettings$.isHorizontallyCentered](
-                        this.isHorizontallyCentered,
-                      )
-                    : (_patchMap[PrintJobSettings$.isHorizontallyCentered]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.isHorizontallyCentered]
-                          .applyTo(this.isHorizontallyCentered)
-                    : _patchMap[PrintJobSettings$.isHorizontallyCentered])
-                as bool?
-          : this.isHorizontallyCentered,
-      isVerticallyCentered:
-          _patchMap.containsKey(PrintJobSettings$.isVerticallyCentered)
-          ? ((_patchMap[PrintJobSettings$.isVerticallyCentered] is Function)
-                    ? _patchMap[PrintJobSettings$.isVerticallyCentered](
-                        this.isVerticallyCentered,
-                      )
-                    : (_patchMap[PrintJobSettings$.isVerticallyCentered]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.isVerticallyCentered].applyTo(
-                        this.isVerticallyCentered,
-                      )
-                    : _patchMap[PrintJobSettings$.isVerticallyCentered])
-                as bool?
-          : this.isVerticallyCentered,
-      maximumContentHeight:
-          _patchMap.containsKey(PrintJobSettings$.maximumContentHeight)
-          ? ((_patchMap[PrintJobSettings$.maximumContentHeight] is Function)
-                    ? _patchMap[PrintJobSettings$.maximumContentHeight](
-                        this.maximumContentHeight,
-                      )
-                    : (_patchMap[PrintJobSettings$.maximumContentHeight]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.maximumContentHeight].applyTo(
-                        this.maximumContentHeight,
-                      )
-                    : _patchMap[PrintJobSettings$.maximumContentHeight])
-                as double?
-          : this.maximumContentHeight,
-      maximumContentWidth:
-          _patchMap.containsKey(PrintJobSettings$.maximumContentWidth)
-          ? ((_patchMap[PrintJobSettings$.maximumContentWidth] is Function)
-                    ? _patchMap[PrintJobSettings$.maximumContentWidth](
-                        this.maximumContentWidth,
-                      )
-                    : (_patchMap[PrintJobSettings$.maximumContentWidth]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.maximumContentWidth].applyTo(
-                        this.maximumContentWidth,
-                      )
-                    : _patchMap[PrintJobSettings$.maximumContentWidth])
-                as double?
-          : this.maximumContentWidth,
-      margins: _patchMap.containsKey(PrintJobSettings$.margins)
-          ? ((_patchMap[PrintJobSettings$.margins] is Function)
-                    ? _patchMap[PrintJobSettings$.margins](this.margins)
-                    : (_patchMap[PrintJobSettings$.margins] is Patch)
-                    ? _patchMap[PrintJobSettings$.margins].applyTo(this.margins)
-                    : _patchMap[PrintJobSettings$.margins])
-                as EdgeInsets?
-          : this.margins,
-      firstPage: _patchMap.containsKey(PrintJobSettings$.firstPage)
-          ? ((_patchMap[PrintJobSettings$.firstPage] is Function)
-                    ? _patchMap[PrintJobSettings$.firstPage](this.firstPage)
-                    : (_patchMap[PrintJobSettings$.firstPage] is Patch)
-                    ? _patchMap[PrintJobSettings$.firstPage].applyTo(
-                        this.firstPage,
-                      )
-                    : _patchMap[PrintJobSettings$.firstPage])
-                as int?
-          : this.firstPage,
-      lastPage: _patchMap.containsKey(PrintJobSettings$.lastPage)
-          ? ((_patchMap[PrintJobSettings$.lastPage] is Function)
-                    ? _patchMap[PrintJobSettings$.lastPage](this.lastPage)
-                    : (_patchMap[PrintJobSettings$.lastPage] is Patch)
-                    ? _patchMap[PrintJobSettings$.lastPage].applyTo(
-                        this.lastPage,
-                      )
-                    : _patchMap[PrintJobSettings$.lastPage])
-                as int?
-          : this.lastPage,
-      headerAndFooter: _patchMap.containsKey(PrintJobSettings$.headerAndFooter)
-          ? ((_patchMap[PrintJobSettings$.headerAndFooter] is Function)
-                    ? _patchMap[PrintJobSettings$.headerAndFooter](
-                        this.headerAndFooter,
-                      )
-                    : (_patchMap[PrintJobSettings$.headerAndFooter] is Patch)
-                    ? _patchMap[PrintJobSettings$.headerAndFooter].applyTo(
-                        this.headerAndFooter,
-                      )
-                    : _patchMap[PrintJobSettings$.headerAndFooter])
-                as bool?
-          : this.headerAndFooter,
-      headerHeight: _patchMap.containsKey(PrintJobSettings$.headerHeight)
-          ? ((_patchMap[PrintJobSettings$.headerHeight] is Function)
-                    ? _patchMap[PrintJobSettings$.headerHeight](
-                        this.headerHeight,
-                      )
-                    : (_patchMap[PrintJobSettings$.headerHeight] is Patch)
-                    ? _patchMap[PrintJobSettings$.headerHeight].applyTo(
-                        this.headerHeight,
-                      )
-                    : _patchMap[PrintJobSettings$.headerHeight])
-                as double?
-          : this.headerHeight,
-      footerHeight: _patchMap.containsKey(PrintJobSettings$.footerHeight)
-          ? ((_patchMap[PrintJobSettings$.footerHeight] is Function)
-                    ? _patchMap[PrintJobSettings$.footerHeight](
-                        this.footerHeight,
-                      )
-                    : (_patchMap[PrintJobSettings$.footerHeight] is Patch)
-                    ? _patchMap[PrintJobSettings$.footerHeight].applyTo(
-                        this.footerHeight,
-                      )
-                    : _patchMap[PrintJobSettings$.footerHeight])
-                as double?
-          : this.footerHeight,
-      time: _patchMap.containsKey(PrintJobSettings$.time)
-          ? ((_patchMap[PrintJobSettings$.time] is Function)
-                    ? _patchMap[PrintJobSettings$.time](this.time)
-                    : (_patchMap[PrintJobSettings$.time] is Patch)
-                    ? _patchMap[PrintJobSettings$.time].applyTo(this.time)
-                    : _patchMap[PrintJobSettings$.time])
-                as int?
-          : this.time,
-      orientation: _patchMap.containsKey(PrintJobSettings$.orientation)
-          ? ((_patchMap[PrintJobSettings$.orientation] is Function)
-                    ? _patchMap[PrintJobSettings$.orientation](this.orientation)
-                    : (_patchMap[PrintJobSettings$.orientation] is Patch)
-                    ? _patchMap[PrintJobSettings$.orientation].applyTo(
-                        this.orientation,
-                      )
-                    : _patchMap[PrintJobSettings$.orientation])
-                as PrintJobOrientation?
-          : this.orientation,
-      colorMode: _patchMap.containsKey(PrintJobSettings$.colorMode)
-          ? ((_patchMap[PrintJobSettings$.colorMode] is Function)
-                    ? _patchMap[PrintJobSettings$.colorMode](this.colorMode)
-                    : (_patchMap[PrintJobSettings$.colorMode] is Patch)
-                    ? _patchMap[PrintJobSettings$.colorMode].applyTo(
-                        this.colorMode,
-                      )
-                    : _patchMap[PrintJobSettings$.colorMode])
-                as PrintJobColorMode?
-          : this.colorMode,
-      duplexMode: _patchMap.containsKey(PrintJobSettings$.duplexMode)
-          ? ((_patchMap[PrintJobSettings$.duplexMode] is Function)
-                    ? _patchMap[PrintJobSettings$.duplexMode](this.duplexMode)
-                    : (_patchMap[PrintJobSettings$.duplexMode] is Patch)
-                    ? _patchMap[PrintJobSettings$.duplexMode].applyTo(
-                        this.duplexMode,
-                      )
-                    : _patchMap[PrintJobSettings$.duplexMode])
-                as PrintJobDuplexMode?
-          : this.duplexMode,
-      mediaSize: _patchMap.containsKey(PrintJobSettings$.mediaSize)
-          ? ((_patchMap[PrintJobSettings$.mediaSize] is Function)
-                    ? _patchMap[PrintJobSettings$.mediaSize](this.mediaSize)
-                    : (_patchMap[PrintJobSettings$.mediaSize] is Patch)
-                    ? _patchMap[PrintJobSettings$.mediaSize].applyTo(
-                        this.mediaSize,
-                      )
-                    : _patchMap[PrintJobSettings$.mediaSize])
-                as PrintJobMediaSize?
-          : this.mediaSize,
-      resolution: _patchMap.containsKey(PrintJobSettings$.resolution)
-          ? ((_patchMap[PrintJobSettings$.resolution] is Function)
-                    ? _patchMap[PrintJobSettings$.resolution](this.resolution)
-                    : (_patchMap[PrintJobSettings$.resolution] is Patch)
-                    ? _patchMap[PrintJobSettings$.resolution].applyTo(
-                        this.resolution,
-                      )
-                    : _patchMap[PrintJobSettings$.resolution])
-                as PrintJobResolution?
-          : this.resolution,
-      faxNumber: _patchMap.containsKey(PrintJobSettings$.faxNumber)
-          ? ((_patchMap[PrintJobSettings$.faxNumber] is Function)
-                    ? _patchMap[PrintJobSettings$.faxNumber](this.faxNumber)
-                    : (_patchMap[PrintJobSettings$.faxNumber] is Patch)
-                    ? _patchMap[PrintJobSettings$.faxNumber].applyTo(
-                        this.faxNumber,
-                      )
-                    : _patchMap[PrintJobSettings$.faxNumber])
-                as String?
-          : this.faxNumber,
-      copies: _patchMap.containsKey(PrintJobSettings$.copies)
-          ? ((_patchMap[PrintJobSettings$.copies] is Function)
-                    ? _patchMap[PrintJobSettings$.copies](this.copies)
-                    : (_patchMap[PrintJobSettings$.copies] is Patch)
-                    ? _patchMap[PrintJobSettings$.copies].applyTo(this.copies)
-                    : _patchMap[PrintJobSettings$.copies])
-                as int?
-          : this.copies,
-      numberOfPages: _patchMap.containsKey(PrintJobSettings$.numberOfPages)
-          ? ((_patchMap[PrintJobSettings$.numberOfPages] is Function)
-                    ? _patchMap[PrintJobSettings$.numberOfPages](
-                        this.numberOfPages,
-                      )
-                    : (_patchMap[PrintJobSettings$.numberOfPages] is Patch)
-                    ? _patchMap[PrintJobSettings$.numberOfPages].applyTo(
-                        this.numberOfPages,
-                      )
-                    : _patchMap[PrintJobSettings$.numberOfPages])
-                as int?
-          : this.numberOfPages,
-      mustCollate: _patchMap.containsKey(PrintJobSettings$.mustCollate)
-          ? ((_patchMap[PrintJobSettings$.mustCollate] is Function)
-                    ? _patchMap[PrintJobSettings$.mustCollate](this.mustCollate)
-                    : (_patchMap[PrintJobSettings$.mustCollate] is Patch)
-                    ? _patchMap[PrintJobSettings$.mustCollate].applyTo(
-                        this.mustCollate,
-                      )
-                    : _patchMap[PrintJobSettings$.mustCollate])
-                as bool?
-          : this.mustCollate,
-      pagesAcross: _patchMap.containsKey(PrintJobSettings$.pagesAcross)
-          ? ((_patchMap[PrintJobSettings$.pagesAcross] is Function)
-                    ? _patchMap[PrintJobSettings$.pagesAcross](this.pagesAcross)
-                    : (_patchMap[PrintJobSettings$.pagesAcross] is Patch)
-                    ? _patchMap[PrintJobSettings$.pagesAcross].applyTo(
-                        this.pagesAcross,
-                      )
-                    : _patchMap[PrintJobSettings$.pagesAcross])
-                as String?
-          : this.pagesAcross,
-      pagesDown: _patchMap.containsKey(PrintJobSettings$.pagesDown)
-          ? ((_patchMap[PrintJobSettings$.pagesDown] is Function)
-                    ? _patchMap[PrintJobSettings$.pagesDown](this.pagesDown)
-                    : (_patchMap[PrintJobSettings$.pagesDown] is Patch)
-                    ? _patchMap[PrintJobSettings$.pagesDown].applyTo(
-                        this.pagesDown,
-                      )
-                    : _patchMap[PrintJobSettings$.pagesDown])
-                as String?
-          : this.pagesDown,
-      showsPreview: _patchMap.containsKey(PrintJobSettings$.showsPreview)
-          ? ((_patchMap[PrintJobSettings$.showsPreview] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPreview](
-                        this.showsPreview,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPreview] is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPreview].applyTo(
-                        this.showsPreview,
-                      )
-                    : _patchMap[PrintJobSettings$.showsPreview])
-                as bool?
-          : this.showsPreview,
-      showsPrintSelection:
-          _patchMap.containsKey(PrintJobSettings$.showsPrintSelection)
-          ? ((_patchMap[PrintJobSettings$.showsPrintSelection] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPrintSelection](
-                        this.showsPrintSelection,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPrintSelection]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPrintSelection].applyTo(
-                        this.showsPrintSelection,
-                      )
-                    : _patchMap[PrintJobSettings$.showsPrintSelection])
-                as bool?
-          : this.showsPrintSelection,
-      showsPageRange: _patchMap.containsKey(PrintJobSettings$.showsPageRange)
-          ? ((_patchMap[PrintJobSettings$.showsPageRange] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPageRange](
-                        this.showsPageRange,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPageRange] is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPageRange].applyTo(
-                        this.showsPageRange,
-                      )
-                    : _patchMap[PrintJobSettings$.showsPageRange])
-                as bool?
-          : this.showsPageRange,
-      showsNumberOfCopies:
-          _patchMap.containsKey(PrintJobSettings$.showsNumberOfCopies)
-          ? ((_patchMap[PrintJobSettings$.showsNumberOfCopies] is Function)
-                    ? _patchMap[PrintJobSettings$.showsNumberOfCopies](
-                        this.showsNumberOfCopies,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsNumberOfCopies]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.showsNumberOfCopies].applyTo(
-                        this.showsNumberOfCopies,
-                      )
-                    : _patchMap[PrintJobSettings$.showsNumberOfCopies])
-                as bool?
-          : this.showsNumberOfCopies,
-      showsPaperOrientation:
-          _patchMap.containsKey(PrintJobSettings$.showsPaperOrientation)
-          ? ((_patchMap[PrintJobSettings$.showsPaperOrientation] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPaperOrientation](
-                        this.showsPaperOrientation,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPaperOrientation]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPaperOrientation]
-                          .applyTo(this.showsPaperOrientation)
-                    : _patchMap[PrintJobSettings$.showsPaperOrientation])
-                as bool?
-          : this.showsPaperOrientation,
-      showsPaperSelectionForLoadedPapers:
-          _patchMap.containsKey(
-            PrintJobSettings$.showsPaperSelectionForLoadedPapers,
-          )
-          ? ((_patchMap[PrintJobSettings$.showsPaperSelectionForLoadedPapers]
-                        is Function)
-                    ? _patchMap[PrintJobSettings$
-                          .showsPaperSelectionForLoadedPapers](
-                        this.showsPaperSelectionForLoadedPapers,
-                      )
-                    : (_patchMap[PrintJobSettings$
-                              .showsPaperSelectionForLoadedPapers]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$
-                              .showsPaperSelectionForLoadedPapers]
-                          .applyTo(this.showsPaperSelectionForLoadedPapers)
-                    : _patchMap[PrintJobSettings$
-                          .showsPaperSelectionForLoadedPapers])
-                as bool?
-          : this.showsPaperSelectionForLoadedPapers,
-      showsPaperSize: _patchMap.containsKey(PrintJobSettings$.showsPaperSize)
-          ? ((_patchMap[PrintJobSettings$.showsPaperSize] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPaperSize](
-                        this.showsPaperSize,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPaperSize] is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPaperSize].applyTo(
-                        this.showsPaperSize,
-                      )
-                    : _patchMap[PrintJobSettings$.showsPaperSize])
-                as bool?
-          : this.showsPaperSize,
-      showsScaling: _patchMap.containsKey(PrintJobSettings$.showsScaling)
-          ? ((_patchMap[PrintJobSettings$.showsScaling] is Function)
-                    ? _patchMap[PrintJobSettings$.showsScaling](
-                        this.showsScaling,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsScaling] is Patch)
-                    ? _patchMap[PrintJobSettings$.showsScaling].applyTo(
-                        this.showsScaling,
-                      )
-                    : _patchMap[PrintJobSettings$.showsScaling])
-                as bool?
-          : this.showsScaling,
-      showsPageSetupAccessory:
-          _patchMap.containsKey(PrintJobSettings$.showsPageSetupAccessory)
-          ? ((_patchMap[PrintJobSettings$.showsPageSetupAccessory] is Function)
-                    ? _patchMap[PrintJobSettings$.showsPageSetupAccessory](
-                        this.showsPageSetupAccessory,
-                      )
-                    : (_patchMap[PrintJobSettings$.showsPageSetupAccessory]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.showsPageSetupAccessory]
-                          .applyTo(this.showsPageSetupAccessory)
-                    : _patchMap[PrintJobSettings$.showsPageSetupAccessory])
-                as bool?
-          : this.showsPageSetupAccessory,
-      scalingFactor: _patchMap.containsKey(PrintJobSettings$.scalingFactor)
-          ? ((_patchMap[PrintJobSettings$.scalingFactor] is Function)
-                    ? _patchMap[PrintJobSettings$.scalingFactor](
-                        this.scalingFactor,
-                      )
-                    : (_patchMap[PrintJobSettings$.scalingFactor] is Patch)
-                    ? _patchMap[PrintJobSettings$.scalingFactor].applyTo(
-                        this.scalingFactor,
-                      )
-                    : _patchMap[PrintJobSettings$.scalingFactor])
-                as double?
-          : this.scalingFactor,
-      forceRenderingQuality:
-          _patchMap.containsKey(PrintJobSettings$.forceRenderingQuality)
-          ? ((_patchMap[PrintJobSettings$.forceRenderingQuality] is Function)
-                    ? _patchMap[PrintJobSettings$.forceRenderingQuality](
-                        this.forceRenderingQuality,
-                      )
-                    : (_patchMap[PrintJobSettings$.forceRenderingQuality]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.forceRenderingQuality]
-                          .applyTo(this.forceRenderingQuality)
-                    : _patchMap[PrintJobSettings$.forceRenderingQuality])
-                as PrintJobRenderingQuality?
-          : this.forceRenderingQuality,
-      animated: _patchMap.containsKey(PrintJobSettings$.animated)
-          ? ((_patchMap[PrintJobSettings$.animated] is Function)
-                    ? _patchMap[PrintJobSettings$.animated](this.animated)
-                    : (_patchMap[PrintJobSettings$.animated] is Patch)
-                    ? _patchMap[PrintJobSettings$.animated].applyTo(
-                        this.animated,
-                      )
-                    : _patchMap[PrintJobSettings$.animated])
-                as bool?
-          : this.animated,
-      canSpawnSeparateThread:
-          _patchMap.containsKey(PrintJobSettings$.canSpawnSeparateThread)
-          ? ((_patchMap[PrintJobSettings$.canSpawnSeparateThread] is Function)
-                    ? _patchMap[PrintJobSettings$.canSpawnSeparateThread](
-                        this.canSpawnSeparateThread,
-                      )
-                    : (_patchMap[PrintJobSettings$.canSpawnSeparateThread]
-                          is Patch)
-                    ? _patchMap[PrintJobSettings$.canSpawnSeparateThread]
-                          .applyTo(this.canSpawnSeparateThread)
-                    : _patchMap[PrintJobSettings$.canSpawnSeparateThread])
-                as bool?
-          : this.canSpawnSeparateThread,
-      outputType: _patchMap.containsKey(PrintJobSettings$.outputType)
-          ? ((_patchMap[PrintJobSettings$.outputType] is Function)
-                    ? _patchMap[PrintJobSettings$.outputType](this.outputType)
-                    : (_patchMap[PrintJobSettings$.outputType] is Patch)
-                    ? _patchMap[PrintJobSettings$.outputType].applyTo(
-                        this.outputType,
-                      )
-                    : _patchMap[PrintJobSettings$.outputType])
-                as PrintJobOutputType?
-          : this.outputType,
-      pageOrder: _patchMap.containsKey(PrintJobSettings$.pageOrder)
-          ? ((_patchMap[PrintJobSettings$.pageOrder] is Function)
-                    ? _patchMap[PrintJobSettings$.pageOrder](this.pageOrder)
-                    : (_patchMap[PrintJobSettings$.pageOrder] is Patch)
-                    ? _patchMap[PrintJobSettings$.pageOrder].applyTo(
-                        this.pageOrder,
-                      )
-                    : _patchMap[PrintJobSettings$.pageOrder])
-                as PrintJobPageOrder?
-          : this.pageOrder,
-    );
-  }
+  static const String detailedErrorReportingPointer = '/detailedErrorReporting';
+
+  static const String showsPrintPanelPointer = '/showsPrintPanel';
+
+  static const String showsProgressPanelPointer = '/showsProgressPanel';
+
+  static const String jobSavingURLWirePointer = '/jobSavingURL';
+
+  static const String jobDispositionWirePointer = '/jobDisposition';
+
+  static const String paperNamePointer = '/paperName';
+
+  static const String horizontalPaginationWirePointer = '/horizontalPagination';
+
+  static const String verticalPaginationWirePointer = '/verticalPagination';
+
+  static const String isHorizontallyCenteredPointer = '/isHorizontallyCentered';
+
+  static const String isVerticallyCenteredPointer = '/isVerticallyCentered';
+
+  static const String maximumContentHeightPointer = '/maximumContentHeight';
+
+  static const String maximumContentWidthPointer = '/maximumContentWidth';
+
+  static const String marginsWirePointer = '/margins';
+
+  static const String firstPagePointer = '/firstPage';
+
+  static const String lastPagePointer = '/lastPage';
+
+  static const String headerAndFooterPointer = '/headerAndFooter';
+
+  static const String headerHeightPointer = '/headerHeight';
+
+  static const String footerHeightPointer = '/footerHeight';
+
+  static const String timePointer = '/time';
+
+  static const String orientationWirePointer = '/orientation';
+
+  static const String colorModeWirePointer = '/colorMode';
+
+  static const String duplexModeWirePointer = '/duplexMode';
+
+  static const String mediaSizeWirePointer = '/mediaSize';
+
+  static const String resolutionWirePointer = '/resolution';
+
+  static const String faxNumberPointer = '/faxNumber';
+
+  static const String copiesPointer = '/copies';
+
+  static const String numberOfPagesPointer = '/numberOfPages';
+
+  static const String mustCollatePointer = '/mustCollate';
+
+  static const String pagesAcrossPointer = '/pagesAcross';
+
+  static const String pagesDownPointer = '/pagesDown';
+
+  static const String showsPreviewPointer = '/showsPreview';
+
+  static const String showsPrintSelectionPointer = '/showsPrintSelection';
+
+  static const String showsPageRangePointer = '/showsPageRange';
+
+  static const String showsNumberOfCopiesPointer = '/showsNumberOfCopies';
+
+  static const String showsPaperOrientationPointer = '/showsPaperOrientation';
+
+  static const String showsPaperSelectionForLoadedPapersPointer =
+      '/showsPaperSelectionForLoadedPapers';
+
+  static const String showsPaperSizePointer = '/showsPaperSize';
+
+  static const String showsScalingPointer = '/showsScaling';
+
+  static const String showsPageSetupAccessoryPointer =
+      '/showsPageSetupAccessory';
+
+  static const String scalingFactorPointer = '/scalingFactor';
+
+  static const String forceRenderingQualityWirePointer =
+      '/forceRenderingQuality';
+
+  static const String animatedPointer = '/animated';
+
+  static const String canSpawnSeparateThreadPointer = '/canSpawnSeparateThread';
+
+  static const String outputTypeWirePointer = '/outputType';
+
+  static const String pageOrderWirePointer = '/pageOrder';
+
+  PrintJobSettingsCopyWith get copyWith => _PrintJobSettingsCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PrintJobSettings &&
-        handledByClient == other.handledByClient &&
-        jobName == other.jobName &&
-        detailedErrorReporting == other.detailedErrorReporting &&
-        showsPrintPanel == other.showsPrintPanel &&
-        showsProgressPanel == other.showsProgressPanel &&
-        jobSavingURL == other.jobSavingURL &&
-        jobDisposition == other.jobDisposition &&
-        paperName == other.paperName &&
-        horizontalPagination == other.horizontalPagination &&
-        verticalPagination == other.verticalPagination &&
-        isHorizontallyCentered == other.isHorizontallyCentered &&
-        isVerticallyCentered == other.isVerticallyCentered &&
-        maximumContentHeight == other.maximumContentHeight &&
-        maximumContentWidth == other.maximumContentWidth &&
-        margins == other.margins &&
-        firstPage == other.firstPage &&
-        lastPage == other.lastPage &&
-        headerAndFooter == other.headerAndFooter &&
-        headerHeight == other.headerHeight &&
-        footerHeight == other.footerHeight &&
-        time == other.time &&
-        orientation == other.orientation &&
-        colorMode == other.colorMode &&
-        duplexMode == other.duplexMode &&
-        mediaSize == other.mediaSize &&
-        resolution == other.resolution &&
-        faxNumber == other.faxNumber &&
-        copies == other.copies &&
-        numberOfPages == other.numberOfPages &&
-        mustCollate == other.mustCollate &&
-        pagesAcross == other.pagesAcross &&
-        pagesDown == other.pagesDown &&
-        showsPreview == other.showsPreview &&
-        showsPrintSelection == other.showsPrintSelection &&
-        showsPageRange == other.showsPageRange &&
-        showsNumberOfCopies == other.showsNumberOfCopies &&
-        showsPaperOrientation == other.showsPaperOrientation &&
-        showsPaperSelectionForLoadedPapers ==
+        this.handledByClient == other.handledByClient &&
+        this.jobName == other.jobName &&
+        this.detailedErrorReporting == other.detailedErrorReporting &&
+        this.showsPrintPanel == other.showsPrintPanel &&
+        this.showsProgressPanel == other.showsProgressPanel &&
+        this.jobSavingURLWire == other.jobSavingURLWire &&
+        this.jobDispositionWire == other.jobDispositionWire &&
+        this.paperName == other.paperName &&
+        this.horizontalPaginationWire == other.horizontalPaginationWire &&
+        this.verticalPaginationWire == other.verticalPaginationWire &&
+        this.isHorizontallyCentered == other.isHorizontallyCentered &&
+        this.isVerticallyCentered == other.isVerticallyCentered &&
+        this.maximumContentHeight == other.maximumContentHeight &&
+        this.maximumContentWidth == other.maximumContentWidth &&
+        this.marginsWire == other.marginsWire &&
+        this.firstPage == other.firstPage &&
+        this.lastPage == other.lastPage &&
+        this.headerAndFooter == other.headerAndFooter &&
+        this.headerHeight == other.headerHeight &&
+        this.footerHeight == other.footerHeight &&
+        this.time == other.time &&
+        this.orientationWire == other.orientationWire &&
+        this.colorModeWire == other.colorModeWire &&
+        this.duplexModeWire == other.duplexModeWire &&
+        this.mediaSizeWire == other.mediaSizeWire &&
+        this.resolutionWire == other.resolutionWire &&
+        this.faxNumber == other.faxNumber &&
+        this.copies == other.copies &&
+        this.numberOfPages == other.numberOfPages &&
+        this.mustCollate == other.mustCollate &&
+        this.pagesAcross == other.pagesAcross &&
+        this.pagesDown == other.pagesDown &&
+        this.showsPreview == other.showsPreview &&
+        this.showsPrintSelection == other.showsPrintSelection &&
+        this.showsPageRange == other.showsPageRange &&
+        this.showsNumberOfCopies == other.showsNumberOfCopies &&
+        this.showsPaperOrientation == other.showsPaperOrientation &&
+        this.showsPaperSelectionForLoadedPapers ==
             other.showsPaperSelectionForLoadedPapers &&
-        showsPaperSize == other.showsPaperSize &&
-        showsScaling == other.showsScaling &&
-        showsPageSetupAccessory == other.showsPageSetupAccessory &&
-        scalingFactor == other.scalingFactor &&
-        forceRenderingQuality == other.forceRenderingQuality &&
-        animated == other.animated &&
-        canSpawnSeparateThread == other.canSpawnSeparateThread &&
-        outputType == other.outputType &&
-        pageOrder == other.pageOrder;
+        this.showsPaperSize == other.showsPaperSize &&
+        this.showsScaling == other.showsScaling &&
+        this.showsPageSetupAccessory == other.showsPageSetupAccessory &&
+        this.scalingFactor == other.scalingFactor &&
+        this.forceRenderingQualityWire == other.forceRenderingQualityWire &&
+        this.animated == other.animated &&
+        this.canSpawnSeparateThread == other.canSpawnSeparateThread &&
+        this.outputTypeWire == other.outputTypeWire &&
+        this.pageOrderWire == other.pageOrderWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-          this.handledByClient,
-          this.jobName,
-          this.detailedErrorReporting,
-          this.showsPrintPanel,
-          this.showsProgressPanel,
-          this.jobSavingURL,
-          this.jobDisposition,
-          this.paperName,
-          this.horizontalPagination,
-          this.verticalPagination,
-          this.isHorizontallyCentered,
-          this.isVerticallyCentered,
-          this.maximumContentHeight,
-          this.maximumContentWidth,
-          this.margins,
-          this.firstPage,
-          this.lastPage,
-          this.headerAndFooter,
-          this.headerHeight,
-          this.footerHeight,
-        ) ^
-        Object.hash(
-          this.time,
-          this.orientation,
-          this.colorMode,
-          this.duplexMode,
-          this.mediaSize,
-          this.resolution,
-          this.faxNumber,
-          this.copies,
-          this.numberOfPages,
-          this.mustCollate,
-          this.pagesAcross,
-          this.pagesDown,
-          this.showsPreview,
-          this.showsPrintSelection,
-          this.showsPageRange,
-          this.showsNumberOfCopies,
-          this.showsPaperOrientation,
-          this.showsPaperSelectionForLoadedPapers,
-          this.showsPaperSize,
-          this.showsScaling,
-        ) ^
-        Object.hash(
-          this.showsPageSetupAccessory,
-          this.scalingFactor,
-          this.forceRenderingQuality,
-          this.animated,
-          this.canSpawnSeparateThread,
-          this.outputType,
-          this.pageOrder,
-        );
-  }
+  int get hashCode => Object.hashAll([
+    handledByClient,
+    jobName,
+    detailedErrorReporting,
+    showsPrintPanel,
+    showsProgressPanel,
+    jobSavingURLWire,
+    jobDispositionWire,
+    paperName,
+    horizontalPaginationWire,
+    verticalPaginationWire,
+    isHorizontallyCentered,
+    isVerticallyCentered,
+    maximumContentHeight,
+    maximumContentWidth,
+    marginsWire,
+    firstPage,
+    lastPage,
+    headerAndFooter,
+    headerHeight,
+    footerHeight,
+    time,
+    orientationWire,
+    colorModeWire,
+    duplexModeWire,
+    mediaSizeWire,
+    resolutionWire,
+    faxNumber,
+    copies,
+    numberOfPages,
+    mustCollate,
+    pagesAcross,
+    pagesDown,
+    showsPreview,
+    showsPrintSelection,
+    showsPageRange,
+    showsNumberOfCopies,
+    showsPaperOrientation,
+    showsPaperSelectionForLoadedPapers,
+    showsPaperSize,
+    showsScaling,
+    showsPageSetupAccessory,
+    scalingFactor,
+    forceRenderingQualityWire,
+    animated,
+    canSpawnSeparateThread,
+    outputTypeWire,
+    pageOrderWire,
+  ]);
 
   @override
-  String toString() {
-    return 'PrintJobSettings(' +
-        'handledByClient: ${handledByClient}' +
-        ', ' +
-        'jobName: ${jobName}' +
-        ', ' +
-        'detailedErrorReporting: ${detailedErrorReporting}' +
-        ', ' +
-        'showsPrintPanel: ${showsPrintPanel}' +
-        ', ' +
-        'showsProgressPanel: ${showsProgressPanel}' +
-        ', ' +
-        'jobSavingURL: ${jobSavingURL}' +
-        ', ' +
-        'jobDisposition: ${jobDisposition}' +
-        ', ' +
-        'paperName: ${paperName}' +
-        ', ' +
-        'horizontalPagination: ${horizontalPagination}' +
-        ', ' +
-        'verticalPagination: ${verticalPagination}' +
-        ', ' +
-        'isHorizontallyCentered: ${isHorizontallyCentered}' +
-        ', ' +
-        'isVerticallyCentered: ${isVerticallyCentered}' +
-        ', ' +
-        'maximumContentHeight: ${maximumContentHeight}' +
-        ', ' +
-        'maximumContentWidth: ${maximumContentWidth}' +
-        ', ' +
-        'margins: ${margins}' +
-        ', ' +
-        'firstPage: ${firstPage}' +
-        ', ' +
-        'lastPage: ${lastPage}' +
-        ', ' +
-        'headerAndFooter: ${headerAndFooter}' +
-        ', ' +
-        'headerHeight: ${headerHeight}' +
-        ', ' +
-        'footerHeight: ${footerHeight}' +
-        ', ' +
-        'time: ${time}' +
-        ', ' +
-        'orientation: ${orientation}' +
-        ', ' +
-        'colorMode: ${colorMode}' +
-        ', ' +
-        'duplexMode: ${duplexMode}' +
-        ', ' +
-        'mediaSize: ${mediaSize}' +
-        ', ' +
-        'resolution: ${resolution}' +
-        ', ' +
-        'faxNumber: ${faxNumber}' +
-        ', ' +
-        'copies: ${copies}' +
-        ', ' +
-        'numberOfPages: ${numberOfPages}' +
-        ', ' +
-        'mustCollate: ${mustCollate}' +
-        ', ' +
-        'pagesAcross: ${pagesAcross}' +
-        ', ' +
-        'pagesDown: ${pagesDown}' +
-        ', ' +
-        'showsPreview: ${showsPreview}' +
-        ', ' +
-        'showsPrintSelection: ${showsPrintSelection}' +
-        ', ' +
-        'showsPageRange: ${showsPageRange}' +
-        ', ' +
-        'showsNumberOfCopies: ${showsNumberOfCopies}' +
-        ', ' +
-        'showsPaperOrientation: ${showsPaperOrientation}' +
-        ', ' +
-        'showsPaperSelectionForLoadedPapers: ${showsPaperSelectionForLoadedPapers}' +
-        ', ' +
-        'showsPaperSize: ${showsPaperSize}' +
-        ', ' +
-        'showsScaling: ${showsScaling}' +
-        ', ' +
-        'showsPageSetupAccessory: ${showsPageSetupAccessory}' +
-        ', ' +
-        'scalingFactor: ${scalingFactor}' +
-        ', ' +
-        'forceRenderingQuality: ${forceRenderingQuality}' +
-        ', ' +
-        'animated: ${animated}' +
-        ', ' +
-        'canSpawnSeparateThread: ${canSpawnSeparateThread}' +
-        ', ' +
-        'outputType: ${outputType}' +
-        ', ' +
-        'pageOrder: ${pageOrder})';
-  }
+  String toString() =>
+      'PrintJobSettings(handledByClient: ${handledByClient}, jobName: ${jobName}, detailedErrorReporting: ${detailedErrorReporting}, showsPrintPanel: ${showsPrintPanel}, showsProgressPanel: ${showsProgressPanel}, jobSavingURLWire: ${jobSavingURLWire}, jobDispositionWire: ${jobDispositionWire}, paperName: ${paperName}, horizontalPaginationWire: ${horizontalPaginationWire}, verticalPaginationWire: ${verticalPaginationWire}, isHorizontallyCentered: ${isHorizontallyCentered}, isVerticallyCentered: ${isVerticallyCentered}, maximumContentHeight: ${maximumContentHeight}, maximumContentWidth: ${maximumContentWidth}, marginsWire: ${marginsWire}, firstPage: ${firstPage}, lastPage: ${lastPage}, headerAndFooter: ${headerAndFooter}, headerHeight: ${headerHeight}, footerHeight: ${footerHeight}, time: ${time}, orientationWire: ${orientationWire}, colorModeWire: ${colorModeWire}, duplexModeWire: ${duplexModeWire}, mediaSizeWire: ${mediaSizeWire}, resolutionWire: ${resolutionWire}, faxNumber: ${faxNumber}, copies: ${copies}, numberOfPages: ${numberOfPages}, mustCollate: ${mustCollate}, pagesAcross: ${pagesAcross}, pagesDown: ${pagesDown}, showsPreview: ${showsPreview}, showsPrintSelection: ${showsPrintSelection}, showsPageRange: ${showsPageRange}, showsNumberOfCopies: ${showsNumberOfCopies}, showsPaperOrientation: ${showsPaperOrientation}, showsPaperSelectionForLoadedPapers: ${showsPaperSelectionForLoadedPapers}, showsPaperSize: ${showsPaperSize}, showsScaling: ${showsScaling}, showsPageSetupAccessory: ${showsPageSetupAccessory}, scalingFactor: ${scalingFactor}, forceRenderingQualityWire: ${forceRenderingQualityWire}, animated: ${animated}, canSpawnSeparateThread: ${canSpawnSeparateThread}, outputTypeWire: ${outputTypeWire}, pageOrderWire: ${pageOrderWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PrintJobSettingsToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get jobSavingURL => _jobSavingURLFromJson(jobSavingURLWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  PrintJobDisposition? get jobDisposition =>
+      _jobDispositionFromJson(jobDispositionWire);
+
+  PrintJobPaginationMode? get horizontalPagination =>
+      _horizontalPaginationFromJson(horizontalPaginationWire);
+
+  PrintJobPaginationMode? get verticalPagination =>
+      _verticalPaginationFromJson(verticalPaginationWire);
+
+  EdgeInsets? get margins => _marginsFromJson(marginsWire);
+
+  PrintJobOrientation? get orientation => _orientationFromJson(orientationWire);
+
+  PrintJobColorMode? get colorMode => _colorModeFromJson(colorModeWire);
+
+  PrintJobDuplexMode? get duplexMode => _duplexModeFromJson(duplexModeWire);
+
+  PrintJobMediaSize? get mediaSize => _mediaSizeFromJson(mediaSizeWire);
+
+  PrintJobResolution? get resolution => _resolutionFromJson(resolutionWire);
+
+  PrintJobRenderingQuality? get forceRenderingQuality =>
+      _forceRenderingQualityFromJson(forceRenderingQualityWire);
+
+  PrintJobOutputType? get outputType => _outputTypeFromJson(outputTypeWire);
+
+  PrintJobPageOrder? get pageOrder => _pageOrderFromJson(pageOrderWire);
+
+  static ZorphyBoundaryResult<PrintJobSettings> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PrintJobSettings>(
+        targetType: 'PrintJobSettings',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'handledByClient',
+          'jobName',
+          'detailedErrorReporting',
+          'showsPrintPanel',
+          'showsProgressPanel',
+          'jobSavingURL',
+          'jobDisposition',
+          'paperName',
+          'horizontalPagination',
+          'verticalPagination',
+          'isHorizontallyCentered',
+          'isVerticallyCentered',
+          'maximumContentHeight',
+          'maximumContentWidth',
+          'margins',
+          'firstPage',
+          'lastPage',
+          'headerAndFooter',
+          'headerHeight',
+          'footerHeight',
+          'time',
+          'orientation',
+          'colorMode',
+          'duplexMode',
+          'mediaSize',
+          'resolution',
+          'faxNumber',
+          'copies',
+          'numberOfPages',
+          'mustCollate',
+          'pagesAcross',
+          'pagesDown',
+          'showsPreview',
+          'showsPrintSelection',
+          'showsPageRange',
+          'showsNumberOfCopies',
+          'showsPaperOrientation',
+          'showsPaperSelectionForLoadedPapers',
+          'showsPaperSize',
+          'showsScaling',
+          'showsPageSetupAccessory',
+          'scalingFactor',
+          'forceRenderingQuality',
+          'animated',
+          'canSpawnSeparateThread',
+          'outputType',
+          'pageOrder',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_handledByClient = rawMap['handledByClient'];
+    bool? _handledByClient;
+    if (raw_handledByClient != null) {
+      _handledByClient = _boundaryAs<bool>(
+        raw_handledByClient,
+        handledByClientPointer,
+        violations,
+      );
+    }
+    final Object? raw_jobName = rawMap['jobName'];
+    String? _jobName;
+    if (raw_jobName != null) {
+      _jobName = _boundaryAs<String>(raw_jobName, jobNamePointer, violations);
+    }
+    final Object? raw_detailedErrorReporting = rawMap['detailedErrorReporting'];
+    bool? _detailedErrorReporting;
+    if (raw_detailedErrorReporting != null) {
+      _detailedErrorReporting = _boundaryAs<bool>(
+        raw_detailedErrorReporting,
+        detailedErrorReportingPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPrintPanel = rawMap['showsPrintPanel'];
+    bool? _showsPrintPanel;
+    if (raw_showsPrintPanel != null) {
+      _showsPrintPanel = _boundaryAs<bool>(
+        raw_showsPrintPanel,
+        showsPrintPanelPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsProgressPanel = rawMap['showsProgressPanel'];
+    bool? _showsProgressPanel;
+    if (raw_showsProgressPanel != null) {
+      _showsProgressPanel = _boundaryAs<bool>(
+        raw_showsProgressPanel,
+        showsProgressPanelPointer,
+        violations,
+      );
+    }
+    final Object? raw_jobSavingURLWire = rawMap['jobSavingURL'];
+    Object? _jobSavingURLWire;
+    if (raw_jobSavingURLWire != null) {
+      _jobSavingURLWire = _boundaryAs<Object>(
+        raw_jobSavingURLWire,
+        jobSavingURLWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_jobDispositionWire = rawMap['jobDisposition'];
+    Object? _jobDispositionWire;
+    if (raw_jobDispositionWire != null) {
+      _jobDispositionWire = _boundaryAs<Object>(
+        raw_jobDispositionWire,
+        jobDispositionWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_paperName = rawMap['paperName'];
+    String? _paperName;
+    if (raw_paperName != null) {
+      _paperName = _boundaryAs<String>(
+        raw_paperName,
+        paperNamePointer,
+        violations,
+      );
+    }
+    final Object? raw_horizontalPaginationWire = rawMap['horizontalPagination'];
+    Object? _horizontalPaginationWire;
+    if (raw_horizontalPaginationWire != null) {
+      _horizontalPaginationWire = _boundaryAs<Object>(
+        raw_horizontalPaginationWire,
+        horizontalPaginationWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_verticalPaginationWire = rawMap['verticalPagination'];
+    Object? _verticalPaginationWire;
+    if (raw_verticalPaginationWire != null) {
+      _verticalPaginationWire = _boundaryAs<Object>(
+        raw_verticalPaginationWire,
+        verticalPaginationWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_isHorizontallyCentered = rawMap['isHorizontallyCentered'];
+    bool? _isHorizontallyCentered;
+    if (raw_isHorizontallyCentered != null) {
+      _isHorizontallyCentered = _boundaryAs<bool>(
+        raw_isHorizontallyCentered,
+        isHorizontallyCenteredPointer,
+        violations,
+      );
+    }
+    final Object? raw_isVerticallyCentered = rawMap['isVerticallyCentered'];
+    bool? _isVerticallyCentered;
+    if (raw_isVerticallyCentered != null) {
+      _isVerticallyCentered = _boundaryAs<bool>(
+        raw_isVerticallyCentered,
+        isVerticallyCenteredPointer,
+        violations,
+      );
+    }
+    final Object? raw_maximumContentHeight = rawMap['maximumContentHeight'];
+    double? _maximumContentHeight;
+    if (raw_maximumContentHeight != null) {
+      _maximumContentHeight = _boundaryDouble(
+        raw_maximumContentHeight,
+        maximumContentHeightPointer,
+        violations,
+      );
+    }
+    final Object? raw_maximumContentWidth = rawMap['maximumContentWidth'];
+    double? _maximumContentWidth;
+    if (raw_maximumContentWidth != null) {
+      _maximumContentWidth = _boundaryDouble(
+        raw_maximumContentWidth,
+        maximumContentWidthPointer,
+        violations,
+      );
+    }
+    final Object? raw_marginsWire = rawMap['margins'];
+    Object? _marginsWire;
+    if (raw_marginsWire != null) {
+      _marginsWire = _boundaryAs<Object>(
+        raw_marginsWire,
+        marginsWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_firstPage = rawMap['firstPage'];
+    int? _firstPage;
+    if (raw_firstPage != null) {
+      _firstPage = _boundaryAs<int>(
+        raw_firstPage,
+        firstPagePointer,
+        violations,
+      );
+    }
+    final Object? raw_lastPage = rawMap['lastPage'];
+    int? _lastPage;
+    if (raw_lastPage != null) {
+      _lastPage = _boundaryAs<int>(raw_lastPage, lastPagePointer, violations);
+    }
+    final Object? raw_headerAndFooter = rawMap['headerAndFooter'];
+    bool? _headerAndFooter;
+    if (raw_headerAndFooter != null) {
+      _headerAndFooter = _boundaryAs<bool>(
+        raw_headerAndFooter,
+        headerAndFooterPointer,
+        violations,
+      );
+    }
+    final Object? raw_headerHeight = rawMap['headerHeight'];
+    double? _headerHeight;
+    if (raw_headerHeight != null) {
+      _headerHeight = _boundaryDouble(
+        raw_headerHeight,
+        headerHeightPointer,
+        violations,
+      );
+    }
+    final Object? raw_footerHeight = rawMap['footerHeight'];
+    double? _footerHeight;
+    if (raw_footerHeight != null) {
+      _footerHeight = _boundaryDouble(
+        raw_footerHeight,
+        footerHeightPointer,
+        violations,
+      );
+    }
+    final Object? raw_time = rawMap['time'];
+    int? _time;
+    if (raw_time != null) {
+      _time = _boundaryAs<int>(raw_time, timePointer, violations);
+    }
+    final Object? raw_orientationWire = rawMap['orientation'];
+    Object? _orientationWire;
+    if (raw_orientationWire != null) {
+      _orientationWire = _boundaryAs<Object>(
+        raw_orientationWire,
+        orientationWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_colorModeWire = rawMap['colorMode'];
+    Object? _colorModeWire;
+    if (raw_colorModeWire != null) {
+      _colorModeWire = _boundaryAs<Object>(
+        raw_colorModeWire,
+        colorModeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_duplexModeWire = rawMap['duplexMode'];
+    Object? _duplexModeWire;
+    if (raw_duplexModeWire != null) {
+      _duplexModeWire = _boundaryAs<Object>(
+        raw_duplexModeWire,
+        duplexModeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_mediaSizeWire = rawMap['mediaSize'];
+    Object? _mediaSizeWire;
+    if (raw_mediaSizeWire != null) {
+      _mediaSizeWire = _boundaryAs<Object>(
+        raw_mediaSizeWire,
+        mediaSizeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_resolutionWire = rawMap['resolution'];
+    Object? _resolutionWire;
+    if (raw_resolutionWire != null) {
+      _resolutionWire = _boundaryAs<Object>(
+        raw_resolutionWire,
+        resolutionWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_faxNumber = rawMap['faxNumber'];
+    String? _faxNumber;
+    if (raw_faxNumber != null) {
+      _faxNumber = _boundaryAs<String>(
+        raw_faxNumber,
+        faxNumberPointer,
+        violations,
+      );
+    }
+    final Object? raw_copies = rawMap['copies'];
+    int? _copies;
+    if (raw_copies != null) {
+      _copies = _boundaryAs<int>(raw_copies, copiesPointer, violations);
+    }
+    final Object? raw_numberOfPages = rawMap['numberOfPages'];
+    int? _numberOfPages;
+    if (raw_numberOfPages != null) {
+      _numberOfPages = _boundaryAs<int>(
+        raw_numberOfPages,
+        numberOfPagesPointer,
+        violations,
+      );
+    }
+    final Object? raw_mustCollate = rawMap['mustCollate'];
+    bool? _mustCollate;
+    if (raw_mustCollate != null) {
+      _mustCollate = _boundaryAs<bool>(
+        raw_mustCollate,
+        mustCollatePointer,
+        violations,
+      );
+    }
+    final Object? raw_pagesAcross = rawMap['pagesAcross'];
+    String? _pagesAcross;
+    if (raw_pagesAcross != null) {
+      _pagesAcross = _boundaryAs<String>(
+        raw_pagesAcross,
+        pagesAcrossPointer,
+        violations,
+      );
+    }
+    final Object? raw_pagesDown = rawMap['pagesDown'];
+    String? _pagesDown;
+    if (raw_pagesDown != null) {
+      _pagesDown = _boundaryAs<String>(
+        raw_pagesDown,
+        pagesDownPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPreview = rawMap['showsPreview'];
+    bool? _showsPreview;
+    if (raw_showsPreview != null) {
+      _showsPreview = _boundaryAs<bool>(
+        raw_showsPreview,
+        showsPreviewPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPrintSelection = rawMap['showsPrintSelection'];
+    bool? _showsPrintSelection;
+    if (raw_showsPrintSelection != null) {
+      _showsPrintSelection = _boundaryAs<bool>(
+        raw_showsPrintSelection,
+        showsPrintSelectionPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPageRange = rawMap['showsPageRange'];
+    bool? _showsPageRange;
+    if (raw_showsPageRange != null) {
+      _showsPageRange = _boundaryAs<bool>(
+        raw_showsPageRange,
+        showsPageRangePointer,
+        violations,
+      );
+    }
+    final Object? raw_showsNumberOfCopies = rawMap['showsNumberOfCopies'];
+    bool? _showsNumberOfCopies;
+    if (raw_showsNumberOfCopies != null) {
+      _showsNumberOfCopies = _boundaryAs<bool>(
+        raw_showsNumberOfCopies,
+        showsNumberOfCopiesPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPaperOrientation = rawMap['showsPaperOrientation'];
+    bool? _showsPaperOrientation;
+    if (raw_showsPaperOrientation != null) {
+      _showsPaperOrientation = _boundaryAs<bool>(
+        raw_showsPaperOrientation,
+        showsPaperOrientationPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPaperSelectionForLoadedPapers =
+        rawMap['showsPaperSelectionForLoadedPapers'];
+    bool? _showsPaperSelectionForLoadedPapers;
+    if (raw_showsPaperSelectionForLoadedPapers != null) {
+      _showsPaperSelectionForLoadedPapers = _boundaryAs<bool>(
+        raw_showsPaperSelectionForLoadedPapers,
+        showsPaperSelectionForLoadedPapersPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPaperSize = rawMap['showsPaperSize'];
+    bool? _showsPaperSize;
+    if (raw_showsPaperSize != null) {
+      _showsPaperSize = _boundaryAs<bool>(
+        raw_showsPaperSize,
+        showsPaperSizePointer,
+        violations,
+      );
+    }
+    final Object? raw_showsScaling = rawMap['showsScaling'];
+    bool? _showsScaling;
+    if (raw_showsScaling != null) {
+      _showsScaling = _boundaryAs<bool>(
+        raw_showsScaling,
+        showsScalingPointer,
+        violations,
+      );
+    }
+    final Object? raw_showsPageSetupAccessory =
+        rawMap['showsPageSetupAccessory'];
+    bool? _showsPageSetupAccessory;
+    if (raw_showsPageSetupAccessory != null) {
+      _showsPageSetupAccessory = _boundaryAs<bool>(
+        raw_showsPageSetupAccessory,
+        showsPageSetupAccessoryPointer,
+        violations,
+      );
+    }
+    final Object? raw_scalingFactor = rawMap['scalingFactor'];
+    double? _scalingFactor;
+    if (raw_scalingFactor != null) {
+      _scalingFactor = _boundaryDouble(
+        raw_scalingFactor,
+        scalingFactorPointer,
+        violations,
+      );
+    }
+    final Object? raw_forceRenderingQualityWire =
+        rawMap['forceRenderingQuality'];
+    Object? _forceRenderingQualityWire;
+    if (raw_forceRenderingQualityWire != null) {
+      _forceRenderingQualityWire = _boundaryAs<Object>(
+        raw_forceRenderingQualityWire,
+        forceRenderingQualityWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_animated = rawMap['animated'];
+    bool? _animated;
+    if (raw_animated != null) {
+      _animated = _boundaryAs<bool>(raw_animated, animatedPointer, violations);
+    }
+    final Object? raw_canSpawnSeparateThread = rawMap['canSpawnSeparateThread'];
+    bool? _canSpawnSeparateThread;
+    if (raw_canSpawnSeparateThread != null) {
+      _canSpawnSeparateThread = _boundaryAs<bool>(
+        raw_canSpawnSeparateThread,
+        canSpawnSeparateThreadPointer,
+        violations,
+      );
+    }
+    final Object? raw_outputTypeWire = rawMap['outputType'];
+    Object? _outputTypeWire;
+    if (raw_outputTypeWire != null) {
+      _outputTypeWire = _boundaryAs<Object>(
+        raw_outputTypeWire,
+        outputTypeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_pageOrderWire = rawMap['pageOrder'];
+    Object? _pageOrderWire;
+    if (raw_pageOrderWire != null) {
+      _pageOrderWire = _boundaryAs<Object>(
+        raw_pageOrderWire,
+        pageOrderWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PrintJobSettings>(
+        targetType: 'PrintJobSettings',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PrintJobSettings>(
+      PrintJobSettings.fromTrusted(
+        handledByClient: _handledByClient,
+        jobName: _jobName,
+        detailedErrorReporting: _detailedErrorReporting,
+        showsPrintPanel: _showsPrintPanel,
+        showsProgressPanel: _showsProgressPanel,
+        jobSavingURLWire: _jobSavingURLWire,
+        jobDispositionWire: _jobDispositionWire,
+        paperName: _paperName,
+        horizontalPaginationWire: _horizontalPaginationWire,
+        verticalPaginationWire: _verticalPaginationWire,
+        isHorizontallyCentered: _isHorizontallyCentered,
+        isVerticallyCentered: _isVerticallyCentered,
+        maximumContentHeight: _maximumContentHeight,
+        maximumContentWidth: _maximumContentWidth,
+        marginsWire: _marginsWire,
+        firstPage: _firstPage,
+        lastPage: _lastPage,
+        headerAndFooter: _headerAndFooter,
+        headerHeight: _headerHeight,
+        footerHeight: _footerHeight,
+        time: _time,
+        orientationWire: _orientationWire,
+        colorModeWire: _colorModeWire,
+        duplexModeWire: _duplexModeWire,
+        mediaSizeWire: _mediaSizeWire,
+        resolutionWire: _resolutionWire,
+        faxNumber: _faxNumber,
+        copies: _copies,
+        numberOfPages: _numberOfPages,
+        mustCollate: _mustCollate,
+        pagesAcross: _pagesAcross,
+        pagesDown: _pagesDown,
+        showsPreview: _showsPreview,
+        showsPrintSelection: _showsPrintSelection,
+        showsPageRange: _showsPageRange,
+        showsNumberOfCopies: _showsNumberOfCopies,
+        showsPaperOrientation: _showsPaperOrientation,
+        showsPaperSelectionForLoadedPapers: _showsPaperSelectionForLoadedPapers,
+        showsPaperSize: _showsPaperSize,
+        showsScaling: _showsScaling,
+        showsPageSetupAccessory: _showsPageSetupAccessory,
+        scalingFactor: _scalingFactor,
+        forceRenderingQualityWire: _forceRenderingQualityWire,
+        animated: _animated,
+        canSpawnSeparateThread: _canSpawnSeparateThread,
+        outputTypeWire: _outputTypeWire,
+        pageOrderWire: _pageOrderWire,
+      ),
+    );
+  }
+
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PrintJobSettings',
+      );
+    }
+    final map = <String, Object?>{};
+    final _handledByClient = this.handledByClient;
+    if (_handledByClient != null) {
+      map['handledByClient'] = _handledByClient;
+    }
+    final _jobName = this.jobName;
+    if (_jobName != null) {
+      map['jobName'] = _jobName;
+    }
+    final _detailedErrorReporting = this.detailedErrorReporting;
+    if (_detailedErrorReporting != null) {
+      map['detailedErrorReporting'] = _detailedErrorReporting;
+    }
+    final _showsPrintPanel = this.showsPrintPanel;
+    if (_showsPrintPanel != null) {
+      map['showsPrintPanel'] = _showsPrintPanel;
+    }
+    final _showsProgressPanel = this.showsProgressPanel;
+    if (_showsProgressPanel != null) {
+      map['showsProgressPanel'] = _showsProgressPanel;
+    }
+    final _jobSavingURLWire = this.jobSavingURLWire;
+    if (_jobSavingURLWire != null) {
+      map['jobSavingURL'] = _jobSavingURLWire;
+    }
+    final _jobDispositionWire = this.jobDispositionWire;
+    if (_jobDispositionWire != null) {
+      map['jobDisposition'] = _jobDispositionWire;
+    }
+    final _paperName = this.paperName;
+    if (_paperName != null) {
+      map['paperName'] = _paperName;
+    }
+    final _horizontalPaginationWire = this.horizontalPaginationWire;
+    if (_horizontalPaginationWire != null) {
+      map['horizontalPagination'] = _horizontalPaginationWire;
+    }
+    final _verticalPaginationWire = this.verticalPaginationWire;
+    if (_verticalPaginationWire != null) {
+      map['verticalPagination'] = _verticalPaginationWire;
+    }
+    final _isHorizontallyCentered = this.isHorizontallyCentered;
+    if (_isHorizontallyCentered != null) {
+      map['isHorizontallyCentered'] = _isHorizontallyCentered;
+    }
+    final _isVerticallyCentered = this.isVerticallyCentered;
+    if (_isVerticallyCentered != null) {
+      map['isVerticallyCentered'] = _isVerticallyCentered;
+    }
+    final _maximumContentHeight = this.maximumContentHeight;
+    if (_maximumContentHeight != null) {
+      map['maximumContentHeight'] = _maximumContentHeight;
+    }
+    final _maximumContentWidth = this.maximumContentWidth;
+    if (_maximumContentWidth != null) {
+      map['maximumContentWidth'] = _maximumContentWidth;
+    }
+    final _marginsWire = this.marginsWire;
+    if (_marginsWire != null) {
+      map['margins'] = _marginsWire;
+    }
+    final _firstPage = this.firstPage;
+    if (_firstPage != null) {
+      map['firstPage'] = _firstPage;
+    }
+    final _lastPage = this.lastPage;
+    if (_lastPage != null) {
+      map['lastPage'] = _lastPage;
+    }
+    final _headerAndFooter = this.headerAndFooter;
+    if (_headerAndFooter != null) {
+      map['headerAndFooter'] = _headerAndFooter;
+    }
+    final _headerHeight = this.headerHeight;
+    if (_headerHeight != null) {
+      map['headerHeight'] = _headerHeight;
+    }
+    final _footerHeight = this.footerHeight;
+    if (_footerHeight != null) {
+      map['footerHeight'] = _footerHeight;
+    }
+    final _time = this.time;
+    if (_time != null) {
+      map['time'] = _time;
+    }
+    final _orientationWire = this.orientationWire;
+    if (_orientationWire != null) {
+      map['orientation'] = _orientationWire;
+    }
+    final _colorModeWire = this.colorModeWire;
+    if (_colorModeWire != null) {
+      map['colorMode'] = _colorModeWire;
+    }
+    final _duplexModeWire = this.duplexModeWire;
+    if (_duplexModeWire != null) {
+      map['duplexMode'] = _duplexModeWire;
+    }
+    final _mediaSizeWire = this.mediaSizeWire;
+    if (_mediaSizeWire != null) {
+      map['mediaSize'] = _mediaSizeWire;
+    }
+    final _resolutionWire = this.resolutionWire;
+    if (_resolutionWire != null) {
+      map['resolution'] = _resolutionWire;
+    }
+    final _faxNumber = this.faxNumber;
+    if (_faxNumber != null) {
+      map['faxNumber'] = _faxNumber;
+    }
+    final _copies = this.copies;
+    if (_copies != null) {
+      map['copies'] = _copies;
+    }
+    final _numberOfPages = this.numberOfPages;
+    if (_numberOfPages != null) {
+      map['numberOfPages'] = _numberOfPages;
+    }
+    final _mustCollate = this.mustCollate;
+    if (_mustCollate != null) {
+      map['mustCollate'] = _mustCollate;
+    }
+    final _pagesAcross = this.pagesAcross;
+    if (_pagesAcross != null) {
+      map['pagesAcross'] = _pagesAcross;
+    }
+    final _pagesDown = this.pagesDown;
+    if (_pagesDown != null) {
+      map['pagesDown'] = _pagesDown;
+    }
+    final _showsPreview = this.showsPreview;
+    if (_showsPreview != null) {
+      map['showsPreview'] = _showsPreview;
+    }
+    final _showsPrintSelection = this.showsPrintSelection;
+    if (_showsPrintSelection != null) {
+      map['showsPrintSelection'] = _showsPrintSelection;
+    }
+    final _showsPageRange = this.showsPageRange;
+    if (_showsPageRange != null) {
+      map['showsPageRange'] = _showsPageRange;
+    }
+    final _showsNumberOfCopies = this.showsNumberOfCopies;
+    if (_showsNumberOfCopies != null) {
+      map['showsNumberOfCopies'] = _showsNumberOfCopies;
+    }
+    final _showsPaperOrientation = this.showsPaperOrientation;
+    if (_showsPaperOrientation != null) {
+      map['showsPaperOrientation'] = _showsPaperOrientation;
+    }
+    final _showsPaperSelectionForLoadedPapers =
+        this.showsPaperSelectionForLoadedPapers;
+    if (_showsPaperSelectionForLoadedPapers != null) {
+      map['showsPaperSelectionForLoadedPapers'] =
+          _showsPaperSelectionForLoadedPapers;
+    }
+    final _showsPaperSize = this.showsPaperSize;
+    if (_showsPaperSize != null) {
+      map['showsPaperSize'] = _showsPaperSize;
+    }
+    final _showsScaling = this.showsScaling;
+    if (_showsScaling != null) {
+      map['showsScaling'] = _showsScaling;
+    }
+    final _showsPageSetupAccessory = this.showsPageSetupAccessory;
+    if (_showsPageSetupAccessory != null) {
+      map['showsPageSetupAccessory'] = _showsPageSetupAccessory;
+    }
+    final _scalingFactor = this.scalingFactor;
+    if (_scalingFactor != null) {
+      map['scalingFactor'] = _scalingFactor;
+    }
+    final _forceRenderingQualityWire = this.forceRenderingQualityWire;
+    if (_forceRenderingQualityWire != null) {
+      map['forceRenderingQuality'] = _forceRenderingQualityWire;
+    }
+    final _animated = this.animated;
+    if (_animated != null) {
+      map['animated'] = _animated;
+    }
+    final _canSpawnSeparateThread = this.canSpawnSeparateThread;
+    if (_canSpawnSeparateThread != null) {
+      map['canSpawnSeparateThread'] = _canSpawnSeparateThread;
+    }
+    final _outputTypeWire = this.outputTypeWire;
+    if (_outputTypeWire != null) {
+      map['outputType'] = _outputTypeWire;
+    }
+    final _pageOrderWire = this.pageOrderWire;
+    if (_pageOrderWire != null) {
+      map['pageOrder'] = _pageOrderWire;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<PrintJobSettings> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return PrintJobSettings.fromWire(json);
   }
-}
 
-extension PrintJobSettingsPropertyHelpers on PrintJobSettings {
-  bool get hasHandledByClient {
-    return this.handledByClient != null;
-  }
-
-  bool get noHandledByClient {
-    return this.handledByClient == null;
-  }
-
-  bool get handledByClientRequired {
-    return this.handledByClient ??
-        (throw StateError('handledByClient is required but was null'));
-  }
-
-  bool get hasJobName {
-    return this.jobName?.isNotEmpty == true;
-  }
-
-  bool get noJobName {
-    return this.jobName?.isEmpty ?? true;
-  }
-
-  String get jobNameRequired {
-    return this.jobName ??
-        (throw StateError('jobName is required but was null'));
-  }
-
-  bool get hasDetailedErrorReporting {
-    return this.detailedErrorReporting != null;
-  }
-
-  bool get noDetailedErrorReporting {
-    return this.detailedErrorReporting == null;
-  }
-
-  bool get detailedErrorReportingRequired {
-    return this.detailedErrorReporting ??
-        (throw StateError('detailedErrorReporting is required but was null'));
-  }
-
-  bool get hasShowsPrintPanel {
-    return this.showsPrintPanel != null;
-  }
-
-  bool get noShowsPrintPanel {
-    return this.showsPrintPanel == null;
-  }
-
-  bool get showsPrintPanelRequired {
-    return this.showsPrintPanel ??
-        (throw StateError('showsPrintPanel is required but was null'));
-  }
-
-  bool get hasShowsProgressPanel {
-    return this.showsProgressPanel != null;
-  }
-
-  bool get noShowsProgressPanel {
-    return this.showsProgressPanel == null;
-  }
-
-  bool get showsProgressPanelRequired {
-    return this.showsProgressPanel ??
-        (throw StateError('showsProgressPanel is required but was null'));
-  }
-
-  bool get hasJobSavingURL {
-    return this.jobSavingURL != null;
-  }
-
-  bool get noJobSavingURL {
-    return this.jobSavingURL == null;
-  }
-
-  WebUri get jobSavingURLRequired {
-    return this.jobSavingURL ??
-        (throw StateError('jobSavingURL is required but was null'));
-  }
-
-  bool get hasJobDisposition {
-    return this.jobDisposition != null;
-  }
-
-  bool get noJobDisposition {
-    return this.jobDisposition == null;
-  }
-
-  PrintJobDisposition get jobDispositionRequired {
-    return this.jobDisposition ??
-        (throw StateError('jobDisposition is required but was null'));
-  }
-
-  bool get isJobDispositionSPOOL {
-    return this.jobDisposition == PrintJobDisposition.SPOOL;
-  }
-
-  bool get isJobDispositionPREVIEW {
-    return this.jobDisposition == PrintJobDisposition.PREVIEW;
-  }
-
-  bool get isJobDispositionSAVE {
-    return this.jobDisposition == PrintJobDisposition.SAVE;
-  }
-
-  bool get isJobDispositionCANCEL {
-    return this.jobDisposition == PrintJobDisposition.CANCEL;
-  }
-
-  bool get hasPaperName {
-    return this.paperName?.isNotEmpty == true;
-  }
-
-  bool get noPaperName {
-    return this.paperName?.isEmpty ?? true;
-  }
-
-  String get paperNameRequired {
-    return this.paperName ??
-        (throw StateError('paperName is required but was null'));
-  }
-
-  bool get hasHorizontalPagination {
-    return this.horizontalPagination != null;
-  }
-
-  bool get noHorizontalPagination {
-    return this.horizontalPagination == null;
-  }
-
-  PrintJobPaginationMode get horizontalPaginationRequired {
-    return this.horizontalPagination ??
-        (throw StateError('horizontalPagination is required but was null'));
-  }
-
-  bool get isHorizontalPaginationAUTOMATIC {
-    return this.horizontalPagination == PrintJobPaginationMode.AUTOMATIC;
-  }
-
-  bool get isHorizontalPaginationFIT {
-    return this.horizontalPagination == PrintJobPaginationMode.FIT;
-  }
-
-  bool get isHorizontalPaginationCLIP {
-    return this.horizontalPagination == PrintJobPaginationMode.CLIP;
-  }
-
-  bool get hasVerticalPagination {
-    return this.verticalPagination != null;
-  }
-
-  bool get noVerticalPagination {
-    return this.verticalPagination == null;
-  }
-
-  PrintJobPaginationMode get verticalPaginationRequired {
-    return this.verticalPagination ??
-        (throw StateError('verticalPagination is required but was null'));
-  }
-
-  bool get isVerticalPaginationAUTOMATIC {
-    return this.verticalPagination == PrintJobPaginationMode.AUTOMATIC;
-  }
-
-  bool get isVerticalPaginationFIT {
-    return this.verticalPagination == PrintJobPaginationMode.FIT;
-  }
-
-  bool get isVerticalPaginationCLIP {
-    return this.verticalPagination == PrintJobPaginationMode.CLIP;
-  }
-
-  bool get hasIsHorizontallyCentered {
-    return this.isHorizontallyCentered != null;
-  }
-
-  bool get noIsHorizontallyCentered {
-    return this.isHorizontallyCentered == null;
-  }
-
-  bool get isHorizontallyCenteredRequired {
-    return this.isHorizontallyCentered ??
-        (throw StateError('isHorizontallyCentered is required but was null'));
-  }
-
-  bool get hasIsVerticallyCentered {
-    return this.isVerticallyCentered != null;
-  }
-
-  bool get noIsVerticallyCentered {
-    return this.isVerticallyCentered == null;
-  }
-
-  bool get isVerticallyCenteredRequired {
-    return this.isVerticallyCentered ??
-        (throw StateError('isVerticallyCentered is required but was null'));
-  }
-
-  bool get hasMaximumContentHeight {
-    return this.maximumContentHeight != null;
-  }
-
-  bool get noMaximumContentHeight {
-    return this.maximumContentHeight == null;
-  }
-
-  double get maximumContentHeightRequired {
-    return this.maximumContentHeight ??
-        (throw StateError('maximumContentHeight is required but was null'));
-  }
-
-  bool get hasMaximumContentWidth {
-    return this.maximumContentWidth != null;
-  }
-
-  bool get noMaximumContentWidth {
-    return this.maximumContentWidth == null;
-  }
-
-  double get maximumContentWidthRequired {
-    return this.maximumContentWidth ??
-        (throw StateError('maximumContentWidth is required but was null'));
-  }
-
-  bool get hasMargins {
-    return this.margins != null;
-  }
-
-  bool get noMargins {
-    return this.margins == null;
-  }
-
-  EdgeInsets get marginsRequired {
-    return this.margins ??
-        (throw StateError('margins is required but was null'));
-  }
-
-  bool get hasFirstPage {
-    return this.firstPage != null;
-  }
-
-  bool get noFirstPage {
-    return this.firstPage == null;
-  }
-
-  int get firstPageRequired {
-    return this.firstPage ??
-        (throw StateError('firstPage is required but was null'));
-  }
-
-  bool get hasLastPage {
-    return this.lastPage != null;
-  }
-
-  bool get noLastPage {
-    return this.lastPage == null;
-  }
-
-  int get lastPageRequired {
-    return this.lastPage ??
-        (throw StateError('lastPage is required but was null'));
-  }
-
-  bool get hasHeaderAndFooter {
-    return this.headerAndFooter != null;
-  }
-
-  bool get noHeaderAndFooter {
-    return this.headerAndFooter == null;
-  }
-
-  bool get headerAndFooterRequired {
-    return this.headerAndFooter ??
-        (throw StateError('headerAndFooter is required but was null'));
-  }
-
-  bool get hasHeaderHeight {
-    return this.headerHeight != null;
-  }
-
-  bool get noHeaderHeight {
-    return this.headerHeight == null;
-  }
-
-  double get headerHeightRequired {
-    return this.headerHeight ??
-        (throw StateError('headerHeight is required but was null'));
-  }
-
-  bool get hasFooterHeight {
-    return this.footerHeight != null;
-  }
-
-  bool get noFooterHeight {
-    return this.footerHeight == null;
-  }
-
-  double get footerHeightRequired {
-    return this.footerHeight ??
-        (throw StateError('footerHeight is required but was null'));
-  }
-
-  bool get hasTime {
-    return this.time != null;
-  }
-
-  bool get noTime {
-    return this.time == null;
-  }
-
-  int get timeRequired {
-    return this.time ?? (throw StateError('time is required but was null'));
-  }
-
-  bool get hasOrientation {
-    return this.orientation != null;
-  }
-
-  bool get noOrientation {
-    return this.orientation == null;
-  }
-
-  PrintJobOrientation get orientationRequired {
-    return this.orientation ??
-        (throw StateError('orientation is required but was null'));
-  }
-
-  bool get isOrientationPORTRAIT {
-    return this.orientation == PrintJobOrientation.PORTRAIT;
-  }
-
-  bool get isOrientationLANDSCAPE {
-    return this.orientation == PrintJobOrientation.LANDSCAPE;
-  }
-
-  bool get hasColorMode {
-    return this.colorMode != null;
-  }
-
-  bool get noColorMode {
-    return this.colorMode == null;
-  }
-
-  PrintJobColorMode get colorModeRequired {
-    return this.colorMode ??
-        (throw StateError('colorMode is required but was null'));
-  }
-
-  bool get isColorModeMONOCHROME {
-    return this.colorMode == PrintJobColorMode.MONOCHROME;
-  }
-
-  bool get isColorModeCOLOR {
-    return this.colorMode == PrintJobColorMode.COLOR;
-  }
-
-  bool get hasDuplexMode {
-    return this.duplexMode != null;
-  }
-
-  bool get noDuplexMode {
-    return this.duplexMode == null;
-  }
-
-  PrintJobDuplexMode get duplexModeRequired {
-    return this.duplexMode ??
-        (throw StateError('duplexMode is required but was null'));
-  }
-
-  bool get isDuplexModeNONE {
-    return this.duplexMode == PrintJobDuplexMode.NONE;
-  }
-
-  bool get isDuplexModeLONG_EDGE {
-    return this.duplexMode == PrintJobDuplexMode.LONG_EDGE;
-  }
-
-  bool get isDuplexModeSHORT_EDGE {
-    return this.duplexMode == PrintJobDuplexMode.SHORT_EDGE;
-  }
-
-  bool get hasMediaSize {
-    return this.mediaSize != null;
-  }
-
-  bool get noMediaSize {
-    return this.mediaSize == null;
-  }
-
-  PrintJobMediaSize get mediaSizeRequired {
-    return this.mediaSize ??
-        (throw StateError('mediaSize is required but was null'));
-  }
-
-  bool get hasResolution {
-    return this.resolution != null;
-  }
-
-  bool get noResolution {
-    return this.resolution == null;
-  }
-
-  PrintJobResolution get resolutionRequired {
-    return this.resolution ??
-        (throw StateError('resolution is required but was null'));
-  }
-
-  bool get hasFaxNumber {
-    return this.faxNumber?.isNotEmpty == true;
-  }
-
-  bool get noFaxNumber {
-    return this.faxNumber?.isEmpty ?? true;
-  }
-
-  String get faxNumberRequired {
-    return this.faxNumber ??
-        (throw StateError('faxNumber is required but was null'));
-  }
-
-  bool get hasCopies {
-    return this.copies != null;
-  }
-
-  bool get noCopies {
-    return this.copies == null;
-  }
-
-  int get copiesRequired {
-    return this.copies ?? (throw StateError('copies is required but was null'));
-  }
-
-  bool get hasNumberOfPages {
-    return this.numberOfPages != null;
-  }
-
-  bool get noNumberOfPages {
-    return this.numberOfPages == null;
-  }
-
-  int get numberOfPagesRequired {
-    return this.numberOfPages ??
-        (throw StateError('numberOfPages is required but was null'));
-  }
-
-  bool get hasMustCollate {
-    return this.mustCollate != null;
-  }
-
-  bool get noMustCollate {
-    return this.mustCollate == null;
-  }
-
-  bool get mustCollateRequired {
-    return this.mustCollate ??
-        (throw StateError('mustCollate is required but was null'));
-  }
-
-  bool get hasPagesAcross {
-    return this.pagesAcross?.isNotEmpty == true;
-  }
-
-  bool get noPagesAcross {
-    return this.pagesAcross?.isEmpty ?? true;
-  }
-
-  String get pagesAcrossRequired {
-    return this.pagesAcross ??
-        (throw StateError('pagesAcross is required but was null'));
-  }
-
-  bool get hasPagesDown {
-    return this.pagesDown?.isNotEmpty == true;
-  }
-
-  bool get noPagesDown {
-    return this.pagesDown?.isEmpty ?? true;
-  }
-
-  String get pagesDownRequired {
-    return this.pagesDown ??
-        (throw StateError('pagesDown is required but was null'));
-  }
-
-  bool get hasShowsPreview {
-    return this.showsPreview != null;
-  }
-
-  bool get noShowsPreview {
-    return this.showsPreview == null;
-  }
-
-  bool get showsPreviewRequired {
-    return this.showsPreview ??
-        (throw StateError('showsPreview is required but was null'));
-  }
-
-  bool get hasShowsPrintSelection {
-    return this.showsPrintSelection != null;
-  }
-
-  bool get noShowsPrintSelection {
-    return this.showsPrintSelection == null;
-  }
-
-  bool get showsPrintSelectionRequired {
-    return this.showsPrintSelection ??
-        (throw StateError('showsPrintSelection is required but was null'));
-  }
-
-  bool get hasShowsPageRange {
-    return this.showsPageRange != null;
-  }
-
-  bool get noShowsPageRange {
-    return this.showsPageRange == null;
-  }
-
-  bool get showsPageRangeRequired {
-    return this.showsPageRange ??
-        (throw StateError('showsPageRange is required but was null'));
-  }
-
-  bool get hasShowsNumberOfCopies {
-    return this.showsNumberOfCopies != null;
-  }
-
-  bool get noShowsNumberOfCopies {
-    return this.showsNumberOfCopies == null;
-  }
-
-  bool get showsNumberOfCopiesRequired {
-    return this.showsNumberOfCopies ??
-        (throw StateError('showsNumberOfCopies is required but was null'));
-  }
-
-  bool get hasShowsPaperOrientation {
-    return this.showsPaperOrientation != null;
-  }
-
-  bool get noShowsPaperOrientation {
-    return this.showsPaperOrientation == null;
-  }
-
-  bool get showsPaperOrientationRequired {
-    return this.showsPaperOrientation ??
-        (throw StateError('showsPaperOrientation is required but was null'));
-  }
-
-  bool get hasShowsPaperSelectionForLoadedPapers {
-    return this.showsPaperSelectionForLoadedPapers != null;
-  }
-
-  bool get noShowsPaperSelectionForLoadedPapers {
-    return this.showsPaperSelectionForLoadedPapers == null;
-  }
-
-  bool get showsPaperSelectionForLoadedPapersRequired {
-    return this.showsPaperSelectionForLoadedPapers ??
-        (throw StateError(
-          'showsPaperSelectionForLoadedPapers is required but was null',
-        ));
-  }
-
-  bool get hasShowsPaperSize {
-    return this.showsPaperSize != null;
-  }
-
-  bool get noShowsPaperSize {
-    return this.showsPaperSize == null;
-  }
-
-  bool get showsPaperSizeRequired {
-    return this.showsPaperSize ??
-        (throw StateError('showsPaperSize is required but was null'));
-  }
-
-  bool get hasShowsScaling {
-    return this.showsScaling != null;
-  }
-
-  bool get noShowsScaling {
-    return this.showsScaling == null;
-  }
-
-  bool get showsScalingRequired {
-    return this.showsScaling ??
-        (throw StateError('showsScaling is required but was null'));
-  }
-
-  bool get hasShowsPageSetupAccessory {
-    return this.showsPageSetupAccessory != null;
-  }
-
-  bool get noShowsPageSetupAccessory {
-    return this.showsPageSetupAccessory == null;
-  }
-
-  bool get showsPageSetupAccessoryRequired {
-    return this.showsPageSetupAccessory ??
-        (throw StateError('showsPageSetupAccessory is required but was null'));
-  }
-
-  bool get hasScalingFactor {
-    return this.scalingFactor != null;
-  }
-
-  bool get noScalingFactor {
-    return this.scalingFactor == null;
-  }
-
-  double get scalingFactorRequired {
-    return this.scalingFactor ??
-        (throw StateError('scalingFactor is required but was null'));
-  }
-
-  bool get hasForceRenderingQuality {
-    return this.forceRenderingQuality != null;
-  }
-
-  bool get noForceRenderingQuality {
-    return this.forceRenderingQuality == null;
-  }
-
-  PrintJobRenderingQuality get forceRenderingQualityRequired {
-    return this.forceRenderingQuality ??
-        (throw StateError('forceRenderingQuality is required but was null'));
-  }
-
-  bool get isForceRenderingQualityBEST {
-    return this.forceRenderingQuality == PrintJobRenderingQuality.BEST;
-  }
-
-  bool get isForceRenderingQualityRESPONSIVE {
-    return this.forceRenderingQuality == PrintJobRenderingQuality.RESPONSIVE;
-  }
-
-  bool get hasAnimated {
-    return this.animated != null;
-  }
-
-  bool get noAnimated {
-    return this.animated == null;
-  }
-
-  bool get animatedRequired {
-    return this.animated ??
-        (throw StateError('animated is required but was null'));
-  }
-
-  bool get hasCanSpawnSeparateThread {
-    return this.canSpawnSeparateThread != null;
-  }
-
-  bool get noCanSpawnSeparateThread {
-    return this.canSpawnSeparateThread == null;
-  }
-
-  bool get canSpawnSeparateThreadRequired {
-    return this.canSpawnSeparateThread ??
-        (throw StateError('canSpawnSeparateThread is required but was null'));
-  }
-
-  bool get hasOutputType {
-    return this.outputType != null;
-  }
-
-  bool get noOutputType {
-    return this.outputType == null;
-  }
-
-  PrintJobOutputType get outputTypeRequired {
-    return this.outputType ??
-        (throw StateError('outputType is required but was null'));
-  }
-
-  bool get isOutputTypeGENERAL {
-    return this.outputType == PrintJobOutputType.GENERAL;
-  }
-
-  bool get isOutputTypePHOTO {
-    return this.outputType == PrintJobOutputType.PHOTO;
-  }
-
-  bool get isOutputTypeGRAYSCALE {
-    return this.outputType == PrintJobOutputType.GRAYSCALE;
-  }
-
-  bool get isOutputTypePHOTO_GRAYSCALE {
-    return this.outputType == PrintJobOutputType.PHOTO_GRAYSCALE;
-  }
-
-  bool get hasPageOrder {
-    return this.pageOrder != null;
-  }
-
-  bool get noPageOrder {
-    return this.pageOrder == null;
-  }
-
-  PrintJobPageOrder get pageOrderRequired {
-    return this.pageOrder ??
-        (throw StateError('pageOrder is required but was null'));
-  }
-
-  bool get isPageOrderDESCENDING {
-    return this.pageOrder == PrintJobPageOrder.DESCENDING;
-  }
-
-  bool get isPageOrderSPECIAL {
-    return this.pageOrder == PrintJobPageOrder.SPECIAL;
-  }
-
-  bool get isPageOrderASCENDING {
-    return this.pageOrder == PrintJobPageOrder.ASCENDING;
-  }
-
-  bool get isPageOrderUNKNOWN {
-    return this.pageOrder == PrintJobPageOrder.UNKNOWN;
-  }
-}
-
-extension PrintJobSettingsSerialization on PrintJobSettings {
   Map<String, dynamic> toJson() {
-    return _$PrintJobSettingsToJson(this);
-  }
-}
-
-enum PrintJobSettings$ {
-  handledByClient,
-  jobName,
-  detailedErrorReporting,
-  showsPrintPanel,
-  showsProgressPanel,
-  jobSavingURL,
-  jobDisposition,
-  paperName,
-  horizontalPagination,
-  verticalPagination,
-  isHorizontallyCentered,
-  isVerticallyCentered,
-  maximumContentHeight,
-  maximumContentWidth,
-  margins,
-  firstPage,
-  lastPage,
-  headerAndFooter,
-  headerHeight,
-  footerHeight,
-  time,
-  orientation,
-  colorMode,
-  duplexMode,
-  mediaSize,
-  resolution,
-  faxNumber,
-  copies,
-  numberOfPages,
-  mustCollate,
-  pagesAcross,
-  pagesDown,
-  showsPreview,
-  showsPrintSelection,
-  showsPageRange,
-  showsNumberOfCopies,
-  showsPaperOrientation,
-  showsPaperSelectionForLoadedPapers,
-  showsPaperSize,
-  showsScaling,
-  showsPageSetupAccessory,
-  scalingFactor,
-  forceRenderingQuality,
-  animated,
-  canSpawnSeparateThread,
-  outputType,
-  pageOrder,
-}
-
-class PrintJobSettingsPatch
-    extends PatchBase<PrintJobSettings, PrintJobSettings$> {
-  PrintJobSettings applyTo(PrintJobSettings entity) {
-    return entity.patchWithPrintJobSettings(this);
+    return toWire();
   }
 
-  PrintJobSettingsPatch withHandledByClient(bool? value) {
-    patchMap[PrintJobSettings$.handledByClient] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withJobName(String? value) {
-    patchMap[PrintJobSettings$.jobName] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withDetailedErrorReporting(bool? value) {
-    patchMap[PrintJobSettings$.detailedErrorReporting] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPrintPanel(bool? value) {
-    patchMap[PrintJobSettings$.showsPrintPanel] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsProgressPanel(bool? value) {
-    patchMap[PrintJobSettings$.showsProgressPanel] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withJobSavingURL(WebUri? value) {
-    patchMap[PrintJobSettings$.jobSavingURL] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withJobDisposition(PrintJobDisposition? value) {
-    patchMap[PrintJobSettings$.jobDisposition] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withPaperName(String? value) {
-    patchMap[PrintJobSettings$.paperName] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withHorizontalPagination(
-    PrintJobPaginationMode? value,
-  ) {
-    patchMap[PrintJobSettings$.horizontalPagination] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withVerticalPagination(PrintJobPaginationMode? value) {
-    patchMap[PrintJobSettings$.verticalPagination] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withIsHorizontallyCentered(bool? value) {
-    patchMap[PrintJobSettings$.isHorizontallyCentered] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withIsVerticallyCentered(bool? value) {
-    patchMap[PrintJobSettings$.isVerticallyCentered] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMaximumContentHeight(double? value) {
-    patchMap[PrintJobSettings$.maximumContentHeight] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMaximumContentWidth(double? value) {
-    patchMap[PrintJobSettings$.maximumContentWidth] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMargins(EdgeInsets? value) {
-    patchMap[PrintJobSettings$.margins] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withFirstPage(int? value) {
-    patchMap[PrintJobSettings$.firstPage] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withLastPage(int? value) {
-    patchMap[PrintJobSettings$.lastPage] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withHeaderAndFooter(bool? value) {
-    patchMap[PrintJobSettings$.headerAndFooter] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withHeaderHeight(double? value) {
-    patchMap[PrintJobSettings$.headerHeight] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withFooterHeight(double? value) {
-    patchMap[PrintJobSettings$.footerHeight] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withTime(int? value) {
-    patchMap[PrintJobSettings$.time] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withOrientation(PrintJobOrientation? value) {
-    patchMap[PrintJobSettings$.orientation] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withColorMode(PrintJobColorMode? value) {
-    patchMap[PrintJobSettings$.colorMode] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withDuplexMode(PrintJobDuplexMode? value) {
-    patchMap[PrintJobSettings$.duplexMode] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMediaSize(PrintJobMediaSize? value) {
-    patchMap[PrintJobSettings$.mediaSize] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMediaSizePatch(PrintJobMediaSizePatch patch) {
-    patchMap[PrintJobSettings$.mediaSize] = patch;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMediaSizePatchFunc(
-    PrintJobMediaSizePatch Function(PrintJobMediaSizePatch) patch,
-  ) {
-    patchMap[PrintJobSettings$.mediaSize] = (dynamic current) {
-      var currentPatch = PrintJobMediaSizePatch();
-      return patch(currentPatch).applyTo(current as PrintJobMediaSize);
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PrintJobSettings].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PrintJobSettings, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      handledByClientPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: handledByClientPointer,
+        get: (root) => root.handledByClient,
+        set: (root, value) => root.copyWith(handledByClient: value as bool?),
+      ),
+      jobNamePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: jobNamePointer,
+        get: (root) => root.jobName,
+        set: (root, value) => root.copyWith(jobName: value as String?),
+      ),
+      detailedErrorReportingPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: detailedErrorReportingPointer,
+        get: (root) => root.detailedErrorReporting,
+        set: (root, value) =>
+            root.copyWith(detailedErrorReporting: value as bool?),
+      ),
+      showsPrintPanelPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPrintPanelPointer,
+        get: (root) => root.showsPrintPanel,
+        set: (root, value) => root.copyWith(showsPrintPanel: value as bool?),
+      ),
+      showsProgressPanelPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsProgressPanelPointer,
+        get: (root) => root.showsProgressPanel,
+        set: (root, value) => root.copyWith(showsProgressPanel: value as bool?),
+      ),
+      jobSavingURLWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: jobSavingURLWirePointer,
+        get: (root) => root.jobSavingURLWire,
+        set: (root, value) => root.copyWith(jobSavingURLWire: value as Object?),
+      ),
+      jobDispositionWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: jobDispositionWirePointer,
+        get: (root) => root.jobDispositionWire,
+        set: (root, value) =>
+            root.copyWith(jobDispositionWire: value as Object?),
+      ),
+      paperNamePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: paperNamePointer,
+        get: (root) => root.paperName,
+        set: (root, value) => root.copyWith(paperName: value as String?),
+      ),
+      horizontalPaginationWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: horizontalPaginationWirePointer,
+        get: (root) => root.horizontalPaginationWire,
+        set: (root, value) =>
+            root.copyWith(horizontalPaginationWire: value as Object?),
+      ),
+      verticalPaginationWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: verticalPaginationWirePointer,
+        get: (root) => root.verticalPaginationWire,
+        set: (root, value) =>
+            root.copyWith(verticalPaginationWire: value as Object?),
+      ),
+      isHorizontallyCenteredPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: isHorizontallyCenteredPointer,
+        get: (root) => root.isHorizontallyCentered,
+        set: (root, value) =>
+            root.copyWith(isHorizontallyCentered: value as bool?),
+      ),
+      isVerticallyCenteredPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: isVerticallyCenteredPointer,
+        get: (root) => root.isVerticallyCentered,
+        set: (root, value) =>
+            root.copyWith(isVerticallyCentered: value as bool?),
+      ),
+      maximumContentHeightPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: maximumContentHeightPointer,
+        get: (root) => root.maximumContentHeight,
+        set: (root, value) =>
+            root.copyWith(maximumContentHeight: value as double?),
+      ),
+      maximumContentWidthPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: maximumContentWidthPointer,
+        get: (root) => root.maximumContentWidth,
+        set: (root, value) =>
+            root.copyWith(maximumContentWidth: value as double?),
+      ),
+      marginsWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: marginsWirePointer,
+        get: (root) => root.marginsWire,
+        set: (root, value) => root.copyWith(marginsWire: value as Object?),
+      ),
+      firstPagePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: firstPagePointer,
+        get: (root) => root.firstPage,
+        set: (root, value) => root.copyWith(firstPage: value as int?),
+      ),
+      lastPagePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: lastPagePointer,
+        get: (root) => root.lastPage,
+        set: (root, value) => root.copyWith(lastPage: value as int?),
+      ),
+      headerAndFooterPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: headerAndFooterPointer,
+        get: (root) => root.headerAndFooter,
+        set: (root, value) => root.copyWith(headerAndFooter: value as bool?),
+      ),
+      headerHeightPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: headerHeightPointer,
+        get: (root) => root.headerHeight,
+        set: (root, value) => root.copyWith(headerHeight: value as double?),
+      ),
+      footerHeightPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: footerHeightPointer,
+        get: (root) => root.footerHeight,
+        set: (root, value) => root.copyWith(footerHeight: value as double?),
+      ),
+      timePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: timePointer,
+        get: (root) => root.time,
+        set: (root, value) => root.copyWith(time: value as int?),
+      ),
+      orientationWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: orientationWirePointer,
+        get: (root) => root.orientationWire,
+        set: (root, value) => root.copyWith(orientationWire: value as Object?),
+      ),
+      colorModeWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: colorModeWirePointer,
+        get: (root) => root.colorModeWire,
+        set: (root, value) => root.copyWith(colorModeWire: value as Object?),
+      ),
+      duplexModeWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: duplexModeWirePointer,
+        get: (root) => root.duplexModeWire,
+        set: (root, value) => root.copyWith(duplexModeWire: value as Object?),
+      ),
+      mediaSizeWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: mediaSizeWirePointer,
+        get: (root) => root.mediaSizeWire,
+        set: (root, value) => root.copyWith(mediaSizeWire: value as Object?),
+      ),
+      resolutionWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: resolutionWirePointer,
+        get: (root) => root.resolutionWire,
+        set: (root, value) => root.copyWith(resolutionWire: value as Object?),
+      ),
+      faxNumberPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: faxNumberPointer,
+        get: (root) => root.faxNumber,
+        set: (root, value) => root.copyWith(faxNumber: value as String?),
+      ),
+      copiesPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: copiesPointer,
+        get: (root) => root.copies,
+        set: (root, value) => root.copyWith(copies: value as int?),
+      ),
+      numberOfPagesPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: numberOfPagesPointer,
+        get: (root) => root.numberOfPages,
+        set: (root, value) => root.copyWith(numberOfPages: value as int?),
+      ),
+      mustCollatePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: mustCollatePointer,
+        get: (root) => root.mustCollate,
+        set: (root, value) => root.copyWith(mustCollate: value as bool?),
+      ),
+      pagesAcrossPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: pagesAcrossPointer,
+        get: (root) => root.pagesAcross,
+        set: (root, value) => root.copyWith(pagesAcross: value as String?),
+      ),
+      pagesDownPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: pagesDownPointer,
+        get: (root) => root.pagesDown,
+        set: (root, value) => root.copyWith(pagesDown: value as String?),
+      ),
+      showsPreviewPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPreviewPointer,
+        get: (root) => root.showsPreview,
+        set: (root, value) => root.copyWith(showsPreview: value as bool?),
+      ),
+      showsPrintSelectionPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPrintSelectionPointer,
+        get: (root) => root.showsPrintSelection,
+        set: (root, value) =>
+            root.copyWith(showsPrintSelection: value as bool?),
+      ),
+      showsPageRangePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPageRangePointer,
+        get: (root) => root.showsPageRange,
+        set: (root, value) => root.copyWith(showsPageRange: value as bool?),
+      ),
+      showsNumberOfCopiesPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsNumberOfCopiesPointer,
+        get: (root) => root.showsNumberOfCopies,
+        set: (root, value) =>
+            root.copyWith(showsNumberOfCopies: value as bool?),
+      ),
+      showsPaperOrientationPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPaperOrientationPointer,
+        get: (root) => root.showsPaperOrientation,
+        set: (root, value) =>
+            root.copyWith(showsPaperOrientation: value as bool?),
+      ),
+      showsPaperSelectionForLoadedPapersPointer =>
+        ZorphyLens<PrintJobSettings, Object?>(
+          path: showsPaperSelectionForLoadedPapersPointer,
+          get: (root) => root.showsPaperSelectionForLoadedPapers,
+          set: (root, value) =>
+              root.copyWith(showsPaperSelectionForLoadedPapers: value as bool?),
+        ),
+      showsPaperSizePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPaperSizePointer,
+        get: (root) => root.showsPaperSize,
+        set: (root, value) => root.copyWith(showsPaperSize: value as bool?),
+      ),
+      showsScalingPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsScalingPointer,
+        get: (root) => root.showsScaling,
+        set: (root, value) => root.copyWith(showsScaling: value as bool?),
+      ),
+      showsPageSetupAccessoryPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: showsPageSetupAccessoryPointer,
+        get: (root) => root.showsPageSetupAccessory,
+        set: (root, value) =>
+            root.copyWith(showsPageSetupAccessory: value as bool?),
+      ),
+      scalingFactorPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: scalingFactorPointer,
+        get: (root) => root.scalingFactor,
+        set: (root, value) => root.copyWith(scalingFactor: value as double?),
+      ),
+      forceRenderingQualityWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: forceRenderingQualityWirePointer,
+        get: (root) => root.forceRenderingQualityWire,
+        set: (root, value) =>
+            root.copyWith(forceRenderingQualityWire: value as Object?),
+      ),
+      animatedPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: animatedPointer,
+        get: (root) => root.animated,
+        set: (root, value) => root.copyWith(animated: value as bool?),
+      ),
+      canSpawnSeparateThreadPointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: canSpawnSeparateThreadPointer,
+        get: (root) => root.canSpawnSeparateThread,
+        set: (root, value) =>
+            root.copyWith(canSpawnSeparateThread: value as bool?),
+      ),
+      outputTypeWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: outputTypeWirePointer,
+        get: (root) => root.outputTypeWire,
+        set: (root, value) => root.copyWith(outputTypeWire: value as Object?),
+      ),
+      pageOrderWirePointer => ZorphyLens<PrintJobSettings, Object?>(
+        path: pageOrderWirePointer,
+        get: (root) => root.pageOrderWire,
+        set: (root, value) => root.copyWith(pageOrderWire: value as Object?),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  PrintJobSettingsPatch withResolution(PrintJobResolution? value) {
-    patchMap[PrintJobSettings$.resolution] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withResolutionPatch(PrintJobResolutionPatch patch) {
-    patchMap[PrintJobSettings$.resolution] = patch;
-    return this;
-  }
-
-  PrintJobSettingsPatch withResolutionPatchFunc(
-    PrintJobResolutionPatch Function(PrintJobResolutionPatch) patch,
-  ) {
-    patchMap[PrintJobSettings$.resolution] = (dynamic current) {
-      var currentPatch = PrintJobResolutionPatch();
-      return patch(currentPatch).applyTo(current as PrintJobResolution);
-    };
-    return this;
-  }
-
-  PrintJobSettingsPatch withFaxNumber(String? value) {
-    patchMap[PrintJobSettings$.faxNumber] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withCopies(int? value) {
-    patchMap[PrintJobSettings$.copies] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withNumberOfPages(int? value) {
-    patchMap[PrintJobSettings$.numberOfPages] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withMustCollate(bool? value) {
-    patchMap[PrintJobSettings$.mustCollate] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withPagesAcross(String? value) {
-    patchMap[PrintJobSettings$.pagesAcross] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withPagesDown(String? value) {
-    patchMap[PrintJobSettings$.pagesDown] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPreview(bool? value) {
-    patchMap[PrintJobSettings$.showsPreview] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPrintSelection(bool? value) {
-    patchMap[PrintJobSettings$.showsPrintSelection] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPageRange(bool? value) {
-    patchMap[PrintJobSettings$.showsPageRange] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsNumberOfCopies(bool? value) {
-    patchMap[PrintJobSettings$.showsNumberOfCopies] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPaperOrientation(bool? value) {
-    patchMap[PrintJobSettings$.showsPaperOrientation] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPaperSelectionForLoadedPapers(bool? value) {
-    patchMap[PrintJobSettings$.showsPaperSelectionForLoadedPapers] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPaperSize(bool? value) {
-    patchMap[PrintJobSettings$.showsPaperSize] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsScaling(bool? value) {
-    patchMap[PrintJobSettings$.showsScaling] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withShowsPageSetupAccessory(bool? value) {
-    patchMap[PrintJobSettings$.showsPageSetupAccessory] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withScalingFactor(double? value) {
-    patchMap[PrintJobSettings$.scalingFactor] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withForceRenderingQuality(
-    PrintJobRenderingQuality? value,
-  ) {
-    patchMap[PrintJobSettings$.forceRenderingQuality] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withAnimated(bool? value) {
-    patchMap[PrintJobSettings$.animated] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withCanSpawnSeparateThread(bool? value) {
-    patchMap[PrintJobSettings$.canSpawnSeparateThread] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withOutputType(PrintJobOutputType? value) {
-    patchMap[PrintJobSettings$.outputType] = value;
-    return this;
-  }
-
-  PrintJobSettingsPatch withPageOrder(PrintJobPageOrder? value) {
-    patchMap[PrintJobSettings$.pageOrder] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [PrintJobSettings] query construction
+abstract interface class PrintJobSettingsCopyWith {
+  PrintJobSettings call({
+    bool? handledByClient,
+    String? jobName,
+    bool? detailedErrorReporting,
+    bool? showsPrintPanel,
+    bool? showsProgressPanel,
+    Object? jobSavingURLWire,
+    Object? jobDispositionWire,
+    String? paperName,
+    Object? horizontalPaginationWire,
+    Object? verticalPaginationWire,
+    bool? isHorizontallyCentered,
+    bool? isVerticallyCentered,
+    double? maximumContentHeight,
+    double? maximumContentWidth,
+    Object? marginsWire,
+    int? firstPage,
+    int? lastPage,
+    bool? headerAndFooter,
+    double? headerHeight,
+    double? footerHeight,
+    int? time,
+    Object? orientationWire,
+    Object? colorModeWire,
+    Object? duplexModeWire,
+    Object? mediaSizeWire,
+    Object? resolutionWire,
+    String? faxNumber,
+    int? copies,
+    int? numberOfPages,
+    bool? mustCollate,
+    String? pagesAcross,
+    String? pagesDown,
+    bool? showsPreview,
+    bool? showsPrintSelection,
+    bool? showsPageRange,
+    bool? showsNumberOfCopies,
+    bool? showsPaperOrientation,
+    bool? showsPaperSelectionForLoadedPapers,
+    bool? showsPaperSize,
+    bool? showsScaling,
+    bool? showsPageSetupAccessory,
+    double? scalingFactor,
+    Object? forceRenderingQualityWire,
+    bool? animated,
+    bool? canSpawnSeparateThread,
+    Object? outputTypeWire,
+    Object? pageOrderWire,
+  });
+}
+
+final class _PrintJobSettingsCopyWith implements PrintJobSettingsCopyWith {
+  const _PrintJobSettingsCopyWith(this._value);
+
+  final PrintJobSettings _value;
+
+  @override
+  PrintJobSettings call({
+    Object? handledByClient = _sentinel,
+    Object? jobName = _sentinel,
+    Object? detailedErrorReporting = _sentinel,
+    Object? showsPrintPanel = _sentinel,
+    Object? showsProgressPanel = _sentinel,
+    Object? jobSavingURLWire = _sentinel,
+    Object? jobDispositionWire = _sentinel,
+    Object? paperName = _sentinel,
+    Object? horizontalPaginationWire = _sentinel,
+    Object? verticalPaginationWire = _sentinel,
+    Object? isHorizontallyCentered = _sentinel,
+    Object? isVerticallyCentered = _sentinel,
+    Object? maximumContentHeight = _sentinel,
+    Object? maximumContentWidth = _sentinel,
+    Object? marginsWire = _sentinel,
+    Object? firstPage = _sentinel,
+    Object? lastPage = _sentinel,
+    Object? headerAndFooter = _sentinel,
+    Object? headerHeight = _sentinel,
+    Object? footerHeight = _sentinel,
+    Object? time = _sentinel,
+    Object? orientationWire = _sentinel,
+    Object? colorModeWire = _sentinel,
+    Object? duplexModeWire = _sentinel,
+    Object? mediaSizeWire = _sentinel,
+    Object? resolutionWire = _sentinel,
+    Object? faxNumber = _sentinel,
+    Object? copies = _sentinel,
+    Object? numberOfPages = _sentinel,
+    Object? mustCollate = _sentinel,
+    Object? pagesAcross = _sentinel,
+    Object? pagesDown = _sentinel,
+    Object? showsPreview = _sentinel,
+    Object? showsPrintSelection = _sentinel,
+    Object? showsPageRange = _sentinel,
+    Object? showsNumberOfCopies = _sentinel,
+    Object? showsPaperOrientation = _sentinel,
+    Object? showsPaperSelectionForLoadedPapers = _sentinel,
+    Object? showsPaperSize = _sentinel,
+    Object? showsScaling = _sentinel,
+    Object? showsPageSetupAccessory = _sentinel,
+    Object? scalingFactor = _sentinel,
+    Object? forceRenderingQualityWire = _sentinel,
+    Object? animated = _sentinel,
+    Object? canSpawnSeparateThread = _sentinel,
+    Object? outputTypeWire = _sentinel,
+    Object? pageOrderWire = _sentinel,
+  }) {
+    _value;
+    return PrintJobSettings.fromTrusted(
+      handledByClient: _zorphyCopyWithIdentical(handledByClient, _sentinel)
+          ? _value.handledByClient
+          : handledByClient as bool?,
+      jobName: _zorphyCopyWithIdentical(jobName, _sentinel)
+          ? _value.jobName
+          : jobName as String?,
+      detailedErrorReporting:
+          _zorphyCopyWithIdentical(detailedErrorReporting, _sentinel)
+          ? _value.detailedErrorReporting
+          : detailedErrorReporting as bool?,
+      showsPrintPanel: _zorphyCopyWithIdentical(showsPrintPanel, _sentinel)
+          ? _value.showsPrintPanel
+          : showsPrintPanel as bool?,
+      showsProgressPanel:
+          _zorphyCopyWithIdentical(showsProgressPanel, _sentinel)
+          ? _value.showsProgressPanel
+          : showsProgressPanel as bool?,
+      jobSavingURLWire: _zorphyCopyWithIdentical(jobSavingURLWire, _sentinel)
+          ? _value.jobSavingURLWire
+          : jobSavingURLWire as Object?,
+      jobDispositionWire:
+          _zorphyCopyWithIdentical(jobDispositionWire, _sentinel)
+          ? _value.jobDispositionWire
+          : jobDispositionWire as Object?,
+      paperName: _zorphyCopyWithIdentical(paperName, _sentinel)
+          ? _value.paperName
+          : paperName as String?,
+      horizontalPaginationWire:
+          _zorphyCopyWithIdentical(horizontalPaginationWire, _sentinel)
+          ? _value.horizontalPaginationWire
+          : horizontalPaginationWire as Object?,
+      verticalPaginationWire:
+          _zorphyCopyWithIdentical(verticalPaginationWire, _sentinel)
+          ? _value.verticalPaginationWire
+          : verticalPaginationWire as Object?,
+      isHorizontallyCentered:
+          _zorphyCopyWithIdentical(isHorizontallyCentered, _sentinel)
+          ? _value.isHorizontallyCentered
+          : isHorizontallyCentered as bool?,
+      isVerticallyCentered:
+          _zorphyCopyWithIdentical(isVerticallyCentered, _sentinel)
+          ? _value.isVerticallyCentered
+          : isVerticallyCentered as bool?,
+      maximumContentHeight:
+          _zorphyCopyWithIdentical(maximumContentHeight, _sentinel)
+          ? _value.maximumContentHeight
+          : maximumContentHeight as double?,
+      maximumContentWidth:
+          _zorphyCopyWithIdentical(maximumContentWidth, _sentinel)
+          ? _value.maximumContentWidth
+          : maximumContentWidth as double?,
+      marginsWire: _zorphyCopyWithIdentical(marginsWire, _sentinel)
+          ? _value.marginsWire
+          : marginsWire as Object?,
+      firstPage: _zorphyCopyWithIdentical(firstPage, _sentinel)
+          ? _value.firstPage
+          : firstPage as int?,
+      lastPage: _zorphyCopyWithIdentical(lastPage, _sentinel)
+          ? _value.lastPage
+          : lastPage as int?,
+      headerAndFooter: _zorphyCopyWithIdentical(headerAndFooter, _sentinel)
+          ? _value.headerAndFooter
+          : headerAndFooter as bool?,
+      headerHeight: _zorphyCopyWithIdentical(headerHeight, _sentinel)
+          ? _value.headerHeight
+          : headerHeight as double?,
+      footerHeight: _zorphyCopyWithIdentical(footerHeight, _sentinel)
+          ? _value.footerHeight
+          : footerHeight as double?,
+      time: _zorphyCopyWithIdentical(time, _sentinel)
+          ? _value.time
+          : time as int?,
+      orientationWire: _zorphyCopyWithIdentical(orientationWire, _sentinel)
+          ? _value.orientationWire
+          : orientationWire as Object?,
+      colorModeWire: _zorphyCopyWithIdentical(colorModeWire, _sentinel)
+          ? _value.colorModeWire
+          : colorModeWire as Object?,
+      duplexModeWire: _zorphyCopyWithIdentical(duplexModeWire, _sentinel)
+          ? _value.duplexModeWire
+          : duplexModeWire as Object?,
+      mediaSizeWire: _zorphyCopyWithIdentical(mediaSizeWire, _sentinel)
+          ? _value.mediaSizeWire
+          : mediaSizeWire as Object?,
+      resolutionWire: _zorphyCopyWithIdentical(resolutionWire, _sentinel)
+          ? _value.resolutionWire
+          : resolutionWire as Object?,
+      faxNumber: _zorphyCopyWithIdentical(faxNumber, _sentinel)
+          ? _value.faxNumber
+          : faxNumber as String?,
+      copies: _zorphyCopyWithIdentical(copies, _sentinel)
+          ? _value.copies
+          : copies as int?,
+      numberOfPages: _zorphyCopyWithIdentical(numberOfPages, _sentinel)
+          ? _value.numberOfPages
+          : numberOfPages as int?,
+      mustCollate: _zorphyCopyWithIdentical(mustCollate, _sentinel)
+          ? _value.mustCollate
+          : mustCollate as bool?,
+      pagesAcross: _zorphyCopyWithIdentical(pagesAcross, _sentinel)
+          ? _value.pagesAcross
+          : pagesAcross as String?,
+      pagesDown: _zorphyCopyWithIdentical(pagesDown, _sentinel)
+          ? _value.pagesDown
+          : pagesDown as String?,
+      showsPreview: _zorphyCopyWithIdentical(showsPreview, _sentinel)
+          ? _value.showsPreview
+          : showsPreview as bool?,
+      showsPrintSelection:
+          _zorphyCopyWithIdentical(showsPrintSelection, _sentinel)
+          ? _value.showsPrintSelection
+          : showsPrintSelection as bool?,
+      showsPageRange: _zorphyCopyWithIdentical(showsPageRange, _sentinel)
+          ? _value.showsPageRange
+          : showsPageRange as bool?,
+      showsNumberOfCopies:
+          _zorphyCopyWithIdentical(showsNumberOfCopies, _sentinel)
+          ? _value.showsNumberOfCopies
+          : showsNumberOfCopies as bool?,
+      showsPaperOrientation:
+          _zorphyCopyWithIdentical(showsPaperOrientation, _sentinel)
+          ? _value.showsPaperOrientation
+          : showsPaperOrientation as bool?,
+      showsPaperSelectionForLoadedPapers:
+          _zorphyCopyWithIdentical(
+            showsPaperSelectionForLoadedPapers,
+            _sentinel,
+          )
+          ? _value.showsPaperSelectionForLoadedPapers
+          : showsPaperSelectionForLoadedPapers as bool?,
+      showsPaperSize: _zorphyCopyWithIdentical(showsPaperSize, _sentinel)
+          ? _value.showsPaperSize
+          : showsPaperSize as bool?,
+      showsScaling: _zorphyCopyWithIdentical(showsScaling, _sentinel)
+          ? _value.showsScaling
+          : showsScaling as bool?,
+      showsPageSetupAccessory:
+          _zorphyCopyWithIdentical(showsPageSetupAccessory, _sentinel)
+          ? _value.showsPageSetupAccessory
+          : showsPageSetupAccessory as bool?,
+      scalingFactor: _zorphyCopyWithIdentical(scalingFactor, _sentinel)
+          ? _value.scalingFactor
+          : scalingFactor as double?,
+      forceRenderingQualityWire:
+          _zorphyCopyWithIdentical(forceRenderingQualityWire, _sentinel)
+          ? _value.forceRenderingQualityWire
+          : forceRenderingQualityWire as Object?,
+      animated: _zorphyCopyWithIdentical(animated, _sentinel)
+          ? _value.animated
+          : animated as bool?,
+      canSpawnSeparateThread:
+          _zorphyCopyWithIdentical(canSpawnSeparateThread, _sentinel)
+          ? _value.canSpawnSeparateThread
+          : canSpawnSeparateThread as bool?,
+      outputTypeWire: _zorphyCopyWithIdentical(outputTypeWire, _sentinel)
+          ? _value.outputTypeWire
+          : outputTypeWire as Object?,
+      pageOrderWire: _zorphyCopyWithIdentical(pageOrderWire, _sentinel)
+          ? _value.pageOrderWire
+          : pageOrderWire as Object?,
+    );
+  }
+}
+
+class PrintJobSettingsMockData {
+  PrintJobSettingsMockData._();
+
+  static PrintJobSettings single({int seed = 0, int depth = 0}) {
+    return PrintJobSettings.fromTrusted(
+      handledByClient: seed.isEven,
+      jobName: 'jobname-${seed}',
+      detailedErrorReporting: seed.isEven,
+      showsPrintPanel: (seed + 245) % 2 == 0,
+      showsProgressPanel: (seed + 673) % 2 == 0,
+      paperName: 'papername-${seed}',
+      isHorizontallyCentered: (seed + 215) % 2 == 0,
+      isVerticallyCentered: (seed + 25) % 2 == 0,
+      maximumContentHeight: (seed % 97 + 968).toDouble() + 0.5,
+      maximumContentWidth: (seed % 97 + 669).toDouble() + 0.5,
+      firstPage: seed % 97 + 863,
+      lastPage: seed % 97 + 637,
+      headerAndFooter: (seed + 285) % 2 == 0,
+      headerHeight: (seed % 97 + 228).toDouble() + 0.5,
+      footerHeight: (seed % 97 + 26).toDouble() + 0.5,
+      time: seed % 97 + 141,
+      faxNumber: 'faxnumber-${seed}',
+      copies: seed % 97 + 523,
+      numberOfPages: seed % 97 + 36,
+      mustCollate: (seed + 405) % 2 == 0,
+      pagesAcross: 'pagesacross-${seed}',
+      pagesDown: 'pagesdown-${seed}',
+      showsPreview: seed.isEven,
+      showsPrintSelection: (seed + 573) % 2 == 0,
+      showsPageRange: seed.isEven,
+      showsNumberOfCopies: (seed + 113) % 2 == 0,
+      showsPaperOrientation: seed.isEven,
+      showsPaperSelectionForLoadedPapers: (seed + 111) % 2 == 0,
+      showsPaperSize: (seed + 239) % 2 == 0,
+      showsScaling: (seed + 449) % 2 == 0,
+      showsPageSetupAccessory: seed.isEven,
+      scalingFactor: (seed % 97 + 54).toDouble() + 0.5,
+      animated: (seed + 755) % 2 == 0,
+      canSpawnSeparateThread: seed.isEven,
+    );
+  }
+
+  static PrintJobSettings? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PrintJobSettings> list({int count = 10}) {
+    return List<PrintJobSettings>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+double? _boundaryDouble(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is double) return value;
+  if (value is num) return value.toDouble();
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'double',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PrintJobSettings] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PrintJobSettings.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PrintJobSettingsLenses {
+  const PrintJobSettingsLenses();
+
+  ZorphyLens<PrintJobSettings, bool?> get handledByClient =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.handledByClientPointer,
+        get: _getHandledByClient,
+        set: _setHandledByClient,
+      );
+
+  static bool? _getHandledByClient(PrintJobSettings root) =>
+      root.handledByClient;
+
+  static PrintJobSettings _setHandledByClient(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(handledByClient: value);
+
+  ZorphyLens<PrintJobSettings, String?> get jobName =>
+      const ZorphyLens<PrintJobSettings, String?>(
+        path: PrintJobSettings.jobNamePointer,
+        get: _getJobName,
+        set: _setJobName,
+      );
+
+  static String? _getJobName(PrintJobSettings root) => root.jobName;
+
+  static PrintJobSettings _setJobName(PrintJobSettings root, String? value) =>
+      root.copyWith(jobName: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get detailedErrorReporting =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.detailedErrorReportingPointer,
+        get: _getDetailedErrorReporting,
+        set: _setDetailedErrorReporting,
+      );
+
+  static bool? _getDetailedErrorReporting(PrintJobSettings root) =>
+      root.detailedErrorReporting;
+
+  static PrintJobSettings _setDetailedErrorReporting(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(detailedErrorReporting: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPrintPanel =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPrintPanelPointer,
+        get: _getShowsPrintPanel,
+        set: _setShowsPrintPanel,
+      );
+
+  static bool? _getShowsPrintPanel(PrintJobSettings root) =>
+      root.showsPrintPanel;
+
+  static PrintJobSettings _setShowsPrintPanel(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPrintPanel: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsProgressPanel =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsProgressPanelPointer,
+        get: _getShowsProgressPanel,
+        set: _setShowsProgressPanel,
+      );
+
+  static bool? _getShowsProgressPanel(PrintJobSettings root) =>
+      root.showsProgressPanel;
+
+  static PrintJobSettings _setShowsProgressPanel(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsProgressPanel: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get jobSavingURLWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.jobSavingURLWirePointer,
+        get: _getJobSavingURLWire,
+        set: _setJobSavingURLWire,
+      );
+
+  static Object? _getJobSavingURLWire(PrintJobSettings root) =>
+      root.jobSavingURLWire;
+
+  static PrintJobSettings _setJobSavingURLWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(jobSavingURLWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get jobDispositionWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.jobDispositionWirePointer,
+        get: _getJobDispositionWire,
+        set: _setJobDispositionWire,
+      );
+
+  static Object? _getJobDispositionWire(PrintJobSettings root) =>
+      root.jobDispositionWire;
+
+  static PrintJobSettings _setJobDispositionWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(jobDispositionWire: value);
+
+  ZorphyLens<PrintJobSettings, String?> get paperName =>
+      const ZorphyLens<PrintJobSettings, String?>(
+        path: PrintJobSettings.paperNamePointer,
+        get: _getPaperName,
+        set: _setPaperName,
+      );
+
+  static String? _getPaperName(PrintJobSettings root) => root.paperName;
+
+  static PrintJobSettings _setPaperName(PrintJobSettings root, String? value) =>
+      root.copyWith(paperName: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get horizontalPaginationWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.horizontalPaginationWirePointer,
+        get: _getHorizontalPaginationWire,
+        set: _setHorizontalPaginationWire,
+      );
+
+  static Object? _getHorizontalPaginationWire(PrintJobSettings root) =>
+      root.horizontalPaginationWire;
+
+  static PrintJobSettings _setHorizontalPaginationWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(horizontalPaginationWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get verticalPaginationWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.verticalPaginationWirePointer,
+        get: _getVerticalPaginationWire,
+        set: _setVerticalPaginationWire,
+      );
+
+  static Object? _getVerticalPaginationWire(PrintJobSettings root) =>
+      root.verticalPaginationWire;
+
+  static PrintJobSettings _setVerticalPaginationWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(verticalPaginationWire: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get isHorizontallyCentered =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.isHorizontallyCenteredPointer,
+        get: _getIsHorizontallyCentered,
+        set: _setIsHorizontallyCentered,
+      );
+
+  static bool? _getIsHorizontallyCentered(PrintJobSettings root) =>
+      root.isHorizontallyCentered;
+
+  static PrintJobSettings _setIsHorizontallyCentered(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(isHorizontallyCentered: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get isVerticallyCentered =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.isVerticallyCenteredPointer,
+        get: _getIsVerticallyCentered,
+        set: _setIsVerticallyCentered,
+      );
+
+  static bool? _getIsVerticallyCentered(PrintJobSettings root) =>
+      root.isVerticallyCentered;
+
+  static PrintJobSettings _setIsVerticallyCentered(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(isVerticallyCentered: value);
+
+  ZorphyLens<PrintJobSettings, double?> get maximumContentHeight =>
+      const ZorphyLens<PrintJobSettings, double?>(
+        path: PrintJobSettings.maximumContentHeightPointer,
+        get: _getMaximumContentHeight,
+        set: _setMaximumContentHeight,
+      );
+
+  static double? _getMaximumContentHeight(PrintJobSettings root) =>
+      root.maximumContentHeight;
+
+  static PrintJobSettings _setMaximumContentHeight(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(maximumContentHeight: value);
+
+  ZorphyLens<PrintJobSettings, double?> get maximumContentWidth =>
+      const ZorphyLens<PrintJobSettings, double?>(
+        path: PrintJobSettings.maximumContentWidthPointer,
+        get: _getMaximumContentWidth,
+        set: _setMaximumContentWidth,
+      );
+
+  static double? _getMaximumContentWidth(PrintJobSettings root) =>
+      root.maximumContentWidth;
+
+  static PrintJobSettings _setMaximumContentWidth(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(maximumContentWidth: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get marginsWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.marginsWirePointer,
+        get: _getMarginsWire,
+        set: _setMarginsWire,
+      );
+
+  static Object? _getMarginsWire(PrintJobSettings root) => root.marginsWire;
+
+  static PrintJobSettings _setMarginsWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(marginsWire: value);
+
+  ZorphyLens<PrintJobSettings, int?> get firstPage =>
+      const ZorphyLens<PrintJobSettings, int?>(
+        path: PrintJobSettings.firstPagePointer,
+        get: _getFirstPage,
+        set: _setFirstPage,
+      );
+
+  static int? _getFirstPage(PrintJobSettings root) => root.firstPage;
+
+  static PrintJobSettings _setFirstPage(PrintJobSettings root, int? value) =>
+      root.copyWith(firstPage: value);
+
+  ZorphyLens<PrintJobSettings, int?> get lastPage =>
+      const ZorphyLens<PrintJobSettings, int?>(
+        path: PrintJobSettings.lastPagePointer,
+        get: _getLastPage,
+        set: _setLastPage,
+      );
+
+  static int? _getLastPage(PrintJobSettings root) => root.lastPage;
+
+  static PrintJobSettings _setLastPage(PrintJobSettings root, int? value) =>
+      root.copyWith(lastPage: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get headerAndFooter =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.headerAndFooterPointer,
+        get: _getHeaderAndFooter,
+        set: _setHeaderAndFooter,
+      );
+
+  static bool? _getHeaderAndFooter(PrintJobSettings root) =>
+      root.headerAndFooter;
+
+  static PrintJobSettings _setHeaderAndFooter(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(headerAndFooter: value);
+
+  ZorphyLens<PrintJobSettings, double?> get headerHeight =>
+      const ZorphyLens<PrintJobSettings, double?>(
+        path: PrintJobSettings.headerHeightPointer,
+        get: _getHeaderHeight,
+        set: _setHeaderHeight,
+      );
+
+  static double? _getHeaderHeight(PrintJobSettings root) => root.headerHeight;
+
+  static PrintJobSettings _setHeaderHeight(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(headerHeight: value);
+
+  ZorphyLens<PrintJobSettings, double?> get footerHeight =>
+      const ZorphyLens<PrintJobSettings, double?>(
+        path: PrintJobSettings.footerHeightPointer,
+        get: _getFooterHeight,
+        set: _setFooterHeight,
+      );
+
+  static double? _getFooterHeight(PrintJobSettings root) => root.footerHeight;
+
+  static PrintJobSettings _setFooterHeight(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(footerHeight: value);
+
+  ZorphyLens<PrintJobSettings, int?> get time =>
+      const ZorphyLens<PrintJobSettings, int?>(
+        path: PrintJobSettings.timePointer,
+        get: _getTime,
+        set: _setTime,
+      );
+
+  static int? _getTime(PrintJobSettings root) => root.time;
+
+  static PrintJobSettings _setTime(PrintJobSettings root, int? value) =>
+      root.copyWith(time: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get orientationWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.orientationWirePointer,
+        get: _getOrientationWire,
+        set: _setOrientationWire,
+      );
+
+  static Object? _getOrientationWire(PrintJobSettings root) =>
+      root.orientationWire;
+
+  static PrintJobSettings _setOrientationWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(orientationWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get colorModeWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.colorModeWirePointer,
+        get: _getColorModeWire,
+        set: _setColorModeWire,
+      );
+
+  static Object? _getColorModeWire(PrintJobSettings root) => root.colorModeWire;
+
+  static PrintJobSettings _setColorModeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(colorModeWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get duplexModeWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.duplexModeWirePointer,
+        get: _getDuplexModeWire,
+        set: _setDuplexModeWire,
+      );
+
+  static Object? _getDuplexModeWire(PrintJobSettings root) =>
+      root.duplexModeWire;
+
+  static PrintJobSettings _setDuplexModeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(duplexModeWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get mediaSizeWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.mediaSizeWirePointer,
+        get: _getMediaSizeWire,
+        set: _setMediaSizeWire,
+      );
+
+  static Object? _getMediaSizeWire(PrintJobSettings root) => root.mediaSizeWire;
+
+  static PrintJobSettings _setMediaSizeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(mediaSizeWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get resolutionWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.resolutionWirePointer,
+        get: _getResolutionWire,
+        set: _setResolutionWire,
+      );
+
+  static Object? _getResolutionWire(PrintJobSettings root) =>
+      root.resolutionWire;
+
+  static PrintJobSettings _setResolutionWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(resolutionWire: value);
+
+  ZorphyLens<PrintJobSettings, String?> get faxNumber =>
+      const ZorphyLens<PrintJobSettings, String?>(
+        path: PrintJobSettings.faxNumberPointer,
+        get: _getFaxNumber,
+        set: _setFaxNumber,
+      );
+
+  static String? _getFaxNumber(PrintJobSettings root) => root.faxNumber;
+
+  static PrintJobSettings _setFaxNumber(PrintJobSettings root, String? value) =>
+      root.copyWith(faxNumber: value);
+
+  ZorphyLens<PrintJobSettings, int?> get copies =>
+      const ZorphyLens<PrintJobSettings, int?>(
+        path: PrintJobSettings.copiesPointer,
+        get: _getCopies,
+        set: _setCopies,
+      );
+
+  static int? _getCopies(PrintJobSettings root) => root.copies;
+
+  static PrintJobSettings _setCopies(PrintJobSettings root, int? value) =>
+      root.copyWith(copies: value);
+
+  ZorphyLens<PrintJobSettings, int?> get numberOfPages =>
+      const ZorphyLens<PrintJobSettings, int?>(
+        path: PrintJobSettings.numberOfPagesPointer,
+        get: _getNumberOfPages,
+        set: _setNumberOfPages,
+      );
+
+  static int? _getNumberOfPages(PrintJobSettings root) => root.numberOfPages;
+
+  static PrintJobSettings _setNumberOfPages(
+    PrintJobSettings root,
+    int? value,
+  ) => root.copyWith(numberOfPages: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get mustCollate =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.mustCollatePointer,
+        get: _getMustCollate,
+        set: _setMustCollate,
+      );
+
+  static bool? _getMustCollate(PrintJobSettings root) => root.mustCollate;
+
+  static PrintJobSettings _setMustCollate(PrintJobSettings root, bool? value) =>
+      root.copyWith(mustCollate: value);
+
+  ZorphyLens<PrintJobSettings, String?> get pagesAcross =>
+      const ZorphyLens<PrintJobSettings, String?>(
+        path: PrintJobSettings.pagesAcrossPointer,
+        get: _getPagesAcross,
+        set: _setPagesAcross,
+      );
+
+  static String? _getPagesAcross(PrintJobSettings root) => root.pagesAcross;
+
+  static PrintJobSettings _setPagesAcross(
+    PrintJobSettings root,
+    String? value,
+  ) => root.copyWith(pagesAcross: value);
+
+  ZorphyLens<PrintJobSettings, String?> get pagesDown =>
+      const ZorphyLens<PrintJobSettings, String?>(
+        path: PrintJobSettings.pagesDownPointer,
+        get: _getPagesDown,
+        set: _setPagesDown,
+      );
+
+  static String? _getPagesDown(PrintJobSettings root) => root.pagesDown;
+
+  static PrintJobSettings _setPagesDown(PrintJobSettings root, String? value) =>
+      root.copyWith(pagesDown: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPreview =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPreviewPointer,
+        get: _getShowsPreview,
+        set: _setShowsPreview,
+      );
+
+  static bool? _getShowsPreview(PrintJobSettings root) => root.showsPreview;
+
+  static PrintJobSettings _setShowsPreview(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPreview: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPrintSelection =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPrintSelectionPointer,
+        get: _getShowsPrintSelection,
+        set: _setShowsPrintSelection,
+      );
+
+  static bool? _getShowsPrintSelection(PrintJobSettings root) =>
+      root.showsPrintSelection;
+
+  static PrintJobSettings _setShowsPrintSelection(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPrintSelection: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPageRange =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPageRangePointer,
+        get: _getShowsPageRange,
+        set: _setShowsPageRange,
+      );
+
+  static bool? _getShowsPageRange(PrintJobSettings root) => root.showsPageRange;
+
+  static PrintJobSettings _setShowsPageRange(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPageRange: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsNumberOfCopies =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsNumberOfCopiesPointer,
+        get: _getShowsNumberOfCopies,
+        set: _setShowsNumberOfCopies,
+      );
+
+  static bool? _getShowsNumberOfCopies(PrintJobSettings root) =>
+      root.showsNumberOfCopies;
+
+  static PrintJobSettings _setShowsNumberOfCopies(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsNumberOfCopies: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPaperOrientation =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPaperOrientationPointer,
+        get: _getShowsPaperOrientation,
+        set: _setShowsPaperOrientation,
+      );
+
+  static bool? _getShowsPaperOrientation(PrintJobSettings root) =>
+      root.showsPaperOrientation;
+
+  static PrintJobSettings _setShowsPaperOrientation(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPaperOrientation: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPaperSelectionForLoadedPapers =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPaperSelectionForLoadedPapersPointer,
+        get: _getShowsPaperSelectionForLoadedPapers,
+        set: _setShowsPaperSelectionForLoadedPapers,
+      );
+
+  static bool? _getShowsPaperSelectionForLoadedPapers(PrintJobSettings root) =>
+      root.showsPaperSelectionForLoadedPapers;
+
+  static PrintJobSettings _setShowsPaperSelectionForLoadedPapers(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPaperSelectionForLoadedPapers: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPaperSize =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPaperSizePointer,
+        get: _getShowsPaperSize,
+        set: _setShowsPaperSize,
+      );
+
+  static bool? _getShowsPaperSize(PrintJobSettings root) => root.showsPaperSize;
+
+  static PrintJobSettings _setShowsPaperSize(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPaperSize: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsScaling =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsScalingPointer,
+        get: _getShowsScaling,
+        set: _setShowsScaling,
+      );
+
+  static bool? _getShowsScaling(PrintJobSettings root) => root.showsScaling;
+
+  static PrintJobSettings _setShowsScaling(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsScaling: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get showsPageSetupAccessory =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.showsPageSetupAccessoryPointer,
+        get: _getShowsPageSetupAccessory,
+        set: _setShowsPageSetupAccessory,
+      );
+
+  static bool? _getShowsPageSetupAccessory(PrintJobSettings root) =>
+      root.showsPageSetupAccessory;
+
+  static PrintJobSettings _setShowsPageSetupAccessory(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPageSetupAccessory: value);
+
+  ZorphyLens<PrintJobSettings, double?> get scalingFactor =>
+      const ZorphyLens<PrintJobSettings, double?>(
+        path: PrintJobSettings.scalingFactorPointer,
+        get: _getScalingFactor,
+        set: _setScalingFactor,
+      );
+
+  static double? _getScalingFactor(PrintJobSettings root) => root.scalingFactor;
+
+  static PrintJobSettings _setScalingFactor(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(scalingFactor: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get forceRenderingQualityWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.forceRenderingQualityWirePointer,
+        get: _getForceRenderingQualityWire,
+        set: _setForceRenderingQualityWire,
+      );
+
+  static Object? _getForceRenderingQualityWire(PrintJobSettings root) =>
+      root.forceRenderingQualityWire;
+
+  static PrintJobSettings _setForceRenderingQualityWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(forceRenderingQualityWire: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get animated =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.animatedPointer,
+        get: _getAnimated,
+        set: _setAnimated,
+      );
+
+  static bool? _getAnimated(PrintJobSettings root) => root.animated;
+
+  static PrintJobSettings _setAnimated(PrintJobSettings root, bool? value) =>
+      root.copyWith(animated: value);
+
+  ZorphyLens<PrintJobSettings, bool?> get canSpawnSeparateThread =>
+      const ZorphyLens<PrintJobSettings, bool?>(
+        path: PrintJobSettings.canSpawnSeparateThreadPointer,
+        get: _getCanSpawnSeparateThread,
+        set: _setCanSpawnSeparateThread,
+      );
+
+  static bool? _getCanSpawnSeparateThread(PrintJobSettings root) =>
+      root.canSpawnSeparateThread;
+
+  static PrintJobSettings _setCanSpawnSeparateThread(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(canSpawnSeparateThread: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get outputTypeWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.outputTypeWirePointer,
+        get: _getOutputTypeWire,
+        set: _setOutputTypeWire,
+      );
+
+  static Object? _getOutputTypeWire(PrintJobSettings root) =>
+      root.outputTypeWire;
+
+  static PrintJobSettings _setOutputTypeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(outputTypeWire: value);
+
+  ZorphyLens<PrintJobSettings, Object?> get pageOrderWire =>
+      const ZorphyLens<PrintJobSettings, Object?>(
+        path: PrintJobSettings.pageOrderWirePointer,
+        get: _getPageOrderWire,
+        set: _setPageOrderWire,
+      );
+
+  static Object? _getPageOrderWire(PrintJobSettings root) => root.pageOrderWire;
+
+  static PrintJobSettings _setPageOrderWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(pageOrderWire: value);
+}
+
+/// Typed field descriptors over [PrintJobSettings] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PrintJobSettingsFields.all`.
 abstract final class PrintJobSettingsFields {
-  static const handledByClient = Field<PrintJobSettings, bool?>(
-    'handledByClient',
-    _$handledByClient,
-  );
-
-  static const jobName = Field<PrintJobSettings, String?>('jobName', _$jobName);
-
-  static const detailedErrorReporting = Field<PrintJobSettings, bool?>(
-    'detailedErrorReporting',
-    _$detailedErrorReporting,
-  );
-
-  static const showsPrintPanel = Field<PrintJobSettings, bool?>(
-    'showsPrintPanel',
-    _$showsPrintPanel,
-  );
-
-  static const showsProgressPanel = Field<PrintJobSettings, bool?>(
-    'showsProgressPanel',
-    _$showsProgressPanel,
-  );
-
-  static const jobSavingURL = Field<PrintJobSettings, WebUri?>(
-    'jobSavingURL',
-    _$jobSavingURL,
-  );
-
-  static const jobDisposition = Field<PrintJobSettings, PrintJobDisposition?>(
-    'jobDisposition',
-    _$jobDisposition,
-  );
-
-  static const paperName = Field<PrintJobSettings, String?>(
-    'paperName',
-    _$paperName,
-  );
-
-  static const horizontalPagination =
-      Field<PrintJobSettings, PrintJobPaginationMode?>(
-        'horizontalPagination',
-        _$horizontalPagination,
+  static const ZorphyField<PrintJobSettings, bool?> handledByClient =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'handledByClient',
+        jsonKey: 'handledByClient',
+        pointer: PrintJobSettings.handledByClientPointer,
+        get: _getHandledByClient,
+        set: _setHandledByClient,
       );
 
-  static const verticalPagination =
-      Field<PrintJobSettings, PrintJobPaginationMode?>(
-        'verticalPagination',
-        _$verticalPagination,
+  static const ZorphyField<PrintJobSettings, String?> jobName =
+      ZorphyField<PrintJobSettings, String?>(
+        name: 'jobName',
+        jsonKey: 'jobName',
+        pointer: PrintJobSettings.jobNamePointer,
+        get: _getJobName,
+        set: _setJobName,
       );
 
-  static const isHorizontallyCentered = Field<PrintJobSettings, bool?>(
-    'isHorizontallyCentered',
-    _$isHorizontallyCentered,
-  );
-
-  static const isVerticallyCentered = Field<PrintJobSettings, bool?>(
-    'isVerticallyCentered',
-    _$isVerticallyCentered,
-  );
-
-  static const maximumContentHeight = Field<PrintJobSettings, double?>(
-    'maximumContentHeight',
-    _$maximumContentHeight,
-  );
-
-  static const maximumContentWidth = Field<PrintJobSettings, double?>(
-    'maximumContentWidth',
-    _$maximumContentWidth,
-  );
-
-  static const margins = Field<PrintJobSettings, EdgeInsets?>(
-    'margins',
-    _$margins,
-  );
-
-  static const firstPage = Field<PrintJobSettings, int?>(
-    'firstPage',
-    _$firstPage,
-  );
-
-  static const lastPage = Field<PrintJobSettings, int?>('lastPage', _$lastPage);
-
-  static const headerAndFooter = Field<PrintJobSettings, bool?>(
-    'headerAndFooter',
-    _$headerAndFooter,
-  );
-
-  static const headerHeight = Field<PrintJobSettings, double?>(
-    'headerHeight',
-    _$headerHeight,
-  );
-
-  static const footerHeight = Field<PrintJobSettings, double?>(
-    'footerHeight',
-    _$footerHeight,
-  );
-
-  static const time = Field<PrintJobSettings, int?>('time', _$time);
-
-  static const orientation = Field<PrintJobSettings, PrintJobOrientation?>(
-    'orientation',
-    _$orientation,
-  );
-
-  static const colorMode = Field<PrintJobSettings, PrintJobColorMode?>(
-    'colorMode',
-    _$colorMode,
-  );
-
-  static const duplexMode = Field<PrintJobSettings, PrintJobDuplexMode?>(
-    'duplexMode',
-    _$duplexMode,
-  );
-
-  static const mediaSize = Field<PrintJobSettings, PrintJobMediaSize?>(
-    'mediaSize',
-    _$mediaSize,
-  );
-
-  static const resolution = Field<PrintJobSettings, PrintJobResolution?>(
-    'resolution',
-    _$resolution,
-  );
-
-  static const faxNumber = Field<PrintJobSettings, String?>(
-    'faxNumber',
-    _$faxNumber,
-  );
-
-  static const copies = Field<PrintJobSettings, int?>('copies', _$copies);
-
-  static const numberOfPages = Field<PrintJobSettings, int?>(
-    'numberOfPages',
-    _$numberOfPages,
-  );
-
-  static const mustCollate = Field<PrintJobSettings, bool?>(
-    'mustCollate',
-    _$mustCollate,
-  );
-
-  static const pagesAcross = Field<PrintJobSettings, String?>(
-    'pagesAcross',
-    _$pagesAcross,
-  );
-
-  static const pagesDown = Field<PrintJobSettings, String?>(
-    'pagesDown',
-    _$pagesDown,
-  );
-
-  static const showsPreview = Field<PrintJobSettings, bool?>(
-    'showsPreview',
-    _$showsPreview,
-  );
-
-  static const showsPrintSelection = Field<PrintJobSettings, bool?>(
-    'showsPrintSelection',
-    _$showsPrintSelection,
-  );
-
-  static const showsPageRange = Field<PrintJobSettings, bool?>(
-    'showsPageRange',
-    _$showsPageRange,
-  );
-
-  static const showsNumberOfCopies = Field<PrintJobSettings, bool?>(
-    'showsNumberOfCopies',
-    _$showsNumberOfCopies,
-  );
-
-  static const showsPaperOrientation = Field<PrintJobSettings, bool?>(
-    'showsPaperOrientation',
-    _$showsPaperOrientation,
-  );
-
-  static const showsPaperSelectionForLoadedPapers =
-      Field<PrintJobSettings, bool?>(
-        'showsPaperSelectionForLoadedPapers',
-        _$showsPaperSelectionForLoadedPapers,
+  static const ZorphyField<PrintJobSettings, bool?> detailedErrorReporting =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'detailedErrorReporting',
+        jsonKey: 'detailedErrorReporting',
+        pointer: PrintJobSettings.detailedErrorReportingPointer,
+        get: _getDetailedErrorReporting,
+        set: _setDetailedErrorReporting,
       );
 
-  static const showsPaperSize = Field<PrintJobSettings, bool?>(
-    'showsPaperSize',
-    _$showsPaperSize,
-  );
-
-  static const showsScaling = Field<PrintJobSettings, bool?>(
-    'showsScaling',
-    _$showsScaling,
-  );
-
-  static const showsPageSetupAccessory = Field<PrintJobSettings, bool?>(
-    'showsPageSetupAccessory',
-    _$showsPageSetupAccessory,
-  );
-
-  static const scalingFactor = Field<PrintJobSettings, double?>(
-    'scalingFactor',
-    _$scalingFactor,
-  );
-
-  static const forceRenderingQuality =
-      Field<PrintJobSettings, PrintJobRenderingQuality?>(
-        'forceRenderingQuality',
-        _$forceRenderingQuality,
+  static const ZorphyField<PrintJobSettings, bool?> showsPrintPanel =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPrintPanel',
+        jsonKey: 'showsPrintPanel',
+        pointer: PrintJobSettings.showsPrintPanelPointer,
+        get: _getShowsPrintPanel,
+        set: _setShowsPrintPanel,
       );
 
-  static const animated = Field<PrintJobSettings, bool?>(
-    'animated',
-    _$animated,
+  static const ZorphyField<PrintJobSettings, bool?> showsProgressPanel =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsProgressPanel',
+        jsonKey: 'showsProgressPanel',
+        pointer: PrintJobSettings.showsProgressPanelPointer,
+        get: _getShowsProgressPanel,
+        set: _setShowsProgressPanel,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> jobSavingURLWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'jobSavingURLWire',
+        jsonKey: 'jobSavingURL',
+        pointer: PrintJobSettings.jobSavingURLWirePointer,
+        wireName: 'jobSavingURL',
+        get: _getJobSavingURLWire,
+        set: _setJobSavingURLWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> jobDispositionWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'jobDispositionWire',
+        jsonKey: 'jobDisposition',
+        pointer: PrintJobSettings.jobDispositionWirePointer,
+        wireName: 'jobDisposition',
+        get: _getJobDispositionWire,
+        set: _setJobDispositionWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, String?> paperName =
+      ZorphyField<PrintJobSettings, String?>(
+        name: 'paperName',
+        jsonKey: 'paperName',
+        pointer: PrintJobSettings.paperNamePointer,
+        get: _getPaperName,
+        set: _setPaperName,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> horizontalPaginationWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'horizontalPaginationWire',
+        jsonKey: 'horizontalPagination',
+        pointer: PrintJobSettings.horizontalPaginationWirePointer,
+        wireName: 'horizontalPagination',
+        get: _getHorizontalPaginationWire,
+        set: _setHorizontalPaginationWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> verticalPaginationWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'verticalPaginationWire',
+        jsonKey: 'verticalPagination',
+        pointer: PrintJobSettings.verticalPaginationWirePointer,
+        wireName: 'verticalPagination',
+        get: _getVerticalPaginationWire,
+        set: _setVerticalPaginationWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> isHorizontallyCentered =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'isHorizontallyCentered',
+        jsonKey: 'isHorizontallyCentered',
+        pointer: PrintJobSettings.isHorizontallyCenteredPointer,
+        get: _getIsHorizontallyCentered,
+        set: _setIsHorizontallyCentered,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> isVerticallyCentered =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'isVerticallyCentered',
+        jsonKey: 'isVerticallyCentered',
+        pointer: PrintJobSettings.isVerticallyCenteredPointer,
+        get: _getIsVerticallyCentered,
+        set: _setIsVerticallyCentered,
+      );
+
+  static const ZorphyField<PrintJobSettings, double?> maximumContentHeight =
+      ZorphyField<PrintJobSettings, double?>(
+        name: 'maximumContentHeight',
+        jsonKey: 'maximumContentHeight',
+        pointer: PrintJobSettings.maximumContentHeightPointer,
+        get: _getMaximumContentHeight,
+        set: _setMaximumContentHeight,
+      );
+
+  static const ZorphyField<PrintJobSettings, double?> maximumContentWidth =
+      ZorphyField<PrintJobSettings, double?>(
+        name: 'maximumContentWidth',
+        jsonKey: 'maximumContentWidth',
+        pointer: PrintJobSettings.maximumContentWidthPointer,
+        get: _getMaximumContentWidth,
+        set: _setMaximumContentWidth,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> marginsWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'marginsWire',
+        jsonKey: 'margins',
+        pointer: PrintJobSettings.marginsWirePointer,
+        wireName: 'margins',
+        get: _getMarginsWire,
+        set: _setMarginsWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, int?> firstPage =
+      ZorphyField<PrintJobSettings, int?>(
+        name: 'firstPage',
+        jsonKey: 'firstPage',
+        pointer: PrintJobSettings.firstPagePointer,
+        get: _getFirstPage,
+        set: _setFirstPage,
+      );
+
+  static const ZorphyField<PrintJobSettings, int?> lastPage =
+      ZorphyField<PrintJobSettings, int?>(
+        name: 'lastPage',
+        jsonKey: 'lastPage',
+        pointer: PrintJobSettings.lastPagePointer,
+        get: _getLastPage,
+        set: _setLastPage,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> headerAndFooter =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'headerAndFooter',
+        jsonKey: 'headerAndFooter',
+        pointer: PrintJobSettings.headerAndFooterPointer,
+        get: _getHeaderAndFooter,
+        set: _setHeaderAndFooter,
+      );
+
+  static const ZorphyField<PrintJobSettings, double?> headerHeight =
+      ZorphyField<PrintJobSettings, double?>(
+        name: 'headerHeight',
+        jsonKey: 'headerHeight',
+        pointer: PrintJobSettings.headerHeightPointer,
+        get: _getHeaderHeight,
+        set: _setHeaderHeight,
+      );
+
+  static const ZorphyField<PrintJobSettings, double?> footerHeight =
+      ZorphyField<PrintJobSettings, double?>(
+        name: 'footerHeight',
+        jsonKey: 'footerHeight',
+        pointer: PrintJobSettings.footerHeightPointer,
+        get: _getFooterHeight,
+        set: _setFooterHeight,
+      );
+
+  static const ZorphyField<PrintJobSettings, int?> time =
+      ZorphyField<PrintJobSettings, int?>(
+        name: 'time',
+        jsonKey: 'time',
+        pointer: PrintJobSettings.timePointer,
+        get: _getTime,
+        set: _setTime,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> orientationWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'orientationWire',
+        jsonKey: 'orientation',
+        pointer: PrintJobSettings.orientationWirePointer,
+        wireName: 'orientation',
+        get: _getOrientationWire,
+        set: _setOrientationWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> colorModeWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'colorModeWire',
+        jsonKey: 'colorMode',
+        pointer: PrintJobSettings.colorModeWirePointer,
+        wireName: 'colorMode',
+        get: _getColorModeWire,
+        set: _setColorModeWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> duplexModeWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'duplexModeWire',
+        jsonKey: 'duplexMode',
+        pointer: PrintJobSettings.duplexModeWirePointer,
+        wireName: 'duplexMode',
+        get: _getDuplexModeWire,
+        set: _setDuplexModeWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> mediaSizeWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'mediaSizeWire',
+        jsonKey: 'mediaSize',
+        pointer: PrintJobSettings.mediaSizeWirePointer,
+        wireName: 'mediaSize',
+        get: _getMediaSizeWire,
+        set: _setMediaSizeWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> resolutionWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'resolutionWire',
+        jsonKey: 'resolution',
+        pointer: PrintJobSettings.resolutionWirePointer,
+        wireName: 'resolution',
+        get: _getResolutionWire,
+        set: _setResolutionWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, String?> faxNumber =
+      ZorphyField<PrintJobSettings, String?>(
+        name: 'faxNumber',
+        jsonKey: 'faxNumber',
+        pointer: PrintJobSettings.faxNumberPointer,
+        get: _getFaxNumber,
+        set: _setFaxNumber,
+      );
+
+  static const ZorphyField<PrintJobSettings, int?> copies =
+      ZorphyField<PrintJobSettings, int?>(
+        name: 'copies',
+        jsonKey: 'copies',
+        pointer: PrintJobSettings.copiesPointer,
+        get: _getCopies,
+        set: _setCopies,
+      );
+
+  static const ZorphyField<PrintJobSettings, int?> numberOfPages =
+      ZorphyField<PrintJobSettings, int?>(
+        name: 'numberOfPages',
+        jsonKey: 'numberOfPages',
+        pointer: PrintJobSettings.numberOfPagesPointer,
+        get: _getNumberOfPages,
+        set: _setNumberOfPages,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> mustCollate =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'mustCollate',
+        jsonKey: 'mustCollate',
+        pointer: PrintJobSettings.mustCollatePointer,
+        get: _getMustCollate,
+        set: _setMustCollate,
+      );
+
+  static const ZorphyField<PrintJobSettings, String?> pagesAcross =
+      ZorphyField<PrintJobSettings, String?>(
+        name: 'pagesAcross',
+        jsonKey: 'pagesAcross',
+        pointer: PrintJobSettings.pagesAcrossPointer,
+        get: _getPagesAcross,
+        set: _setPagesAcross,
+      );
+
+  static const ZorphyField<PrintJobSettings, String?> pagesDown =
+      ZorphyField<PrintJobSettings, String?>(
+        name: 'pagesDown',
+        jsonKey: 'pagesDown',
+        pointer: PrintJobSettings.pagesDownPointer,
+        get: _getPagesDown,
+        set: _setPagesDown,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsPreview =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPreview',
+        jsonKey: 'showsPreview',
+        pointer: PrintJobSettings.showsPreviewPointer,
+        get: _getShowsPreview,
+        set: _setShowsPreview,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsPrintSelection =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPrintSelection',
+        jsonKey: 'showsPrintSelection',
+        pointer: PrintJobSettings.showsPrintSelectionPointer,
+        get: _getShowsPrintSelection,
+        set: _setShowsPrintSelection,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsPageRange =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPageRange',
+        jsonKey: 'showsPageRange',
+        pointer: PrintJobSettings.showsPageRangePointer,
+        get: _getShowsPageRange,
+        set: _setShowsPageRange,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsNumberOfCopies =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsNumberOfCopies',
+        jsonKey: 'showsNumberOfCopies',
+        pointer: PrintJobSettings.showsNumberOfCopiesPointer,
+        get: _getShowsNumberOfCopies,
+        set: _setShowsNumberOfCopies,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsPaperOrientation =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPaperOrientation',
+        jsonKey: 'showsPaperOrientation',
+        pointer: PrintJobSettings.showsPaperOrientationPointer,
+        get: _getShowsPaperOrientation,
+        set: _setShowsPaperOrientation,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?>
+  showsPaperSelectionForLoadedPapers = ZorphyField<PrintJobSettings, bool?>(
+    name: 'showsPaperSelectionForLoadedPapers',
+    jsonKey: 'showsPaperSelectionForLoadedPapers',
+    pointer: PrintJobSettings.showsPaperSelectionForLoadedPapersPointer,
+    get: _getShowsPaperSelectionForLoadedPapers,
+    set: _setShowsPaperSelectionForLoadedPapers,
   );
 
-  static const canSpawnSeparateThread = Field<PrintJobSettings, bool?>(
-    'canSpawnSeparateThread',
-    _$canSpawnSeparateThread,
+  static const ZorphyField<PrintJobSettings, bool?> showsPaperSize =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPaperSize',
+        jsonKey: 'showsPaperSize',
+        pointer: PrintJobSettings.showsPaperSizePointer,
+        get: _getShowsPaperSize,
+        set: _setShowsPaperSize,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsScaling =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsScaling',
+        jsonKey: 'showsScaling',
+        pointer: PrintJobSettings.showsScalingPointer,
+        get: _getShowsScaling,
+        set: _setShowsScaling,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> showsPageSetupAccessory =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'showsPageSetupAccessory',
+        jsonKey: 'showsPageSetupAccessory',
+        pointer: PrintJobSettings.showsPageSetupAccessoryPointer,
+        get: _getShowsPageSetupAccessory,
+        set: _setShowsPageSetupAccessory,
+      );
+
+  static const ZorphyField<PrintJobSettings, double?> scalingFactor =
+      ZorphyField<PrintJobSettings, double?>(
+        name: 'scalingFactor',
+        jsonKey: 'scalingFactor',
+        pointer: PrintJobSettings.scalingFactorPointer,
+        get: _getScalingFactor,
+        set: _setScalingFactor,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?>
+  forceRenderingQualityWire = ZorphyField<PrintJobSettings, Object?>(
+    name: 'forceRenderingQualityWire',
+    jsonKey: 'forceRenderingQuality',
+    pointer: PrintJobSettings.forceRenderingQualityWirePointer,
+    wireName: 'forceRenderingQuality',
+    get: _getForceRenderingQualityWire,
+    set: _setForceRenderingQualityWire,
   );
 
-  static const outputType = Field<PrintJobSettings, PrintJobOutputType?>(
-    'outputType',
-    _$outputType,
-  );
-
-  static const pageOrder = Field<PrintJobSettings, PrintJobPageOrder?>(
-    'pageOrder',
-    _$pageOrder,
-  );
-
-  static bool? _$handledByClient(PrintJobSettings e) {
-    return e.handledByClient;
-  }
-
-  static String? _$jobName(PrintJobSettings e) {
-    return e.jobName;
-  }
-
-  static bool? _$detailedErrorReporting(PrintJobSettings e) {
-    return e.detailedErrorReporting;
-  }
-
-  static bool? _$showsPrintPanel(PrintJobSettings e) {
-    return e.showsPrintPanel;
-  }
-
-  static bool? _$showsProgressPanel(PrintJobSettings e) {
-    return e.showsProgressPanel;
-  }
-
-  static WebUri? _$jobSavingURL(PrintJobSettings e) {
-    return e.jobSavingURL;
-  }
-
-  static PrintJobDisposition? _$jobDisposition(PrintJobSettings e) {
-    return e.jobDisposition;
-  }
-
-  static String? _$paperName(PrintJobSettings e) {
-    return e.paperName;
-  }
-
-  static PrintJobPaginationMode? _$horizontalPagination(PrintJobSettings e) {
-    return e.horizontalPagination;
-  }
-
-  static PrintJobPaginationMode? _$verticalPagination(PrintJobSettings e) {
-    return e.verticalPagination;
-  }
-
-  static bool? _$isHorizontallyCentered(PrintJobSettings e) {
-    return e.isHorizontallyCentered;
-  }
-
-  static bool? _$isVerticallyCentered(PrintJobSettings e) {
-    return e.isVerticallyCentered;
-  }
-
-  static double? _$maximumContentHeight(PrintJobSettings e) {
-    return e.maximumContentHeight;
-  }
-
-  static double? _$maximumContentWidth(PrintJobSettings e) {
-    return e.maximumContentWidth;
-  }
-
-  static EdgeInsets? _$margins(PrintJobSettings e) {
-    return e.margins;
-  }
-
-  static int? _$firstPage(PrintJobSettings e) {
-    return e.firstPage;
-  }
-
-  static int? _$lastPage(PrintJobSettings e) {
-    return e.lastPage;
-  }
-
-  static bool? _$headerAndFooter(PrintJobSettings e) {
-    return e.headerAndFooter;
-  }
-
-  static double? _$headerHeight(PrintJobSettings e) {
-    return e.headerHeight;
-  }
-
-  static double? _$footerHeight(PrintJobSettings e) {
-    return e.footerHeight;
-  }
-
-  static int? _$time(PrintJobSettings e) {
-    return e.time;
-  }
-
-  static PrintJobOrientation? _$orientation(PrintJobSettings e) {
-    return e.orientation;
-  }
-
-  static PrintJobColorMode? _$colorMode(PrintJobSettings e) {
-    return e.colorMode;
-  }
-
-  static PrintJobDuplexMode? _$duplexMode(PrintJobSettings e) {
-    return e.duplexMode;
-  }
-
-  static PrintJobMediaSize? _$mediaSize(PrintJobSettings e) {
-    return e.mediaSize;
-  }
-
-  static PrintJobResolution? _$resolution(PrintJobSettings e) {
-    return e.resolution;
-  }
-
-  static String? _$faxNumber(PrintJobSettings e) {
-    return e.faxNumber;
-  }
-
-  static int? _$copies(PrintJobSettings e) {
-    return e.copies;
-  }
-
-  static int? _$numberOfPages(PrintJobSettings e) {
-    return e.numberOfPages;
-  }
-
-  static bool? _$mustCollate(PrintJobSettings e) {
-    return e.mustCollate;
-  }
-
-  static String? _$pagesAcross(PrintJobSettings e) {
-    return e.pagesAcross;
-  }
-
-  static String? _$pagesDown(PrintJobSettings e) {
-    return e.pagesDown;
-  }
-
-  static bool? _$showsPreview(PrintJobSettings e) {
-    return e.showsPreview;
-  }
-
-  static bool? _$showsPrintSelection(PrintJobSettings e) {
-    return e.showsPrintSelection;
-  }
-
-  static bool? _$showsPageRange(PrintJobSettings e) {
-    return e.showsPageRange;
-  }
-
-  static bool? _$showsNumberOfCopies(PrintJobSettings e) {
-    return e.showsNumberOfCopies;
-  }
-
-  static bool? _$showsPaperOrientation(PrintJobSettings e) {
-    return e.showsPaperOrientation;
-  }
-
-  static bool? _$showsPaperSelectionForLoadedPapers(PrintJobSettings e) {
-    return e.showsPaperSelectionForLoadedPapers;
-  }
-
-  static bool? _$showsPaperSize(PrintJobSettings e) {
-    return e.showsPaperSize;
-  }
-
-  static bool? _$showsScaling(PrintJobSettings e) {
-    return e.showsScaling;
-  }
-
-  static bool? _$showsPageSetupAccessory(PrintJobSettings e) {
-    return e.showsPageSetupAccessory;
-  }
-
-  static double? _$scalingFactor(PrintJobSettings e) {
-    return e.scalingFactor;
-  }
-
-  static PrintJobRenderingQuality? _$forceRenderingQuality(PrintJobSettings e) {
-    return e.forceRenderingQuality;
-  }
-
-  static bool? _$animated(PrintJobSettings e) {
-    return e.animated;
-  }
-
-  static bool? _$canSpawnSeparateThread(PrintJobSettings e) {
-    return e.canSpawnSeparateThread;
-  }
-
-  static PrintJobOutputType? _$outputType(PrintJobSettings e) {
-    return e.outputType;
-  }
-
-  static PrintJobPageOrder? _$pageOrder(PrintJobSettings e) {
-    return e.pageOrder;
-  }
-}
-
-extension PrintJobSettingsCompareE on PrintJobSettings {
-  Map<String, dynamic> compareToPrintJobSettings(PrintJobSettings other) {
-    final Map<String, dynamic> diff = {};
-
-    if (handledByClient != other.handledByClient) {
-      diff['handledByClient'] = () => other.handledByClient;
-    }
-
-    if (jobName != other.jobName) {
-      diff['jobName'] = () => other.jobName;
-    }
-
-    if (detailedErrorReporting != other.detailedErrorReporting) {
-      diff['detailedErrorReporting'] = () => other.detailedErrorReporting;
-    }
-
-    if (showsPrintPanel != other.showsPrintPanel) {
-      diff['showsPrintPanel'] = () => other.showsPrintPanel;
-    }
-
-    if (showsProgressPanel != other.showsProgressPanel) {
-      diff['showsProgressPanel'] = () => other.showsProgressPanel;
-    }
-
-    if (jobSavingURL != other.jobSavingURL) {
-      diff['jobSavingURL'] = () => other.jobSavingURL;
-    }
-
-    if (jobDisposition != other.jobDisposition) {
-      diff['jobDisposition'] = () => other.jobDisposition;
-    }
-
-    if (paperName != other.paperName) {
-      diff['paperName'] = () => other.paperName;
-    }
-
-    if (horizontalPagination != other.horizontalPagination) {
-      diff['horizontalPagination'] = () => other.horizontalPagination;
-    }
-
-    if (verticalPagination != other.verticalPagination) {
-      diff['verticalPagination'] = () => other.verticalPagination;
-    }
-
-    if (isHorizontallyCentered != other.isHorizontallyCentered) {
-      diff['isHorizontallyCentered'] = () => other.isHorizontallyCentered;
-    }
-
-    if (isVerticallyCentered != other.isVerticallyCentered) {
-      diff['isVerticallyCentered'] = () => other.isVerticallyCentered;
-    }
-
-    if (maximumContentHeight != other.maximumContentHeight) {
-      diff['maximumContentHeight'] = () => other.maximumContentHeight;
-    }
-
-    if (maximumContentWidth != other.maximumContentWidth) {
-      diff['maximumContentWidth'] = () => other.maximumContentWidth;
-    }
-
-    if (margins != other.margins) {
-      diff['margins'] = () => other.margins;
-    }
-
-    if (firstPage != other.firstPage) {
-      diff['firstPage'] = () => other.firstPage;
-    }
-
-    if (lastPage != other.lastPage) {
-      diff['lastPage'] = () => other.lastPage;
-    }
-
-    if (headerAndFooter != other.headerAndFooter) {
-      diff['headerAndFooter'] = () => other.headerAndFooter;
-    }
-
-    if (headerHeight != other.headerHeight) {
-      diff['headerHeight'] = () => other.headerHeight;
-    }
-
-    if (footerHeight != other.footerHeight) {
-      diff['footerHeight'] = () => other.footerHeight;
-    }
-
-    if (time != other.time) {
-      diff['time'] = () => other.time;
-    }
-
-    if (orientation != other.orientation) {
-      diff['orientation'] = () => other.orientation;
-    }
-
-    if (colorMode != other.colorMode) {
-      diff['colorMode'] = () => other.colorMode;
-    }
-
-    if (duplexMode != other.duplexMode) {
-      diff['duplexMode'] = () => other.duplexMode;
-    }
-
-    if (mediaSize != other.mediaSize) {
-      diff['mediaSize'] = () => other.mediaSize;
-    }
-
-    if (resolution != other.resolution) {
-      diff['resolution'] = () => other.resolution;
-    }
-
-    if (faxNumber != other.faxNumber) {
-      diff['faxNumber'] = () => other.faxNumber;
-    }
-
-    if (copies != other.copies) {
-      diff['copies'] = () => other.copies;
-    }
-
-    if (numberOfPages != other.numberOfPages) {
-      diff['numberOfPages'] = () => other.numberOfPages;
-    }
-
-    if (mustCollate != other.mustCollate) {
-      diff['mustCollate'] = () => other.mustCollate;
-    }
-
-    if (pagesAcross != other.pagesAcross) {
-      diff['pagesAcross'] = () => other.pagesAcross;
-    }
-
-    if (pagesDown != other.pagesDown) {
-      diff['pagesDown'] = () => other.pagesDown;
-    }
-
-    if (showsPreview != other.showsPreview) {
-      diff['showsPreview'] = () => other.showsPreview;
-    }
-
-    if (showsPrintSelection != other.showsPrintSelection) {
-      diff['showsPrintSelection'] = () => other.showsPrintSelection;
-    }
-
-    if (showsPageRange != other.showsPageRange) {
-      diff['showsPageRange'] = () => other.showsPageRange;
-    }
-
-    if (showsNumberOfCopies != other.showsNumberOfCopies) {
-      diff['showsNumberOfCopies'] = () => other.showsNumberOfCopies;
-    }
-
-    if (showsPaperOrientation != other.showsPaperOrientation) {
-      diff['showsPaperOrientation'] = () => other.showsPaperOrientation;
-    }
-
-    if (showsPaperSelectionForLoadedPapers !=
-        other.showsPaperSelectionForLoadedPapers) {
-      diff['showsPaperSelectionForLoadedPapers'] = () =>
-          other.showsPaperSelectionForLoadedPapers;
-    }
-
-    if (showsPaperSize != other.showsPaperSize) {
-      diff['showsPaperSize'] = () => other.showsPaperSize;
-    }
-
-    if (showsScaling != other.showsScaling) {
-      diff['showsScaling'] = () => other.showsScaling;
-    }
-
-    if (showsPageSetupAccessory != other.showsPageSetupAccessory) {
-      diff['showsPageSetupAccessory'] = () => other.showsPageSetupAccessory;
-    }
-
-    if (scalingFactor != other.scalingFactor) {
-      diff['scalingFactor'] = () => other.scalingFactor;
-    }
-
-    if (forceRenderingQuality != other.forceRenderingQuality) {
-      diff['forceRenderingQuality'] = () => other.forceRenderingQuality;
-    }
-
-    if (animated != other.animated) {
-      diff['animated'] = () => other.animated;
-    }
-
-    if (canSpawnSeparateThread != other.canSpawnSeparateThread) {
-      diff['canSpawnSeparateThread'] = () => other.canSpawnSeparateThread;
-    }
-
-    if (outputType != other.outputType) {
-      diff['outputType'] = () => other.outputType;
-    }
-
-    if (pageOrder != other.pageOrder) {
-      diff['pageOrder'] = () => other.pageOrder;
-    }
-    return diff;
-  }
+  static const ZorphyField<PrintJobSettings, bool?> animated =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'animated',
+        jsonKey: 'animated',
+        pointer: PrintJobSettings.animatedPointer,
+        get: _getAnimated,
+        set: _setAnimated,
+      );
+
+  static const ZorphyField<PrintJobSettings, bool?> canSpawnSeparateThread =
+      ZorphyField<PrintJobSettings, bool?>(
+        name: 'canSpawnSeparateThread',
+        jsonKey: 'canSpawnSeparateThread',
+        pointer: PrintJobSettings.canSpawnSeparateThreadPointer,
+        get: _getCanSpawnSeparateThread,
+        set: _setCanSpawnSeparateThread,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> outputTypeWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'outputTypeWire',
+        jsonKey: 'outputType',
+        pointer: PrintJobSettings.outputTypeWirePointer,
+        wireName: 'outputType',
+        get: _getOutputTypeWire,
+        set: _setOutputTypeWire,
+      );
+
+  static const ZorphyField<PrintJobSettings, Object?> pageOrderWire =
+      ZorphyField<PrintJobSettings, Object?>(
+        name: 'pageOrderWire',
+        jsonKey: 'pageOrder',
+        pointer: PrintJobSettings.pageOrderWirePointer,
+        wireName: 'pageOrder',
+        get: _getPageOrderWire,
+        set: _setPageOrderWire,
+      );
+
+  static final List<ZorphyField<PrintJobSettings, Object?>> all =
+      List.unmodifiable([
+        handledByClient.asObject,
+        jobName.asObject,
+        detailedErrorReporting.asObject,
+        showsPrintPanel.asObject,
+        showsProgressPanel.asObject,
+        jobSavingURLWire.asObject,
+        jobDispositionWire.asObject,
+        paperName.asObject,
+        horizontalPaginationWire.asObject,
+        verticalPaginationWire.asObject,
+        isHorizontallyCentered.asObject,
+        isVerticallyCentered.asObject,
+        maximumContentHeight.asObject,
+        maximumContentWidth.asObject,
+        marginsWire.asObject,
+        firstPage.asObject,
+        lastPage.asObject,
+        headerAndFooter.asObject,
+        headerHeight.asObject,
+        footerHeight.asObject,
+        time.asObject,
+        orientationWire.asObject,
+        colorModeWire.asObject,
+        duplexModeWire.asObject,
+        mediaSizeWire.asObject,
+        resolutionWire.asObject,
+        faxNumber.asObject,
+        copies.asObject,
+        numberOfPages.asObject,
+        mustCollate.asObject,
+        pagesAcross.asObject,
+        pagesDown.asObject,
+        showsPreview.asObject,
+        showsPrintSelection.asObject,
+        showsPageRange.asObject,
+        showsNumberOfCopies.asObject,
+        showsPaperOrientation.asObject,
+        showsPaperSelectionForLoadedPapers.asObject,
+        showsPaperSize.asObject,
+        showsScaling.asObject,
+        showsPageSetupAccessory.asObject,
+        scalingFactor.asObject,
+        forceRenderingQualityWire.asObject,
+        animated.asObject,
+        canSpawnSeparateThread.asObject,
+        outputTypeWire.asObject,
+        pageOrderWire.asObject,
+      ]);
+
+  static bool? _getHandledByClient(PrintJobSettings root) =>
+      root.handledByClient;
+
+  static PrintJobSettings _setHandledByClient(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(handledByClient: value);
+
+  static String? _getJobName(PrintJobSettings root) => root.jobName;
+
+  static PrintJobSettings _setJobName(PrintJobSettings root, String? value) =>
+      root.copyWith(jobName: value);
+
+  static bool? _getDetailedErrorReporting(PrintJobSettings root) =>
+      root.detailedErrorReporting;
+
+  static PrintJobSettings _setDetailedErrorReporting(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(detailedErrorReporting: value);
+
+  static bool? _getShowsPrintPanel(PrintJobSettings root) =>
+      root.showsPrintPanel;
+
+  static PrintJobSettings _setShowsPrintPanel(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPrintPanel: value);
+
+  static bool? _getShowsProgressPanel(PrintJobSettings root) =>
+      root.showsProgressPanel;
+
+  static PrintJobSettings _setShowsProgressPanel(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsProgressPanel: value);
+
+  static Object? _getJobSavingURLWire(PrintJobSettings root) =>
+      root.jobSavingURLWire;
+
+  static PrintJobSettings _setJobSavingURLWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(jobSavingURLWire: value);
+
+  static Object? _getJobDispositionWire(PrintJobSettings root) =>
+      root.jobDispositionWire;
+
+  static PrintJobSettings _setJobDispositionWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(jobDispositionWire: value);
+
+  static String? _getPaperName(PrintJobSettings root) => root.paperName;
+
+  static PrintJobSettings _setPaperName(PrintJobSettings root, String? value) =>
+      root.copyWith(paperName: value);
+
+  static Object? _getHorizontalPaginationWire(PrintJobSettings root) =>
+      root.horizontalPaginationWire;
+
+  static PrintJobSettings _setHorizontalPaginationWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(horizontalPaginationWire: value);
+
+  static Object? _getVerticalPaginationWire(PrintJobSettings root) =>
+      root.verticalPaginationWire;
+
+  static PrintJobSettings _setVerticalPaginationWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(verticalPaginationWire: value);
+
+  static bool? _getIsHorizontallyCentered(PrintJobSettings root) =>
+      root.isHorizontallyCentered;
+
+  static PrintJobSettings _setIsHorizontallyCentered(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(isHorizontallyCentered: value);
+
+  static bool? _getIsVerticallyCentered(PrintJobSettings root) =>
+      root.isVerticallyCentered;
+
+  static PrintJobSettings _setIsVerticallyCentered(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(isVerticallyCentered: value);
+
+  static double? _getMaximumContentHeight(PrintJobSettings root) =>
+      root.maximumContentHeight;
+
+  static PrintJobSettings _setMaximumContentHeight(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(maximumContentHeight: value);
+
+  static double? _getMaximumContentWidth(PrintJobSettings root) =>
+      root.maximumContentWidth;
+
+  static PrintJobSettings _setMaximumContentWidth(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(maximumContentWidth: value);
+
+  static Object? _getMarginsWire(PrintJobSettings root) => root.marginsWire;
+
+  static PrintJobSettings _setMarginsWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(marginsWire: value);
+
+  static int? _getFirstPage(PrintJobSettings root) => root.firstPage;
+
+  static PrintJobSettings _setFirstPage(PrintJobSettings root, int? value) =>
+      root.copyWith(firstPage: value);
+
+  static int? _getLastPage(PrintJobSettings root) => root.lastPage;
+
+  static PrintJobSettings _setLastPage(PrintJobSettings root, int? value) =>
+      root.copyWith(lastPage: value);
+
+  static bool? _getHeaderAndFooter(PrintJobSettings root) =>
+      root.headerAndFooter;
+
+  static PrintJobSettings _setHeaderAndFooter(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(headerAndFooter: value);
+
+  static double? _getHeaderHeight(PrintJobSettings root) => root.headerHeight;
+
+  static PrintJobSettings _setHeaderHeight(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(headerHeight: value);
+
+  static double? _getFooterHeight(PrintJobSettings root) => root.footerHeight;
+
+  static PrintJobSettings _setFooterHeight(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(footerHeight: value);
+
+  static int? _getTime(PrintJobSettings root) => root.time;
+
+  static PrintJobSettings _setTime(PrintJobSettings root, int? value) =>
+      root.copyWith(time: value);
+
+  static Object? _getOrientationWire(PrintJobSettings root) =>
+      root.orientationWire;
+
+  static PrintJobSettings _setOrientationWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(orientationWire: value);
+
+  static Object? _getColorModeWire(PrintJobSettings root) => root.colorModeWire;
+
+  static PrintJobSettings _setColorModeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(colorModeWire: value);
+
+  static Object? _getDuplexModeWire(PrintJobSettings root) =>
+      root.duplexModeWire;
+
+  static PrintJobSettings _setDuplexModeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(duplexModeWire: value);
+
+  static Object? _getMediaSizeWire(PrintJobSettings root) => root.mediaSizeWire;
+
+  static PrintJobSettings _setMediaSizeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(mediaSizeWire: value);
+
+  static Object? _getResolutionWire(PrintJobSettings root) =>
+      root.resolutionWire;
+
+  static PrintJobSettings _setResolutionWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(resolutionWire: value);
+
+  static String? _getFaxNumber(PrintJobSettings root) => root.faxNumber;
+
+  static PrintJobSettings _setFaxNumber(PrintJobSettings root, String? value) =>
+      root.copyWith(faxNumber: value);
+
+  static int? _getCopies(PrintJobSettings root) => root.copies;
+
+  static PrintJobSettings _setCopies(PrintJobSettings root, int? value) =>
+      root.copyWith(copies: value);
+
+  static int? _getNumberOfPages(PrintJobSettings root) => root.numberOfPages;
+
+  static PrintJobSettings _setNumberOfPages(
+    PrintJobSettings root,
+    int? value,
+  ) => root.copyWith(numberOfPages: value);
+
+  static bool? _getMustCollate(PrintJobSettings root) => root.mustCollate;
+
+  static PrintJobSettings _setMustCollate(PrintJobSettings root, bool? value) =>
+      root.copyWith(mustCollate: value);
+
+  static String? _getPagesAcross(PrintJobSettings root) => root.pagesAcross;
+
+  static PrintJobSettings _setPagesAcross(
+    PrintJobSettings root,
+    String? value,
+  ) => root.copyWith(pagesAcross: value);
+
+  static String? _getPagesDown(PrintJobSettings root) => root.pagesDown;
+
+  static PrintJobSettings _setPagesDown(PrintJobSettings root, String? value) =>
+      root.copyWith(pagesDown: value);
+
+  static bool? _getShowsPreview(PrintJobSettings root) => root.showsPreview;
+
+  static PrintJobSettings _setShowsPreview(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPreview: value);
+
+  static bool? _getShowsPrintSelection(PrintJobSettings root) =>
+      root.showsPrintSelection;
+
+  static PrintJobSettings _setShowsPrintSelection(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPrintSelection: value);
+
+  static bool? _getShowsPageRange(PrintJobSettings root) => root.showsPageRange;
+
+  static PrintJobSettings _setShowsPageRange(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPageRange: value);
+
+  static bool? _getShowsNumberOfCopies(PrintJobSettings root) =>
+      root.showsNumberOfCopies;
+
+  static PrintJobSettings _setShowsNumberOfCopies(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsNumberOfCopies: value);
+
+  static bool? _getShowsPaperOrientation(PrintJobSettings root) =>
+      root.showsPaperOrientation;
+
+  static PrintJobSettings _setShowsPaperOrientation(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPaperOrientation: value);
+
+  static bool? _getShowsPaperSelectionForLoadedPapers(PrintJobSettings root) =>
+      root.showsPaperSelectionForLoadedPapers;
+
+  static PrintJobSettings _setShowsPaperSelectionForLoadedPapers(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPaperSelectionForLoadedPapers: value);
+
+  static bool? _getShowsPaperSize(PrintJobSettings root) => root.showsPaperSize;
+
+  static PrintJobSettings _setShowsPaperSize(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPaperSize: value);
+
+  static bool? _getShowsScaling(PrintJobSettings root) => root.showsScaling;
+
+  static PrintJobSettings _setShowsScaling(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsScaling: value);
+
+  static bool? _getShowsPageSetupAccessory(PrintJobSettings root) =>
+      root.showsPageSetupAccessory;
+
+  static PrintJobSettings _setShowsPageSetupAccessory(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(showsPageSetupAccessory: value);
+
+  static double? _getScalingFactor(PrintJobSettings root) => root.scalingFactor;
+
+  static PrintJobSettings _setScalingFactor(
+    PrintJobSettings root,
+    double? value,
+  ) => root.copyWith(scalingFactor: value);
+
+  static Object? _getForceRenderingQualityWire(PrintJobSettings root) =>
+      root.forceRenderingQualityWire;
+
+  static PrintJobSettings _setForceRenderingQualityWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(forceRenderingQualityWire: value);
+
+  static bool? _getAnimated(PrintJobSettings root) => root.animated;
+
+  static PrintJobSettings _setAnimated(PrintJobSettings root, bool? value) =>
+      root.copyWith(animated: value);
+
+  static bool? _getCanSpawnSeparateThread(PrintJobSettings root) =>
+      root.canSpawnSeparateThread;
+
+  static PrintJobSettings _setCanSpawnSeparateThread(
+    PrintJobSettings root,
+    bool? value,
+  ) => root.copyWith(canSpawnSeparateThread: value);
+
+  static Object? _getOutputTypeWire(PrintJobSettings root) =>
+      root.outputTypeWire;
+
+  static PrintJobSettings _setOutputTypeWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(outputTypeWire: value);
+
+  static Object? _getPageOrderWire(PrintJobSettings root) => root.pageOrderWire;
+
+  static PrintJobSettings _setPageOrderWire(
+    PrintJobSettings root,
+    Object? value,
+  ) => root.copyWith(pageOrderWire: value);
 }

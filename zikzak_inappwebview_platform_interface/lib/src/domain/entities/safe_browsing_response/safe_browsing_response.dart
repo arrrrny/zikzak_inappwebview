@@ -7,27 +7,26 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'safe_browsing_response.zorphy.dart';
-part 'safe_browsing_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onSafeBrowsingHit] event.
 ///It is used to indicate an action to take when hitting a malicious URL.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $SafeBrowsingResponse {
+abstract interface class _$SafeBrowsingResponseRich {
+  SafeBrowsingResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $SafeBrowsingResponse implements _$SafeBrowsingResponseRich {
+  const $SafeBrowsingResponse({this.report = true});
+
   ///If reporting is enabled, all reports will be sent according to the privacy policy referenced by [PlatformInAppWebViewController.getSafeBrowsingPrivacyPolicyUrl].
-  @JsonKey(defaultValue: true)
-  bool? get report;
+  final bool? report;
 
   ///Indicate the [SafeBrowsingResponseAction] to take when hitting a malicious URL.
-  @JsonKey(
-    defaultValue: SafeBrowsingResponseAction.SHOW_INTERSTITIAL,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  SafeBrowsingResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  SafeBrowsingResponseAction? get action => actionWire == null ? SafeBrowsingResponseAction.SHOW_INTERSTITIAL : _actionFromJson(actionWire);
 }
 
 SafeBrowsingResponseAction? _actionFromJson(Object? value) {
@@ -38,4 +37,3 @@ SafeBrowsingResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(SafeBrowsingResponseAction? action) => action?.index;

@@ -6,18 +6,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../../../web_uri.dart';
 
 part 'js_alert_request.zorphy.dart';
-part 'js_alert_request.g.dart';
 
 ///Class that represents the request of the [PlatformWebViewCreationParams.onJsAlert] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $JsAlertRequest {
-  ///The url of the page requesting the dialog.
-  @JsonKey(fromJson: _urlFromJson, toJson: _urlToJson)
+abstract interface class _$JsAlertRequestRich {
   WebUri? get url;
+}
+
+@ZorphyValue()
+abstract class $JsAlertRequest implements _$JsAlertRequestRich {
+  ///The url of the page requesting the dialog.
+  @ZorphyField(wireName: 'url')
+  Object? get urlWire;
+
+  @override
+  WebUri? get url => _urlFromJson(urlWire);
 
   ///Message to be displayed in the window.
   String? get message;
@@ -29,4 +31,3 @@ abstract class $JsAlertRequest {
 WebUri? _urlFromJson(Object? value) =>
     value == null ? null : WebUri(value as String);
 
-Object? _urlToJson(WebUri? value) => value?.toString();

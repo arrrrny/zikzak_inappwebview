@@ -34,8 +34,8 @@ void withPlatform(TargetPlatform platform, void Function() fn) {
 void main() {
   group('NavigationAction', () {
     test('constructor requires request + isForMainFrame, optional rest', () {
-      final action = NavigationAction(
-        request: URLRequest(url: WebUri('https://example.com')),
+      final action = NavigationAction.fromTrusted(
+        requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
         isForMainFrame: true,
       );
       expect(action.request.url.toString(), 'https://example.com');
@@ -48,11 +48,11 @@ void main() {
       'toJson emits nested request map + platform-native navigationType',
       () {
         withPlatform(TargetPlatform.iOS, () {
-          final action = NavigationAction(
-            request: URLRequest(url: WebUri('https://example.com')),
+          final action = NavigationAction.fromTrusted(
+            requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
             isForMainFrame: true,
-            navigationType: NavigationType.LINK_ACTIVATED,
-            sourceFrame: FrameInfo(isMainFrame: true),
+            navigationTypeWire: NavigationType.LINK_ACTIVATED,
+            sourceFrameWire:  FrameInfo.fromTrusted(isMainFrame: true).toWire(),
           );
           final map = action.toJson();
           expect(map['isForMainFrame'], true);
@@ -67,11 +67,11 @@ void main() {
 
     test('fromJson round-trips with platform-native navigationType', () {
       withPlatform(TargetPlatform.macOS, () {
-        final action = NavigationAction.fromJson({
+        final action = NavigationAction.fromWire({
           'request': {'url': 'https://example.com'},
           'isForMainFrame': true,
           'navigationType': 4, // WKNavigationType.formResubmitted
-        });
+        }).getOrThrow();
         expect(action.request.url.toString(), 'https://example.com');
         expect(action.navigationType, NavigationType.FORM_RESUBMITTED);
         expect(action.sourceFrame, isNull);
@@ -80,18 +80,18 @@ void main() {
 
     test('navigationType wire is null on Android (no native value)', () {
       withPlatform(TargetPlatform.android, () {
-        final action = NavigationAction(
-          request: URLRequest(url: WebUri('https://example.com')),
+        final action = NavigationAction.fromTrusted(
+          requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
           isForMainFrame: true,
-          navigationType: NavigationType.RELOAD,
+          navigationTypeWire: NavigationType.RELOAD,
         );
         expect(action.toJson()['navigationType'], isNull);
       });
     });
 
     test('copyWith is available (zorphy addition)', () {
-      final action = NavigationAction(
-        request: URLRequest(url: WebUri('https://example.com')),
+      final action = NavigationAction.fromTrusted(
+        requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
         isForMainFrame: true,
       );
       final changed = action.copyWith(isForMainFrame: false);
@@ -104,14 +104,14 @@ void main() {
     test(
       'toJson emits WebUri as string + non-sequential service-type wire',
       () {
-        final request = URLRequest(
-          url: WebUri('https://example.com'),
+        final request = URLRequest.fromTrusted(
+          urlWire:  WebUri('https://example.com').toString(),
           method: 'GET',
-          headers: {'X-Test': '1'},
-          body: Uint8List.fromList([1, 2, 3]),
-          cachePolicy: URLRequestCachePolicy.RELOAD_IGNORING_LOCAL_CACHE_DATA,
-          networkServiceType: URLRequestNetworkServiceType.VIDEO,
-          attribution: URLRequestAttribution.DEVELOPER,
+          headersWire:  {'X-Test': '1'},
+          bodyWire:  Uint8List.fromList([1, 2, 3]),
+          cachePolicyWire:  URLRequestCachePolicy.RELOAD_IGNORING_LOCAL_CACHE_DATA.index,
+          networkServiceTypeWire: URLRequestNetworkServiceType.VIDEO,
+          attributionWire:  URLRequestAttribution.DEVELOPER.index,
         );
         final map = request.toJson();
         expect(map['url'], 'https://example.com');
@@ -124,7 +124,7 @@ void main() {
     );
 
     test('fromJson round-trips body/headers/WebUri/enums', () {
-      final request = URLRequest.fromJson({
+      final request = URLRequest.fromWire({
         'url': 'https://example.com',
         'headers': {'X-Test': '1'},
         'body': [4, 5],
@@ -132,7 +132,7 @@ void main() {
         'networkServiceType': 11,
         'attribution': 1,
         'mainDocumentURL': 'https://main.example.com',
-      });
+      }).getOrThrow();
       expect(request.url.toString(), 'https://example.com');
       expect(request.headers, {'X-Test': '1'});
       expect(request.body, [4, 5]);
@@ -149,26 +149,26 @@ void main() {
     });
 
     test('fromJson tolerates missing keys and unknown wire values', () {
-      final request = URLRequest.fromJson(const {});
+      final request = URLRequest.fromWire(const {}).getOrThrow();
       expect(request.url, isNull);
       expect(request.cachePolicy, isNull);
       expect(request.networkServiceType, isNull);
 
-      final bad = URLRequest.fromJson({'networkServiceType': 999});
+      final bad = URLRequest.fromWire({'networkServiceType': 999}).getOrThrow();
       expect(bad.networkServiceType, isNull);
     });
   });
 
   group('NavigationResponse + URLResponse', () {
     test('nested URLResponse wire + round-trip', () {
-      final response = NavigationResponse(
-        response: URLResponse(
-          url: WebUri('https://example.com'),
+      final response = NavigationResponse.fromTrusted(
+        responseWire:  URLResponse.fromTrusted(
+          urlWire:  WebUri('https://example.com').toString(),
           expectedContentLength: 100,
           mimeType: 'text/html',
-          headers: {'X-Test': '1'},
+          headersWire:  {'X-Test': '1'},
           statusCode: 200,
-        ),
+        ).toWire(),
         isForMainFrame: true,
         canShowMIMEType: true,
       );
@@ -177,7 +177,7 @@ void main() {
       expect((map['response'] as Map)['expectedContentLength'], 100);
       expect((map['response'] as Map)['statusCode'], 200);
 
-      final restored = NavigationResponse.fromJson(map);
+      final restored = NavigationResponse.fromWire(map).getOrThrow();
       expect(restored.response!.url.toString(), 'https://example.com');
       expect(restored.response!.mimeType, 'text/html');
       expect(restored.isForMainFrame, isTrue);
@@ -186,20 +186,20 @@ void main() {
 
   group('FrameInfo + SecurityOrigin', () {
     test('nested SecurityOrigin + URLRequest round-trip', () {
-      final frame = FrameInfo(
+      final frame = FrameInfo.fromTrusted(
         isMainFrame: true,
-        request: URLRequest(url: WebUri('https://example.com')),
-        securityOrigin: SecurityOrigin(
+        requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
+        securityOriginWire:  SecurityOrigin.fromTrusted(
           host: 'example.com',
           port: 443,
           protocol: 'https',
-        ),
+        ).toWire(),
       );
       final map = frame.toJson();
       expect((map['securityOrigin'] as Map)['host'], 'example.com');
       expect((map['request'] as Map)['url'], 'https://example.com');
 
-      final restored = FrameInfo.fromJson(map);
+      final restored = FrameInfo.fromWire(map).getOrThrow();
       expect(restored.securityOrigin!.protocol, 'https');
       expect(restored.request!.url.toString(), 'https://example.com');
     });
@@ -208,12 +208,12 @@ void main() {
   group('CreateWindowAction (extends NavigationAction, flattened)', () {
     test('flattened super-fields on the wire + round-trip', () {
       withPlatform(TargetPlatform.iOS, () {
-        final action = CreateWindowAction(
+        final action = CreateWindowAction.fromTrusted(
           windowId: 7,
-          windowFeatures: WindowFeatures(width: 640, height: 480),
-          request: URLRequest(url: WebUri('https://example.com')),
+          windowFeaturesWire:  WindowFeatures.fromTrusted(width: 640, height: 480).toWire(),
+          requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
           isForMainFrame: true,
-          navigationType: NavigationType.RELOAD,
+          navigationTypeWire: NavigationType.RELOAD,
         );
         final map = action.toJson();
         expect(map['windowId'], 7);
@@ -221,7 +221,7 @@ void main() {
         expect((map['request'] as Map)['url'], 'https://example.com');
         expect(map['navigationType'], 3); // WKNavigationType.reload
 
-        final restored = CreateWindowAction.fromJson(map);
+        final restored = CreateWindowAction.fromWire(map).getOrThrow();
         expect(restored.windowId, 7);
         expect(restored.windowFeatures!.height, 480);
         expect(restored.request.url.toString(), 'https://example.com');
@@ -232,22 +232,22 @@ void main() {
 
   group('LoginRequest + enums', () {
     test('LoginRequest round-trip', () {
-      final login = LoginRequest(realm: 'realm', account: 'account', args: '');
+      final login = LoginRequest.fromTrusted(realm: 'realm', account: 'account', args: '');
       final map = login.toJson();
       expect(map['realm'], 'realm');
       expect(map['account'], 'account');
-      final restored = LoginRequest.fromJson(map);
+      final restored = LoginRequest.fromWire(map).getOrThrow();
       expect(restored.realm, 'realm');
       expect(restored.args, '');
     });
 
     test('NavigationType string wire still round-trips (name-based)', () {
       withPlatform(TargetPlatform.android, () {
-        final action = NavigationAction.fromJson({
+        final action = NavigationAction.fromWire({
           'request': {'url': 'https://example.com'},
           'isForMainFrame': true,
           'navigationType': 'LINK_ACTIVATED',
-        });
+        }).getOrThrow();
         expect(action.navigationType, NavigationType.LINK_ACTIVATED);
       });
     });

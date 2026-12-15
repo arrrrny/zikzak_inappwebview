@@ -6,38 +6,34 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'js_confirm_response.zorphy.dart';
-part 'js_confirm_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onJsConfirm] event to control a JavaScript confirm dialog.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $JsConfirmResponse {
+abstract interface class _$JsConfirmResponseRich {
+  JsConfirmResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $JsConfirmResponse implements _$JsConfirmResponseRich {
+  const $JsConfirmResponse({this.message = '', this.confirmButtonTitle = '', this.cancelButtonTitle = '', this.handledByClient = false});
+
   ///Message to be displayed in the window.
-  @JsonKey(defaultValue: '')
-  String get message;
+  final String message;
 
   ///Title of the confirm button.
-  @JsonKey(defaultValue: '')
-  String get confirmButtonTitle;
+  final String confirmButtonTitle;
 
   ///Title of the cancel button.
-  @JsonKey(defaultValue: '')
-  String get cancelButtonTitle;
+  final String cancelButtonTitle;
 
   ///Whether the client will handle the confirm dialog.
-  @JsonKey(defaultValue: false)
-  bool get handledByClient;
+  final bool handledByClient;
 
   ///Action used to confirm that the user hit confirm or cancel button.
-  @JsonKey(
-    defaultValue: JsConfirmResponseAction.CANCEL,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  JsConfirmResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  JsConfirmResponseAction? get action => actionWire == null ? JsConfirmResponseAction.CANCEL : _actionFromJson(actionWire);
 }
 
 JsConfirmResponseAction? _actionFromJson(Object? value) {
@@ -48,4 +44,3 @@ JsConfirmResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(JsConfirmResponseAction? action) => action?.index;

@@ -1,30 +1,34 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'url_protection_space.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class URLProtectionSpace {
-  URLProtectionSpace({
-    required String this.host,
-    String? this.protocol,
-    String? this.realm,
-    int? this.port,
-    SslCertificate? this.sslCertificate,
-    SslError? this.sslError,
-    URLProtectionSpaceAuthenticationMethod? this.authenticationMethod,
-    List<X509Certificate>? this.distinguishedNames,
-    URLProtectionSpaceProxyType? this.proxyType,
-    bool? this.receivesCredentialSecurely,
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
+
+final class URLProtectionSpace
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$URLProtectionSpaceRich {
+  const URLProtectionSpace.fromTrusted({
+    required this.host,
+    this.protocol,
+    this.realm,
+    this.port,
+    this.sslCertificateWire,
+    this.sslErrorWire,
+    this.authenticationMethodWire,
+    this.distinguishedNamesWire,
+    this.proxyTypeWire,
+    this.receivesCredentialSecurely,
   });
-
-  factory URLProtectionSpace.fromJson(Map<String, dynamic> json) =>
-      _$URLProtectionSpaceFromJson(json);
 
   final String host;
 
@@ -34,711 +38,837 @@ class URLProtectionSpace {
 
   final int? port;
 
-  @JsonKey(toJson: _sslCertificateToJson, fromJson: _sslCertificateFromJson)
-  final SslCertificate? sslCertificate;
+  final Object? sslCertificateWire;
 
-  @JsonKey(toJson: _sslErrorToJson, fromJson: _sslErrorFromJson)
-  final SslError? sslError;
+  final Object? sslErrorWire;
 
-  @JsonKey(
-    toJson: _authenticationMethodToJson,
-    fromJson: _authenticationMethodFromJson,
-  )
-  final URLProtectionSpaceAuthenticationMethod? authenticationMethod;
+  final Object? authenticationMethodWire;
 
-  @JsonKey(
-    toJson: _distinguishedNamesToJson,
-    fromJson: _distinguishedNamesFromJson,
-  )
-  final List<X509Certificate>? distinguishedNames;
+  final Object? distinguishedNamesWire;
 
-  @JsonKey(toJson: _proxyTypeToJson, fromJson: _proxyTypeFromJson)
-  final URLProtectionSpaceProxyType? proxyType;
+  final Object? proxyTypeWire;
 
   final bool? receivesCredentialSecurely;
 
-  URLProtectionSpace copyWith({
-    String? host,
-    String? protocol,
-    String? realm,
-    int? port,
-    SslCertificate? sslCertificate,
-    SslError? sslError,
-    URLProtectionSpaceAuthenticationMethod? authenticationMethod,
-    List<X509Certificate>? distinguishedNames,
-    URLProtectionSpaceProxyType? proxyType,
-    bool? receivesCredentialSecurely,
-  }) {
-    return URLProtectionSpace(
-      host: host ?? this.host,
-      protocol: protocol ?? this.protocol,
-      realm: realm ?? this.realm,
-      port: port ?? this.port,
-      sslCertificate: sslCertificate ?? this.sslCertificate,
-      sslError: sslError ?? this.sslError,
-      authenticationMethod: authenticationMethod ?? this.authenticationMethod,
-      distinguishedNames: distinguishedNames ?? this.distinguishedNames,
-      proxyType: proxyType ?? this.proxyType,
-      receivesCredentialSecurely:
-          receivesCredentialSecurely ?? this.receivesCredentialSecurely,
-    );
-  }
+  static const URLProtectionSpaceLenses lenses = URLProtectionSpaceLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  URLProtectionSpace copyWithField<T>(
-    Field<URLProtectionSpace, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'host':
-        return copyWith(host: value as String);
-      case 'protocol':
-        return copyWith(protocol: value as String?);
-      case 'realm':
-        return copyWith(realm: value as String?);
-      case 'port':
-        return copyWith(port: value as int?);
-      case 'sslCertificate':
-        return copyWith(sslCertificate: value as SslCertificate?);
-      case 'sslError':
-        return copyWith(sslError: value as SslError?);
-      case 'authenticationMethod':
-        return copyWith(
-          authenticationMethod:
-              value as URLProtectionSpaceAuthenticationMethod?,
-        );
-      case 'distinguishedNames':
-        return copyWith(distinguishedNames: value as List<X509Certificate>?);
-      case 'proxyType':
-        return copyWith(proxyType: value as URLProtectionSpaceProxyType?);
-      case 'receivesCredentialSecurely':
-        return copyWith(receivesCredentialSecurely: value as bool?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'URLProtectionSpace has no settable field with this name',
-        );
-    }
-  }
+  static const String hostPointer = '/host';
 
-  URLProtectionSpace copyWithURLProtectionSpace({
-    String? host,
-    String? protocol,
-    String? realm,
-    int? port,
-    SslCertificate? sslCertificate,
-    SslError? sslError,
-    URLProtectionSpaceAuthenticationMethod? authenticationMethod,
-    List<X509Certificate>? distinguishedNames,
-    URLProtectionSpaceProxyType? proxyType,
-    bool? receivesCredentialSecurely,
-  }) {
-    return copyWith(
-      host: host,
-      protocol: protocol,
-      realm: realm,
-      port: port,
-      sslCertificate: sslCertificate,
-      sslError: sslError,
-      authenticationMethod: authenticationMethod,
-      distinguishedNames: distinguishedNames,
-      proxyType: proxyType,
-      receivesCredentialSecurely: receivesCredentialSecurely,
-    );
-  }
+  static const String protocolPointer = '/protocol';
 
-  URLProtectionSpace patchWithURLProtectionSpace([
-    URLProtectionSpacePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? URLProtectionSpacePatch();
-    final _patchMap = _patcher.patchMap;
-    return URLProtectionSpace(
-      host: _patchMap.containsKey(URLProtectionSpace$.host)
-          ? ((_patchMap[URLProtectionSpace$.host] is Function)
-                    ? _patchMap[URLProtectionSpace$.host](this.host)
-                    : (_patchMap[URLProtectionSpace$.host] is Patch)
-                    ? _patchMap[URLProtectionSpace$.host].applyTo(this.host)
-                    : _patchMap[URLProtectionSpace$.host])
-                as String
-          : this.host,
-      protocol: _patchMap.containsKey(URLProtectionSpace$.protocol)
-          ? ((_patchMap[URLProtectionSpace$.protocol] is Function)
-                    ? _patchMap[URLProtectionSpace$.protocol](this.protocol)
-                    : (_patchMap[URLProtectionSpace$.protocol] is Patch)
-                    ? _patchMap[URLProtectionSpace$.protocol].applyTo(
-                        this.protocol,
-                      )
-                    : _patchMap[URLProtectionSpace$.protocol])
-                as String?
-          : this.protocol,
-      realm: _patchMap.containsKey(URLProtectionSpace$.realm)
-          ? ((_patchMap[URLProtectionSpace$.realm] is Function)
-                    ? _patchMap[URLProtectionSpace$.realm](this.realm)
-                    : (_patchMap[URLProtectionSpace$.realm] is Patch)
-                    ? _patchMap[URLProtectionSpace$.realm].applyTo(this.realm)
-                    : _patchMap[URLProtectionSpace$.realm])
-                as String?
-          : this.realm,
-      port: _patchMap.containsKey(URLProtectionSpace$.port)
-          ? ((_patchMap[URLProtectionSpace$.port] is Function)
-                    ? _patchMap[URLProtectionSpace$.port](this.port)
-                    : (_patchMap[URLProtectionSpace$.port] is Patch)
-                    ? _patchMap[URLProtectionSpace$.port].applyTo(this.port)
-                    : _patchMap[URLProtectionSpace$.port])
-                as int?
-          : this.port,
-      sslCertificate: _patchMap.containsKey(URLProtectionSpace$.sslCertificate)
-          ? ((_patchMap[URLProtectionSpace$.sslCertificate] is Function)
-                    ? _patchMap[URLProtectionSpace$.sslCertificate](
-                        this.sslCertificate,
-                      )
-                    : (_patchMap[URLProtectionSpace$.sslCertificate] is Patch)
-                    ? _patchMap[URLProtectionSpace$.sslCertificate].applyTo(
-                        this.sslCertificate,
-                      )
-                    : _patchMap[URLProtectionSpace$.sslCertificate])
-                as SslCertificate?
-          : this.sslCertificate,
-      sslError: _patchMap.containsKey(URLProtectionSpace$.sslError)
-          ? ((_patchMap[URLProtectionSpace$.sslError] is Function)
-                    ? _patchMap[URLProtectionSpace$.sslError](this.sslError)
-                    : (_patchMap[URLProtectionSpace$.sslError] is Patch)
-                    ? _patchMap[URLProtectionSpace$.sslError].applyTo(
-                        this.sslError,
-                      )
-                    : _patchMap[URLProtectionSpace$.sslError])
-                as SslError?
-          : this.sslError,
-      authenticationMethod:
-          _patchMap.containsKey(URLProtectionSpace$.authenticationMethod)
-          ? ((_patchMap[URLProtectionSpace$.authenticationMethod] is Function)
-                    ? _patchMap[URLProtectionSpace$.authenticationMethod](
-                        this.authenticationMethod,
-                      )
-                    : (_patchMap[URLProtectionSpace$.authenticationMethod]
-                          is Patch)
-                    ? _patchMap[URLProtectionSpace$.authenticationMethod]
-                          .applyTo(this.authenticationMethod)
-                    : _patchMap[URLProtectionSpace$.authenticationMethod])
-                as URLProtectionSpaceAuthenticationMethod?
-          : this.authenticationMethod,
-      distinguishedNames:
-          _patchMap.containsKey(URLProtectionSpace$.distinguishedNames)
-          ? ((_patchMap[URLProtectionSpace$.distinguishedNames] is Function)
-                    ? _patchMap[URLProtectionSpace$.distinguishedNames](
-                        this.distinguishedNames,
-                      )
-                    : (_patchMap[URLProtectionSpace$.distinguishedNames]
-                          is Patch)
-                    ? _patchMap[URLProtectionSpace$.distinguishedNames].applyTo(
-                        this.distinguishedNames,
-                      )
-                    : _patchMap[URLProtectionSpace$.distinguishedNames])
-                as List<X509Certificate>?
-          : this.distinguishedNames,
-      proxyType: _patchMap.containsKey(URLProtectionSpace$.proxyType)
-          ? ((_patchMap[URLProtectionSpace$.proxyType] is Function)
-                    ? _patchMap[URLProtectionSpace$.proxyType](this.proxyType)
-                    : (_patchMap[URLProtectionSpace$.proxyType] is Patch)
-                    ? _patchMap[URLProtectionSpace$.proxyType].applyTo(
-                        this.proxyType,
-                      )
-                    : _patchMap[URLProtectionSpace$.proxyType])
-                as URLProtectionSpaceProxyType?
-          : this.proxyType,
-      receivesCredentialSecurely:
-          _patchMap.containsKey(URLProtectionSpace$.receivesCredentialSecurely)
-          ? ((_patchMap[URLProtectionSpace$.receivesCredentialSecurely]
-                        is Function)
-                    ? _patchMap[URLProtectionSpace$.receivesCredentialSecurely](
-                        this.receivesCredentialSecurely,
-                      )
-                    : (_patchMap[URLProtectionSpace$.receivesCredentialSecurely]
-                          is Patch)
-                    ? _patchMap[URLProtectionSpace$.receivesCredentialSecurely]
-                          .applyTo(this.receivesCredentialSecurely)
-                    : _patchMap[URLProtectionSpace$.receivesCredentialSecurely])
-                as bool?
-          : this.receivesCredentialSecurely,
-    );
-  }
+  static const String realmPointer = '/realm';
+
+  static const String portPointer = '/port';
+
+  static const String sslCertificateWirePointer = '/sslCertificate';
+
+  static const String sslErrorWirePointer = '/sslError';
+
+  static const String authenticationMethodWirePointer = '/authenticationMethod';
+
+  static const String distinguishedNamesWirePointer = '/distinguishedNames';
+
+  static const String proxyTypeWirePointer = '/proxyType';
+
+  static const String receivesCredentialSecurelyPointer =
+      '/receivesCredentialSecurely';
+
+  URLProtectionSpaceCopyWith get copyWith => _URLProtectionSpaceCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is URLProtectionSpace &&
-        host == other.host &&
-        protocol == other.protocol &&
-        realm == other.realm &&
-        port == other.port &&
-        sslCertificate == other.sslCertificate &&
-        sslError == other.sslError &&
-        authenticationMethod == other.authenticationMethod &&
-        distinguishedNames == other.distinguishedNames &&
-        proxyType == other.proxyType &&
-        receivesCredentialSecurely == other.receivesCredentialSecurely;
+        this.host == other.host &&
+        this.protocol == other.protocol &&
+        this.realm == other.realm &&
+        this.port == other.port &&
+        this.sslCertificateWire == other.sslCertificateWire &&
+        this.sslErrorWire == other.sslErrorWire &&
+        this.authenticationMethodWire == other.authenticationMethodWire &&
+        this.distinguishedNamesWire == other.distinguishedNamesWire &&
+        this.proxyTypeWire == other.proxyTypeWire &&
+        this.receivesCredentialSecurely == other.receivesCredentialSecurely;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.host,
-      this.protocol,
-      this.realm,
-      this.port,
-      this.sslCertificate,
-      this.sslError,
-      this.authenticationMethod,
-      this.distinguishedNames,
-      this.proxyType,
-      this.receivesCredentialSecurely,
+  int get hashCode => Object.hashAll([
+    host,
+    protocol,
+    realm,
+    port,
+    sslCertificateWire,
+    sslErrorWire,
+    authenticationMethodWire,
+    distinguishedNamesWire,
+    proxyTypeWire,
+    receivesCredentialSecurely,
+  ]);
+
+  @override
+  String toString() =>
+      'URLProtectionSpace(host: ${host}, protocol: ${protocol}, realm: ${realm}, port: ${port}, sslCertificateWire: ${sslCertificateWire}, sslErrorWire: ${sslErrorWire}, authenticationMethodWire: ${authenticationMethodWire}, distinguishedNamesWire: ${distinguishedNamesWire}, proxyTypeWire: ${proxyTypeWire}, receivesCredentialSecurely: ${receivesCredentialSecurely})';
+
+  SslCertificate? get sslCertificate =>
+      _sslCertificateFromJson(sslCertificateWire);
+
+  SslError? get sslError => _sslErrorFromJson(sslErrorWire);
+
+  URLProtectionSpaceAuthenticationMethod? get authenticationMethod =>
+      _authenticationMethodFromJson(authenticationMethodWire);
+
+  List<X509Certificate>? get distinguishedNames =>
+      _distinguishedNamesFromJson(distinguishedNamesWire);
+
+  URLProtectionSpaceProxyType? get proxyType =>
+      _proxyTypeFromJson(proxyTypeWire);
+
+  static ZorphyBoundaryResult<URLProtectionSpace> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<URLProtectionSpace>(
+        targetType: 'URLProtectionSpace',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'host',
+          'protocol',
+          'realm',
+          'port',
+          'sslCertificate',
+          'sslError',
+          'authenticationMethod',
+          'distinguishedNames',
+          'proxyType',
+          'receivesCredentialSecurely',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_host = rawMap['host'];
+    final String? _host = _boundaryAs<String>(
+      raw_host,
+      hostPointer,
+      violations,
+    );
+    final Object? raw_protocol = rawMap['protocol'];
+    String? _protocol;
+    if (raw_protocol != null) {
+      _protocol = _boundaryAs<String>(
+        raw_protocol,
+        protocolPointer,
+        violations,
+      );
+    }
+    final Object? raw_realm = rawMap['realm'];
+    String? _realm;
+    if (raw_realm != null) {
+      _realm = _boundaryAs<String>(raw_realm, realmPointer, violations);
+    }
+    final Object? raw_port = rawMap['port'];
+    int? _port;
+    if (raw_port != null) {
+      _port = _boundaryAs<int>(raw_port, portPointer, violations);
+    }
+    final Object? raw_sslCertificateWire = rawMap['sslCertificate'];
+    Object? _sslCertificateWire;
+    if (raw_sslCertificateWire != null) {
+      _sslCertificateWire = _boundaryAs<Object>(
+        raw_sslCertificateWire,
+        sslCertificateWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_sslErrorWire = rawMap['sslError'];
+    Object? _sslErrorWire;
+    if (raw_sslErrorWire != null) {
+      _sslErrorWire = _boundaryAs<Object>(
+        raw_sslErrorWire,
+        sslErrorWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_authenticationMethodWire = rawMap['authenticationMethod'];
+    Object? _authenticationMethodWire;
+    if (raw_authenticationMethodWire != null) {
+      _authenticationMethodWire = _boundaryAs<Object>(
+        raw_authenticationMethodWire,
+        authenticationMethodWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_distinguishedNamesWire = rawMap['distinguishedNames'];
+    Object? _distinguishedNamesWire;
+    if (raw_distinguishedNamesWire != null) {
+      _distinguishedNamesWire = _boundaryAs<Object>(
+        raw_distinguishedNamesWire,
+        distinguishedNamesWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_proxyTypeWire = rawMap['proxyType'];
+    Object? _proxyTypeWire;
+    if (raw_proxyTypeWire != null) {
+      _proxyTypeWire = _boundaryAs<Object>(
+        raw_proxyTypeWire,
+        proxyTypeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_receivesCredentialSecurely =
+        rawMap['receivesCredentialSecurely'];
+    bool? _receivesCredentialSecurely;
+    if (raw_receivesCredentialSecurely != null) {
+      _receivesCredentialSecurely = _boundaryAs<bool>(
+        raw_receivesCredentialSecurely,
+        receivesCredentialSecurelyPointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<URLProtectionSpace>(
+        targetType: 'URLProtectionSpace',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<URLProtectionSpace>(
+      URLProtectionSpace.fromTrusted(
+        host: _host!,
+        protocol: _protocol,
+        realm: _realm,
+        port: _port,
+        sslCertificateWire: _sslCertificateWire,
+        sslErrorWire: _sslErrorWire,
+        authenticationMethodWire: _authenticationMethodWire,
+        distinguishedNamesWire: _distinguishedNamesWire,
+        proxyTypeWire: _proxyTypeWire,
+        receivesCredentialSecurely: _receivesCredentialSecurely,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'URLProtectionSpace(' +
-        'host: ${host}' +
-        ', ' +
-        'protocol: ${protocol}' +
-        ', ' +
-        'realm: ${realm}' +
-        ', ' +
-        'port: ${port}' +
-        ', ' +
-        'sslCertificate: ${sslCertificate}' +
-        ', ' +
-        'sslError: ${sslError}' +
-        ', ' +
-        'authenticationMethod: ${authenticationMethod}' +
-        ', ' +
-        'distinguishedNames: ${distinguishedNames}' +
-        ', ' +
-        'proxyType: ${proxyType}' +
-        ', ' +
-        'receivesCredentialSecurely: ${receivesCredentialSecurely})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$URLProtectionSpaceToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding URLProtectionSpace',
+      );
     }
-    return json;
-  }
-}
-
-extension URLProtectionSpacePropertyHelpers on URLProtectionSpace {
-  bool get hasHost {
-    return this.host.isNotEmpty;
-  }
-
-  bool get noHost {
-    return this.host.isEmpty;
-  }
-
-  bool get hasProtocol {
-    return this.protocol?.isNotEmpty == true;
-  }
-
-  bool get noProtocol {
-    return this.protocol?.isEmpty ?? true;
-  }
-
-  String get protocolRequired {
-    return this.protocol ??
-        (throw StateError('protocol is required but was null'));
-  }
-
-  bool get hasRealm {
-    return this.realm?.isNotEmpty == true;
-  }
-
-  bool get noRealm {
-    return this.realm?.isEmpty ?? true;
-  }
-
-  String get realmRequired {
-    return this.realm ?? (throw StateError('realm is required but was null'));
-  }
-
-  bool get hasPort {
-    return this.port != null;
-  }
-
-  bool get noPort {
-    return this.port == null;
+    final map = <String, Object?>{};
+    map['host'] = this.host;
+    final _protocol = this.protocol;
+    if (_protocol != null) {
+      map['protocol'] = _protocol;
+    }
+    final _realm = this.realm;
+    if (_realm != null) {
+      map['realm'] = _realm;
+    }
+    final _port = this.port;
+    if (_port != null) {
+      map['port'] = _port;
+    }
+    final _sslCertificateWire = this.sslCertificateWire;
+    if (_sslCertificateWire != null) {
+      map['sslCertificate'] = _sslCertificateWire;
+    }
+    final _sslErrorWire = this.sslErrorWire;
+    if (_sslErrorWire != null) {
+      map['sslError'] = _sslErrorWire;
+    }
+    final _authenticationMethodWire = this.authenticationMethodWire;
+    if (_authenticationMethodWire != null) {
+      map['authenticationMethod'] = _authenticationMethodWire;
+    }
+    final _distinguishedNamesWire = this.distinguishedNamesWire;
+    if (_distinguishedNamesWire != null) {
+      map['distinguishedNames'] = _distinguishedNamesWire;
+    }
+    final _proxyTypeWire = this.proxyTypeWire;
+    if (_proxyTypeWire != null) {
+      map['proxyType'] = _proxyTypeWire;
+    }
+    final _receivesCredentialSecurely = this.receivesCredentialSecurely;
+    if (_receivesCredentialSecurely != null) {
+      map['receivesCredentialSecurely'] = _receivesCredentialSecurely;
+    }
+    return map;
   }
 
-  int get portRequired {
-    return this.port ?? (throw StateError('port is required but was null'));
+  static ZorphyBoundaryResult<URLProtectionSpace> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return URLProtectionSpace.fromWire(json);
   }
 
-  bool get hasSslCertificate {
-    return this.sslCertificate != null;
-  }
-
-  bool get noSslCertificate {
-    return this.sslCertificate == null;
-  }
-
-  SslCertificate get sslCertificateRequired {
-    return this.sslCertificate ??
-        (throw StateError('sslCertificate is required but was null'));
-  }
-
-  bool get hasSslError {
-    return this.sslError != null;
-  }
-
-  bool get noSslError {
-    return this.sslError == null;
-  }
-
-  SslError get sslErrorRequired {
-    return this.sslError ??
-        (throw StateError('sslError is required but was null'));
-  }
-
-  bool get hasAuthenticationMethod {
-    return this.authenticationMethod != null;
-  }
-
-  bool get noAuthenticationMethod {
-    return this.authenticationMethod == null;
-  }
-
-  URLProtectionSpaceAuthenticationMethod get authenticationMethodRequired {
-    return this.authenticationMethod ??
-        (throw StateError('authenticationMethod is required but was null'));
-  }
-
-  bool
-  get isAuthenticationMethodNSURL_AUTHENTICATION_METHOD_CLIENT_CERTIFICATE {
-    return this.authenticationMethod ==
-        URLProtectionSpaceAuthenticationMethod
-            .NSURL_AUTHENTICATION_METHOD_CLIENT_CERTIFICATE;
-  }
-
-  bool get isAuthenticationMethodNSURL_AUTHENTICATION_METHOD_NEGOTIATE {
-    return this.authenticationMethod ==
-        URLProtectionSpaceAuthenticationMethod
-            .NSURL_AUTHENTICATION_METHOD_NEGOTIATE;
-  }
-
-  bool get isAuthenticationMethodNSURL_AUTHENTICATION_METHOD_NTLM {
-    return this.authenticationMethod ==
-        URLProtectionSpaceAuthenticationMethod.NSURL_AUTHENTICATION_METHOD_NTLM;
-  }
-
-  bool get isAuthenticationMethodNSURL_AUTHENTICATION_METHOD_SERVER_TRUST {
-    return this.authenticationMethod ==
-        URLProtectionSpaceAuthenticationMethod
-            .NSURL_AUTHENTICATION_METHOD_SERVER_TRUST;
-  }
-
-  List<X509Certificate> get distinguishedNamesRequired {
-    return this.distinguishedNames ??
-        (throw StateError('distinguishedNames is required but was null'));
-  }
-
-  bool get hasDistinguishedNames {
-    return this.distinguishedNames?.isNotEmpty ?? false;
-  }
-
-  bool get noDistinguishedNames {
-    return this.distinguishedNames?.isEmpty ?? true;
-  }
-
-  bool get hasProxyType {
-    return this.proxyType != null;
-  }
-
-  bool get noProxyType {
-    return this.proxyType == null;
-  }
-
-  URLProtectionSpaceProxyType get proxyTypeRequired {
-    return this.proxyType ??
-        (throw StateError('proxyType is required but was null'));
-  }
-
-  bool get isProxyTypeURL_PROTECTION_SPACE_HTTP_PROXY {
-    return this.proxyType ==
-        URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_HTTP_PROXY;
-  }
-
-  bool get isProxyTypeURL_PROTECTION_SPACE_HTTPS_PROXY {
-    return this.proxyType ==
-        URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_HTTPS_PROXY;
-  }
-
-  bool get isProxyTypeURL_PROTECTION_SPACE_FTP_PROXY {
-    return this.proxyType ==
-        URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_FTP_PROXY;
-  }
-
-  bool get isProxyTypeURL_PROTECTION_SPACE_SOCKS_PROXY {
-    return this.proxyType ==
-        URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_SOCKS_PROXY;
-  }
-
-  bool get hasReceivesCredentialSecurely {
-    return this.receivesCredentialSecurely != null;
-  }
-
-  bool get noReceivesCredentialSecurely {
-    return this.receivesCredentialSecurely == null;
-  }
-
-  bool get receivesCredentialSecurelyRequired {
-    return this.receivesCredentialSecurely ??
-        (throw StateError(
-          'receivesCredentialSecurely is required but was null',
-        ));
-  }
-}
-
-extension URLProtectionSpaceSerialization on URLProtectionSpace {
   Map<String, dynamic> toJson() {
-    return _$URLProtectionSpaceToJson(this);
-  }
-}
-
-enum URLProtectionSpace$ {
-  host,
-  protocol,
-  realm,
-  port,
-  sslCertificate,
-  sslError,
-  authenticationMethod,
-  distinguishedNames,
-  proxyType,
-  receivesCredentialSecurely,
-}
-
-class URLProtectionSpacePatch
-    extends PatchBase<URLProtectionSpace, URLProtectionSpace$> {
-  URLProtectionSpace applyTo(URLProtectionSpace entity) {
-    return entity.patchWithURLProtectionSpace(this);
+    return toWire();
   }
 
-  URLProtectionSpacePatch withHost(String? value) {
-    patchMap[URLProtectionSpace$.host] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withProtocol(String? value) {
-    patchMap[URLProtectionSpace$.protocol] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withRealm(String? value) {
-    patchMap[URLProtectionSpace$.realm] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withPort(int? value) {
-    patchMap[URLProtectionSpace$.port] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withSslCertificate(SslCertificate? value) {
-    patchMap[URLProtectionSpace$.sslCertificate] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withSslError(SslError? value) {
-    patchMap[URLProtectionSpace$.sslError] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withSslErrorPatch(SslErrorPatch patch) {
-    patchMap[URLProtectionSpace$.sslError] = patch;
-    return this;
-  }
-
-  URLProtectionSpacePatch withSslErrorPatchFunc(
-    SslErrorPatch Function(SslErrorPatch) patch,
-  ) {
-    patchMap[URLProtectionSpace$.sslError] = (dynamic current) {
-      var currentPatch = SslErrorPatch();
-      return patch(currentPatch).applyTo(current as SslError);
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [URLProtectionSpace].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<URLProtectionSpace, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      hostPointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: hostPointer,
+        get: (root) => root.host,
+        set: (root, value) => root.copyWith(host: value as String),
+      ),
+      protocolPointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: protocolPointer,
+        get: (root) => root.protocol,
+        set: (root, value) => root.copyWith(protocol: value as String?),
+      ),
+      realmPointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: realmPointer,
+        get: (root) => root.realm,
+        set: (root, value) => root.copyWith(realm: value as String?),
+      ),
+      portPointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: portPointer,
+        get: (root) => root.port,
+        set: (root, value) => root.copyWith(port: value as int?),
+      ),
+      sslCertificateWirePointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: sslCertificateWirePointer,
+        get: (root) => root.sslCertificateWire,
+        set: (root, value) =>
+            root.copyWith(sslCertificateWire: value as Object?),
+      ),
+      sslErrorWirePointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: sslErrorWirePointer,
+        get: (root) => root.sslErrorWire,
+        set: (root, value) => root.copyWith(sslErrorWire: value as Object?),
+      ),
+      authenticationMethodWirePointer =>
+        ZorphyLens<URLProtectionSpace, Object?>(
+          path: authenticationMethodWirePointer,
+          get: (root) => root.authenticationMethodWire,
+          set: (root, value) =>
+              root.copyWith(authenticationMethodWire: value as Object?),
+        ),
+      distinguishedNamesWirePointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: distinguishedNamesWirePointer,
+        get: (root) => root.distinguishedNamesWire,
+        set: (root, value) =>
+            root.copyWith(distinguishedNamesWire: value as Object?),
+      ),
+      proxyTypeWirePointer => ZorphyLens<URLProtectionSpace, Object?>(
+        path: proxyTypeWirePointer,
+        get: (root) => root.proxyTypeWire,
+        set: (root, value) => root.copyWith(proxyTypeWire: value as Object?),
+      ),
+      receivesCredentialSecurelyPointer =>
+        ZorphyLens<URLProtectionSpace, Object?>(
+          path: receivesCredentialSecurelyPointer,
+          get: (root) => root.receivesCredentialSecurely,
+          set: (root, value) =>
+              root.copyWith(receivesCredentialSecurely: value as bool?),
+        ),
+      _ => null,
     };
-    return this;
-  }
-
-  URLProtectionSpacePatch withAuthenticationMethod(
-    URLProtectionSpaceAuthenticationMethod? value,
-  ) {
-    patchMap[URLProtectionSpace$.authenticationMethod] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withDistinguishedNames(List<X509Certificate>? value) {
-    patchMap[URLProtectionSpace$.distinguishedNames] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withProxyType(URLProtectionSpaceProxyType? value) {
-    patchMap[URLProtectionSpace$.proxyType] = value;
-    return this;
-  }
-
-  URLProtectionSpacePatch withReceivesCredentialSecurely(bool? value) {
-    patchMap[URLProtectionSpace$.receivesCredentialSecurely] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [URLProtectionSpace] query construction
+abstract interface class URLProtectionSpaceCopyWith {
+  URLProtectionSpace call({
+    String? host,
+    String? protocol,
+    String? realm,
+    int? port,
+    Object? sslCertificateWire,
+    Object? sslErrorWire,
+    Object? authenticationMethodWire,
+    Object? distinguishedNamesWire,
+    Object? proxyTypeWire,
+    bool? receivesCredentialSecurely,
+  });
+}
+
+final class _URLProtectionSpaceCopyWith implements URLProtectionSpaceCopyWith {
+  const _URLProtectionSpaceCopyWith(this._value);
+
+  final URLProtectionSpace _value;
+
+  @override
+  URLProtectionSpace call({
+    Object? host,
+    Object? protocol = _sentinel,
+    Object? realm = _sentinel,
+    Object? port = _sentinel,
+    Object? sslCertificateWire = _sentinel,
+    Object? sslErrorWire = _sentinel,
+    Object? authenticationMethodWire = _sentinel,
+    Object? distinguishedNamesWire = _sentinel,
+    Object? proxyTypeWire = _sentinel,
+    Object? receivesCredentialSecurely = _sentinel,
+  }) {
+    _value;
+    return URLProtectionSpace.fromTrusted(
+      host: host == null ? _value.host : host as String,
+      protocol: _zorphyCopyWithIdentical(protocol, _sentinel)
+          ? _value.protocol
+          : protocol as String?,
+      realm: _zorphyCopyWithIdentical(realm, _sentinel)
+          ? _value.realm
+          : realm as String?,
+      port: _zorphyCopyWithIdentical(port, _sentinel)
+          ? _value.port
+          : port as int?,
+      sslCertificateWire:
+          _zorphyCopyWithIdentical(sslCertificateWire, _sentinel)
+          ? _value.sslCertificateWire
+          : sslCertificateWire as Object?,
+      sslErrorWire: _zorphyCopyWithIdentical(sslErrorWire, _sentinel)
+          ? _value.sslErrorWire
+          : sslErrorWire as Object?,
+      authenticationMethodWire:
+          _zorphyCopyWithIdentical(authenticationMethodWire, _sentinel)
+          ? _value.authenticationMethodWire
+          : authenticationMethodWire as Object?,
+      distinguishedNamesWire:
+          _zorphyCopyWithIdentical(distinguishedNamesWire, _sentinel)
+          ? _value.distinguishedNamesWire
+          : distinguishedNamesWire as Object?,
+      proxyTypeWire: _zorphyCopyWithIdentical(proxyTypeWire, _sentinel)
+          ? _value.proxyTypeWire
+          : proxyTypeWire as Object?,
+      receivesCredentialSecurely:
+          _zorphyCopyWithIdentical(receivesCredentialSecurely, _sentinel)
+          ? _value.receivesCredentialSecurely
+          : receivesCredentialSecurely as bool?,
+    );
+  }
+}
+
+class URLProtectionSpaceMockData {
+  URLProtectionSpaceMockData._();
+
+  static URLProtectionSpace single({int seed = 0, int depth = 0}) {
+    return URLProtectionSpace.fromTrusted(
+      host: 'host-${seed}',
+      protocol: 'protocol-${seed}',
+      realm: 'realm-${seed}',
+      port: seed % 97 + 913,
+      receivesCredentialSecurely: (seed + 907) % 2 == 0,
+    );
+  }
+
+  static URLProtectionSpace? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<URLProtectionSpace> list({int count = 10}) {
+    return List<URLProtectionSpace>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [URLProtectionSpace] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `URLProtectionSpace.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class URLProtectionSpaceLenses {
+  const URLProtectionSpaceLenses();
+
+  ZorphyLens<URLProtectionSpace, String> get host =>
+      const ZorphyLens<URLProtectionSpace, String>(
+        path: URLProtectionSpace.hostPointer,
+        get: _getHost,
+        set: _setHost,
+      );
+
+  static String _getHost(URLProtectionSpace root) => root.host;
+
+  static URLProtectionSpace _setHost(URLProtectionSpace root, String value) =>
+      root.copyWith(host: value);
+
+  ZorphyLens<URLProtectionSpace, String?> get protocol =>
+      const ZorphyLens<URLProtectionSpace, String?>(
+        path: URLProtectionSpace.protocolPointer,
+        get: _getProtocol,
+        set: _setProtocol,
+      );
+
+  static String? _getProtocol(URLProtectionSpace root) => root.protocol;
+
+  static URLProtectionSpace _setProtocol(
+    URLProtectionSpace root,
+    String? value,
+  ) => root.copyWith(protocol: value);
+
+  ZorphyLens<URLProtectionSpace, String?> get realm =>
+      const ZorphyLens<URLProtectionSpace, String?>(
+        path: URLProtectionSpace.realmPointer,
+        get: _getRealm,
+        set: _setRealm,
+      );
+
+  static String? _getRealm(URLProtectionSpace root) => root.realm;
+
+  static URLProtectionSpace _setRealm(URLProtectionSpace root, String? value) =>
+      root.copyWith(realm: value);
+
+  ZorphyLens<URLProtectionSpace, int?> get port =>
+      const ZorphyLens<URLProtectionSpace, int?>(
+        path: URLProtectionSpace.portPointer,
+        get: _getPort,
+        set: _setPort,
+      );
+
+  static int? _getPort(URLProtectionSpace root) => root.port;
+
+  static URLProtectionSpace _setPort(URLProtectionSpace root, int? value) =>
+      root.copyWith(port: value);
+
+  ZorphyLens<URLProtectionSpace, Object?> get sslCertificateWire =>
+      const ZorphyLens<URLProtectionSpace, Object?>(
+        path: URLProtectionSpace.sslCertificateWirePointer,
+        get: _getSslCertificateWire,
+        set: _setSslCertificateWire,
+      );
+
+  static Object? _getSslCertificateWire(URLProtectionSpace root) =>
+      root.sslCertificateWire;
+
+  static URLProtectionSpace _setSslCertificateWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(sslCertificateWire: value);
+
+  ZorphyLens<URLProtectionSpace, Object?> get sslErrorWire =>
+      const ZorphyLens<URLProtectionSpace, Object?>(
+        path: URLProtectionSpace.sslErrorWirePointer,
+        get: _getSslErrorWire,
+        set: _setSslErrorWire,
+      );
+
+  static Object? _getSslErrorWire(URLProtectionSpace root) => root.sslErrorWire;
+
+  static URLProtectionSpace _setSslErrorWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(sslErrorWire: value);
+
+  ZorphyLens<URLProtectionSpace, Object?> get authenticationMethodWire =>
+      const ZorphyLens<URLProtectionSpace, Object?>(
+        path: URLProtectionSpace.authenticationMethodWirePointer,
+        get: _getAuthenticationMethodWire,
+        set: _setAuthenticationMethodWire,
+      );
+
+  static Object? _getAuthenticationMethodWire(URLProtectionSpace root) =>
+      root.authenticationMethodWire;
+
+  static URLProtectionSpace _setAuthenticationMethodWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(authenticationMethodWire: value);
+
+  ZorphyLens<URLProtectionSpace, Object?> get distinguishedNamesWire =>
+      const ZorphyLens<URLProtectionSpace, Object?>(
+        path: URLProtectionSpace.distinguishedNamesWirePointer,
+        get: _getDistinguishedNamesWire,
+        set: _setDistinguishedNamesWire,
+      );
+
+  static Object? _getDistinguishedNamesWire(URLProtectionSpace root) =>
+      root.distinguishedNamesWire;
+
+  static URLProtectionSpace _setDistinguishedNamesWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(distinguishedNamesWire: value);
+
+  ZorphyLens<URLProtectionSpace, Object?> get proxyTypeWire =>
+      const ZorphyLens<URLProtectionSpace, Object?>(
+        path: URLProtectionSpace.proxyTypeWirePointer,
+        get: _getProxyTypeWire,
+        set: _setProxyTypeWire,
+      );
+
+  static Object? _getProxyTypeWire(URLProtectionSpace root) =>
+      root.proxyTypeWire;
+
+  static URLProtectionSpace _setProxyTypeWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(proxyTypeWire: value);
+
+  ZorphyLens<URLProtectionSpace, bool?> get receivesCredentialSecurely =>
+      const ZorphyLens<URLProtectionSpace, bool?>(
+        path: URLProtectionSpace.receivesCredentialSecurelyPointer,
+        get: _getReceivesCredentialSecurely,
+        set: _setReceivesCredentialSecurely,
+      );
+
+  static bool? _getReceivesCredentialSecurely(URLProtectionSpace root) =>
+      root.receivesCredentialSecurely;
+
+  static URLProtectionSpace _setReceivesCredentialSecurely(
+    URLProtectionSpace root,
+    bool? value,
+  ) => root.copyWith(receivesCredentialSecurely: value);
+}
+
+/// Typed field descriptors over [URLProtectionSpace] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `URLProtectionSpaceFields.all`.
 abstract final class URLProtectionSpaceFields {
-  static const host = Field<URLProtectionSpace, String>('host', _$host);
-
-  static const protocol = Field<URLProtectionSpace, String?>(
-    'protocol',
-    _$protocol,
-  );
-
-  static const realm = Field<URLProtectionSpace, String?>('realm', _$realm);
-
-  static const port = Field<URLProtectionSpace, int?>('port', _$port);
-
-  static const sslCertificate = Field<URLProtectionSpace, SslCertificate?>(
-    'sslCertificate',
-    _$sslCertificate,
-  );
-
-  static const sslError = Field<URLProtectionSpace, SslError?>(
-    'sslError',
-    _$sslError,
-  );
-
-  static const authenticationMethod =
-      Field<URLProtectionSpace, URLProtectionSpaceAuthenticationMethod?>(
-        'authenticationMethod',
-        _$authenticationMethod,
+  static const ZorphyField<URLProtectionSpace, String> host =
+      ZorphyField<URLProtectionSpace, String>(
+        name: 'host',
+        jsonKey: 'host',
+        pointer: URLProtectionSpace.hostPointer,
+        get: _getHost,
+        set: _setHost,
       );
 
-  static const distinguishedNames =
-      Field<URLProtectionSpace, List<X509Certificate>?>(
-        'distinguishedNames',
-        _$distinguishedNames,
+  static const ZorphyField<URLProtectionSpace, String?> protocol =
+      ZorphyField<URLProtectionSpace, String?>(
+        name: 'protocol',
+        jsonKey: 'protocol',
+        pointer: URLProtectionSpace.protocolPointer,
+        get: _getProtocol,
+        set: _setProtocol,
       );
 
-  static const proxyType =
-      Field<URLProtectionSpace, URLProtectionSpaceProxyType?>(
-        'proxyType',
-        _$proxyType,
+  static const ZorphyField<URLProtectionSpace, String?> realm =
+      ZorphyField<URLProtectionSpace, String?>(
+        name: 'realm',
+        jsonKey: 'realm',
+        pointer: URLProtectionSpace.realmPointer,
+        get: _getRealm,
+        set: _setRealm,
       );
 
-  static const receivesCredentialSecurely = Field<URLProtectionSpace, bool?>(
-    'receivesCredentialSecurely',
-    _$receivesCredentialSecurely,
+  static const ZorphyField<URLProtectionSpace, int?> port =
+      ZorphyField<URLProtectionSpace, int?>(
+        name: 'port',
+        jsonKey: 'port',
+        pointer: URLProtectionSpace.portPointer,
+        get: _getPort,
+        set: _setPort,
+      );
+
+  static const ZorphyField<URLProtectionSpace, Object?> sslCertificateWire =
+      ZorphyField<URLProtectionSpace, Object?>(
+        name: 'sslCertificateWire',
+        jsonKey: 'sslCertificate',
+        pointer: URLProtectionSpace.sslCertificateWirePointer,
+        wireName: 'sslCertificate',
+        get: _getSslCertificateWire,
+        set: _setSslCertificateWire,
+      );
+
+  static const ZorphyField<URLProtectionSpace, Object?> sslErrorWire =
+      ZorphyField<URLProtectionSpace, Object?>(
+        name: 'sslErrorWire',
+        jsonKey: 'sslError',
+        pointer: URLProtectionSpace.sslErrorWirePointer,
+        wireName: 'sslError',
+        get: _getSslErrorWire,
+        set: _setSslErrorWire,
+      );
+
+  static const ZorphyField<URLProtectionSpace, Object?>
+  authenticationMethodWire = ZorphyField<URLProtectionSpace, Object?>(
+    name: 'authenticationMethodWire',
+    jsonKey: 'authenticationMethod',
+    pointer: URLProtectionSpace.authenticationMethodWirePointer,
+    wireName: 'authenticationMethod',
+    get: _getAuthenticationMethodWire,
+    set: _setAuthenticationMethodWire,
   );
 
-  static String _$host(URLProtectionSpace e) {
-    return e.host;
-  }
+  static const ZorphyField<URLProtectionSpace, Object?> distinguishedNamesWire =
+      ZorphyField<URLProtectionSpace, Object?>(
+        name: 'distinguishedNamesWire',
+        jsonKey: 'distinguishedNames',
+        pointer: URLProtectionSpace.distinguishedNamesWirePointer,
+        wireName: 'distinguishedNames',
+        get: _getDistinguishedNamesWire,
+        set: _setDistinguishedNamesWire,
+      );
 
-  static String? _$protocol(URLProtectionSpace e) {
-    return e.protocol;
-  }
+  static const ZorphyField<URLProtectionSpace, Object?> proxyTypeWire =
+      ZorphyField<URLProtectionSpace, Object?>(
+        name: 'proxyTypeWire',
+        jsonKey: 'proxyType',
+        pointer: URLProtectionSpace.proxyTypeWirePointer,
+        wireName: 'proxyType',
+        get: _getProxyTypeWire,
+        set: _setProxyTypeWire,
+      );
 
-  static String? _$realm(URLProtectionSpace e) {
-    return e.realm;
-  }
+  static const ZorphyField<URLProtectionSpace, bool?>
+  receivesCredentialSecurely = ZorphyField<URLProtectionSpace, bool?>(
+    name: 'receivesCredentialSecurely',
+    jsonKey: 'receivesCredentialSecurely',
+    pointer: URLProtectionSpace.receivesCredentialSecurelyPointer,
+    get: _getReceivesCredentialSecurely,
+    set: _setReceivesCredentialSecurely,
+  );
 
-  static int? _$port(URLProtectionSpace e) {
-    return e.port;
-  }
+  static final List<ZorphyField<URLProtectionSpace, Object?>> all =
+      List.unmodifiable([
+        host.asObject,
+        protocol.asObject,
+        realm.asObject,
+        port.asObject,
+        sslCertificateWire.asObject,
+        sslErrorWire.asObject,
+        authenticationMethodWire.asObject,
+        distinguishedNamesWire.asObject,
+        proxyTypeWire.asObject,
+        receivesCredentialSecurely.asObject,
+      ]);
 
-  static SslCertificate? _$sslCertificate(URLProtectionSpace e) {
-    return e.sslCertificate;
-  }
+  static String _getHost(URLProtectionSpace root) => root.host;
 
-  static SslError? _$sslError(URLProtectionSpace e) {
-    return e.sslError;
-  }
+  static URLProtectionSpace _setHost(URLProtectionSpace root, String value) =>
+      root.copyWith(host: value);
 
-  static URLProtectionSpaceAuthenticationMethod? _$authenticationMethod(
-    URLProtectionSpace e,
-  ) {
-    return e.authenticationMethod;
-  }
+  static String? _getProtocol(URLProtectionSpace root) => root.protocol;
 
-  static List<X509Certificate>? _$distinguishedNames(URLProtectionSpace e) {
-    return e.distinguishedNames;
-  }
+  static URLProtectionSpace _setProtocol(
+    URLProtectionSpace root,
+    String? value,
+  ) => root.copyWith(protocol: value);
 
-  static URLProtectionSpaceProxyType? _$proxyType(URLProtectionSpace e) {
-    return e.proxyType;
-  }
+  static String? _getRealm(URLProtectionSpace root) => root.realm;
 
-  static bool? _$receivesCredentialSecurely(URLProtectionSpace e) {
-    return e.receivesCredentialSecurely;
-  }
-}
+  static URLProtectionSpace _setRealm(URLProtectionSpace root, String? value) =>
+      root.copyWith(realm: value);
 
-extension URLProtectionSpaceCompareE on URLProtectionSpace {
-  Map<String, dynamic> compareToURLProtectionSpace(URLProtectionSpace other) {
-    final Map<String, dynamic> diff = {};
+  static int? _getPort(URLProtectionSpace root) => root.port;
 
-    if (host != other.host) {
-      diff['host'] = () => other.host;
-    }
+  static URLProtectionSpace _setPort(URLProtectionSpace root, int? value) =>
+      root.copyWith(port: value);
 
-    if (protocol != other.protocol) {
-      diff['protocol'] = () => other.protocol;
-    }
+  static Object? _getSslCertificateWire(URLProtectionSpace root) =>
+      root.sslCertificateWire;
 
-    if (realm != other.realm) {
-      diff['realm'] = () => other.realm;
-    }
+  static URLProtectionSpace _setSslCertificateWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(sslCertificateWire: value);
 
-    if (port != other.port) {
-      diff['port'] = () => other.port;
-    }
+  static Object? _getSslErrorWire(URLProtectionSpace root) => root.sslErrorWire;
 
-    if (sslCertificate != other.sslCertificate) {
-      diff['sslCertificate'] = () => other.sslCertificate;
-    }
+  static URLProtectionSpace _setSslErrorWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(sslErrorWire: value);
 
-    if (sslError != other.sslError) {
-      diff['sslError'] = () => other.sslError;
-    }
+  static Object? _getAuthenticationMethodWire(URLProtectionSpace root) =>
+      root.authenticationMethodWire;
 
-    if (authenticationMethod != other.authenticationMethod) {
-      diff['authenticationMethod'] = () => other.authenticationMethod;
-    }
+  static URLProtectionSpace _setAuthenticationMethodWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(authenticationMethodWire: value);
 
-    if (distinguishedNames != other.distinguishedNames) {
-      diff['distinguishedNames'] = () => other.distinguishedNames;
-    }
+  static Object? _getDistinguishedNamesWire(URLProtectionSpace root) =>
+      root.distinguishedNamesWire;
 
-    if (proxyType != other.proxyType) {
-      diff['proxyType'] = () => other.proxyType;
-    }
+  static URLProtectionSpace _setDistinguishedNamesWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(distinguishedNamesWire: value);
 
-    if (receivesCredentialSecurely != other.receivesCredentialSecurely) {
-      diff['receivesCredentialSecurely'] = () =>
-          other.receivesCredentialSecurely;
-    }
-    return diff;
-  }
+  static Object? _getProxyTypeWire(URLProtectionSpace root) =>
+      root.proxyTypeWire;
+
+  static URLProtectionSpace _setProxyTypeWire(
+    URLProtectionSpace root,
+    Object? value,
+  ) => root.copyWith(proxyTypeWire: value);
+
+  static bool? _getReceivesCredentialSecurely(URLProtectionSpace root) =>
+      root.receivesCredentialSecurely;
+
+  static URLProtectionSpace _setReceivesCredentialSecurely(
+    URLProtectionSpace root,
+    bool? value,
+  ) => root.copyWith(receivesCredentialSecurely: value);
 }

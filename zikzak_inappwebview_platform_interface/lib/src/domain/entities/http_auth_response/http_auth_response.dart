@@ -6,34 +6,31 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/http_auth_response_action.dart';
 
 part 'http_auth_response.zorphy.dart';
-part 'http_auth_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onReceivedHttpAuthRequest] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $HttpAuthResponse {
+abstract interface class _$HttpAuthResponseRich {
+  HttpAuthResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $HttpAuthResponse implements _$HttpAuthResponseRich {
+  const $HttpAuthResponse({this.username = "", this.password = "", this.permanentPersistence = false});
+
   ///Represents the username used for the authentication if the [action] corresponds to [HttpAuthResponseAction.PROCEED]
-  @JsonKey(defaultValue: "")
-  String get username;
+  final String username;
 
   ///Represents the password used for the authentication if the [action] corresponds to [HttpAuthResponseAction.PROCEED]
-  @JsonKey(defaultValue: "")
-  String get password;
+  final String password;
 
   ///Indicate if the given credentials need to be saved permanently.
-  @JsonKey(defaultValue: false)
-  bool get permanentPersistence;
+  final bool permanentPersistence;
 
   ///Indicate the [HttpAuthResponseAction] to take in response of the authentication challenge.
-  @JsonKey(
-    defaultValue: HttpAuthResponseAction.CANCEL,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  HttpAuthResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  HttpAuthResponseAction? get action => actionWire == null ? HttpAuthResponseAction.CANCEL : _actionFromJson(actionWire);
 }
 
 HttpAuthResponseAction? _actionFromJson(Object? value) {
@@ -43,4 +40,3 @@ HttpAuthResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(HttpAuthResponseAction? action) => action?.index;

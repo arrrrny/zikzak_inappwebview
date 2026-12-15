@@ -6,18 +6,20 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../url_response/url_response.dart';
 
 part 'navigation_response.zorphy.dart';
-part 'navigation_response.g.dart';
 
 ///Class that represents the navigation response used by the [PlatformWebViewCreationParams.onNavigationResponse] event.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $NavigationResponse {
-  ///The URL for the response.
-  @JsonKey(fromJson: _responseFromJson, toJson: _responseToJson)
+abstract interface class _$NavigationResponseRich {
   URLResponse? get response;
+}
+
+@ZorphyValue()
+abstract class $NavigationResponse implements _$NavigationResponseRich {
+  ///The URL for the response.
+  @ZorphyField(wireName: 'response')
+  Object? get responseWire;
+
+  @override
+  URLResponse? get response => _responseFromJson(responseWire);
 
   ///A Boolean value that indicates whether the response targets the web view’s main frame.
   bool get isForMainFrame;
@@ -28,6 +30,6 @@ abstract class $NavigationResponse {
 
 URLResponse? _responseFromJson(Object? value) => value == null
     ? null
-    : URLResponse.fromJson((value as Map).cast<String, dynamic>());
+    // TODO(trust-boundary): handle BoundaryErr
+    : URLResponse.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
-Object? _responseToJson(URLResponse? response) => response?.toJson();

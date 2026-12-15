@@ -38,13 +38,14 @@ class ChromeSafariBrowserMenuItem {
       label: map['label'],
       image: map['image'] == null
           ? null
-          : UIImage.fromJson((map['image'] as Map).cast<String, dynamic>()),
+          // TODO(trust-boundary): handle BoundaryErr
+          : UIImage.fromWire((map['image'] as Map).cast<String, dynamic>()).getOrThrow(),
     );
   }
 
   ///Converts instance to a map.
   Map<String, dynamic> toMap() {
-    return {"id": id, "image": image?.toJson(), "label": label};
+    return {"id": id, "image": image?.toWire(), "label": label};
   }
 
   ///Gets a possible [ChromeSafariBrowserMenuItem] instance from a [Map] value.

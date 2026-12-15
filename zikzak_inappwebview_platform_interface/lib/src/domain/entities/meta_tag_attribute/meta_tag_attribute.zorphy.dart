@@ -1,193 +1,313 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'meta_tag_attribute.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class MetaTagAttribute {
-  MetaTagAttribute({String? this.name, String? this.value});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory MetaTagAttribute.fromJson(Map<String, dynamic> json) =>
-      _$MetaTagAttributeFromJson(json);
+final class MetaTagAttribute
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  const MetaTagAttribute.fromTrusted({this.name, this.value});
 
   final String? name;
 
   final String? value;
 
-  MetaTagAttribute copyWith({String? name, String? value}) {
-    return MetaTagAttribute(
-      name: name ?? this.name,
-      value: value ?? this.value,
-    );
-  }
+  static const MetaTagAttributeLenses lenses = MetaTagAttributeLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  MetaTagAttribute copyWithField<T>(Field<MetaTagAttribute, T> field, T value) {
-    switch (field.name) {
-      case 'name':
-        return copyWith(name: value as String?);
-      case 'value':
-        return copyWith(value: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'MetaTagAttribute has no settable field with this name',
-        );
-    }
-  }
+  static const String namePointer = '/name';
 
-  MetaTagAttribute copyWithMetaTagAttribute({String? name, String? value}) {
-    return copyWith(name: name, value: value);
-  }
+  static const String valuePointer = '/value';
 
-  MetaTagAttribute patchWithMetaTagAttribute([
-    MetaTagAttributePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? MetaTagAttributePatch();
-    final _patchMap = _patcher.patchMap;
-    return MetaTagAttribute(
-      name: _patchMap.containsKey(MetaTagAttribute$.name_)
-          ? ((_patchMap[MetaTagAttribute$.name_] is Function)
-                    ? _patchMap[MetaTagAttribute$.name_](this.name)
-                    : (_patchMap[MetaTagAttribute$.name_] is Patch)
-                    ? _patchMap[MetaTagAttribute$.name_].applyTo(this.name)
-                    : _patchMap[MetaTagAttribute$.name_])
-                as String?
-          : this.name,
-      value: _patchMap.containsKey(MetaTagAttribute$.value)
-          ? ((_patchMap[MetaTagAttribute$.value] is Function)
-                    ? _patchMap[MetaTagAttribute$.value](this.value)
-                    : (_patchMap[MetaTagAttribute$.value] is Patch)
-                    ? _patchMap[MetaTagAttribute$.value].applyTo(this.value)
-                    : _patchMap[MetaTagAttribute$.value])
-                as String?
-          : this.value,
-    );
-  }
+  MetaTagAttributeCopyWith get copyWith => _MetaTagAttributeCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is MetaTagAttribute &&
-        name == other.name &&
-        value == other.value;
+        this.name == other.name &&
+        this.value == other.value;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.name, this.value);
-  }
+  int get hashCode => Object.hashAll([name, value]);
 
   @override
-  String toString() {
-    return 'MetaTagAttribute(' + 'name: ${name}' + ', ' + 'value: ${value})';
-  }
+  String toString() => 'MetaTagAttribute(name: ${name}, value: ${value})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$MetaTagAttributeToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<MetaTagAttribute> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<MetaTagAttribute>(
+        targetType: 'MetaTagAttribute',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'name', 'value'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_name = rawMap['name'];
+    String? _name;
+    if (raw_name != null) {
+      _name = _boundaryAs<String>(raw_name, namePointer, violations);
+    }
+    final Object? raw_value = rawMap['value'];
+    String? _value;
+    if (raw_value != null) {
+      _value = _boundaryAs<String>(raw_value, valuePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<MetaTagAttribute>(
+        targetType: 'MetaTagAttribute',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<MetaTagAttribute>(
+      MetaTagAttribute.fromTrusted(name: _name, value: _value),
+    );
   }
-}
 
-extension MetaTagAttributePropertyHelpers on MetaTagAttribute {
-  bool get hasName {
-    return this.name?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding MetaTagAttribute',
+      );
+    }
+    final map = <String, Object?>{};
+    final _name = this.name;
+    if (_name != null) {
+      map['name'] = _name;
+    }
+    final _value = this.value;
+    if (_value != null) {
+      map['value'] = _value;
+    }
+    return map;
   }
 
-  bool get noName {
-    return this.name?.isEmpty ?? true;
+  static ZorphyBoundaryResult<MetaTagAttribute> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return MetaTagAttribute.fromWire(json);
   }
 
-  String get nameRequired {
-    return this.name ?? (throw StateError('name is required but was null'));
-  }
-
-  bool get hasValue {
-    return this.value?.isNotEmpty == true;
-  }
-
-  bool get noValue {
-    return this.value?.isEmpty ?? true;
-  }
-
-  String get valueRequired {
-    return this.value ?? (throw StateError('value is required but was null'));
-  }
-}
-
-extension MetaTagAttributeSerialization on MetaTagAttribute {
   Map<String, dynamic> toJson() {
-    return _$MetaTagAttributeToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [MetaTagAttribute].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<MetaTagAttribute, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      namePointer => ZorphyLens<MetaTagAttribute, Object?>(
+        path: namePointer,
+        get: (root) => root.name,
+        set: (root, value) => root.copyWith(name: value as String?),
+      ),
+      valuePointer => ZorphyLens<MetaTagAttribute, Object?>(
+        path: valuePointer,
+        get: (root) => root.value,
+        set: (root, value) => root.copyWith(value: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum MetaTagAttribute$ { name_, value }
+abstract interface class MetaTagAttributeCopyWith {
+  MetaTagAttribute call({String? name, String? value});
+}
 
-class MetaTagAttributePatch
-    extends PatchBase<MetaTagAttribute, MetaTagAttribute$> {
-  MetaTagAttribute applyTo(MetaTagAttribute entity) {
-    return entity.patchWithMetaTagAttribute(this);
-  }
+final class _MetaTagAttributeCopyWith implements MetaTagAttributeCopyWith {
+  const _MetaTagAttributeCopyWith(this._value);
 
-  MetaTagAttributePatch withName(String? value) {
-    patchMap[MetaTagAttribute$.name_] = value;
-    return this;
-  }
+  final MetaTagAttribute _value;
 
-  MetaTagAttributePatch withValue(String? value) {
-    patchMap[MetaTagAttribute$.value] = value;
-    return this;
+  @override
+  MetaTagAttribute call({Object? name = _sentinel, Object? value = _sentinel}) {
+    _value;
+    return MetaTagAttribute.fromTrusted(
+      name: _zorphyCopyWithIdentical(name, _sentinel)
+          ? _value.name
+          : name as String?,
+      value: _zorphyCopyWithIdentical(value, _sentinel)
+          ? _value.value
+          : value as String?,
+    );
   }
 }
 
-/// Field descriptors for [MetaTagAttribute] query construction
+class MetaTagAttributeMockData {
+  MetaTagAttributeMockData._();
+
+  static MetaTagAttribute single({int seed = 0, int depth = 0}) {
+    return MetaTagAttribute.fromTrusted(
+      name: 'name-${seed}',
+      value: 'value-${seed}',
+    );
+  }
+
+  static MetaTagAttribute? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<MetaTagAttribute> list({int count = 10}) {
+    return List<MetaTagAttribute>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [MetaTagAttribute] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `MetaTagAttribute.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class MetaTagAttributeLenses {
+  const MetaTagAttributeLenses();
+
+  ZorphyLens<MetaTagAttribute, String?> get name =>
+      const ZorphyLens<MetaTagAttribute, String?>(
+        path: MetaTagAttribute.namePointer,
+        get: _getName,
+        set: _setName,
+      );
+
+  static String? _getName(MetaTagAttribute root) => root.name;
+
+  static MetaTagAttribute _setName(MetaTagAttribute root, String? value) =>
+      root.copyWith(name: value);
+
+  ZorphyLens<MetaTagAttribute, String?> get value =>
+      const ZorphyLens<MetaTagAttribute, String?>(
+        path: MetaTagAttribute.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
+
+  static String? _getValue(MetaTagAttribute root) => root.value;
+
+  static MetaTagAttribute _setValue(MetaTagAttribute root, String? value) =>
+      root.copyWith(value: value);
+}
+
+/// Typed field descriptors over [MetaTagAttribute] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `MetaTagAttributeFields.all`.
 abstract final class MetaTagAttributeFields {
-  static const name = Field<MetaTagAttribute, String?>('name', _$name);
+  static const ZorphyField<MetaTagAttribute, String?> name =
+      ZorphyField<MetaTagAttribute, String?>(
+        name: 'name',
+        jsonKey: 'name',
+        pointer: MetaTagAttribute.namePointer,
+        get: _getName,
+        set: _setName,
+      );
 
-  static const value = Field<MetaTagAttribute, String?>('value', _$value);
+  static const ZorphyField<MetaTagAttribute, String?> value =
+      ZorphyField<MetaTagAttribute, String?>(
+        name: 'value',
+        jsonKey: 'value',
+        pointer: MetaTagAttribute.valuePointer,
+        get: _getValue,
+        set: _setValue,
+      );
 
-  static String? _$name(MetaTagAttribute e) {
-    return e.name;
-  }
+  static final List<ZorphyField<MetaTagAttribute, Object?>> all =
+      List.unmodifiable([name.asObject, value.asObject]);
 
-  static String? _$value(MetaTagAttribute e) {
-    return e.value;
-  }
-}
+  static String? _getName(MetaTagAttribute root) => root.name;
 
-extension MetaTagAttributeCompareE on MetaTagAttribute {
-  Map<String, dynamic> compareToMetaTagAttribute(MetaTagAttribute other) {
-    final Map<String, dynamic> diff = {};
+  static MetaTagAttribute _setName(MetaTagAttribute root, String? value) =>
+      root.copyWith(name: value);
 
-    if (name != other.name) {
-      diff['name'] = () => other.name;
-    }
+  static String? _getValue(MetaTagAttribute root) => root.value;
 
-    if (value != other.value) {
-      diff['value'] = () => other.value;
-    }
-    return diff;
-  }
+  static MetaTagAttribute _setValue(MetaTagAttribute root, String? value) =>
+      root.copyWith(value: value);
 }

@@ -6,45 +6,40 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'js_prompt_response.zorphy.dart';
-part 'js_prompt_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onJsPrompt] event to control a JavaScript prompt dialog.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $JsPromptResponse {
+abstract interface class _$JsPromptResponseRich {
+  JsPromptResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $JsPromptResponse implements _$JsPromptResponseRich {
+  const $JsPromptResponse({this.message = '', this.defaultValue = '', this.confirmButtonTitle = '', this.cancelButtonTitle = '', this.handledByClient = false});
+
   ///Message to be displayed in the window.
-  @JsonKey(defaultValue: '')
-  String get message;
+  final String message;
 
   ///The default value displayed in the prompt dialog.
-  @JsonKey(defaultValue: '')
-  String get defaultValue;
+  final String defaultValue;
 
   ///Title of the confirm button.
-  @JsonKey(defaultValue: '')
-  String get confirmButtonTitle;
+  final String confirmButtonTitle;
 
   ///Title of the cancel button.
-  @JsonKey(defaultValue: '')
-  String get cancelButtonTitle;
+  final String cancelButtonTitle;
 
   ///Whether the client will handle the prompt dialog.
-  @JsonKey(defaultValue: false)
-  bool get handledByClient;
+  final bool handledByClient;
 
   ///Value of the prompt dialog.
   String? get value;
 
   ///Action used to confirm that the user hit confirm or cancel button.
-  @JsonKey(
-    defaultValue: JsPromptResponseAction.CANCEL,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  JsPromptResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  JsPromptResponseAction? get action => actionWire == null ? JsPromptResponseAction.CANCEL : _actionFromJson(actionWire);
 }
 
 JsPromptResponseAction? _actionFromJson(Object? value) {
@@ -55,4 +50,3 @@ JsPromptResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(JsPromptResponseAction? action) => action?.index;

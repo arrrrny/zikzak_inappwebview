@@ -1,283 +1,418 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'permission_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class PermissionRequest {
-  PermissionRequest({
-    WebUri? this.origin,
-    List<PermissionResourceType>? resources,
-    FrameInfo? this.frame,
-  }) : this.resources = resources ?? const [];
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory PermissionRequest.fromJson(Map<String, dynamic> json) =>
-      _$PermissionRequestFromJson(json);
+final class PermissionRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$PermissionRequestRich {
+  const PermissionRequest.fromTrusted({
+    this.originWire,
+    this.resourcesWire,
+    this.frameWire,
+  });
 
-  @JsonKey(toJson: _originToJson, fromJson: _originFromJson)
-  final WebUri? origin;
+  final Object? originWire;
 
-  @JsonKey(
-    defaultValue: [],
-    toJson: _resourcesToJson,
-    fromJson: _resourcesFromJson,
-  )
-  final List<PermissionResourceType>? resources;
+  final Object? resourcesWire;
 
-  @JsonKey(toJson: _frameToJson, fromJson: _frameFromJson)
-  final FrameInfo? frame;
+  final Object? frameWire;
 
-  PermissionRequest copyWith({
-    WebUri? origin,
-    List<PermissionResourceType>? resources,
-    FrameInfo? frame,
-  }) {
-    return PermissionRequest(
-      origin: origin ?? this.origin,
-      resources: resources ?? this.resources,
-      frame: frame ?? this.frame,
-    );
-  }
+  static const PermissionRequestLenses lenses = PermissionRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  PermissionRequest copyWithField<T>(
-    Field<PermissionRequest, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'origin':
-        return copyWith(origin: value as WebUri?);
-      case 'resources':
-        return copyWith(resources: value as List<PermissionResourceType>?);
-      case 'frame':
-        return copyWith(frame: value as FrameInfo?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'PermissionRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String originWirePointer = '/origin';
 
-  PermissionRequest copyWithPermissionRequest({
-    WebUri? origin,
-    List<PermissionResourceType>? resources,
-    FrameInfo? frame,
-  }) {
-    return copyWith(origin: origin, resources: resources, frame: frame);
-  }
+  static const String resourcesWirePointer = '/resources';
 
-  PermissionRequest patchWithPermissionRequest([
-    PermissionRequestPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? PermissionRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return PermissionRequest(
-      origin: _patchMap.containsKey(PermissionRequest$.origin)
-          ? ((_patchMap[PermissionRequest$.origin] is Function)
-                    ? _patchMap[PermissionRequest$.origin](this.origin)
-                    : (_patchMap[PermissionRequest$.origin] is Patch)
-                    ? _patchMap[PermissionRequest$.origin].applyTo(this.origin)
-                    : _patchMap[PermissionRequest$.origin])
-                as WebUri?
-          : this.origin,
-      resources: _patchMap.containsKey(PermissionRequest$.resources)
-          ? ((_patchMap[PermissionRequest$.resources] is Function)
-                    ? _patchMap[PermissionRequest$.resources](this.resources)
-                    : (_patchMap[PermissionRequest$.resources] is Patch)
-                    ? _patchMap[PermissionRequest$.resources].applyTo(
-                        this.resources,
-                      )
-                    : _patchMap[PermissionRequest$.resources])
-                as List<PermissionResourceType>?
-          : this.resources,
-      frame: _patchMap.containsKey(PermissionRequest$.frame)
-          ? ((_patchMap[PermissionRequest$.frame] is Function)
-                    ? _patchMap[PermissionRequest$.frame](this.frame)
-                    : (_patchMap[PermissionRequest$.frame] is Patch)
-                    ? _patchMap[PermissionRequest$.frame].applyTo(this.frame)
-                    : _patchMap[PermissionRequest$.frame])
-                as FrameInfo?
-          : this.frame,
-    );
-  }
+  static const String frameWirePointer = '/frame';
+
+  PermissionRequestCopyWith get copyWith => _PermissionRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is PermissionRequest &&
-        origin == other.origin &&
-        resources == other.resources &&
-        frame == other.frame;
+        this.originWire == other.originWire &&
+        this.resourcesWire == other.resourcesWire &&
+        this.frameWire == other.frameWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.origin, this.resources, this.frame);
-  }
+  int get hashCode => Object.hashAll([originWire, resourcesWire, frameWire]);
 
   @override
-  String toString() {
-    return 'PermissionRequest(' +
-        'origin: ${origin}' +
-        ', ' +
-        'resources: ${resources}' +
-        ', ' +
-        'frame: ${frame})';
-  }
+  String toString() =>
+      'PermissionRequest(originWire: ${originWire}, resourcesWire: ${resourcesWire}, frameWire: ${frameWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$PermissionRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get origin => _originFromJson(originWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  List<PermissionResourceType>? get resources =>
+      resourcesWire == null ? [] : _resourcesFromJson(resourcesWire);
+
+  FrameInfo? get frame => _frameFromJson(frameWire);
+
+  static ZorphyBoundaryResult<PermissionRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension PermissionRequestPropertyHelpers on PermissionRequest {
-  bool get hasOrigin {
-    return this.origin != null;
-  }
-
-  bool get noOrigin {
-    return this.origin == null;
-  }
-
-  WebUri get originRequired {
-    return this.origin ?? (throw StateError('origin is required but was null'));
-  }
-
-  List<PermissionResourceType> get resourcesRequired {
-    return this.resources ??
-        (throw StateError('resources is required but was null'));
-  }
-
-  bool get hasResources {
-    return this.resources?.isNotEmpty ?? false;
-  }
-
-  bool get noResources {
-    return this.resources?.isEmpty ?? true;
-  }
-
-  bool get hasFrame {
-    return this.frame != null;
-  }
-
-  bool get noFrame {
-    return this.frame == null;
-  }
-
-  FrameInfo get frameRequired {
-    return this.frame ?? (throw StateError('frame is required but was null'));
-  }
-}
-
-extension PermissionRequestSerialization on PermissionRequest {
-  Map<String, dynamic> toJson() {
-    return _$PermissionRequestToJson(this);
-  }
-}
-
-enum PermissionRequest$ { origin, resources, frame }
-
-class PermissionRequestPatch
-    extends PatchBase<PermissionRequest, PermissionRequest$> {
-  PermissionRequest applyTo(PermissionRequest entity) {
-    return entity.patchWithPermissionRequest(this);
-  }
-
-  PermissionRequestPatch withOrigin(WebUri? value) {
-    patchMap[PermissionRequest$.origin] = value;
-    return this;
-  }
-
-  PermissionRequestPatch withResources(List<PermissionResourceType>? value) {
-    patchMap[PermissionRequest$.resources] = value;
-    return this;
-  }
-
-  PermissionRequestPatch withFrame(FrameInfo? value) {
-    patchMap[PermissionRequest$.frame] = value;
-    return this;
-  }
-
-  PermissionRequestPatch withFramePatch(FrameInfoPatch patch) {
-    patchMap[PermissionRequest$.frame] = patch;
-    return this;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<PermissionRequest>(
+        targetType: 'PermissionRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'origin', 'resources', 'frame'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_originWire = rawMap['origin'];
+    Object? _originWire;
+    if (raw_originWire != null) {
+      _originWire = _boundaryAs<Object>(
+        raw_originWire,
+        originWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_resourcesWire = rawMap['resources'];
+    Object? _resourcesWire;
+    if (raw_resourcesWire != null) {
+      _resourcesWire = _boundaryAs<Object>(
+        raw_resourcesWire,
+        resourcesWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_frameWire = rawMap['frame'];
+    Object? _frameWire;
+    if (raw_frameWire != null) {
+      _frameWire = _boundaryAs<Object>(
+        raw_frameWire,
+        frameWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<PermissionRequest>(
+        targetType: 'PermissionRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<PermissionRequest>(
+      PermissionRequest.fromTrusted(
+        originWire: _originWire,
+        resourcesWire: _resourcesWire,
+        frameWire: _frameWire,
+      ),
+    );
   }
 
-  PermissionRequestPatch withFramePatchFunc(
-    FrameInfoPatch Function(FrameInfoPatch) patch,
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding PermissionRequest',
+      );
+    }
+    final map = <String, Object?>{};
+    final _originWire = this.originWire;
+    if (_originWire != null) {
+      map['origin'] = _originWire;
+    }
+    final _resourcesWire = this.resourcesWire;
+    if (_resourcesWire != null) {
+      map['resources'] = _resourcesWire;
+    }
+    final _frameWire = this.frameWire;
+    if (_frameWire != null) {
+      map['frame'] = _frameWire;
+    }
+    return map;
+  }
+
+  static ZorphyBoundaryResult<PermissionRequest> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[PermissionRequest$.frame] = (dynamic current) {
-      var currentPatch = FrameInfoPatch();
-      return patch(currentPatch).applyTo(current as FrameInfo);
+    return PermissionRequest.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [PermissionRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<PermissionRequest, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      originWirePointer => ZorphyLens<PermissionRequest, Object?>(
+        path: originWirePointer,
+        get: (root) => root.originWire,
+        set: (root, value) => root.copyWith(originWire: value as Object?),
+      ),
+      resourcesWirePointer => ZorphyLens<PermissionRequest, Object?>(
+        path: resourcesWirePointer,
+        get: (root) => root.resourcesWire,
+        set: (root, value) => root.copyWith(resourcesWire: value as Object?),
+      ),
+      frameWirePointer => ZorphyLens<PermissionRequest, Object?>(
+        path: frameWirePointer,
+        get: (root) => root.frameWire,
+        set: (root, value) => root.copyWith(frameWire: value as Object?),
+      ),
+      _ => null,
     };
-    return this;
   }
 }
 
-/// Field descriptors for [PermissionRequest] query construction
-abstract final class PermissionRequestFields {
-  static const origin = Field<PermissionRequest, WebUri?>('origin', _$origin);
+abstract interface class PermissionRequestCopyWith {
+  PermissionRequest call({
+    Object? originWire,
+    Object? resourcesWire,
+    Object? frameWire,
+  });
+}
 
-  static const resources =
-      Field<PermissionRequest, List<PermissionResourceType>?>(
-        'resources',
-        _$resources,
+final class _PermissionRequestCopyWith implements PermissionRequestCopyWith {
+  const _PermissionRequestCopyWith(this._value);
+
+  final PermissionRequest _value;
+
+  @override
+  PermissionRequest call({
+    Object? originWire = _sentinel,
+    Object? resourcesWire = _sentinel,
+    Object? frameWire = _sentinel,
+  }) {
+    _value;
+    return PermissionRequest.fromTrusted(
+      originWire: _zorphyCopyWithIdentical(originWire, _sentinel)
+          ? _value.originWire
+          : originWire as Object?,
+      resourcesWire: _zorphyCopyWithIdentical(resourcesWire, _sentinel)
+          ? _value.resourcesWire
+          : resourcesWire as Object?,
+      frameWire: _zorphyCopyWithIdentical(frameWire, _sentinel)
+          ? _value.frameWire
+          : frameWire as Object?,
+    );
+  }
+}
+
+class PermissionRequestMockData {
+  PermissionRequestMockData._();
+
+  static PermissionRequest single({int seed = 0, int depth = 0}) {
+    return PermissionRequest.fromTrusted();
+  }
+
+  static PermissionRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<PermissionRequest> list({int count = 10}) {
+    return List<PermissionRequest>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [PermissionRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `PermissionRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class PermissionRequestLenses {
+  const PermissionRequestLenses();
+
+  ZorphyLens<PermissionRequest, Object?> get originWire =>
+      const ZorphyLens<PermissionRequest, Object?>(
+        path: PermissionRequest.originWirePointer,
+        get: _getOriginWire,
+        set: _setOriginWire,
       );
 
-  static const frame = Field<PermissionRequest, FrameInfo?>('frame', _$frame);
+  static Object? _getOriginWire(PermissionRequest root) => root.originWire;
 
-  static WebUri? _$origin(PermissionRequest e) {
-    return e.origin;
-  }
+  static PermissionRequest _setOriginWire(
+    PermissionRequest root,
+    Object? value,
+  ) => root.copyWith(originWire: value);
 
-  static List<PermissionResourceType>? _$resources(PermissionRequest e) {
-    return e.resources;
-  }
+  ZorphyLens<PermissionRequest, Object?> get resourcesWire =>
+      const ZorphyLens<PermissionRequest, Object?>(
+        path: PermissionRequest.resourcesWirePointer,
+        get: _getResourcesWire,
+        set: _setResourcesWire,
+      );
 
-  static FrameInfo? _$frame(PermissionRequest e) {
-    return e.frame;
-  }
+  static Object? _getResourcesWire(PermissionRequest root) =>
+      root.resourcesWire;
+
+  static PermissionRequest _setResourcesWire(
+    PermissionRequest root,
+    Object? value,
+  ) => root.copyWith(resourcesWire: value);
+
+  ZorphyLens<PermissionRequest, Object?> get frameWire =>
+      const ZorphyLens<PermissionRequest, Object?>(
+        path: PermissionRequest.frameWirePointer,
+        get: _getFrameWire,
+        set: _setFrameWire,
+      );
+
+  static Object? _getFrameWire(PermissionRequest root) => root.frameWire;
+
+  static PermissionRequest _setFrameWire(
+    PermissionRequest root,
+    Object? value,
+  ) => root.copyWith(frameWire: value);
 }
 
-extension PermissionRequestCompareE on PermissionRequest {
-  Map<String, dynamic> compareToPermissionRequest(PermissionRequest other) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [PermissionRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `PermissionRequestFields.all`.
+abstract final class PermissionRequestFields {
+  static const ZorphyField<PermissionRequest, Object?> originWire =
+      ZorphyField<PermissionRequest, Object?>(
+        name: 'originWire',
+        jsonKey: 'origin',
+        pointer: PermissionRequest.originWirePointer,
+        wireName: 'origin',
+        get: _getOriginWire,
+        set: _setOriginWire,
+      );
 
-    if (origin != other.origin) {
-      diff['origin'] = () => other.origin;
-    }
+  static const ZorphyField<PermissionRequest, Object?> resourcesWire =
+      ZorphyField<PermissionRequest, Object?>(
+        name: 'resourcesWire',
+        jsonKey: 'resources',
+        pointer: PermissionRequest.resourcesWirePointer,
+        wireName: 'resources',
+        get: _getResourcesWire,
+        set: _setResourcesWire,
+      );
 
-    if (resources != other.resources) {
-      diff['resources'] = () => other.resources;
-    }
+  static const ZorphyField<PermissionRequest, Object?> frameWire =
+      ZorphyField<PermissionRequest, Object?>(
+        name: 'frameWire',
+        jsonKey: 'frame',
+        pointer: PermissionRequest.frameWirePointer,
+        wireName: 'frame',
+        get: _getFrameWire,
+        set: _setFrameWire,
+      );
 
-    if (frame != other.frame) {
-      diff['frame'] = () => other.frame;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<PermissionRequest, Object?>> all =
+      List.unmodifiable([
+        originWire.asObject,
+        resourcesWire.asObject,
+        frameWire.asObject,
+      ]);
+
+  static Object? _getOriginWire(PermissionRequest root) => root.originWire;
+
+  static PermissionRequest _setOriginWire(
+    PermissionRequest root,
+    Object? value,
+  ) => root.copyWith(originWire: value);
+
+  static Object? _getResourcesWire(PermissionRequest root) =>
+      root.resourcesWire;
+
+  static PermissionRequest _setResourcesWire(
+    PermissionRequest root,
+    Object? value,
+  ) => root.copyWith(resourcesWire: value);
+
+  static Object? _getFrameWire(PermissionRequest root) => root.frameWire;
+
+  static PermissionRequest _setFrameWire(
+    PermissionRequest root,
+    Object? value,
+  ) => root.copyWith(frameWire: value);
 }

@@ -28,9 +28,10 @@ class ClientCertChallenge extends URLAuthenticationChallenge {
       return null;
     }
     return ClientCertChallenge(
-      protectionSpace: URLProtectionSpace.fromJson(
+      // TODO(trust-boundary): handle BoundaryErr
+      protectionSpace: URLProtectionSpace.fromWire(
         (map['protectionSpace'] as Map).cast<String, dynamic>(),
-      ),
+      ).getOrThrow(),
       principals: map['principals']?.cast<String>(),
       keyTypes: map['keyTypes']?.cast<String>(),
     );

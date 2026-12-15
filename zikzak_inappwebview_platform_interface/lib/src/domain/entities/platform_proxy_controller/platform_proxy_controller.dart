@@ -10,7 +10,6 @@ import '../proxy_rule/proxy_rule.dart';
 import '../platform_webview_feature/platform_webview_feature.dart';
 
 part 'platform_proxy_controller.zorphy.dart';
-part 'platform_proxy_controller.g.dart';
 
 /// Object specifying creation parameters for creating a [PlatformProxyController].
 ///
@@ -121,12 +120,10 @@ class ProxySettings {
   });
 }
 
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $IOSProxySettings {
+  const $IOSProxySettings({this.proxyUrl = '', this.allowFailover = false, this.excludedDomains = const [], this.matchDomains = const []});
+
   ///Proxy is a string in the format `[scheme://]host:port`.
   ///Scheme is optional, if present must be `HTTP`, `HTTPS` or [SOCKS](https://tools.ietf.org/html/rfc1928) and defaults to `HTTP`.
   ///An explicit port is required.
@@ -146,38 +143,30 @@ abstract class $IOSProxySettings {
   ///The URL carries the proxy password in clear text:
   ///`IOSProxySettings.toJson()` serializes it verbatim, so do not log or
   ///persist this object's JSON.
-  @JsonKey(defaultValue: '')
-  String get proxyUrl;
+  final String proxyUrl;
 
   ///A Boolean that indicates whether or not a proxy configuration allows failover to non-proxied connections.
   ///Failover isn’t allowed by default.
-  @JsonKey(defaultValue: false)
-  bool get allowFailover;
-  @JsonKey(defaultValue: [])
-  List<String> get excludedDomains;
-  @JsonKey(defaultValue: [])
-  List<String> get matchDomains;
+  final bool allowFailover;
+  final List<String> excludedDomains;
+  final List<String> matchDomains;
 }
 
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $AndroidProxySettings {
+  const $AndroidProxySettings({this.bypassRules = const [], this.directs = const [], this.proxyRules = const [], this.reverseBypassEnabled = false});
+
   ///List of bypass rules.
   ///
   ///A bypass rule describes URLs that should skip proxy override settings and make a direct connection instead. These can be URLs or IP addresses. Wildcards are accepted.
   ///For instance, the rule "*example.com" would mean that requests to "http://example.com" and "www.example.com" would not be directed to any proxy,
   ///instead, would be made directly to the origin specified by the URL.
-  @JsonKey(defaultValue: [])
-  List<String> get bypassRules;
+  final List<String> bypassRules;
 
   ///List of scheme filters.
   ///
   ///URLs that match these scheme filters are connected to directly instead of using a proxy server.
-  @JsonKey(defaultValue: [])
-  List<String> get directs;
+  final List<String> directs;
 
   ///List of proxy rules to be used for all URLs. This method can be called multiple times to add multiple rules. Additional rules have decreasing precedence.
   ///
@@ -187,8 +176,7 @@ abstract class $AndroidProxySettings {
   ///Port number is optional and defaults to `80` for `HTTP`, `443` for `HTTPS` and `1080` for `SOCKS`.
   ///
   ///The correct syntax for hosts is defined by [RFC 3986](https://tools.ietf.org/html/rfc3986#section-3.2.2).
-  @JsonKey(defaultValue: [])
-  List<ProxyRule> get proxyRules;
+  final List<ProxyRule> proxyRules;
 
   ///Hostnames without a period in them (and that are not IP literals) will skip proxy settings and be connected to directly instead. Examples: `"abc"`, `"local"`, `"some-domain"`.
   ///
@@ -215,6 +203,5 @@ abstract class $AndroidProxySettings {
   ///Use [bypassRules] to add bypass rules.
   ///
   ///**NOTE**: available only if [WebViewFeature.PROXY_OVERRIDE_REVERSE_BYPASS] feature is supported.
-  @JsonKey(defaultValue: false)
-  bool get reverseBypassEnabled;
+  final bool reverseBypassEnabled;
 }

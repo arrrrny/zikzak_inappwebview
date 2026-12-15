@@ -1,211 +1,333 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'js_before_unload_request.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class JsBeforeUnloadRequest {
-  JsBeforeUnloadRequest({WebUri? this.url, String? this.message});
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory JsBeforeUnloadRequest.fromJson(Map<String, dynamic> json) =>
-      _$JsBeforeUnloadRequestFromJson(json);
+final class JsBeforeUnloadRequest
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$JsBeforeUnloadRequestRich {
+  const JsBeforeUnloadRequest.fromTrusted({this.urlWire, this.message});
 
-  @JsonKey(toJson: _urlToJson, fromJson: _urlFromJson)
-  final WebUri? url;
+  final Object? urlWire;
 
   final String? message;
 
-  JsBeforeUnloadRequest copyWith({WebUri? url, String? message}) {
-    return JsBeforeUnloadRequest(
-      url: url ?? this.url,
-      message: message ?? this.message,
-    );
-  }
+  static const JsBeforeUnloadRequestLenses lenses =
+      JsBeforeUnloadRequestLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  JsBeforeUnloadRequest copyWithField<T>(
-    Field<JsBeforeUnloadRequest, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'url':
-        return copyWith(url: value as WebUri?);
-      case 'message':
-        return copyWith(message: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'JsBeforeUnloadRequest has no settable field with this name',
-        );
-    }
-  }
+  static const String urlWirePointer = '/url';
 
-  JsBeforeUnloadRequest copyWithJsBeforeUnloadRequest({
-    WebUri? url,
-    String? message,
-  }) {
-    return copyWith(url: url, message: message);
-  }
+  static const String messagePointer = '/message';
 
-  JsBeforeUnloadRequest patchWithJsBeforeUnloadRequest([
-    JsBeforeUnloadRequestPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? JsBeforeUnloadRequestPatch();
-    final _patchMap = _patcher.patchMap;
-    return JsBeforeUnloadRequest(
-      url: _patchMap.containsKey(JsBeforeUnloadRequest$.url)
-          ? ((_patchMap[JsBeforeUnloadRequest$.url] is Function)
-                    ? _patchMap[JsBeforeUnloadRequest$.url](this.url)
-                    : (_patchMap[JsBeforeUnloadRequest$.url] is Patch)
-                    ? _patchMap[JsBeforeUnloadRequest$.url].applyTo(this.url)
-                    : _patchMap[JsBeforeUnloadRequest$.url])
-                as WebUri?
-          : this.url,
-      message: _patchMap.containsKey(JsBeforeUnloadRequest$.message)
-          ? ((_patchMap[JsBeforeUnloadRequest$.message] is Function)
-                    ? _patchMap[JsBeforeUnloadRequest$.message](this.message)
-                    : (_patchMap[JsBeforeUnloadRequest$.message] is Patch)
-                    ? _patchMap[JsBeforeUnloadRequest$.message].applyTo(
-                        this.message,
-                      )
-                    : _patchMap[JsBeforeUnloadRequest$.message])
-                as String?
-          : this.message,
-    );
-  }
+  JsBeforeUnloadRequestCopyWith get copyWith =>
+      _JsBeforeUnloadRequestCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is JsBeforeUnloadRequest &&
-        url == other.url &&
-        message == other.message;
+        this.urlWire == other.urlWire &&
+        this.message == other.message;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.url, this.message);
-  }
+  int get hashCode => Object.hashAll([urlWire, message]);
 
   @override
-  String toString() {
-    return 'JsBeforeUnloadRequest(' +
-        'url: ${url}' +
-        ', ' +
-        'message: ${message})';
-  }
+  String toString() =>
+      'JsBeforeUnloadRequest(urlWire: ${urlWire}, message: ${message})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$JsBeforeUnloadRequestToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  WebUri? get url => _urlFromJson(urlWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<JsBeforeUnloadRequest> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension JsBeforeUnloadRequestPropertyHelpers on JsBeforeUnloadRequest {
-  bool get hasUrl {
-    return this.url != null;
-  }
-
-  bool get noUrl {
-    return this.url == null;
-  }
-
-  WebUri get urlRequired {
-    return this.url ?? (throw StateError('url is required but was null'));
-  }
-
-  bool get hasMessage {
-    return this.message?.isNotEmpty == true;
-  }
-
-  bool get noMessage {
-    return this.message?.isEmpty ?? true;
-  }
-
-  String get messageRequired {
-    return this.message ??
-        (throw StateError('message is required but was null'));
-  }
-}
-
-extension JsBeforeUnloadRequestSerialization on JsBeforeUnloadRequest {
-  Map<String, dynamic> toJson() {
-    return _$JsBeforeUnloadRequestToJson(this);
-  }
-}
-
-enum JsBeforeUnloadRequest$ { url, message }
-
-class JsBeforeUnloadRequestPatch
-    extends PatchBase<JsBeforeUnloadRequest, JsBeforeUnloadRequest$> {
-  JsBeforeUnloadRequest applyTo(JsBeforeUnloadRequest entity) {
-    return entity.patchWithJsBeforeUnloadRequest(this);
-  }
-
-  JsBeforeUnloadRequestPatch withUrl(WebUri? value) {
-    patchMap[JsBeforeUnloadRequest$.url] = value;
-    return this;
-  }
-
-  JsBeforeUnloadRequestPatch withMessage(String? value) {
-    patchMap[JsBeforeUnloadRequest$.message] = value;
-    return this;
-  }
-}
-
-/// Field descriptors for [JsBeforeUnloadRequest] query construction
-abstract final class JsBeforeUnloadRequestFields {
-  static const url = Field<JsBeforeUnloadRequest, WebUri?>('url', _$url);
-
-  static const message = Field<JsBeforeUnloadRequest, String?>(
-    'message',
-    _$message,
-  );
-
-  static WebUri? _$url(JsBeforeUnloadRequest e) {
-    return e.url;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<JsBeforeUnloadRequest>(
+        targetType: 'JsBeforeUnloadRequest',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'url', 'message'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_urlWire = rawMap['url'];
+    Object? _urlWire;
+    if (raw_urlWire != null) {
+      _urlWire = _boundaryAs<Object>(raw_urlWire, urlWirePointer, violations);
+    }
+    final Object? raw_message = rawMap['message'];
+    String? _message;
+    if (raw_message != null) {
+      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<JsBeforeUnloadRequest>(
+        targetType: 'JsBeforeUnloadRequest',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<JsBeforeUnloadRequest>(
+      JsBeforeUnloadRequest.fromTrusted(urlWire: _urlWire, message: _message),
+    );
   }
 
-  static String? _$message(JsBeforeUnloadRequest e) {
-    return e.message;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding JsBeforeUnloadRequest',
+      );
+    }
+    final map = <String, Object?>{};
+    final _urlWire = this.urlWire;
+    if (_urlWire != null) {
+      map['url'] = _urlWire;
+    }
+    final _message = this.message;
+    if (_message != null) {
+      map['message'] = _message;
+    }
+    return map;
   }
-}
 
-extension JsBeforeUnloadRequestCompareE on JsBeforeUnloadRequest {
-  Map<String, dynamic> compareToJsBeforeUnloadRequest(
-    JsBeforeUnloadRequest other,
+  static ZorphyBoundaryResult<JsBeforeUnloadRequest> fromJson(
+    Map<String, dynamic> json,
   ) {
-    final Map<String, dynamic> diff = {};
-
-    if (url != other.url) {
-      diff['url'] = () => other.url;
-    }
-
-    if (message != other.message) {
-      diff['message'] = () => other.message;
-    }
-    return diff;
+    return JsBeforeUnloadRequest.fromWire(json);
   }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [JsBeforeUnloadRequest].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<JsBeforeUnloadRequest, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      urlWirePointer => ZorphyLens<JsBeforeUnloadRequest, Object?>(
+        path: urlWirePointer,
+        get: (root) => root.urlWire,
+        set: (root, value) => root.copyWith(urlWire: value as Object?),
+      ),
+      messagePointer => ZorphyLens<JsBeforeUnloadRequest, Object?>(
+        path: messagePointer,
+        get: (root) => root.message,
+        set: (root, value) => root.copyWith(message: value as String?),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class JsBeforeUnloadRequestCopyWith {
+  JsBeforeUnloadRequest call({Object? urlWire, String? message});
+}
+
+final class _JsBeforeUnloadRequestCopyWith
+    implements JsBeforeUnloadRequestCopyWith {
+  const _JsBeforeUnloadRequestCopyWith(this._value);
+
+  final JsBeforeUnloadRequest _value;
+
+  @override
+  JsBeforeUnloadRequest call({
+    Object? urlWire = _sentinel,
+    Object? message = _sentinel,
+  }) {
+    _value;
+    return JsBeforeUnloadRequest.fromTrusted(
+      urlWire: _zorphyCopyWithIdentical(urlWire, _sentinel)
+          ? _value.urlWire
+          : urlWire as Object?,
+      message: _zorphyCopyWithIdentical(message, _sentinel)
+          ? _value.message
+          : message as String?,
+    );
+  }
+}
+
+class JsBeforeUnloadRequestMockData {
+  JsBeforeUnloadRequestMockData._();
+
+  static JsBeforeUnloadRequest single({int seed = 0, int depth = 0}) {
+    return JsBeforeUnloadRequest.fromTrusted(message: 'message-${seed}');
+  }
+
+  static JsBeforeUnloadRequest? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<JsBeforeUnloadRequest> list({int count = 10}) {
+    return List<JsBeforeUnloadRequest>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [JsBeforeUnloadRequest] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `JsBeforeUnloadRequest.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class JsBeforeUnloadRequestLenses {
+  const JsBeforeUnloadRequestLenses();
+
+  ZorphyLens<JsBeforeUnloadRequest, Object?> get urlWire =>
+      const ZorphyLens<JsBeforeUnloadRequest, Object?>(
+        path: JsBeforeUnloadRequest.urlWirePointer,
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static Object? _getUrlWire(JsBeforeUnloadRequest root) => root.urlWire;
+
+  static JsBeforeUnloadRequest _setUrlWire(
+    JsBeforeUnloadRequest root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  ZorphyLens<JsBeforeUnloadRequest, String?> get message =>
+      const ZorphyLens<JsBeforeUnloadRequest, String?>(
+        path: JsBeforeUnloadRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static String? _getMessage(JsBeforeUnloadRequest root) => root.message;
+
+  static JsBeforeUnloadRequest _setMessage(
+    JsBeforeUnloadRequest root,
+    String? value,
+  ) => root.copyWith(message: value);
+}
+
+/// Typed field descriptors over [JsBeforeUnloadRequest] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `JsBeforeUnloadRequestFields.all`.
+abstract final class JsBeforeUnloadRequestFields {
+  static const ZorphyField<JsBeforeUnloadRequest, Object?> urlWire =
+      ZorphyField<JsBeforeUnloadRequest, Object?>(
+        name: 'urlWire',
+        jsonKey: 'url',
+        pointer: JsBeforeUnloadRequest.urlWirePointer,
+        wireName: 'url',
+        get: _getUrlWire,
+        set: _setUrlWire,
+      );
+
+  static const ZorphyField<JsBeforeUnloadRequest, String?> message =
+      ZorphyField<JsBeforeUnloadRequest, String?>(
+        name: 'message',
+        jsonKey: 'message',
+        pointer: JsBeforeUnloadRequest.messagePointer,
+        get: _getMessage,
+        set: _setMessage,
+      );
+
+  static final List<ZorphyField<JsBeforeUnloadRequest, Object?>> all =
+      List.unmodifiable([urlWire.asObject, message.asObject]);
+
+  static Object? _getUrlWire(JsBeforeUnloadRequest root) => root.urlWire;
+
+  static JsBeforeUnloadRequest _setUrlWire(
+    JsBeforeUnloadRequest root,
+    Object? value,
+  ) => root.copyWith(urlWire: value);
+
+  static String? _getMessage(JsBeforeUnloadRequest root) => root.message;
+
+  static JsBeforeUnloadRequest _setMessage(
+    JsBeforeUnloadRequest root,
+    String? value,
+  ) => root.copyWith(message: value);
 }

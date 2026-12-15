@@ -1,257 +1,337 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'in_app_webview_hit_test_result.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class InAppWebViewHitTestResult {
-  InAppWebViewHitTestResult({
-    InAppWebViewHitTestResultType? this.type,
-    String? this.extra,
-  });
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory InAppWebViewHitTestResult.fromJson(Map<String, dynamic> json) =>
-      _$InAppWebViewHitTestResultFromJson(json);
+final class InAppWebViewHitTestResult
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$InAppWebViewHitTestResultRich {
+  const InAppWebViewHitTestResult.fromTrusted({this.typeWire, this.extra});
 
-  @JsonKey(toJson: _typeToJson, fromJson: _typeFromJson)
-  final InAppWebViewHitTestResultType? type;
+  final Object? typeWire;
 
   final String? extra;
 
-  InAppWebViewHitTestResult copyWith({
-    InAppWebViewHitTestResultType? type,
-    String? extra,
-  }) {
-    return InAppWebViewHitTestResult(
-      type: type ?? this.type,
-      extra: extra ?? this.extra,
-    );
-  }
+  static const InAppWebViewHitTestResultLenses lenses =
+      InAppWebViewHitTestResultLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  InAppWebViewHitTestResult copyWithField<T>(
-    Field<InAppWebViewHitTestResult, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'type':
-        return copyWith(type: value as InAppWebViewHitTestResultType?);
-      case 'extra':
-        return copyWith(extra: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'InAppWebViewHitTestResult has no settable field with this name',
-        );
-    }
-  }
+  static const String typeWirePointer = '/type';
 
-  InAppWebViewHitTestResult copyWithInAppWebViewHitTestResult({
-    InAppWebViewHitTestResultType? type,
-    String? extra,
-  }) {
-    return copyWith(type: type, extra: extra);
-  }
+  static const String extraPointer = '/extra';
 
-  InAppWebViewHitTestResult patchWithInAppWebViewHitTestResult([
-    InAppWebViewHitTestResultPatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? InAppWebViewHitTestResultPatch();
-    final _patchMap = _patcher.patchMap;
-    return InAppWebViewHitTestResult(
-      type: _patchMap.containsKey(InAppWebViewHitTestResult$.type)
-          ? ((_patchMap[InAppWebViewHitTestResult$.type] is Function)
-                    ? _patchMap[InAppWebViewHitTestResult$.type](this.type)
-                    : (_patchMap[InAppWebViewHitTestResult$.type] is Patch)
-                    ? _patchMap[InAppWebViewHitTestResult$.type].applyTo(
-                        this.type,
-                      )
-                    : _patchMap[InAppWebViewHitTestResult$.type])
-                as InAppWebViewHitTestResultType?
-          : this.type,
-      extra: _patchMap.containsKey(InAppWebViewHitTestResult$.extra)
-          ? ((_patchMap[InAppWebViewHitTestResult$.extra] is Function)
-                    ? _patchMap[InAppWebViewHitTestResult$.extra](this.extra)
-                    : (_patchMap[InAppWebViewHitTestResult$.extra] is Patch)
-                    ? _patchMap[InAppWebViewHitTestResult$.extra].applyTo(
-                        this.extra,
-                      )
-                    : _patchMap[InAppWebViewHitTestResult$.extra])
-                as String?
-          : this.extra,
-    );
-  }
+  InAppWebViewHitTestResultCopyWith get copyWith =>
+      _InAppWebViewHitTestResultCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is InAppWebViewHitTestResult &&
-        type == other.type &&
-        extra == other.extra;
+        this.typeWire == other.typeWire &&
+        this.extra == other.extra;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.type, this.extra);
-  }
+  int get hashCode => Object.hashAll([typeWire, extra]);
 
   @override
-  String toString() {
-    return 'InAppWebViewHitTestResult(' +
-        'type: ${type}' +
-        ', ' +
-        'extra: ${extra})';
-  }
+  String toString() =>
+      'InAppWebViewHitTestResult(typeWire: ${typeWire}, extra: ${extra})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$InAppWebViewHitTestResultToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  InAppWebViewHitTestResultType? get type => _typeFromJson(typeWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<InAppWebViewHitTestResult> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
-  }
-}
-
-extension InAppWebViewHitTestResultPropertyHelpers
-    on InAppWebViewHitTestResult {
-  bool get hasType {
-    return this.type != null;
-  }
-
-  bool get noType {
-    return this.type == null;
-  }
-
-  InAppWebViewHitTestResultType get typeRequired {
-    return this.type ?? (throw StateError('type is required but was null'));
-  }
-
-  bool get isTypeUNKNOWN_TYPE {
-    return this.type == InAppWebViewHitTestResultType.UNKNOWN_TYPE;
-  }
-
-  bool get isTypePHONE_TYPE {
-    return this.type == InAppWebViewHitTestResultType.PHONE_TYPE;
-  }
-
-  bool get isTypeGEO_TYPE {
-    return this.type == InAppWebViewHitTestResultType.GEO_TYPE;
-  }
-
-  bool get isTypeEMAIL_TYPE {
-    return this.type == InAppWebViewHitTestResultType.EMAIL_TYPE;
-  }
-
-  bool get isTypeIMAGE_TYPE {
-    return this.type == InAppWebViewHitTestResultType.IMAGE_TYPE;
-  }
-
-  bool get isTypeSRC_ANCHOR_TYPE {
-    return this.type == InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE;
-  }
-
-  bool get isTypeSRC_IMAGE_ANCHOR_TYPE {
-    return this.type == InAppWebViewHitTestResultType.SRC_IMAGE_ANCHOR_TYPE;
-  }
-
-  bool get isTypeEDIT_TEXT_TYPE {
-    return this.type == InAppWebViewHitTestResultType.EDIT_TEXT_TYPE;
-  }
-
-  bool get hasExtra {
-    return this.extra?.isNotEmpty == true;
-  }
-
-  bool get noExtra {
-    return this.extra?.isEmpty ?? true;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<InAppWebViewHitTestResult>(
+        targetType: 'InAppWebViewHitTestResult',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'type', 'extra'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_typeWire = rawMap['type'];
+    Object? _typeWire;
+    if (raw_typeWire != null) {
+      _typeWire = _boundaryAs<Object>(
+        raw_typeWire,
+        typeWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_extra = rawMap['extra'];
+    String? _extra;
+    if (raw_extra != null) {
+      _extra = _boundaryAs<String>(raw_extra, extraPointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<InAppWebViewHitTestResult>(
+        targetType: 'InAppWebViewHitTestResult',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<InAppWebViewHitTestResult>(
+      InAppWebViewHitTestResult.fromTrusted(typeWire: _typeWire, extra: _extra),
+    );
   }
 
-  String get extraRequired {
-    return this.extra ?? (throw StateError('extra is required but was null'));
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding InAppWebViewHitTestResult',
+      );
+    }
+    final map = <String, Object?>{};
+    final _typeWire = this.typeWire;
+    if (_typeWire != null) {
+      map['type'] = _typeWire;
+    }
+    final _extra = this.extra;
+    if (_extra != null) {
+      map['extra'] = _extra;
+    }
+    return map;
   }
-}
 
-extension InAppWebViewHitTestResultSerialization on InAppWebViewHitTestResult {
-  Map<String, dynamic> toJson() {
-    return _$InAppWebViewHitTestResultToJson(this);
-  }
-}
-
-enum InAppWebViewHitTestResult$ { type, extra }
-
-class InAppWebViewHitTestResultPatch
-    extends PatchBase<InAppWebViewHitTestResult, InAppWebViewHitTestResult$> {
-  InAppWebViewHitTestResult applyTo(InAppWebViewHitTestResult entity) {
-    return entity.patchWithInAppWebViewHitTestResult(this);
-  }
-
-  InAppWebViewHitTestResultPatch withType(
-    InAppWebViewHitTestResultType? value,
+  static ZorphyBoundaryResult<InAppWebViewHitTestResult> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[InAppWebViewHitTestResult$.type] = value;
-    return this;
+    return InAppWebViewHitTestResult.fromWire(json);
   }
 
-  InAppWebViewHitTestResultPatch withExtra(String? value) {
-    patchMap[InAppWebViewHitTestResult$.extra] = value;
-    return this;
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [InAppWebViewHitTestResult].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<InAppWebViewHitTestResult, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      typeWirePointer => ZorphyLens<InAppWebViewHitTestResult, Object?>(
+        path: typeWirePointer,
+        get: (root) => root.typeWire,
+        set: (root, value) => root.copyWith(typeWire: value as Object?),
+      ),
+      extraPointer => ZorphyLens<InAppWebViewHitTestResult, Object?>(
+        path: extraPointer,
+        get: (root) => root.extra,
+        set: (root, value) => root.copyWith(extra: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-/// Field descriptors for [InAppWebViewHitTestResult] query construction
-abstract final class InAppWebViewHitTestResultFields {
-  static const type =
-      Field<InAppWebViewHitTestResult, InAppWebViewHitTestResultType?>(
-        'type',
-        _$type,
+abstract interface class InAppWebViewHitTestResultCopyWith {
+  InAppWebViewHitTestResult call({Object? typeWire, String? extra});
+}
+
+final class _InAppWebViewHitTestResultCopyWith
+    implements InAppWebViewHitTestResultCopyWith {
+  const _InAppWebViewHitTestResultCopyWith(this._value);
+
+  final InAppWebViewHitTestResult _value;
+
+  @override
+  InAppWebViewHitTestResult call({
+    Object? typeWire = _sentinel,
+    Object? extra = _sentinel,
+  }) {
+    _value;
+    return InAppWebViewHitTestResult.fromTrusted(
+      typeWire: _zorphyCopyWithIdentical(typeWire, _sentinel)
+          ? _value.typeWire
+          : typeWire as Object?,
+      extra: _zorphyCopyWithIdentical(extra, _sentinel)
+          ? _value.extra
+          : extra as String?,
+    );
+  }
+}
+
+class InAppWebViewHitTestResultMockData {
+  InAppWebViewHitTestResultMockData._();
+
+  static InAppWebViewHitTestResult single({int seed = 0, int depth = 0}) {
+    return InAppWebViewHitTestResult.fromTrusted(extra: 'extra-${seed}');
+  }
+
+  static InAppWebViewHitTestResult? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<InAppWebViewHitTestResult> list({int count = 10}) {
+    return List<InAppWebViewHitTestResult>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [InAppWebViewHitTestResult] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `InAppWebViewHitTestResult.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class InAppWebViewHitTestResultLenses {
+  const InAppWebViewHitTestResultLenses();
+
+  ZorphyLens<InAppWebViewHitTestResult, Object?> get typeWire =>
+      const ZorphyLens<InAppWebViewHitTestResult, Object?>(
+        path: InAppWebViewHitTestResult.typeWirePointer,
+        get: _getTypeWire,
+        set: _setTypeWire,
       );
 
-  static const extra = Field<InAppWebViewHitTestResult, String?>(
-    'extra',
-    _$extra,
-  );
+  static Object? _getTypeWire(InAppWebViewHitTestResult root) => root.typeWire;
 
-  static InAppWebViewHitTestResultType? _$type(InAppWebViewHitTestResult e) {
-    return e.type;
-  }
+  static InAppWebViewHitTestResult _setTypeWire(
+    InAppWebViewHitTestResult root,
+    Object? value,
+  ) => root.copyWith(typeWire: value);
 
-  static String? _$extra(InAppWebViewHitTestResult e) {
-    return e.extra;
-  }
+  ZorphyLens<InAppWebViewHitTestResult, String?> get extra =>
+      const ZorphyLens<InAppWebViewHitTestResult, String?>(
+        path: InAppWebViewHitTestResult.extraPointer,
+        get: _getExtra,
+        set: _setExtra,
+      );
+
+  static String? _getExtra(InAppWebViewHitTestResult root) => root.extra;
+
+  static InAppWebViewHitTestResult _setExtra(
+    InAppWebViewHitTestResult root,
+    String? value,
+  ) => root.copyWith(extra: value);
 }
 
-extension InAppWebViewHitTestResultCompareE on InAppWebViewHitTestResult {
-  Map<String, dynamic> compareToInAppWebViewHitTestResult(
-    InAppWebViewHitTestResult other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [InAppWebViewHitTestResult] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `InAppWebViewHitTestResultFields.all`.
+abstract final class InAppWebViewHitTestResultFields {
+  static const ZorphyField<InAppWebViewHitTestResult, Object?> typeWire =
+      ZorphyField<InAppWebViewHitTestResult, Object?>(
+        name: 'typeWire',
+        jsonKey: 'type',
+        pointer: InAppWebViewHitTestResult.typeWirePointer,
+        wireName: 'type',
+        get: _getTypeWire,
+        set: _setTypeWire,
+      );
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static const ZorphyField<InAppWebViewHitTestResult, String?> extra =
+      ZorphyField<InAppWebViewHitTestResult, String?>(
+        name: 'extra',
+        jsonKey: 'extra',
+        pointer: InAppWebViewHitTestResult.extraPointer,
+        get: _getExtra,
+        set: _setExtra,
+      );
 
-    if (extra != other.extra) {
-      diff['extra'] = () => other.extra;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<InAppWebViewHitTestResult, Object?>> all =
+      List.unmodifiable([typeWire.asObject, extra.asObject]);
+
+  static Object? _getTypeWire(InAppWebViewHitTestResult root) => root.typeWire;
+
+  static InAppWebViewHitTestResult _setTypeWire(
+    InAppWebViewHitTestResult root,
+    Object? value,
+  ) => root.copyWith(typeWire: value);
+
+  static String? _getExtra(InAppWebViewHitTestResult root) => root.extra;
+
+  static InAppWebViewHitTestResult _setExtra(
+    InAppWebViewHitTestResult root,
+    String? value,
+  ) => root.copyWith(extra: value);
 }

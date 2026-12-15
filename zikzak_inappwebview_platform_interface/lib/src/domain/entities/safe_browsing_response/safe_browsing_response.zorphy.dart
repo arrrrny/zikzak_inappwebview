@@ -1,235 +1,345 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'safe_browsing_response.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class SafeBrowsingResponse {
-  SafeBrowsingResponse({bool? report, SafeBrowsingResponseAction? action})
-    : this.report = report ?? true,
-      this.action = action ?? SafeBrowsingResponseAction.SHOW_INTERSTITIAL;
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory SafeBrowsingResponse.fromJson(Map<String, dynamic> json) =>
-      _$SafeBrowsingResponseFromJson(json);
+final class SafeBrowsingResponse
+    implements
+        ZorphyValueBase,
+        ZorphyBoundedWireEncodable,
+        _$SafeBrowsingResponseRich {
+  const SafeBrowsingResponse.fromTrusted({this.report = true, this.actionWire});
 
-  @JsonKey(defaultValue: true)
   final bool? report;
 
-  @JsonKey(
-    defaultValue: SafeBrowsingResponseAction.SHOW_INTERSTITIAL,
-    toJson: _actionToJson,
-    fromJson: _actionFromJson,
-  )
-  final SafeBrowsingResponseAction? action;
+  final Object? actionWire;
 
-  SafeBrowsingResponse copyWith({
-    bool? report,
-    SafeBrowsingResponseAction? action,
-  }) {
-    return SafeBrowsingResponse(
-      report: report ?? this.report,
-      action: action ?? this.action,
-    );
-  }
+  static const SafeBrowsingResponseLenses lenses = SafeBrowsingResponseLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SafeBrowsingResponse copyWithField<T>(
-    Field<SafeBrowsingResponse, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'report':
-        return copyWith(report: value as bool?);
-      case 'action':
-        return copyWith(action: value as SafeBrowsingResponseAction?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SafeBrowsingResponse has no settable field with this name',
-        );
-    }
-  }
+  static const String reportPointer = '/report';
 
-  SafeBrowsingResponse copyWithSafeBrowsingResponse({
-    bool? report,
-    SafeBrowsingResponseAction? action,
-  }) {
-    return copyWith(report: report, action: action);
-  }
+  static const String actionWirePointer = '/action';
 
-  SafeBrowsingResponse patchWithSafeBrowsingResponse([
-    SafeBrowsingResponsePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? SafeBrowsingResponsePatch();
-    final _patchMap = _patcher.patchMap;
-    return SafeBrowsingResponse(
-      report: _patchMap.containsKey(SafeBrowsingResponse$.report)
-          ? ((_patchMap[SafeBrowsingResponse$.report] is Function)
-                    ? _patchMap[SafeBrowsingResponse$.report](this.report)
-                    : (_patchMap[SafeBrowsingResponse$.report] is Patch)
-                    ? _patchMap[SafeBrowsingResponse$.report].applyTo(
-                        this.report,
-                      )
-                    : _patchMap[SafeBrowsingResponse$.report])
-                as bool?
-          : this.report,
-      action: _patchMap.containsKey(SafeBrowsingResponse$.action)
-          ? ((_patchMap[SafeBrowsingResponse$.action] is Function)
-                    ? _patchMap[SafeBrowsingResponse$.action](this.action)
-                    : (_patchMap[SafeBrowsingResponse$.action] is Patch)
-                    ? _patchMap[SafeBrowsingResponse$.action].applyTo(
-                        this.action,
-                      )
-                    : _patchMap[SafeBrowsingResponse$.action])
-                as SafeBrowsingResponseAction?
-          : this.action,
-    );
-  }
+  SafeBrowsingResponseCopyWith get copyWith =>
+      _SafeBrowsingResponseCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is SafeBrowsingResponse &&
-        report == other.report &&
-        action == other.action;
+        this.report == other.report &&
+        this.actionWire == other.actionWire;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.report, this.action);
-  }
+  int get hashCode => Object.hashAll([report, actionWire]);
 
   @override
-  String toString() {
-    return 'SafeBrowsingResponse(' +
-        'report: ${report}' +
-        ', ' +
-        'action: ${action})';
-  }
+  String toString() =>
+      'SafeBrowsingResponse(report: ${report}, actionWire: ${actionWire})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SafeBrowsingResponseToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
+  SafeBrowsingResponseAction? get action => actionWire == null
+      ? SafeBrowsingResponseAction.SHOW_INTERSTITIAL
+      : _actionFromJson(actionWire);
 
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<SafeBrowsingResponse> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SafeBrowsingResponse>(
+        targetType: 'SafeBrowsingResponse',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'report', 'action'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_report = rawMap['report'];
+    bool? _report;
+    if (raw_report != null) {
+      _report = _boundaryAs<bool>(raw_report, reportPointer, violations);
+    }
+    final Object? raw_actionWire = rawMap['action'];
+    Object? _actionWire;
+    if (raw_actionWire != null) {
+      _actionWire = _boundaryAs<Object>(
+        raw_actionWire,
+        actionWirePointer,
+        violations,
+      );
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SafeBrowsingResponse>(
+        targetType: 'SafeBrowsingResponse',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SafeBrowsingResponse>(
+      SafeBrowsingResponse.fromTrusted(
+        report: rawMap.containsKey('report')
+            ? _report
+            : _zorphyDefault_report(),
+        actionWire: _actionWire,
+      ),
+    );
   }
-}
 
-extension SafeBrowsingResponsePropertyHelpers on SafeBrowsingResponse {
-  bool get hasReport {
-    return this.report != null;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SafeBrowsingResponse',
+      );
+    }
+    final map = <String, Object?>{};
+    final _report = this.report;
+    map['report'] = _report == null ? null : _report;
+    final _actionWire = this.actionWire;
+    if (_actionWire != null) {
+      map['action'] = _actionWire;
+    }
+    return map;
   }
 
-  bool get noReport {
-    return this.report == null;
+  static bool? _zorphyDefault_report() {
+    return true;
   }
 
-  bool get reportRequired {
-    return this.report ?? (throw StateError('report is required but was null'));
+  static ZorphyBoundaryResult<SafeBrowsingResponse> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return SafeBrowsingResponse.fromWire(json);
   }
 
-  bool get hasAction {
-    return this.action != null;
-  }
-
-  bool get noAction {
-    return this.action == null;
-  }
-
-  SafeBrowsingResponseAction get actionRequired {
-    return this.action ?? (throw StateError('action is required but was null'));
-  }
-
-  bool get isActionBACK_TO_SAFETY {
-    return this.action == SafeBrowsingResponseAction.BACK_TO_SAFETY;
-  }
-
-  bool get isActionPROCEED {
-    return this.action == SafeBrowsingResponseAction.PROCEED;
-  }
-
-  bool get isActionSHOW_INTERSTITIAL {
-    return this.action == SafeBrowsingResponseAction.SHOW_INTERSTITIAL;
-  }
-}
-
-extension SafeBrowsingResponseSerialization on SafeBrowsingResponse {
   Map<String, dynamic> toJson() {
-    return _$SafeBrowsingResponseToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SafeBrowsingResponse].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SafeBrowsingResponse, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      reportPointer => ZorphyLens<SafeBrowsingResponse, Object?>(
+        path: reportPointer,
+        get: (root) => root.report,
+        set: (root, value) => root.copyWith(report: value as bool?),
+      ),
+      actionWirePointer => ZorphyLens<SafeBrowsingResponse, Object?>(
+        path: actionWirePointer,
+        get: (root) => root.actionWire,
+        set: (root, value) => root.copyWith(actionWire: value as Object?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum SafeBrowsingResponse$ { report, action }
+abstract interface class SafeBrowsingResponseCopyWith {
+  SafeBrowsingResponse call({bool? report, Object? actionWire});
+}
 
-class SafeBrowsingResponsePatch
-    extends PatchBase<SafeBrowsingResponse, SafeBrowsingResponse$> {
-  SafeBrowsingResponse applyTo(SafeBrowsingResponse entity) {
-    return entity.patchWithSafeBrowsingResponse(this);
-  }
+final class _SafeBrowsingResponseCopyWith
+    implements SafeBrowsingResponseCopyWith {
+  const _SafeBrowsingResponseCopyWith(this._value);
 
-  SafeBrowsingResponsePatch withReport(bool? value) {
-    patchMap[SafeBrowsingResponse$.report] = value;
-    return this;
-  }
+  final SafeBrowsingResponse _value;
 
-  SafeBrowsingResponsePatch withAction(SafeBrowsingResponseAction? value) {
-    patchMap[SafeBrowsingResponse$.action] = value;
-    return this;
+  @override
+  SafeBrowsingResponse call({
+    Object? report = _sentinel,
+    Object? actionWire = _sentinel,
+  }) {
+    _value;
+    return SafeBrowsingResponse.fromTrusted(
+      report: _zorphyCopyWithIdentical(report, _sentinel)
+          ? _value.report
+          : report as bool?,
+      actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
+          ? _value.actionWire
+          : actionWire as Object?,
+    );
   }
 }
 
-/// Field descriptors for [SafeBrowsingResponse] query construction
-abstract final class SafeBrowsingResponseFields {
-  static const report = Field<SafeBrowsingResponse, bool?>('report', _$report);
+class SafeBrowsingResponseMockData {
+  SafeBrowsingResponseMockData._();
 
-  static const action =
-      Field<SafeBrowsingResponse, SafeBrowsingResponseAction?>(
-        'action',
-        _$action,
+  static SafeBrowsingResponse single({int seed = 0, int depth = 0}) {
+    return SafeBrowsingResponse.fromTrusted(report: seed.isEven);
+  }
+
+  static SafeBrowsingResponse? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<SafeBrowsingResponse> list({int count = 10}) {
+    return List<SafeBrowsingResponse>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [SafeBrowsingResponse] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SafeBrowsingResponse.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SafeBrowsingResponseLenses {
+  const SafeBrowsingResponseLenses();
+
+  ZorphyLens<SafeBrowsingResponse, bool?> get report =>
+      const ZorphyLens<SafeBrowsingResponse, bool?>(
+        path: SafeBrowsingResponse.reportPointer,
+        get: _getReport,
+        set: _setReport,
       );
 
-  static bool? _$report(SafeBrowsingResponse e) {
-    return e.report;
-  }
+  static bool? _getReport(SafeBrowsingResponse root) => root.report;
 
-  static SafeBrowsingResponseAction? _$action(SafeBrowsingResponse e) {
-    return e.action;
-  }
+  static SafeBrowsingResponse _setReport(
+    SafeBrowsingResponse root,
+    bool? value,
+  ) => root.copyWith(report: value);
+
+  ZorphyLens<SafeBrowsingResponse, Object?> get actionWire =>
+      const ZorphyLens<SafeBrowsingResponse, Object?>(
+        path: SafeBrowsingResponse.actionWirePointer,
+        get: _getActionWire,
+        set: _setActionWire,
+      );
+
+  static Object? _getActionWire(SafeBrowsingResponse root) => root.actionWire;
+
+  static SafeBrowsingResponse _setActionWire(
+    SafeBrowsingResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }
 
-extension SafeBrowsingResponseCompareE on SafeBrowsingResponse {
-  Map<String, dynamic> compareToSafeBrowsingResponse(
-    SafeBrowsingResponse other,
-  ) {
-    final Map<String, dynamic> diff = {};
+/// Typed field descriptors over [SafeBrowsingResponse] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SafeBrowsingResponseFields.all`.
+abstract final class SafeBrowsingResponseFields {
+  static const ZorphyField<SafeBrowsingResponse, bool?> report =
+      ZorphyField<SafeBrowsingResponse, bool?>(
+        name: 'report',
+        jsonKey: 'report',
+        pointer: SafeBrowsingResponse.reportPointer,
+        get: _getReport,
+        set: _setReport,
+      );
 
-    if (report != other.report) {
-      diff['report'] = () => other.report;
-    }
+  static const ZorphyField<SafeBrowsingResponse, Object?> actionWire =
+      ZorphyField<SafeBrowsingResponse, Object?>(
+        name: 'actionWire',
+        jsonKey: 'action',
+        pointer: SafeBrowsingResponse.actionWirePointer,
+        wireName: 'action',
+        get: _getActionWire,
+        set: _setActionWire,
+      );
 
-    if (action != other.action) {
-      diff['action'] = () => other.action;
-    }
-    return diff;
-  }
+  static final List<ZorphyField<SafeBrowsingResponse, Object?>> all =
+      List.unmodifiable([report.asObject, actionWire.asObject]);
+
+  static bool? _getReport(SafeBrowsingResponse root) => root.report;
+
+  static SafeBrowsingResponse _setReport(
+    SafeBrowsingResponse root,
+    bool? value,
+  ) => root.copyWith(report: value);
+
+  static Object? _getActionWire(SafeBrowsingResponse root) => root.actionWire;
+
+  static SafeBrowsingResponse _setActionWire(
+    SafeBrowsingResponse root,
+    Object? value,
+  ) => root.copyWith(actionWire: value);
 }

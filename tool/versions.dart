@@ -12,12 +12,12 @@ library;
 ///
 /// Every package in the monorepo ships the same version number.
 /// Update once here; the prepare_for_publish.sh script propagates it.
-const String packageVersion = '6.7.1';
+const String packageVersion = '8.0.0-dev.40';
 
 /// Key third-party dependency versions that appear in README installation
 /// snippets and should stay in sync across the project.
-const String zorphyVersion = '2.5.1';
-const String zorphyAnnotationVersion = '2.5.1';
-const String zuraffaVersion = '7.6.1';
-const String zuraffaFlutterVersion = '7.6.1';
-const String zuraffaSessionVersion = '7.6.1';
+const String zorphyVersion = '3.9.1';
+const String zorphyAnnotationVersion = '3.9.1';
+const String zuraffaVersion = '8.0.0-dev.38';
+const String zuraffaFlutterVersion = '8.0.0-dev.38';
+const String zuraffaSessionVersion = '8.0.0-dev.2';

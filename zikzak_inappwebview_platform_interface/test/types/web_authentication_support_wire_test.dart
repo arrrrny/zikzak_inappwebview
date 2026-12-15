@@ -58,28 +58,28 @@ void main() {
     });
 
     test('settings toJson carries webAuthenticationSupport as index int', () {
-      final settings = InAppWebViewSettings(
-        webAuthenticationSupport: WebAuthenticationSupport.FOR_APP,
+      final settings = InAppWebViewSettings.fromTrusted(
+        webAuthenticationSupportWire: WebAuthenticationSupport.FOR_APP,
       );
       final wire = settings.toJson();
       expect(wire['webAuthenticationSupport'], 1);
 
-      final noneSettings = InAppWebViewSettings(
-        webAuthenticationSupport: WebAuthenticationSupport.NONE,
+      final noneSettings = InAppWebViewSettings.fromTrusted(
+        webAuthenticationSupportWire: WebAuthenticationSupport.NONE,
       );
       expect(noneSettings.toJson()['webAuthenticationSupport'], 0);
     });
 
     test('settings fromJson round-trips the wire int', () {
-      final settings = InAppWebViewSettings.fromJson(const {
+      final settings = InAppWebViewSettings.fromWire(const {
         'webAuthenticationSupport': 1,
-      });
+      }).getOrThrow();
       expect(
         settings.webAuthenticationSupport,
         WebAuthenticationSupport.FOR_APP,
       );
 
-      final defaults = InAppWebViewSettings.fromJson(const {});
+      final defaults = InAppWebViewSettings.fromWire(const {}).getOrThrow();
       expect(defaults.webAuthenticationSupport, isNull);
     });
 

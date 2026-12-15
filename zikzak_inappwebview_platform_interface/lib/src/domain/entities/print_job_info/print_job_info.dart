@@ -7,24 +7,29 @@ import '../enums/print_job_page_order.dart';
 import '../printer/printer.dart';
 
 part 'print_job_info.zorphy.dart';
-part 'print_job_info.g.dart';
 
 ///Class representing the description of a [PlatformPrintJobController].
 ///Note that the print jobs state may change over time and this class represents a snapshot of this state.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $PrintJobInfo {
+abstract interface class _$PrintJobInfoRich {
+  PrintJobState? get state;
+  Printer? get printer;
+  PrintJobPageOrder? get pageOrder;
+  PrintJobAttributes? get attributes;
+}
+
+@ZorphyValue()
+abstract class $PrintJobInfo implements _$PrintJobInfoRich {
   ///The state of the print job.
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- Android native WebView
   ///- iOS
   ///- MacOS
-  @JsonKey(fromJson: _stateFromJson, toJson: _stateToJson)
-  PrintJobState? get state;
+  @ZorphyField(wireName: 'state')
+  Object? get stateWire;
+
+  @override
+  PrintJobState? get state => _stateFromJson(stateWire);
 
   ///How many copies to print.
   ///
@@ -63,8 +68,11 @@ abstract class $PrintJobInfo {
   ///- Android native WebView
   ///- iOS
   ///- MacOS
-  @JsonKey(fromJson: _printerFromJson, toJson: _printerToJson)
-  Printer? get printer;
+  @ZorphyField(wireName: 'printer')
+  Object? get printerWire;
+
+  @override
+  Printer? get printer => _printerFromJson(printerWire);
 
   ///The page order that will be used to generate the pages in this job.
   ///This is the physical page order of the pages.
@@ -72,8 +80,11 @@ abstract class $PrintJobInfo {
   ///
   ///**Officially Supported Platforms/Implementations**:
   ///- MacOS
-  @JsonKey(fromJson: _pageOrderFromJson, toJson: _pageOrderToJson)
-  PrintJobPageOrder? get pageOrder;
+  @ZorphyField(wireName: 'pageOrder')
+  Object? get pageOrderWire;
+
+  @override
+  PrintJobPageOrder? get pageOrder => _pageOrderFromJson(pageOrderWire);
 
   ///The printing quality.
   ///
@@ -130,30 +141,26 @@ abstract class $PrintJobInfo {
   ///- Android native WebView
   ///- iOS
   ///- MacOS
-  @JsonKey(fromJson: _attributesFromJson, toJson: _attributesToJson)
-  PrintJobAttributes? get attributes;
+  @ZorphyField(wireName: 'attributes')
+  Object? get attributesWire;
+
+  @override
+  PrintJobAttributes? get attributes => _attributesFromJson(attributesWire);
 }
 
 PrintJobState? _stateFromJson(Object? value) =>
     printJobStateFromWire(value as int?);
 
-Object? _stateToJson(PrintJobState? state) => printJobStateToWire(state);
-
 Printer? _printerFromJson(Object? value) => value == null
     ? null
-    : Printer.fromJson((value as Map).cast<String, dynamic>());
-
-Object? _printerToJson(Printer? printer) => printer?.toJson();
+    // TODO(trust-boundary): handle BoundaryErr
+    : Printer.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
 PrintJobPageOrder? _pageOrderFromJson(Object? value) =>
     printJobPageOrderFromWire(value as int?);
 
-Object? _pageOrderToJson(PrintJobPageOrder? pageOrder) =>
-    printJobPageOrderToWire(pageOrder);
-
 PrintJobAttributes? _attributesFromJson(Object? value) => value == null
     ? null
-    : PrintJobAttributes.fromJson((value as Map).cast<String, dynamic>());
+    // TODO(trust-boundary): handle BoundaryErr
+    : PrintJobAttributes.fromWire((value as Map).cast<String, dynamic>()).getOrThrow();
 
-Object? _attributesToJson(PrintJobAttributes? attributes) =>
-    attributes?.toJson();

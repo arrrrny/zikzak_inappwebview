@@ -6,34 +6,31 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../enums/index.dart';
 
 part 'js_alert_response.zorphy.dart';
-part 'js_alert_response.g.dart';
 
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onJsAlert] event to control a JavaScript alert dialog.
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
-abstract class $JsAlertResponse {
+abstract interface class _$JsAlertResponseRich {
+  JsAlertResponseAction? get action;
+}
+
+@ZorphyValue()
+abstract class $JsAlertResponse implements _$JsAlertResponseRich {
+  const $JsAlertResponse({this.message = '', this.confirmButtonTitle = '', this.handledByClient = false});
+
   ///Message to be displayed in the window.
-  @JsonKey(defaultValue: '')
-  String get message;
+  final String message;
 
   ///Title of the confirm button.
-  @JsonKey(defaultValue: '')
-  String get confirmButtonTitle;
+  final String confirmButtonTitle;
 
   ///Whether the client will handle the alert dialog.
-  @JsonKey(defaultValue: false)
-  bool get handledByClient;
+  final bool handledByClient;
 
   ///Action used to confirm that the user hit confirm button.
-  @JsonKey(
-    defaultValue: JsAlertResponseAction.CONFIRM,
-    fromJson: _actionFromJson,
-    toJson: _actionToJson,
-  )
-  JsAlertResponseAction? get action;
+  @ZorphyField(wireName: 'action')
+  Object? get actionWire;
+
+  @override
+  JsAlertResponseAction? get action => actionWire == null ? JsAlertResponseAction.CONFIRM : _actionFromJson(actionWire);
 }
 
 JsAlertResponseAction? _actionFromJson(Object? value) {
@@ -44,4 +41,3 @@ JsAlertResponseAction? _actionFromJson(Object? value) {
       : null;
 }
 
-Object? _actionToJson(JsAlertResponseAction? action) => action?.index;

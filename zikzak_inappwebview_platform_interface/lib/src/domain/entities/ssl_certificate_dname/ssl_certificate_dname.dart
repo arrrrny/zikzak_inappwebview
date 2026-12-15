@@ -3,28 +3,21 @@ import 'package:zorphy_annotation/zorphy_annotation.dart';
 import '../ssl_certificate/ssl_certificate.dart';
 
 part 'ssl_certificate_dname.zorphy.dart';
-part 'ssl_certificate_dname.g.dart';
 
 ///Distinguished name helper class. Used by [SslCertificate].
-@Zorphy(
-  kind: ZorphyKind.valueObject,
-  generateJson: true,
-  generateCompareTo: true,
-)
+@ZorphyValue()
 abstract class $SslCertificateDName {
+  const $SslCertificateDName({this.CName = "", this.DName = "", this.OName = "", this.UName = ""});
+
   ///Common-name (CN) component of the name
-  @JsonKey(defaultValue: "")
-  String? get CName;
+  final String? CName;
 
   ///Distinguished name (normally includes CN, O, and OU names)
-  @JsonKey(defaultValue: "")
-  String? get DName;
+  final String? DName;
 
   ///Organization (O) component of the name
-  @JsonKey(defaultValue: "")
-  String? get OName;
+  final String? OName;
 
   ///Organizational Unit (OU) component of the name
-  @JsonKey(defaultValue: "")
-  String? get UName;
+  final String? UName;
 }

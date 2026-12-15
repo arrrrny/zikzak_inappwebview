@@ -1,307 +1,477 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'ssl_certificate_dname.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class _ZorphyCopyWithSentinel {
+  const _ZorphyCopyWithSentinel();
+}
 
-@JsonSerializable(explicitToJson: true, checked: true)
-class SslCertificateDName {
-  SslCertificateDName({
-    String? CName,
-    String? DName,
-    String? OName,
-    String? UName,
-  }) : this.CName = CName ?? "",
-       this.DName = DName ?? "",
-       this.OName = OName ?? "",
-       this.UName = UName ?? "";
+const Object _sentinel = _ZorphyCopyWithSentinel();
+bool _zorphyCopyWithIdentical(Object? a, Object? b) {
+  return identical(a, b);
+}
 
-  factory SslCertificateDName.fromJson(Map<String, dynamic> json) =>
-      _$SslCertificateDNameFromJson(json);
+final class SslCertificateDName
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
+  /// Mirrors the spec constructor, so a caller can build this value
+  /// where a constant is required — an annotation, a `const` default.
+  ///
+  /// The parameters are FIELD FORMALS: no collection field is copied, so
+  /// a mutable collection handed here becomes this value's contents.
+  /// Pass an immutable collection, or use [fromTrusted], which snapshots
+  /// every collection it is handed.
+  const SslCertificateDName({
+    this.CName = "",
+    this.DName = "",
+    this.OName = "",
+    this.UName = "",
+  });
 
-  @JsonKey(defaultValue: "")
+  const SslCertificateDName.fromTrusted({
+    this.CName = "",
+    this.DName = "",
+    this.OName = "",
+    this.UName = "",
+  });
+
   final String? CName;
 
-  @JsonKey(defaultValue: "")
   final String? DName;
 
-  @JsonKey(defaultValue: "")
   final String? OName;
 
-  @JsonKey(defaultValue: "")
   final String? UName;
 
-  SslCertificateDName copyWith({
-    String? CName,
-    String? DName,
-    String? OName,
-    String? UName,
-  }) {
-    return SslCertificateDName(
-      CName: CName ?? this.CName,
-      DName: DName ?? this.DName,
-      OName: OName ?? this.OName,
-      UName: UName ?? this.UName,
-    );
-  }
+  static const SslCertificateDNameLenses lenses = SslCertificateDNameLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  SslCertificateDName copyWithField<T>(
-    Field<SslCertificateDName, T> field,
-    T value,
-  ) {
-    switch (field.name) {
-      case 'CName':
-        return copyWith(CName: value as String?);
-      case 'DName':
-        return copyWith(DName: value as String?);
-      case 'OName':
-        return copyWith(OName: value as String?);
-      case 'UName':
-        return copyWith(UName: value as String?);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'SslCertificateDName has no settable field with this name',
-        );
-    }
-  }
+  static const String CNamePointer = '/CName';
 
-  SslCertificateDName copyWithSslCertificateDName({
-    String? CName,
-    String? DName,
-    String? OName,
-    String? UName,
-  }) {
-    return copyWith(CName: CName, DName: DName, OName: OName, UName: UName);
-  }
+  static const String DNamePointer = '/DName';
 
-  SslCertificateDName patchWithSslCertificateDName([
-    SslCertificateDNamePatch? patchInput,
-  ]) {
-    final _patcher = patchInput ?? SslCertificateDNamePatch();
-    final _patchMap = _patcher.patchMap;
-    return SslCertificateDName(
-      CName: _patchMap.containsKey(SslCertificateDName$.CName)
-          ? ((_patchMap[SslCertificateDName$.CName] is Function)
-                    ? _patchMap[SslCertificateDName$.CName](this.CName)
-                    : (_patchMap[SslCertificateDName$.CName] is Patch)
-                    ? _patchMap[SslCertificateDName$.CName].applyTo(this.CName)
-                    : _patchMap[SslCertificateDName$.CName])
-                as String?
-          : this.CName,
-      DName: _patchMap.containsKey(SslCertificateDName$.DName)
-          ? ((_patchMap[SslCertificateDName$.DName] is Function)
-                    ? _patchMap[SslCertificateDName$.DName](this.DName)
-                    : (_patchMap[SslCertificateDName$.DName] is Patch)
-                    ? _patchMap[SslCertificateDName$.DName].applyTo(this.DName)
-                    : _patchMap[SslCertificateDName$.DName])
-                as String?
-          : this.DName,
-      OName: _patchMap.containsKey(SslCertificateDName$.OName)
-          ? ((_patchMap[SslCertificateDName$.OName] is Function)
-                    ? _patchMap[SslCertificateDName$.OName](this.OName)
-                    : (_patchMap[SslCertificateDName$.OName] is Patch)
-                    ? _patchMap[SslCertificateDName$.OName].applyTo(this.OName)
-                    : _patchMap[SslCertificateDName$.OName])
-                as String?
-          : this.OName,
-      UName: _patchMap.containsKey(SslCertificateDName$.UName)
-          ? ((_patchMap[SslCertificateDName$.UName] is Function)
-                    ? _patchMap[SslCertificateDName$.UName](this.UName)
-                    : (_patchMap[SslCertificateDName$.UName] is Patch)
-                    ? _patchMap[SslCertificateDName$.UName].applyTo(this.UName)
-                    : _patchMap[SslCertificateDName$.UName])
-                as String?
-          : this.UName,
-    );
-  }
+  static const String ONamePointer = '/OName';
+
+  static const String UNamePointer = '/UName';
+
+  SslCertificateDNameCopyWith get copyWith =>
+      _SslCertificateDNameCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is SslCertificateDName &&
-        CName == other.CName &&
-        DName == other.DName &&
-        OName == other.OName &&
-        UName == other.UName;
+        this.CName == other.CName &&
+        this.DName == other.DName &&
+        this.OName == other.OName &&
+        this.UName == other.UName;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.CName, this.DName, this.OName, this.UName);
-  }
+  int get hashCode => Object.hashAll([CName, DName, OName, UName]);
 
   @override
-  String toString() {
-    return 'SslCertificateDName(' +
-        'CName: ${CName}' +
-        ', ' +
-        'DName: ${DName}' +
-        ', ' +
-        'OName: ${OName}' +
-        ', ' +
-        'UName: ${UName})';
-  }
+  String toString() =>
+      'SslCertificateDName(CName: ${CName}, DName: ${DName}, OName: ${OName}, UName: ${UName})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$SslCertificateDNameToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<SslCertificateDName> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<SslCertificateDName>(
+        targetType: 'SslCertificateDName',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'CName', 'DName', 'OName', 'UName'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_CName = rawMap['CName'];
+    String? _CName;
+    if (raw_CName != null) {
+      _CName = _boundaryAs<String>(raw_CName, CNamePointer, violations);
+    }
+    final Object? raw_DName = rawMap['DName'];
+    String? _DName;
+    if (raw_DName != null) {
+      _DName = _boundaryAs<String>(raw_DName, DNamePointer, violations);
+    }
+    final Object? raw_OName = rawMap['OName'];
+    String? _OName;
+    if (raw_OName != null) {
+      _OName = _boundaryAs<String>(raw_OName, ONamePointer, violations);
+    }
+    final Object? raw_UName = rawMap['UName'];
+    String? _UName;
+    if (raw_UName != null) {
+      _UName = _boundaryAs<String>(raw_UName, UNamePointer, violations);
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<SslCertificateDName>(
+        targetType: 'SslCertificateDName',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<SslCertificateDName>(
+      SslCertificateDName.fromTrusted(
+        CName: rawMap.containsKey('CName') ? _CName : _zorphyDefault_CName(),
+        DName: rawMap.containsKey('DName') ? _DName : _zorphyDefault_DName(),
+        OName: rawMap.containsKey('OName') ? _OName : _zorphyDefault_OName(),
+        UName: rawMap.containsKey('UName') ? _UName : _zorphyDefault_UName(),
+      ),
+    );
   }
-}
 
-extension SslCertificateDNamePropertyHelpers on SslCertificateDName {
-  bool get hasCName {
-    return this.CName?.isNotEmpty == true;
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding SslCertificateDName',
+      );
+    }
+    final map = <String, Object?>{};
+    final _CName = this.CName;
+    map['CName'] = _CName == null ? null : _CName;
+    final _DName = this.DName;
+    map['DName'] = _DName == null ? null : _DName;
+    final _OName = this.OName;
+    map['OName'] = _OName == null ? null : _OName;
+    final _UName = this.UName;
+    map['UName'] = _UName == null ? null : _UName;
+    return map;
   }
 
-  bool get noCName {
-    return this.CName?.isEmpty ?? true;
+  static String? _zorphyDefault_CName() {
+    return "";
   }
 
-  String get CNameRequired {
-    return this.CName ?? (throw StateError('CName is required but was null'));
+  static String? _zorphyDefault_DName() {
+    return "";
   }
 
-  bool get hasDName {
-    return this.DName?.isNotEmpty == true;
+  static String? _zorphyDefault_OName() {
+    return "";
   }
 
-  bool get noDName {
-    return this.DName?.isEmpty ?? true;
+  static String? _zorphyDefault_UName() {
+    return "";
   }
 
-  String get DNameRequired {
-    return this.DName ?? (throw StateError('DName is required but was null'));
+  static ZorphyBoundaryResult<SslCertificateDName> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return SslCertificateDName.fromWire(json);
   }
 
-  bool get hasOName {
-    return this.OName?.isNotEmpty == true;
-  }
-
-  bool get noOName {
-    return this.OName?.isEmpty ?? true;
-  }
-
-  String get ONameRequired {
-    return this.OName ?? (throw StateError('OName is required but was null'));
-  }
-
-  bool get hasUName {
-    return this.UName?.isNotEmpty == true;
-  }
-
-  bool get noUName {
-    return this.UName?.isEmpty ?? true;
-  }
-
-  String get UNameRequired {
-    return this.UName ?? (throw StateError('UName is required but was null'));
-  }
-}
-
-extension SslCertificateDNameSerialization on SslCertificateDName {
   Map<String, dynamic> toJson() {
-    return _$SslCertificateDNameToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SslCertificateDName].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SslCertificateDName, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      CNamePointer => ZorphyLens<SslCertificateDName, Object?>(
+        path: CNamePointer,
+        get: (root) => root.CName,
+        set: (root, value) => root.copyWith(CName: value as String?),
+      ),
+      DNamePointer => ZorphyLens<SslCertificateDName, Object?>(
+        path: DNamePointer,
+        get: (root) => root.DName,
+        set: (root, value) => root.copyWith(DName: value as String?),
+      ),
+      ONamePointer => ZorphyLens<SslCertificateDName, Object?>(
+        path: ONamePointer,
+        get: (root) => root.OName,
+        set: (root, value) => root.copyWith(OName: value as String?),
+      ),
+      UNamePointer => ZorphyLens<SslCertificateDName, Object?>(
+        path: UNamePointer,
+        get: (root) => root.UName,
+        set: (root, value) => root.copyWith(UName: value as String?),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum SslCertificateDName$ { CName, DName, OName, UName }
+abstract interface class SslCertificateDNameCopyWith {
+  SslCertificateDName call({
+    String? CName,
+    String? DName,
+    String? OName,
+    String? UName,
+  });
+}
 
-class SslCertificateDNamePatch
-    extends PatchBase<SslCertificateDName, SslCertificateDName$> {
-  SslCertificateDName applyTo(SslCertificateDName entity) {
-    return entity.patchWithSslCertificateDName(this);
-  }
+final class _SslCertificateDNameCopyWith
+    implements SslCertificateDNameCopyWith {
+  const _SslCertificateDNameCopyWith(this._value);
 
-  SslCertificateDNamePatch withCName(String? value) {
-    patchMap[SslCertificateDName$.CName] = value;
-    return this;
-  }
+  final SslCertificateDName _value;
 
-  SslCertificateDNamePatch withDName(String? value) {
-    patchMap[SslCertificateDName$.DName] = value;
-    return this;
-  }
-
-  SslCertificateDNamePatch withOName(String? value) {
-    patchMap[SslCertificateDName$.OName] = value;
-    return this;
-  }
-
-  SslCertificateDNamePatch withUName(String? value) {
-    patchMap[SslCertificateDName$.UName] = value;
-    return this;
+  @override
+  SslCertificateDName call({
+    Object? CName = _sentinel,
+    Object? DName = _sentinel,
+    Object? OName = _sentinel,
+    Object? UName = _sentinel,
+  }) {
+    _value;
+    return SslCertificateDName.fromTrusted(
+      CName: _zorphyCopyWithIdentical(CName, _sentinel)
+          ? _value.CName
+          : CName as String?,
+      DName: _zorphyCopyWithIdentical(DName, _sentinel)
+          ? _value.DName
+          : DName as String?,
+      OName: _zorphyCopyWithIdentical(OName, _sentinel)
+          ? _value.OName
+          : OName as String?,
+      UName: _zorphyCopyWithIdentical(UName, _sentinel)
+          ? _value.UName
+          : UName as String?,
+    );
   }
 }
 
-/// Field descriptors for [SslCertificateDName] query construction
+class SslCertificateDNameMockData {
+  SslCertificateDNameMockData._();
+
+  static SslCertificateDName single({int seed = 0, int depth = 0}) {
+    return SslCertificateDName.fromTrusted(
+      CName: 'cname-${seed}',
+      DName: 'dname-${seed}',
+      OName: 'oname-${seed}',
+      UName: 'uname-${seed}',
+    );
+  }
+
+  static SslCertificateDName? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<SslCertificateDName> list({int count = 10}) {
+    return List<SslCertificateDName>.generate(
+      count,
+      (index) => single(seed: index),
+    );
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [SslCertificateDName] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SslCertificateDName.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SslCertificateDNameLenses {
+  const SslCertificateDNameLenses();
+
+  ZorphyLens<SslCertificateDName, String?> get CName =>
+      const ZorphyLens<SslCertificateDName, String?>(
+        path: SslCertificateDName.CNamePointer,
+        get: _getCName,
+        set: _setCName,
+      );
+
+  static String? _getCName(SslCertificateDName root) => root.CName;
+
+  static SslCertificateDName _setCName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(CName: value);
+
+  ZorphyLens<SslCertificateDName, String?> get DName =>
+      const ZorphyLens<SslCertificateDName, String?>(
+        path: SslCertificateDName.DNamePointer,
+        get: _getDName,
+        set: _setDName,
+      );
+
+  static String? _getDName(SslCertificateDName root) => root.DName;
+
+  static SslCertificateDName _setDName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(DName: value);
+
+  ZorphyLens<SslCertificateDName, String?> get OName =>
+      const ZorphyLens<SslCertificateDName, String?>(
+        path: SslCertificateDName.ONamePointer,
+        get: _getOName,
+        set: _setOName,
+      );
+
+  static String? _getOName(SslCertificateDName root) => root.OName;
+
+  static SslCertificateDName _setOName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(OName: value);
+
+  ZorphyLens<SslCertificateDName, String?> get UName =>
+      const ZorphyLens<SslCertificateDName, String?>(
+        path: SslCertificateDName.UNamePointer,
+        get: _getUName,
+        set: _setUName,
+      );
+
+  static String? _getUName(SslCertificateDName root) => root.UName;
+
+  static SslCertificateDName _setUName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(UName: value);
+}
+
+/// Typed field descriptors over [SslCertificateDName] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `SslCertificateDNameFields.all`.
 abstract final class SslCertificateDNameFields {
-  static const CName = Field<SslCertificateDName, String?>('CName', _$CName);
+  static const ZorphyField<SslCertificateDName, String?> CName =
+      ZorphyField<SslCertificateDName, String?>(
+        name: 'CName',
+        jsonKey: 'CName',
+        pointer: SslCertificateDName.CNamePointer,
+        get: _getCName,
+        set: _setCName,
+      );
 
-  static const DName = Field<SslCertificateDName, String?>('DName', _$DName);
+  static const ZorphyField<SslCertificateDName, String?> DName =
+      ZorphyField<SslCertificateDName, String?>(
+        name: 'DName',
+        jsonKey: 'DName',
+        pointer: SslCertificateDName.DNamePointer,
+        get: _getDName,
+        set: _setDName,
+      );
 
-  static const OName = Field<SslCertificateDName, String?>('OName', _$OName);
+  static const ZorphyField<SslCertificateDName, String?> OName =
+      ZorphyField<SslCertificateDName, String?>(
+        name: 'OName',
+        jsonKey: 'OName',
+        pointer: SslCertificateDName.ONamePointer,
+        get: _getOName,
+        set: _setOName,
+      );
 
-  static const UName = Field<SslCertificateDName, String?>('UName', _$UName);
+  static const ZorphyField<SslCertificateDName, String?> UName =
+      ZorphyField<SslCertificateDName, String?>(
+        name: 'UName',
+        jsonKey: 'UName',
+        pointer: SslCertificateDName.UNamePointer,
+        get: _getUName,
+        set: _setUName,
+      );
 
-  static String? _$CName(SslCertificateDName e) {
-    return e.CName;
-  }
+  static final List<ZorphyField<SslCertificateDName, Object?>> all =
+      List.unmodifiable([
+        CName.asObject,
+        DName.asObject,
+        OName.asObject,
+        UName.asObject,
+      ]);
 
-  static String? _$DName(SslCertificateDName e) {
-    return e.DName;
-  }
+  static String? _getCName(SslCertificateDName root) => root.CName;
 
-  static String? _$OName(SslCertificateDName e) {
-    return e.OName;
-  }
+  static SslCertificateDName _setCName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(CName: value);
 
-  static String? _$UName(SslCertificateDName e) {
-    return e.UName;
-  }
-}
+  static String? _getDName(SslCertificateDName root) => root.DName;
 
-extension SslCertificateDNameCompareE on SslCertificateDName {
-  Map<String, dynamic> compareToSslCertificateDName(SslCertificateDName other) {
-    final Map<String, dynamic> diff = {};
+  static SslCertificateDName _setDName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(DName: value);
 
-    if (CName != other.CName) {
-      diff['CName'] = () => other.CName;
-    }
+  static String? _getOName(SslCertificateDName root) => root.OName;
 
-    if (DName != other.DName) {
-      diff['DName'] = () => other.DName;
-    }
+  static SslCertificateDName _setOName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(OName: value);
 
-    if (OName != other.OName) {
-      diff['OName'] = () => other.OName;
-    }
+  static String? _getUName(SslCertificateDName root) => root.UName;
 
-    if (UName != other.UName) {
-      diff['UName'] = () => other.UName;
-    }
-    return diff;
-  }
+  static SslCertificateDName _setUName(
+    SslCertificateDName root,
+    String? value,
+  ) => root.copyWith(UName: value);
 }
