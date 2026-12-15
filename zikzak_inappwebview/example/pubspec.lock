@@ -827,10 +827,9 @@ packages:
   zikzak_inappwebview_platform_interface:
     dependency: "direct main"
     description:
-      name: zikzak_inappwebview_platform_interface
-      sha256: "9b58933787551385c21370602854974b1895efd8c17dfebe5d32a8e75fb10aed"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../../zikzak_inappwebview_platform_interface"
+      relative: true
+    source: path
     version: "6.8.0"
   zikzak_inappwebview_web:
     dependency: "direct main"
