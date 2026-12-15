@@ -1,0 +1,98 @@
+# scripts.yaml
+# Task runner for the zikzak_inappwebview federated monorepo.
+#
+#   dart pub global activate sip_cli ^0.20.1
+#   sip list
+#   sip run <script>
+#   sip validate
+#
+# Every package is its own pub root, so each entry cd's into the package it
+# owns. Test entries keep the fleet concurrency cap (--concurrency=2).
+
+pub:
+  get:
+    (description): Resolve dependencies in every package and example
+    (command): sip pub get --recursive
+
+analyze:
+  (description): flutter analyze --no-fatal-infos, per package
+  umbrella: cd zikzak_inappwebview && flutter analyze --no-fatal-infos
+  platform_interface: cd zikzak_inappwebview_platform_interface && flutter analyze --no-fatal-infos
+  android: cd zikzak_inappwebview_android && flutter analyze --no-fatal-infos
+  ios: cd zikzak_inappwebview_ios && flutter analyze --no-fatal-infos
+  macos: cd zikzak_inappwebview_macos && flutter analyze --no-fatal-infos
+  web: cd zikzak_inappwebview_web && flutter analyze --no-fatal-infos
+  windows: cd zikzak_inappwebview_windows && flutter analyze --no-fatal-infos
+  linux: cd zikzak_inappwebview_linux && flutter analyze --no-fatal-infos
+  module: cd zikzak_inappwebview_module && flutter analyze --no-fatal-infos
+  webview_windows: cd zikzak_webview_windows && flutter analyze --no-fatal-infos
+  all:
+    (description): Analyze every package (long)
+    (command):
+      - ${{ analyze.umbrella }}
+      - ${{ analyze.platform_interface }}
+      - ${{ analyze.android }}
+      - ${{ analyze.ios }}
+      - ${{ analyze.macos }}
+      - ${{ analyze.web }}
+      - ${{ analyze.windows }}
+      - ${{ analyze.linux }}
+      - ${{ analyze.module }}
+      - ${{ analyze.webview_windows }}
+
+test:
+  (description): flutter test with the fleet concurrency cap
+  umbrella: cd zikzak_inappwebview && flutter test --concurrency=2
+  platform_interface: cd zikzak_inappwebview_platform_interface && flutter test --concurrency=2
+  android: cd zikzak_inappwebview_android && flutter test --concurrency=2
+  ios: cd zikzak_inappwebview_ios && flutter test --concurrency=2
+  macos: cd zikzak_inappwebview_macos && flutter test --concurrency=2
+  windows: cd zikzak_inappwebview_windows && flutter test --concurrency=2
+  linux: cd zikzak_inappwebview_linux && flutter test --concurrency=2
+  module: cd zikzak_inappwebview_module && flutter test --concurrency=2
+  webview_windows: cd zikzak_webview_windows && flutter test --concurrency=2
+  web: cd zikzak_inappwebview_web && flutter test --platform chrome --concurrency=2
+  all:
+    (description): Every package's suite, sequentially (very long)
+    (command):
+      - ${{ test.umbrella }}
+      - ${{ test.platform_interface }}
+      - ${{ test.android }}
+      - ${{ test.ios }}
+      - ${{ test.macos }}
+      - ${{ test.windows }}
+      - ${{ test.linux }}
+      - ${{ test.module }}
+      - ${{ test.webview_windows }}
+      - ${{ test.web }}
+
+grep_gate:
+  (description): Core/module split gate (two-tier architecture)
+  (command): bash scripts/grep_gate.sh
+
+ci:
+  (description): Simulate the GitHub Actions workflow locally
+  (command): bash scripts/local_ci.sh
+  plan: bash scripts/local_ci.sh --plan
+  jobs: bash scripts/local_ci.sh --list
+
+codegen:
+  (description): Regenerate Zorphy/json_serializable output
+  (command): cd zikzak_inappwebview_platform_interface && flutter pub run build_runner build --delete-conflicting-outputs
+
+build:
+  (description): Compile the example app's native sources
+  ios: cd zikzak_inappwebview/example && flutter build ios --release --no-codesign
+  macos: cd zikzak_inappwebview/example && flutter build macos --debug
+
+publish:
+  (description): Release helpers (see PUBLISH.md)
+  windows_fork: bash scripts/publish_windows_fork.sh
+  all: bash scripts/publish.sh
+  push_master: bash scripts/push_to_master.sh -f
+  restore_dev: bash scripts/restore_dev_setup.sh
+
+docs:
+  (description): Astro + Starlight docs site
+  build: cd website && npm run build
+  dev: cd website && npm run dev
