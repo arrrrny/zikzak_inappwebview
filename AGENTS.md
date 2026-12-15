@@ -592,8 +592,9 @@ sip run test umbrella         # one package's suite
 sip run test web              # the web package (--platform chrome)
 sip run analyze all           # every package (long)
 sip run format                # dart format, generated code excluded
+sip run format changed        # dart format only files changed vs HEAD
 sip run format check          # format check only (no rewrite)
-sip run grep_gate            # core/module split gate
+sip run grep_gate             # core/module split gate
 sip validate                  # check scripts.yaml
 ```
 
@@ -602,6 +603,16 @@ paths (`test.web`) only work inside `${{ }}` references. `sip` always executes
 from the directory containing `scripts.yaml`, so each entry `cd`s into its
 package. Test entries pass `--concurrency=2` (fleet guard) and the web entry
 adds `--platform chrome`.
+
+`pub get` shells out to a second `sip` process, so `sip` must be on `PATH`.
+It is a mutating recursive resolve: seven packages commit `pubspec.lock` on
+purpose, so a casual run can rewrite them all with no intended dependency
+change. Use `sip run pub get check` (a `--dry-run` resolve) to see drift
+without touching a lockfile.
+
+`format` rewrites the whole tree and the tree is not format-clean, so a run on
+an unrelated branch produces unrelated churn. Prefer `sip run format changed`
+for a targeted rewrite.
 
 `hooksman` is **not** adopted: it must be a dev dependency of a project
 `pubspec.yaml`, and this monorepo deliberately has no root pub root (each

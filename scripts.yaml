@@ -11,8 +11,11 @@
 
 pub:
   get:
-    (description): Resolve dependencies in every package and example
+    (description): Resolve dependencies in every package and example (rewrites committed lockfiles)
     (command): sip pub get --recursive
+    check:
+      (description): Read-only resolve check — reports drift, rewrites no lockfile
+      (command): sip pub get --recursive --dry-run
 
 analyze:
   (description): flutter analyze --no-fatal-infos, per package
@@ -70,6 +73,9 @@ format:
   (description): dart format hand-written Dart (generated *.g.dart / *.zorphy.dart excluded)
   _files: find . -type f -name '*.dart' -not -path './.git/*' -not -path '*/.dart_tool/*' -not -path '*/build/*' -not -name '*.g.dart' -not -name '*.zorphy.dart'
   (command): ${{ format._files }} -exec dart format {} +
+  changed:
+    (description): dart format only the hand-written Dart changed vs HEAD (small blast radius)
+    (command): files="$(git diff --name-only --diff-filter=ACMR HEAD -- '*.dart' | grep -vE '\.(g|zorphy)\.dart$')"; [ -z "$files" ] || dart format $files
   check: ${{ format._files }} -exec dart format --output=none --set-exit-if-changed {} +
 
 grep_gate:
@@ -84,7 +90,7 @@ ci:
 
 codegen:
   (description): Regenerate Zorphy/json_serializable output
-  (command): cd zikzak_inappwebview_platform_interface && flutter pub run build_runner build --delete-conflicting-outputs
+  (command): cd zikzak_inappwebview_platform_interface && dart run build_runner build --delete-conflicting-outputs
 
 build:
   (description): Compile the example app's native sources
@@ -92,13 +98,15 @@ build:
   macos: cd zikzak_inappwebview/example && flutter build macos --debug
 
 publish:
-  (description): Release helpers (see PUBLISH.md)
+  (description): Release helpers (see PUBLISH.md); `prepare` is interactive and version-parameterized, run it directly
   windows_fork: bash scripts/publish_windows_fork.sh
   all: bash scripts/publish.sh
   push_master: bash scripts/push_to_master.sh -f
   restore_dev: bash scripts/restore_dev_setup.sh
+  revert: bash scripts/revert_publish_changes.sh
 
 docs:
-  (description): Astro + Starlight docs site
+  (description): Astro + Starlight docs site (run `docs install` first on a fresh checkout)
+  install: cd website && npm ci
   build: cd website && npm run build
   dev: cd website && npm run dev
