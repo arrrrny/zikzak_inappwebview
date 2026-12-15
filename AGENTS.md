@@ -579,8 +579,8 @@ Canonical copy: `arrrrny/forklift` → `scripts/local_ci.sh` (reference:
 
 The root `scripts.yaml` is the canonical list of the monorepo's per-package
 commands, run through [`sip_cli`](https://pub.dev/packages/sip_cli). It wraps
-`pub get`, `analyze`, `test`, `grep_gate`, the local CI simulator, codegen,
-the iOS/macOS example builds, publish helpers and the docs site.
+`pub get`, `analyze`, `test`, `format`, `grep_gate`, the local CI simulator,
+codegen, the iOS/macOS example builds, publish helpers and the docs site.
 
 `sip` is a globally activated CLI, **not** a package dependency — there is no
 root `pubspec.yaml` to add it to:
@@ -591,6 +591,8 @@ sip list                      # every script
 sip run test umbrella         # one package's suite
 sip run test web              # the web package (--platform chrome)
 sip run analyze all           # every package (long)
+sip run format                # dart format, generated code excluded
+sip run format check          # format check only (no rewrite)
 sip run grep_gate            # core/module split gate
 sip validate                  # check scripts.yaml
 ```

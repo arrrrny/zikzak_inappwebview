@@ -18,7 +18,7 @@ dev dependency and this monorepo has no root pub root.
 
 | File | Change | Notes |
 |------|--------|-------|
-| `scripts.yaml` | added | 30+ scripts: `pub get`, per-package `analyze`/`test` (+ `all`), `grep_gate`, `ci`, `codegen`, `build`, `publish`, `docs` |
+| `scripts.yaml` | added | 30+ scripts: `pub get`, per-package `analyze`/`test` (+ `all`), `format` (+ `check`), `grep_gate`, `ci`, `codegen`, `build`, `publish`, `docs` |
 | `AGENTS.md` | modified | New `<!-- sip:begin -->` section after the local-CI block: activation, invocation, concurrency/web caveats, hooksman decision |
 | `.specify/chores/adopt-sip-cli/assessment.md` | added | Scope + version check |
 | `.specify/chores/adopt-sip-cli/issue.md` | added | GitHub issue #511 |
@@ -44,6 +44,8 @@ test:
 - `sip run test web --print` → `cd zikzak_inappwebview_web && flutter test --platform chrome --concurrency=2`.
 - `sip run analyze all --print` → resolves to the ten per-package analyze commands.
 - `sip run grep_gate` → executed the real gate: `PASS: no intelligence-layer code in plugin core.` (exit 0).
+- `sip run format --print` → `find … -exec dart format {} +` over hand-written Dart (generated `*.g.dart`/`*.zorphy.dart` excluded).
+- `sip run format check` → runs the same set with `--output=none --set-exit-if-changed`; the tree is currently NOT format-clean (102 of 692 files would change), so the script is declared for touched paths / future cleanup, and the whole-tree rewrite was deliberately not performed in this chore.
 - `sip run ci plan` → printed the local CI plan for `.github/workflows/ci.yml`.
 
 No `pub get` was run, so no tracked lockfile changed.

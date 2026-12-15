@@ -66,6 +66,12 @@ test:
       - ${{ test.webview_windows }}
       - ${{ test.web }}
 
+format:
+  (description): dart format hand-written Dart (generated *.g.dart / *.zorphy.dart excluded)
+  _files: find . -type f -name '*.dart' -not -path './.git/*' -not -path '*/.dart_tool/*' -not -path '*/build/*' -not -name '*.g.dart' -not -name '*.zorphy.dart'
+  (command): ${{ format._files }} -exec dart format {} +
+  check: ${{ format._files }} -exec dart format --output=none --set-exit-if-changed {} +
+
 grep_gate:
   (description): Core/module split gate (two-tier architecture)
   (command): bash scripts/grep_gate.sh
