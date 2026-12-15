@@ -574,6 +574,51 @@ Canonical copy: `arrrrny/forklift` → `scripts/local_ci.sh` (reference:
 `docs/forklift-scripts.md`).
 <!-- local-ci:end -->
 
+<!-- sip:begin -->
+## Monorepo task runner — `sip`
+
+The root `scripts.yaml` is the canonical list of the monorepo's per-package
+commands, run through [`sip_cli`](https://pub.dev/packages/sip_cli). It wraps
+`pub get`, `analyze`, `test`, `format`, `grep_gate`, the local CI simulator,
+codegen, the iOS/macOS example builds, publish helpers and the docs site.
+
+`sip` is a globally activated CLI, **not** a package dependency — there is no
+root `pubspec.yaml` to add it to:
+
+```bash
+dart pub global activate sip_cli ^0.20.1
+sip list                      # every script
+sip run test umbrella         # one package's suite
+sip run test web              # the web package (--platform chrome)
+sip run analyze all           # every package (long)
+sip run format                # dart format, generated code excluded
+sip run format changed        # dart format only files changed vs HEAD
+sip run format check          # format check only (no rewrite)
+sip run grep_gate             # core/module split gate
+sip validate                  # check scripts.yaml
+```
+
+Nested scripts are invoked **space-separated** (`sip run test web`); dotted
+paths (`test.web`) only work inside `${{ }}` references. `sip` always executes
+from the directory containing `scripts.yaml`, so each entry `cd`s into its
+package. Test entries pass `--concurrency=2` (fleet guard) and the web entry
+adds `--platform chrome`.
+
+`pub get` shells out to a second `sip` process, so `sip` must be on `PATH`.
+It is a mutating recursive resolve: seven packages commit `pubspec.lock` on
+purpose, so a casual run can rewrite them all with no intended dependency
+change. Use `sip run pub get check` (a `--dry-run` resolve) to see drift
+without touching a lockfile.
+
+`format` rewrites the whole tree and the tree is not format-clean, so a run on
+an unrelated branch produces unrelated churn. Prefer `sip run format changed`
+for a targeted rewrite.
+
+`hooksman` is **not** adopted: it must be a dev dependency of a project
+`pubspec.yaml`, and this monorepo deliberately has no root pub root (each
+package is its own). It would need a root `pubspec.yaml` first.
+<!-- sip:end -->
+
 <!-- test-concurrency:begin -->
 ## Test concurrency (fleet guard)
 
