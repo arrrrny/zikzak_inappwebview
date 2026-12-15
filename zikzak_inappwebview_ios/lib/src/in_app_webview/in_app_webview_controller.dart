@@ -2007,8 +2007,7 @@ class IOSInAppWebViewController extends PlatformInAppWebViewController
       args,
     );
     if (settings != null) {
-      settings = settings.cast<String, dynamic>();
-      return InAppWebViewSettings.fromJson(settings as Map<String, dynamic>);
+      return InAppWebViewSettings.fromJson(deepCastMap(settings));
     }
 
     return null;

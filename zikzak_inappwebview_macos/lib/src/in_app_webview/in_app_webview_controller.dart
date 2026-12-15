@@ -551,7 +551,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
       'getSettings',
     );
     if (settings != null) {
-      return InAppWebViewSettings.fromJson(settings.cast<String, dynamic>());
+      return InAppWebViewSettings.fromJson(deepCastMap(settings));
     }
     return null;
   }
