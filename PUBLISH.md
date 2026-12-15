@@ -80,6 +80,35 @@ The `prepare_for_publish.sh` script reads the version and propagates it to all `
 - **Revert**: `./scripts/revert_publish_changes.sh` — discards all publish changes
 - **Version sync**: `dart run tool/update_readmes.dart` — rewrites README install snippets from `tool/versions.dart`
 
+## Task runner (`sip` / `scripts.yaml`)
+
+The repo root `scripts.yaml` is the canonical list of the monorepo's commands,
+run through [`sip_cli`](https://pub.dev/packages/sip_cli) (a **global** CLI, not
+a package dependency — there is no root `pubspec.yaml` to add it to):
+
+```bash
+dart pub global activate sip_cli ^0.20.1
+sip list            # every script
+sip validate        # check scripts.yaml
+```
+
+Release-related entries (each one wraps the script of the same name):
+
+| sip command | runs |
+| --- | --- |
+| `sip run publish windows_fork` | `bash scripts/publish_windows_fork.sh` |
+| `sip run publish all` | `bash scripts/publish.sh` |
+| `sip run publish push_master` | `bash scripts/push_to_master.sh -f` |
+| `sip run publish restore_dev` | `bash scripts/restore_dev_setup.sh` |
+| `sip run publish revert` | `bash scripts/revert_publish_changes.sh` |
+| `sip run pub get check` | read-only recursive resolve check (no lockfile rewrite) |
+
+`sip run prepare_for_publish` is intentionally **not** wrapped: the pre-publish
+step is interactive and version-parameterized, so run
+`bash scripts/prepare_for_publish.sh <version>` directly (see the Workflow
+below). `sip` always executes from the directory containing `scripts.yaml`, so
+each entry `cd`s into the package it owns.
+
 ## Workflow
 
 ### Automated (single command — no confirmation needed)
@@ -87,11 +116,11 @@ The `prepare_for_publish.sh` script reads the version and propagates it to all `
 ```bash
 # Only when the fork changed: publish zikzak_webview_windows at its own version
 # (skip this if the published 0.5.x already matches zikzak_webview_windows/pubspec.yaml).
-bash scripts/publish_windows_fork.sh && \
+sip run publish windows_fork && \
 # Full publish: prepare → publish to pub.dev → merge to master → restore dev
 bash scripts/prepare_for_publish.sh <version> <<< "" && \
-  bash scripts/publish.sh && \
-  bash scripts/push_to_master.sh -f
+  sip run publish all && \
+  sip run publish push_master
 ```
 
 ⚠️ `publish.sh` needs a 20-minute timeout due to pub.dev propagation delays.
@@ -104,8 +133,8 @@ bash scripts/prepare_for_publish.sh <version> <<< "" && \
    version entry. The script propagates only the umbrella's entry to the other 7 packages — if it is missing there,
    every package changelog gets raw commit subjects instead.
 4. `./scripts/prepare_for_publish.sh <version>`
-5. `bash scripts/publish.sh` (publishes to pub.dev)
-6. `bash scripts/push_to_master.sh -f` (merge + tag, auto-deletes branch)
+5. `sip run publish all` (publishes to pub.dev; same as `bash scripts/publish.sh`)
+6. `sip run publish push_master` (merge + tag, auto-deletes branch)
 7. Restore the dev setup **by hand** — `restore_dev_setup.sh` writes `path:` under `dependencies:`, which makes every
    publishable package emit `invalid_dependency` (a warning, i.e. a red CI build). Append a `dependency_overrides:`
    block to each pubspec instead: 7 platform packages for the umbrella, `platform_interface` for each platform

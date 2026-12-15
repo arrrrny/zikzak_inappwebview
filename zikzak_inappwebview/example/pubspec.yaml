@@ -38,8 +38,8 @@ dependencies:
   url_launcher: ^6.2.0
   zikzak_inappwebview:
     path: ../
-  zikzak_inappwebview_platform_interface: ^6.7.1
-  zikzak_inappwebview_web: ^6.7.1
+  zikzak_inappwebview_platform_interface: ^6.8.0
+  zikzak_inappwebview_web: ^6.8.0
 
 # DEV ONLY: point at the local plugin source so Swift/ObjC/Java changes are
 # compiled into the example app during development. Remove before publishing.
@@ -103,6 +103,3 @@ flutter:
 
 
 
-dependency_overrides:
-  zikzak_inappwebview_platform_interface:
-    path: ../../zikzak_inappwebview_platform_interface
