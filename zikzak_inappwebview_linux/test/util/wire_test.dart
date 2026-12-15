@@ -19,6 +19,12 @@ void main() {
     expect((m['list'] as List).first, isA<Map<String, dynamic>>());
   });
 
+  test('wireMap preserves typed data instead of rebuilding it as a list', () {
+    final bytes = Uint8List.fromList([1, 2, 3]);
+    final m = wireMap(<Object?, Object?>{'bytes': bytes})!;
+    expect(m['bytes'], same(bytes));
+  });
+
   test('wireMap returns null for non-maps', () {
     expect(wireMap(null), isNull);
     expect(wireMap('x'), isNull);

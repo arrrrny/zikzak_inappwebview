@@ -11,15 +11,13 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 /// Converts a map received over a method channel, whose nested maps are
 /// `Map<Object?, Object?>`, into `Map<String, dynamic>` all the way down,
 /// as zikzak's generated `fromJson` constructors expect.
+///
+/// Delegates to the platform interface's [deepCastMap] so Linux shares one
+/// normalization with every other platform (and keeps typed data such as
+/// `Uint8List` intact).
 Map<String, dynamic>? wireMap(Object? value) {
   if (value is! Map) return null;
-  return value.map((k, v) => MapEntry(k.toString(), _deep(v)));
-}
-
-Object? _deep(Object? v) {
-  if (v is Map) return wireMap(v);
-  if (v is List) return v.map(_deep).toList();
-  return v;
+  return deepCastMap(value);
 }
 
 /// Decodes a channel value with [fromJson], or returns null when there is
