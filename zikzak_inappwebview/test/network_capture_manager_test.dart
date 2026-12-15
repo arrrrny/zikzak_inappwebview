@@ -107,8 +107,8 @@ void main() {
           networkCaptureMaxBodySize: 1234,
           networkCaptureBodies: false,
           networkCaptureUrlPatterns: ['/api'],
-          networkCaptureUrlPatternTypeWire: UrlPatternType.regex,
-          networkCaptureResourceTypesWire: [ResourceType.xhr],
+          networkCaptureUrlPatternTypeWire: UrlPatternType.regex.toValue(),
+          networkCaptureResourceTypesWire: [ResourceType.xhr.toValue()],
         ),
       )!;
       final script = m.buildUserScript();

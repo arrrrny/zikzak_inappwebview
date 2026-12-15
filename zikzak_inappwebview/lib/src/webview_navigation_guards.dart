@@ -32,7 +32,7 @@ Future<NavigationActionPolicy> keepNavigationInWebView(
       isHttp) {
     // Fire-and-forget: awaiting loadUrl inside the policy callback can
     // deadlock the navigation decision on some platforms.
-    unawaited(controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: url)));
+    unawaited(controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: url.toString())));
     return NavigationActionPolicy.CANCEL;
   }
   return NavigationActionPolicy.ALLOW;

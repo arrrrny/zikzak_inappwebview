@@ -33,9 +33,9 @@ void main() {
     bool isForMainFrame = true,
   }) {
     return NavigationAction.fromTrusted(
-      requestWire: URLRequest.fromTrusted(urlWire: WebUri(url)),
+      requestWire: URLRequest.fromTrusted(urlWire: WebUri(url).toString()).toJson(),
       isForMainFrame: isForMainFrame,
-      navigationTypeWire: navigationType,
+      navigationTypeWire: navigationType?.name,
     );
   }
 
@@ -116,7 +116,7 @@ void main() {
       final policy = await keepNavigationInWebView(
         controller,
         NavigationAction.fromTrusted(
-          requestWire: URLRequest.fromTrusted(urlWire: WebUri('about:blank')),
+          requestWire: URLRequest.fromTrusted(urlWire: WebUri('about:blank').toString()).toJson(),
           isForMainFrame: true,
           navigationTypeWire: NavigationType.LINK_ACTIVATED,
         ),

@@ -38,12 +38,7 @@ class WindowsCookieManager extends PlatformCookieManager {
       expiresDate: expires != null && expires >= 0
           ? (expires * 1000).round()
           : null,
-      sameSiteWire: switch (cookie['sameSite']) {
-        'Strict' => HTTPCookieSameSitePolicy.STRICT,
-        'Lax' => HTTPCookieSameSitePolicy.LAX,
-        'None' => HTTPCookieSameSitePolicy.NONE,
-        _ => null,
-      },
+      sameSiteWire: cookie['sameSite'],
     );
   }
 

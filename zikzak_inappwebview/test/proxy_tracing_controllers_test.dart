@@ -95,7 +95,6 @@ void main() {
         'directs': [],
         'proxyRules': [],
         'bypassSimpleHostnames': true,
-        'removeImplicitRules': null,
         'reverseBypassEnabled': false,
       });
 

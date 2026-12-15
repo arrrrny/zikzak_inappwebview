@@ -641,7 +641,7 @@ void main() {
       String? groupName,
     }) => UserScript.fromTrusted(
       source: source,
-      injectionTimeWire: injectionTime,
+      injectionTimeWire: injectionTime.index,
       groupName: groupName,
     );
 

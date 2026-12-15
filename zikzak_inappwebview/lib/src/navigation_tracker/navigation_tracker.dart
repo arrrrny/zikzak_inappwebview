@@ -74,7 +74,7 @@ class NavigationTracker {
     return UserScript.fromTrusted(
       groupName: 'zikzakNavigationTracker',
       source: buildNavigationTrackerJs(),
-      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
+      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
       forMainFrameOnly: false,
     );
   }

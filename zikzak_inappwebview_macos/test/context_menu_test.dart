@@ -460,7 +460,7 @@ void main() {
   group('HitTestResult', () {
     test('can be created with type and extra', () {
       final result = InAppWebViewHitTestResult.fromTrusted(
-        typeWire: InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE,
+        typeWire: inAppWebViewHitTestResultTypeToWire(InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE),
         extra: 'https://example.com',
       );
       expect(result.type, InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE);

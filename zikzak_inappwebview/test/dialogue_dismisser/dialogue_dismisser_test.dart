@@ -292,7 +292,7 @@ void main() {
         final caller = UserScript.fromTrusted(
           groupName: 'caller',
           source: 'console.log("hi");',
-          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END,
+          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END.index,
           forMainFrameOnly: true,
         );
 
