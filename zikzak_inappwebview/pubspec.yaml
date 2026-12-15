@@ -1,6 +1,6 @@
 name: zikzak_inappwebview
 description: A Flutter plugin that allows you to add an inline webview, to use an headless webview, and to open an in-app browser window.
-version: 6.7.1
+version: 6.8.0
 homepage: https://arrrrny.github.io/zikzak_inappwebview
 repository: https://github.com/arrrrny/zikzak_inappwebview
 issue_tracker: https://github.com/arrrrny/zikzak_inappwebview/issues
@@ -19,13 +19,13 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.9.0
-  zikzak_inappwebview_platform_interface: ^6.7.1
-  zikzak_inappwebview_android: ^6.7.1
-  zikzak_inappwebview_ios: ^6.7.1
-  zikzak_inappwebview_macos: ^6.7.1
-  zikzak_inappwebview_web: ^6.7.1
-  zikzak_inappwebview_windows: ^6.7.1
-  zikzak_inappwebview_linux: ^6.7.1
+  zikzak_inappwebview_platform_interface: ^6.8.0
+  zikzak_inappwebview_android: ^6.8.0
+  zikzak_inappwebview_ios: ^6.8.0
+  zikzak_inappwebview_macos: ^6.8.0
+  zikzak_inappwebview_web: ^6.8.0
+  zikzak_inappwebview_windows: ^6.8.0
+  zikzak_inappwebview_linux: ^6.8.0
   synchronized: ^3.4.1
   # Rides the zuraffa 8 pre-release line: `zuraffa_session` 8.0.0-dev.2 is the
   # current pre-release of the family, and it resolves `zuraffa` on the same
@@ -105,6 +105,7 @@ flutter:
 false_secrets:
   - /test_node_server/*.pem
   - /test_node_server/*.pfx
+
 
 
 

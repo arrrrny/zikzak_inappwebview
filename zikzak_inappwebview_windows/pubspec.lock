@@ -490,14 +490,14 @@ packages:
       path: "../zikzak_inappwebview_platform_interface"
       relative: true
     source: path
-    version: "6.7.1"
+    version: "6.8.0"
   zikzak_webview_windows:
     dependency: "direct main"
     description:
       path: "../zikzak_webview_windows"
       relative: true
     source: path
-    version: "6.7.1"
+    version: "6.8.0"
   zorphy_annotation:
     dependency: transitive
     description:

@@ -1,3 +1,14 @@
+## 6.8.0 - 2026-12-15
+
+
+### Features
+
+- [Tooling] The monorepo now declares its per-package commands in a root `scripts.yaml` for `sip_cli` (#511): `sip run test umbrella`, `sip run analyze all`, `sip run grep_gate`, `sip run ci`, `sip run publish all` and the rest of the pub get / format / codegen / build / docs entries, so there is one canonical command list instead of per-package `cd` invocations. `sip` stays a global CLI because the monorepo has no root pubspec.
+
+### Bug Fixes
+
+- [macOS] Files dropped on the web view are delivered at the drop position with real MIME types taken from `UTType`, falling back to plain input delivery when the cursor position cannot be resolved (#507).
+- [macOS] `isElementFullscreenEnabled` is applied to `WKPreferences` when the web view is created, so a page requesting element fullscreen gets the configured behavior from its first load (#502).
 ## 6.7.1 - 2026-12-05
 
 

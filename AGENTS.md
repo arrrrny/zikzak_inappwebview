@@ -381,7 +381,7 @@ cd zikzak_inappwebview/example && flutter test integration_test/<file>.dart -d <
 
 ### Known repository state — measured on `master` at 2026-10-17, after the `6.2.1` release
 
-`master` is **green**: the 21-job CI matrix passes, and every number below was reproduced locally on this release's tree (1028 test cases, 0 warnings anywhere) via a per-package `flutter analyze --no-fatal-infos` + `flutter test --concurrency=2` sweep. Re-measure before leaning on it — this table moves.
+`master` is **green**: the 23-job CI matrix passes, and every number below was reproduced locally on this release's tree (1028 test cases, 0 warnings anywhere) via a per-package `flutter analyze --no-fatal-infos` + `flutter test --concurrency=2` sweep. Re-measure before leaning on it — this table moves.
 
 | Package | test files | `flutter test` | `flutter analyze` |
 | --- | --- | --- | --- |
@@ -393,10 +393,10 @@ cd zikzak_inappwebview/example && flutter test integration_test/<file>.dart -d <
 | `zikzak_webview_windows` | 1 | 2 pass — GREEN | 6 infos, 0 warnings, 0 errors |
 | `zikzak_inappwebview_linux` | 10 | 67 pass — GREEN | 4 infos, 0 warnings, 0 errors |
 | `zikzak_inappwebview_web` | 1 | 1 pass — GREEN, but ONLY with `--platform chrome` | clean |
-| `zikzak_inappwebview_android` | 7 | 29 pass — outside the CI matrix | 197 infos, 0 warnings, 0 errors |
+| `zikzak_inappwebview_android` | 7 | 43 pass | 197 infos, 0 warnings, 0 errors |
 | `zikzak_inappwebview_module` | 2 | 27 pass — outside the CI matrix | clean (`publish_to: none`, never published) |
 
-The remaining infos are style-level and deliberately tolerated (`--no-fatal-infos`). Warnings are **not** tolerated — a new warning in any matrix package is a red build. Note that `zikzak_inappwebview_android` and `zikzak_inappwebview_module` are simply absent from both matrices (`analyze` covers 8 packages, `test` covers 7 plus the `--platform chrome` web job); both are green when measured locally, so their exclusion is not a lint-debt gate. Treat their numbers as unverified-in-CI.
+The remaining infos are style-level and deliberately tolerated (`--no-fatal-infos`). Warnings are **not** tolerated — a new warning in any matrix package is a red build. `zikzak_inappwebview_android` is in both matrices (it was added so its regression tests run on PRs); `zikzak_inappwebview_module` is absent from both (`publish_to: none`, dev-only) and is green when measured locally, so its exclusion is not a lint-debt gate. Treat the module's numbers as unverified-in-CI.
 
 `zikzak_webview_windows`'s two tests are Dart-only surface probes. Nothing in either matrix compiles its C++ — see the Windows caveat in "The `zikzak_webview_windows` fork" above.
 
@@ -410,7 +410,7 @@ Every publishable package resolves its intra-repo dependencies through `dependen
 
 Doc staleness to be aware of:
 - `.specify/memory/tdd-profile.md` claims 10 umbrella test files / 112 tests and a green baseline — the umbrella now has 27 files / 250 tests. Treat it as partially outdated.
-- Every package is at `6.7.1`, and README installation snippets match.
+- Every package is at `6.8.0`, and README installation snippets match.
 
 ---
 
@@ -433,7 +433,7 @@ Per `.specify/memory/constitution.md` and `tdd-profile.md`:
 - Analyzer `exclude` lists `build/**` and all native platform dirs (`android/`, `ios/`, `web/`, `macos/`, `windows/`, `linux/`) so native code is not Dart-analyzed.
 - Native style follows each platform's norm: Java (Android), Swift (iOS/macOS) with `#if !os(macOS)` guards where an API is iOS-only (see `INSIGHTS.md` for WKWebView iOS/macOS divergences), C++ (Linux).
 - Commits follow Conventional Commits (`feat(...)`, `fix(...)`, `test(...)`, `refactor(...)`, `docs(...)`); scopes are package- or spec-based (e.g. `test(in_app_webview)`, `fix(android)`, `docs(specs)`, `test(001): ...` referencing a spec number). PRs are merged into `master` via GitHub merge commits (`Merge pull request #NNN from arrrrny/<branch>`); feature branches are named `feat/...`, `fix/...`, or `<NNN>-<slug>`.
-- **CI exists and gates `master`.** `.github/workflows/ci.yml` runs a 21-job matrix (jobs × matrix legs) on every push to `master` and every PR into it: `flutter analyze` and `flutter test` for `platform_interface`, `webview_windows` (the fork), `ios`, `web`, `macos`, `windows`, `linux` and `zikzak_inappwebview` (`web` with `--platform chrome`), plus a `build-ios` job (`macos-15`; `macos-14` was dropped in #412 when its runner image retired) that compiles the iOS Swift sources, a `build-macos` job (`macos-15`) that compiles the macOS Swift sources — both by building the example app from this checkout via a `pubspec_overrides.yaml` path override — and a `resolve-floor` job that pins the declared Flutter floor (3.47.0) and resolves a minimal consumer app (`equatable: ^3.0.0` + this checkout; the #393 repro), asserting path resolution and a nocterm-free zuraffa 7.x. The `build-ios` job pins Flutter 3.50.0 — the iOS rendering-path floor (#331/#498) — while the shared Pub floor stays 3.47.0 for OpenHarmony. `zikzak_inappwebview_android` is the only published package still outside the matrix. There is no Makefile or Jenkinsfile. The authoritative gate remains running `flutter analyze --no-fatal-infos` + `flutter test` yourself in each affected package before you push.
+- **CI exists and gates `master`.** `.github/workflows/ci.yml` runs a 23-job matrix (jobs × matrix legs) on every push to `master` and every PR into it: `flutter analyze` and `flutter test` for `platform_interface`, `android`, `webview_windows` (the fork), `ios`, `web`, `macos`, `windows`, `linux` and `zikzak_inappwebview` (`web` with `--platform chrome`), plus a `build-ios` job (`macos-15`; `macos-14` was dropped in #412 when its runner image retired) that compiles the iOS Swift sources, a `build-macos` job (`macos-15`) that compiles the macOS Swift sources — both by building the example app from this checkout via a `pubspec_overrides.yaml` path override — and a `resolve-floor` job that pins the declared Flutter floor (3.47.0) and resolves a minimal consumer app (`equatable: ^3.0.0` + this checkout; the #393 repro), asserting path resolution and a nocterm-free zuraffa 7.x. The `build-ios` job pins Flutter 3.50.0 — the iOS rendering-path floor (#331/#498) — while the shared Pub floor stays 3.47.0 for OpenHarmony. Every published package is now in the matrix (`zikzak_inappwebview_module` is `publish_to: none`). There is no Makefile or Jenkinsfile. The authoritative gate remains running `flutter analyze --no-fatal-infos` + `flutter test` yourself in each affected package before you push.
 - The analyze step passes `--no-fatal-infos`: compile **errors and warnings fail the job**, style-level infos do not. A new warning in any matrix package is a red build.
 - **Only `build-ios` and `build-macos` compile Swift.** The other jobs are pure Dart, so a Swift-only break — a bad `#available` scope, an override whose signature stops matching a different SDK, a typo in a `WKDownloadDelegate` method — passes all of them. Run `cd zikzak_inappwebview/example && flutter build ios --release --no-codesign` (or `flutter build macos --debug`) locally when you touch iOS/macOS Swift, and be aware that a local Xcode may be newer than the runner's: the `evaluateJavaScript` override in `InAppWebView.swift` compiled on Xcode 26 and failed on the runner's older SDK, which is exactly the class of bug this job exists to catch. Since #333 the iOS job ran on both `macos-14` (Swift 5.10, compiling the `#else` arm of that override) and `macos-15` (Swift 6, compiling the `#if compiler(>=6.0)` arm); a local Xcode 26 build only ever compiles the latter. **Since #412 the `macos-14` leg is gone** — actions/runner-images retired every macOS 14 image on 2026-11-02 and no hosted pre-Swift-6 runner remains, so `build-ios` is `macos-15`-only and the `#else` arm is no longer compiled in CI. The arm stays in the source on purpose (`Package.swift` declares `swift-tools-version: 5.9`, so Xcode 15 consumers still compile it); re-close the gap by adding a self-hosted or pinned pre-Swift-6 runner to the `build-ios` matrix. The macOS job runs on `macos-15` alone — no macOS source has a `#if compiler` arm, so a second runner would compile the same arm twice — which still leaves the macOS sources compiled against one SDK generation only, the same blind spot the iOS two-runner split used to close.
 - **macOS source-contract tests are not a type-check.** The `zikzak_inappwebview_macos` tests pass on Swift that does not compile: they read the `.swift` files as text and assert on their shape. That is why `build-macos` exists. Treat a green macOS test run as evidence about code *shape*, never as evidence that it compiles — before the `build-macos` job landed, all 73 of them passed while nothing compiled the package at all.
@@ -573,6 +573,51 @@ What it cannot reproduce, and prints on startup instead of guessing:
 Canonical copy: `arrrrny/forklift` → `scripts/local_ci.sh` (reference:
 `docs/forklift-scripts.md`).
 <!-- local-ci:end -->
+
+<!-- sip:begin -->
+## Monorepo task runner — `sip`
+
+The root `scripts.yaml` is the canonical list of the monorepo's per-package
+commands, run through [`sip_cli`](https://pub.dev/packages/sip_cli). It wraps
+`pub get`, `analyze`, `test`, `format`, `grep_gate`, the local CI simulator,
+codegen, the iOS/macOS example builds, publish helpers and the docs site.
+
+`sip` is a globally activated CLI, **not** a package dependency — there is no
+root `pubspec.yaml` to add it to:
+
+```bash
+dart pub global activate sip_cli ^0.20.1
+sip list                      # every script
+sip run test umbrella         # one package's suite
+sip run test web              # the web package (--platform chrome)
+sip run analyze all           # every package (long)
+sip run format                # dart format, generated code excluded
+sip run format changed        # dart format only files changed vs HEAD
+sip run format check          # format check only (no rewrite)
+sip run grep_gate             # core/module split gate
+sip validate                  # check scripts.yaml
+```
+
+Nested scripts are invoked **space-separated** (`sip run test web`); dotted
+paths (`test.web`) only work inside `${{ }}` references. `sip` always executes
+from the directory containing `scripts.yaml`, so each entry `cd`s into its
+package. Test entries pass `--concurrency=2` (fleet guard) and the web entry
+adds `--platform chrome`.
+
+`pub get` shells out to a second `sip` process, so `sip` must be on `PATH`.
+It is a mutating recursive resolve: seven packages commit `pubspec.lock` on
+purpose, so a casual run can rewrite them all with no intended dependency
+change. Use `sip run pub get check` (a `--dry-run` resolve) to see drift
+without touching a lockfile.
+
+`format` rewrites the whole tree and the tree is not format-clean, so a run on
+an unrelated branch produces unrelated churn. Prefer `sip run format changed`
+for a targeted rewrite.
+
+`hooksman` is **not** adopted: it must be a dev dependency of a project
+`pubspec.yaml`, and this monorepo deliberately has no root pub root (each
+package is its own). It would need a root `pubspec.yaml` first.
+<!-- sip:end -->
 
 <!-- test-concurrency:begin -->
 ## Test concurrency (fleet guard)

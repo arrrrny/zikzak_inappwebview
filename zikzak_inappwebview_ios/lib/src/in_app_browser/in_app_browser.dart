@@ -322,10 +322,7 @@ class IOSInAppBrowser extends PlatformInAppBrowser with ChannelController {
       args,
     );
     if (settings != null) {
-      settings = settings.cast<String, dynamic>();
-      return InAppBrowserClassSettings.fromMap(
-        settings as Map<String, dynamic>,
-      );
+      return InAppBrowserClassSettings.fromMap(deepCastMap(settings));
     }
 
     return null;

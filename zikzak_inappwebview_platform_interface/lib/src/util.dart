@@ -31,6 +31,38 @@ class Util {
       !isWeb && defaultTargetPlatform == TargetPlatform.fuchsia;
 }
 
+/// Recursively converts a method-channel result into a [Map<String, dynamic>]
+/// whose nested maps and lists are normalized too.
+///
+/// The standard message codec decodes maps as `Map<Object?, Object?>`, so a
+/// shallow `cast<String, dynamic>()` leaves every nested value dynamic. A
+/// generated `fromJson` that casts a nested value to `Map<String, dynamic>`
+/// then throws `CheckedFromJsonException` (e.g. `rendererPriorityPolicy` in
+/// `InAppWebViewSettings`). Normalize the whole payload instead of loosening
+/// the generated casts.
+Map<String, dynamic> deepCastMap(Map<dynamic, dynamic> source) {
+  return source.map(
+    (key, value) => MapEntry(key.toString(), _deepCastValue(value)),
+  );
+}
+
+Object? _deepCastValue(Object? value) {
+  return switch (value) {
+    Map() => deepCastMap(value),
+    List() => _deepCastList(value),
+    _ => value,
+  };
+}
+
+List<dynamic> _deepCastList(List<dynamic> source) {
+  // Typed data (e.g. Uint8List) is a List<int> at runtime; rebuilding it as a
+  // plain list would break a downstream `as Uint8List` cast.
+  if (source is TypedData) {
+    return source;
+  }
+  return source.map(_deepCastValue).toList();
+}
+
 class IdGenerator {
   static int _count = 0;
 
