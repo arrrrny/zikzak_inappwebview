@@ -98,7 +98,7 @@ class _ManualTestPageState extends State<_ManualTestPage> {
               tooltip: 'Load example.com',
               icon: const Icon(Icons.public),
               onPressed: () => _controller?.loadUrl(
-                  urlRequest: URLRequest(url: _exampleUrl)),
+                  urlRequest: URLRequest.fromTrusted(urlWire: _exampleUrl)),
             ),
             IconButton(
               tooltip: 'Flutter dialog over the page',

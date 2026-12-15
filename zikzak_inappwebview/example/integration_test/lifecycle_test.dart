@@ -124,7 +124,7 @@ void main() {
     WidgetTester tester,
   ) async {
     final headless = HeadlessInAppWebView(
-      initialData: InAppWebViewInitialData(
+      initialData: InAppWebViewInitialData.fromTrusted(
         data: '<html><body>headless</body></html>',
       ),
     );
@@ -137,7 +137,7 @@ void main() {
     // pending startup: it waits for the native side to come up, tears it
     // down, and must not hang; a second dispose() remains a no-op.
     final headlessInFlight = HeadlessInAppWebView(
-      initialData: InAppWebViewInitialData(
+      initialData: InAppWebViewInitialData.fromTrusted(
         data: '<html><body>headless-in-flight</body></html>',
       ),
     );
@@ -149,7 +149,7 @@ void main() {
     // A fresh instance still runs and disposes cleanly.
     final Completer<void> loaded = Completer();
     final headless2 = HeadlessInAppWebView(
-      initialData: InAppWebViewInitialData(
+      initialData: InAppWebViewInitialData.fromTrusted(
         data: '<html><body>headless2</body></html>',
       ),
       onLoadStop: (controller, url) {

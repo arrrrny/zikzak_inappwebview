@@ -289,10 +289,10 @@ void main() {
         final dismisser = DialogueDismisser.maybeCreate(
           presets: {DialogueDismissPreset.cookieConsent},
         )!;
-        final caller = UserScript(
+        final caller = UserScript.fromTrusted(
           groupName: 'caller',
           source: 'console.log("hi");',
-          injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END,
           forMainFrameOnly: true,
         );
 

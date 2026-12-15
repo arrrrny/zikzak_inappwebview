@@ -107,7 +107,7 @@ class LinuxCookieManager extends PlatformCookieManager {
 
     return result
         .cast<Map<dynamic, dynamic>>()
-        .map((cookieMap) => fromWire(cookieMap, Cookie.fromJson)!)
+        .map((cookieMap) => fromWire(cookieMap, (m) => Cookie.fromJson(m).getOrThrow())!)
         .toList();
   }
 
@@ -128,7 +128,7 @@ class LinuxCookieManager extends PlatformCookieManager {
       return null;
     }
 
-    return fromWire(result, Cookie.fromJson);
+    return fromWire(result, (m) => Cookie.fromJson(m).getOrThrow());
   }
 
   @override
@@ -189,7 +189,7 @@ class LinuxCookieManager extends PlatformCookieManager {
 
     return result
         .cast<Map<dynamic, dynamic>>()
-        .map((cookieMap) => fromWire(cookieMap, Cookie.fromJson)!)
+        .map((cookieMap) => fromWire(cookieMap, (m) => Cookie.fromJson(m).getOrThrow())!)
         .toList();
   }
 }

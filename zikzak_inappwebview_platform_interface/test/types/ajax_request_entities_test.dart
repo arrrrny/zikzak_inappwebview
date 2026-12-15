@@ -32,7 +32,7 @@ void main() {
         readyStateWire:  AjaxRequestReadyState.DONE.index,
         responseHeadersWire:  {'x-a': 'b'},
         eventWire:  AjaxRequestEvent.fromTrusted(typeWire: 'loadstart').toWire(),
-        actionWire: AjaxRequestAction.ABORT,
+        actionWire: AjaxRequestAction.ABORT.index,
       );
       final map = r.toJson();
       expect(map['data'], 'payload');
@@ -41,12 +41,8 @@ void main() {
       expect(map['readyState'], 4);
       expect(map['action'], 0);
       expect(map['responseHeaders'], {'x-a': 'b'});
-      expect(map['event'], {
-        'type': 'loadstart',
-        'lengthComputable': null,
-        'loaded': null,
-        'total': null,
-      });
+      // zorphy omits null fields from the wire map (absent == null)
+      expect(map['event'], {'type': 'loadstart'});
     });
 
     test('fromJson is null/missing-key tolerant (same as old fromMap)', () {
@@ -70,7 +66,7 @@ void main() {
           loaded: 10,
           total: 100,
         ).toWire(),
-        actionWire: AjaxRequestAction.PROCEED,
+        actionWire: AjaxRequestAction.PROCEED.index,
       );
       final back = AjaxRequest.fromWire(r.toJson()).getOrThrow();
       expect(back.url?.toString(), 'https://flutter.dev');
@@ -141,7 +137,7 @@ void main() {
 
   group('AjaxRequest.headers (nested, via fromMap glue)', () {
     test('headers round-trip through toJson/fromJson', () {
-      final r = AjaxRequest.fromTrusted(dataWire: null, responseWire: null, headersWire:  AjaxRequestHeaders({'a': '1'}));
+      final r = AjaxRequest.fromTrusted(dataWire: null, responseWire: null, headersWire: AjaxRequestHeaders({'a': '1'}).toMap());
       // wire: toMap() returns the accumulated new headers (empty here)
       expect(r.toJson()['headers'], isEmpty);
       final back = AjaxRequest.fromWire({

@@ -23,7 +23,7 @@ void main() {
       () async {
         final fake = FakePlatformInAppWebViewController();
         final controller = InAppWebViewController.fromPlatform(platform: fake);
-        final config = ScreenshotConfiguration();
+        final config = ScreenshotConfiguration.fromTrusted();
 
         await controller.takeScreenshot(screenshotConfiguration: config);
 
@@ -48,7 +48,7 @@ void main() {
       final bytes = Uint8List.fromList([1, 2, 3, 4]);
       fake.nextBytes = bytes;
       final result = await controller.takeScreenshot(
-        screenshotConfiguration: ScreenshotConfiguration(),
+        screenshotConfiguration: ScreenshotConfiguration.fromTrusted(),
       );
       expect(
         result,
@@ -58,7 +58,7 @@ void main() {
 
       fake.nextBytes = null;
       final nullResult = await controller.takeScreenshot(
-        screenshotConfiguration: ScreenshotConfiguration(),
+        screenshotConfiguration: ScreenshotConfiguration.fromTrusted(),
       );
       expect(
         nullResult,
@@ -72,7 +72,7 @@ void main() {
       () async {
         final fake = FakePlatformInAppWebViewController();
         final deprecated = IOSInAppWebViewController(controller: fake);
-        final config = ScreenshotConfiguration();
+        final config = ScreenshotConfiguration.fromTrusted();
 
         await deprecated.takeScreenshot(screenshotConfiguration: config);
 

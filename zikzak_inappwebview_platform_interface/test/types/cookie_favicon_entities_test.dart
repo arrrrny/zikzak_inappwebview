@@ -100,7 +100,8 @@ void main() {
 
   group('Favicon', () {
     test('url is required; round-trips as WebUri string', () {
-      expect(() => Favicon.fromWire({}).getOrThrow(), throwsA(anything));
+      // v3 enforces the required wire field lazily in the getter
+      expect(() => Favicon.fromWire({}).getOrThrow().url, throwsA(anything));
       final f = Favicon.fromTrusted(
         urlWire:  WebUri('https://flutter.dev/favicon.png').toString(),
         rel: 'icon',

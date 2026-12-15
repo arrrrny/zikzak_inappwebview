@@ -410,7 +410,7 @@ void main() {
 
   group('InAppWebViewSettings context menu fields', () {
     test('disableContextMenu defaults to false and is serializable', () {
-      final settings = InAppWebViewSettings();
+      final settings = InAppWebViewSettings.fromTrusted();
       expect(settings.disableContextMenu, false);
       final map = settings.toJson();
       expect(map.containsKey('disableContextMenu'), isTrue);
@@ -420,7 +420,7 @@ void main() {
     test(
       'disableLongPressContextMenuOnLinks defaults to false and is serializable',
       () {
-        final settings = InAppWebViewSettings();
+        final settings = InAppWebViewSettings.fromTrusted();
         expect(settings.disableLongPressContextMenuOnLinks, false);
         final map = settings.toJson();
         expect(map.containsKey('disableLongPressContextMenuOnLinks'), isTrue);
@@ -431,12 +431,12 @@ void main() {
     test(
       'settings round-trip through fromMap preserves context menu fields',
       () {
-        final settings = InAppWebViewSettings(
+        final settings = InAppWebViewSettings.fromTrusted(
           disableContextMenu: true,
           disableLongPressContextMenuOnLinks: true,
         );
         final map = settings.toJson();
-        final restored = InAppWebViewSettings.fromJson(map);
+        final restored = InAppWebViewSettings.fromJson(map).getOrThrow();
         expect(restored.disableContextMenu, isTrue);
         expect(restored.disableLongPressContextMenuOnLinks, isTrue);
       },
@@ -459,8 +459,8 @@ void main() {
 
   group('HitTestResult', () {
     test('can be created with type and extra', () {
-      final result = InAppWebViewHitTestResult(
-        type: InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE,
+      final result = InAppWebViewHitTestResult.fromTrusted(
+        typeWire: InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE,
         extra: 'https://example.com',
       );
       expect(result.type, InAppWebViewHitTestResultType.SRC_ANCHOR_TYPE);
@@ -471,7 +471,7 @@ void main() {
       final result = InAppWebViewHitTestResult.fromJson({
         'type': 5,
         'extra': 'https://example.com/image.png',
-      });
+      }).getOrThrow();
       expect(result.type, InAppWebViewHitTestResultType.IMAGE_TYPE);
       expect(result.extra, 'https://example.com/image.png');
     });
@@ -480,7 +480,7 @@ void main() {
       final result = InAppWebViewHitTestResult.fromJson({
         'type': 999,
         'extra': null,
-      });
+      }).getOrThrow();
       // Invalid type values map to null on the Dart side (the native side
       // falls back to unknownType, but the fromJson wire lookup returns
       // null for unrecognized values).

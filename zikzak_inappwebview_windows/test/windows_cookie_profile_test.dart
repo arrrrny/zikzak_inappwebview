@@ -107,7 +107,7 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(controller, null));
 
     ZikzakInAppWebViewWindows.registerWith();
-    final settings = WebViewEnvironmentSettings(
+    final settings = WebViewEnvironmentSettings.fromTrusted(
       userDataFolder: directory.path,
       additionalBrowserArguments: '--proxy-server=http://127.0.0.1:18999',
     );
@@ -147,7 +147,7 @@ void main() {
     );
     await expectLater(
       environment.create(
-        settings: WebViewEnvironmentSettings(
+        settings: WebViewEnvironmentSettings.fromTrusted(
           userDataFolder: '${directory.path}/other',
         ),
       ),
@@ -166,7 +166,7 @@ void main() {
     );
     await expectLater(
       environment.create(
-        settings: WebViewEnvironmentSettings(
+        settings: WebViewEnvironmentSettings.fromTrusted(
           additionalBrowserArguments: '--proxy-server=http://127.0.0.1:19000',
         ),
       ),
@@ -183,7 +183,7 @@ void main() {
     );
     await expectLater(
       environment.create(
-        settings: WebViewEnvironmentSettings(
+        settings: WebViewEnvironmentSettings.fromTrusted(
           userDataFolder: directory.path,
           additionalBrowserArguments: '--disable-web-security',
         ),
@@ -199,7 +199,7 @@ void main() {
     );
     await expectLater(
       environment.create(
-        settings: WebViewEnvironmentSettings(
+        settings: WebViewEnvironmentSettings.fromTrusted(
           userDataFolder: '${directory.path}${p.separator}',
         ),
       ),

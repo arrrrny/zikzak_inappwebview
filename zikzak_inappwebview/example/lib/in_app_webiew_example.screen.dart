@@ -20,7 +20,7 @@ class _InAppWebViewExampleScreenState extends State<InAppWebViewExampleScreen> {
   var webViewKey = GlobalKey();
 
   InAppWebViewController? webViewController;
-  InAppWebViewSettings settings = InAppWebViewSettings(
+  InAppWebViewSettings settings = InAppWebViewSettings.fromTrusted(
     javaScriptEnabled: true,
     domStorageEnabled: true,
     databaseEnabled: true,
@@ -81,15 +81,15 @@ class _InAppWebViewExampleScreenState extends State<InAppWebViewExampleScreen> {
             ].contains(defaultTargetPlatform)
         ? null
         : PullToRefreshController(
-            settings: PullToRefreshSettings(color: Colors.blue),
+            settings: PullToRefreshSettings.fromTrusted(colorWire: Colors.blue),
             onRefresh: () async {
               if (defaultTargetPlatform == TargetPlatform.android) {
                 webViewController?.reload();
               } else if (defaultTargetPlatform == TargetPlatform.iOS ||
                   defaultTargetPlatform == TargetPlatform.macOS) {
                 webViewController?.loadUrl(
-                  urlRequest: URLRequest(
-                    url: await webViewController?.getUrl(),
+                  urlRequest: URLRequest.fromTrusted(
+                    urlWire: await webViewController?.getUrl(),
                   ),
                 );
               }
@@ -345,7 +345,7 @@ class _InAppWebViewExampleScreenState extends State<InAppWebViewExampleScreen> {
                         value,
                   );
                 }
-                webViewController?.loadUrl(urlRequest: URLRequest(url: url));
+                webViewController?.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: url));
               },
             ),
             Expanded(
@@ -355,8 +355,8 @@ class _InAppWebViewExampleScreenState extends State<InAppWebViewExampleScreen> {
                     key: webViewKey,
                     findInteractionController: findInteractionController,
                     webViewEnvironment: webViewEnvironment,
-                    initialUrlRequest: URLRequest(
-                      url: WebUri('https://flutter.dev'),
+                    initialUrlRequest: URLRequest.fromTrusted(
+                      urlWire: WebUri('https://flutter.dev'),
                     ),
                     // initialUrlRequest:
                     // URLRequest(url: WebUri(Uri.base.toString().replaceFirst("/#/", "/") + 'page.html')),
@@ -378,9 +378,9 @@ class _InAppWebViewExampleScreenState extends State<InAppWebViewExampleScreen> {
                       }
                     },
                     onPermissionRequest: (controller, request) async {
-                      return PermissionResponse(
-                        resources: request.resources,
-                        action: PermissionResponseAction.GRANT,
+                      return PermissionResponse.fromTrusted(
+                        resourcesWire: request.resources,
+                        actionWire: PermissionResponseAction.GRANT,
                       );
                     },
                     shouldOverrideUrlLoading:

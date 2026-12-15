@@ -213,7 +213,7 @@ class LinuxInAppWebViewWidget extends PlatformInAppWebViewWidget {
   @override
   Widget build(BuildContext context) {
     final initialSettings = _inferInitialSettings(
-      params.initialSettings ?? InAppWebViewSettings(),
+      params.initialSettings ?? InAppWebViewSettings.fromTrusted(),
     );
     Map<String, dynamic> settingsMap = withAjaxEventFlags(
       inAppWebViewSettingsToWire(initialSettings),

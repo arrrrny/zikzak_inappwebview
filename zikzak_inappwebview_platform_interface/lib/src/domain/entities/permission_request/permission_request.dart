@@ -72,6 +72,9 @@ FrameInfo? _frameFromJson(Object? value) => value == null
 ///`WKMediaCaptureType` raw values. These helpers replicate that switch so the
 ///wire format is unchanged.
 PermissionResourceType? _resourceTypeFromNative(Object? value) {
+  // Tolerate an already-rich value: a platform implementation that decoded
+  // its own native enum passes the enum back through the wire field.
+  if (value is PermissionResourceType) return value;
   if (value is int) {
     switch (defaultTargetPlatform) {
       case TargetPlatform.iOS:

@@ -71,10 +71,10 @@ class DialogueDismisser {
   ///Builds the dismisser script to add to the initial user scripts.
   ///Main-frame only: consent popups live in the main frame.
   UserScript buildUserScript() {
-    return UserScript(
+    return UserScript.fromTrusted(
       groupName: 'zikzakDialogueDismisser',
       source: buildDialogueDismisserJs(presets),
-      injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
       forMainFrameOnly: true,
     );
   }

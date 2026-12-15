@@ -36,9 +36,8 @@ void main() {
         protocol: 'https',
         port: 443,
         realm: 'realm',
-        authenticationMethodWire: URLProtectionSpaceAuthenticationMethod
-            .NSURL_AUTHENTICATION_METHOD_NTLM,
-        proxyTypeWire: URLProtectionSpaceProxyType.URL_PROTECTION_SPACE_HTTP_PROXY,
+        authenticationMethodWire: 'NSURLAuthenticationMethodNTLM',
+        proxyTypeWire: 'NSURLProtectionSpaceHTTPProxy',
       );
       final map = space.toJson();
       expect(map['host'], 'example.com');
@@ -169,12 +168,13 @@ void main() {
       expect(response.password, '');
       expect(response.permanentPersistence, isFalse);
       expect(response.action, HttpAuthResponseAction.CANCEL);
-      expect(response.toJson()['action'], 0);
+      // wire absent when not supplied; the getter defaults to CANCEL
+      expect(response.toJson()['action'], isNull);
 
       final proceed = HttpAuthResponse.fromTrusted(permanentPersistence: false, 
         username: 'u',
         password: 'p',
-        actionWire: HttpAuthResponseAction.PROCEED,
+        actionWire: HttpAuthResponseAction.PROCEED.index,
       );
       expect(proceed.toJson()['action'], 1);
       expect(
@@ -190,13 +190,13 @@ void main() {
       expect(response.keyStoreType, 'PKCS12');
       expect(response.action, ClientCertResponseAction.CANCEL);
       expect(response.toJson()['keyStoreType'], 'PKCS12');
-      expect(response.toJson()['action'], 0);
+      expect(response.toJson()['action'], isNull);
     });
 
     test('ServerTrustAuthResponse default action', () {
       final response = ServerTrustAuthResponse.fromTrusted();
       expect(response.action, ServerTrustAuthResponseAction.CANCEL);
-      expect(response.toJson()['action'], 0);
+      expect(response.toJson()['action'], isNull);
     });
   });
 }

@@ -55,14 +55,14 @@ window.receivedCookie = ${jsonEncode(request.headers.value('cookie'))};
             body: Builder(
               builder: (context) => LinuxInAppWebViewWidget(
                 LinuxInAppWebViewWidgetCreationParams(
-                  initialSettings: InAppWebViewSettings(
+                  initialSettings: InAppWebViewSettings.fromTrusted(
                     useShouldOverrideUrlLoading: true,
                   ),
                   initialUserScripts: UnmodifiableListView([
-                    UserScript(
+                    UserScript.fromTrusted(
                       source:
                           'window.documentStartToken = "injected-before-page";',
-                      injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+                      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
                     ),
                   ]),
                   onWebViewCreated: (controller) => ready.complete(controller),
@@ -82,9 +82,9 @@ window.receivedCookie = ${jsonEncode(request.headers.value('cookie'))};
         (url) => url == '$origin/authenticated',
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('$origin/authenticated'),
-          headers: {'X-Authentication': 'native-token'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('$origin/authenticated'),
+          headersWire: {'X-Authentication': 'native-token'},
         ),
       );
       await firstLoaded.timeout(const Duration(seconds: 30));
@@ -137,7 +137,7 @@ window.receivedCookie = ${jsonEncode(request.headers.value('cookie'))};
         (url) => url == '$origin/plain',
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('$origin/plain')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('$origin/plain')),
       );
       await plainLoaded.timeout(const Duration(seconds: 30));
       final plainAuthHeader = await controller.evaluateJavascript(

@@ -35,13 +35,13 @@ class _PasskeyExampleScreenState extends State<PasskeyExampleScreen> {
   bool _verdictOk = false;
   double _progress = 0;
 
-  InAppWebViewSettings get _settings => InAppWebViewSettings(
+  InAppWebViewSettings get _settings => InAppWebViewSettings.fromTrusted(
     javaScriptEnabled: true,
     domStorageEnabled: true,
     // Inert on Apple platforms: WebAuthn there is gated by the host app's
     // `webcredentials:` associated domain, not by a web-view setting. Kept so
     // the same screen exercises the Android `WebSettingsCompat` path.
-    webAuthenticationSupport: WebAuthenticationSupport.FOR_APP,
+    webAuthenticationSupportWire: WebAuthenticationSupport.FOR_APP,
   );
 
   @override
@@ -107,8 +107,8 @@ class _PasskeyExampleScreenState extends State<PasskeyExampleScreen> {
           Expanded(
             flex: 3,
             child: InAppWebView(
-              initialUrlRequest: URLRequest(
-                url: WebUri(PasskeyExampleScreen.defaultUrl),
+              initialUrlRequest: URLRequest.fromTrusted(
+                urlWire: WebUri(PasskeyExampleScreen.defaultUrl),
               ),
               initialSettings: _settings,
               onWebViewCreated: (controller) {
@@ -204,7 +204,7 @@ class _PasskeyExampleScreenState extends State<PasskeyExampleScreen> {
       _events.clear();
       _verdict = null;
     });
-    await _controller?.loadUrl(urlRequest: URLRequest(url: WebUri(url)));
+    await _controller?.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: WebUri(url)));
   }
 }
 

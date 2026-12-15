@@ -8,12 +8,12 @@ import 'package:zikzak_inappwebview/zikzak_inappwebview.dart';
 void main() {
   group('InAppWebViewSettings.dismissDialogues (FR-001, FR-002, SC-001)', () {
     test('defaults to false (overlay removal disabled)', () {
-      final settings = InAppWebViewSettings();
+      final settings = InAppWebViewSettings.fromTrusted();
       expect(settings.dismissDialogues, isFalse);
     });
 
     test('can be enabled', () {
-      final settings = InAppWebViewSettings(dismissDialogues: true);
+      final settings = InAppWebViewSettings.fromTrusted(dismissDialogues: true);
       expect(settings.dismissDialogues, isTrue);
     });
   });

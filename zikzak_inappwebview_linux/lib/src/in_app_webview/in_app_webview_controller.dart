@@ -262,9 +262,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           NavigationAction navigationAction = fromWire(
-            arguments,
-            NavigationAction.fromJson,
-          )!;
+            arguments, (m) => NavigationAction.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null &&
               webviewParams!.shouldOverrideUrlLoading != null) {
@@ -301,9 +299,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           ConsoleMessage consoleMessage = fromWire(
-            arguments,
-            ConsoleMessage.fromJson,
-          )!;
+            arguments, (m) => ConsoleMessage.fromJson(m).getOrThrow(),)!;
           if (webviewParams != null &&
               webviewParams!.onConsoleMessage != null) {
             webviewParams!.onConsoleMessage!(
@@ -321,9 +317,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           LoadedResource resource = fromWire(
-            arguments,
-            LoadedResource.fromJson,
-          )!;
+            arguments, (m) => LoadedResource.fromJson(m).getOrThrow(),)!;
           if (webviewParams != null && webviewParams!.onLoadResource != null) {
             webviewParams!.onLoadResource!(_controllerFromPlatform, resource);
           } else {
@@ -367,9 +361,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           WebResourceRequest request = fromWire(
-            arguments["request"],
-            WebResourceRequest.fromJson,
-          )!;
+            arguments["request"], (m) => WebResourceRequest.fromJson(m).getOrThrow(),)!;
           WebResourceError error = webResourceErrorFromWire(
             arguments["error"],
           )!;
@@ -392,13 +384,9 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           WebResourceRequest request = fromWire(
-            arguments["request"],
-            WebResourceRequest.fromJson,
-          )!;
+            arguments["request"], (m) => WebResourceRequest.fromJson(m).getOrThrow(),)!;
           WebResourceResponse errorResponse = fromWire(
-            arguments["errorResponse"],
-            WebResourceResponse.fromJson,
-          )!;
+            arguments["errorResponse"], (m) => WebResourceResponse.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null &&
               webviewParams!.onReceivedHttpError != null) {
@@ -472,9 +460,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           CreateWindowAction createWindowAction = fromWire(
-            arguments,
-            CreateWindowAction.fromJson,
-          )!;
+            arguments, (m) => CreateWindowAction.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null && webviewParams!.onCreateWindow != null) {
             return await webviewParams!.onCreateWindow!(
@@ -494,9 +480,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           JsAlertRequest jsAlertRequest = fromWire(
-            arguments,
-            JsAlertRequest.fromJson,
-          )!;
+            arguments, (m) => JsAlertRequest.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null && webviewParams!.onJsAlert != null) {
             return (await webviewParams!.onJsAlert!(
@@ -515,9 +499,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           JsConfirmRequest jsConfirmRequest = fromWire(
-            arguments,
-            JsConfirmRequest.fromJson,
-          )!;
+            arguments, (m) => JsConfirmRequest.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null && webviewParams!.onJsConfirm != null) {
             return (await webviewParams!.onJsConfirm!(
@@ -537,9 +519,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           JsPromptRequest jsPromptRequest = fromWire(
-            arguments,
-            JsPromptRequest.fromJson,
-          )!;
+            arguments, (m) => JsPromptRequest.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null && webviewParams!.onJsPrompt != null) {
             return (await webviewParams!.onJsPrompt!(
@@ -560,9 +540,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           JsBeforeUnloadRequest jsBeforeUnloadRequest = fromWire(
-            arguments,
-            JsBeforeUnloadRequest.fromJson,
-          )!;
+            arguments, (m) => JsBeforeUnloadRequest.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null &&
               webviewParams!.onJsBeforeUnload != null) {
@@ -678,9 +656,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           DownloadStartRequest downloadStartRequest = fromWire(
-            arguments,
-            DownloadStartRequest.fromJson,
-          )!;
+            arguments, (m) => DownloadStartRequest.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null &&
               webviewParams!.onDownloadStartRequest != null) {
@@ -748,9 +724,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           InAppWebViewHitTestResult hitTestResult = fromWire(
-            arguments,
-            InAppWebViewHitTestResult.fromJson,
-          )!;
+            arguments, (m) => InAppWebViewHitTestResult.fromJson(m).getOrThrow(),)!;
           contextMenu.onCreateContextMenu!(hitTestResult);
         }
         break;
@@ -812,9 +786,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           RenderProcessGoneDetail detail = fromWire(
-            arguments,
-            RenderProcessGoneDetail.fromJson,
-          )!;
+            arguments, (m) => RenderProcessGoneDetail.fromJson(m).getOrThrow(),)!;
           if (webviewParams != null &&
               webviewParams!.onRenderProcessGone != null) {
             webviewParams!.onRenderProcessGone!(
@@ -833,9 +805,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           NavigationResponse navigationResponse = fromWire(
-            arguments,
-            NavigationResponse.fromJson,
-          )!;
+            arguments, (m) => NavigationResponse.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null &&
               webviewParams!.onNavigationResponse != null) {
@@ -928,9 +898,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> requestMap = call.arguments
               .cast<String, dynamic>();
           WebResourceRequest request = fromWire(
-            requestMap,
-            WebResourceRequest.fromJson,
-          )!;
+            requestMap, (m) => WebResourceRequest.fromJson(m).getOrThrow(),)!;
 
           if (webviewParams != null &&
               webviewParams!.onLoadResourceWithCustomScheme != null) {
@@ -972,7 +940,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
                   ? arguments["duration"].toDouble()
                   : arguments["duration"];
 
-              var response = fromWire(arguments, LoadedResource.fromJson)!;
+              var response = fromWire(arguments, (m) => LoadedResource.fromJson(m).getOrThrow())!;
 
               if (webviewParams != null &&
                   webviewParams!.onLoadResource != null) {
@@ -991,7 +959,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = handlerArgs[0]
                   .cast<String, dynamic>();
-              AjaxRequest request = fromWire(arguments, AjaxRequest.fromJson)!;
+              AjaxRequest request = fromWire(arguments, (m) => AjaxRequest.fromJson(m).getOrThrow())!;
 
               if (webviewParams != null &&
                   webviewParams!.shouldInterceptAjaxRequest != null) {
@@ -1016,7 +984,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = handlerArgs[0]
                   .cast<String, dynamic>();
-              AjaxRequest request = fromWire(arguments, AjaxRequest.fromJson)!;
+              AjaxRequest request = fromWire(arguments, (m) => AjaxRequest.fromJson(m).getOrThrow())!;
 
               if (webviewParams != null &&
                   webviewParams!.onAjaxReadyStateChange != null) {
@@ -1041,7 +1009,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = handlerArgs[0]
                   .cast<String, dynamic>();
-              AjaxRequest request = fromWire(arguments, AjaxRequest.fromJson)!;
+              AjaxRequest request = fromWire(arguments, (m) => AjaxRequest.fromJson(m).getOrThrow())!;
 
               if (webviewParams != null &&
                   webviewParams!.onAjaxProgress != null) {
@@ -1066,9 +1034,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
               Map<String, dynamic> arguments = handlerArgs[0]
                   .cast<String, dynamic>();
               FetchRequest request = fromWire(
-                arguments,
-                FetchRequest.fromJson,
-              )!;
+                arguments, (m) => FetchRequest.fromJson(m).getOrThrow(),)!;
 
               if (webviewParams != null &&
                   webviewParams!.shouldInterceptFetchRequest != null) {
@@ -1308,13 +1274,13 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
     if (jsonResult != null) {
       try {
         Map<String, dynamic> result = jsonDecode(jsonResult);
-        return CallAsyncJavaScriptResult(
-          value: result['value'],
+        return CallAsyncJavaScriptResult.fromTrusted(
+          valueWire: result['value'],
           error: result['error'],
         );
       } catch (e) {
-        return CallAsyncJavaScriptResult(
-          value: null,
+        return CallAsyncJavaScriptResult.fromTrusted(
+          valueWire: null,
           error: 'Failed to decode result: $e',
         );
       }
@@ -1494,7 +1460,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
       args,
     );
     if (result != null) {
-      return fromWire(result, InAppWebViewHitTestResult.fromJson);
+      return fromWire(result, (m) => InAppWebViewHitTestResult.fromJson(m).getOrThrow());
     }
     return null;
   }
@@ -1953,7 +1919,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
       args,
     );
     if (result != null) {
-      return fromWire(result, WebHistory.fromJson);
+      return fromWire(result, (m) => WebHistory.fromJson(m).getOrThrow());
     }
     return null;
   }
@@ -2067,7 +2033,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
       var headRequest = await client.headUrl(faviconUri);
       var headResponse = await headRequest.close();
       if (headResponse.statusCode == 200) {
-        favicons.add(Favicon(url: faviconUri, rel: "shortcut icon"));
+        favicons.add(Favicon.fromTrusted(urlWire: faviconUri, rel: "shortcut icon"));
       }
     } catch (e) {
       developer.log(
@@ -2165,12 +2131,12 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
         int width = int.parse(size.split("x")[0]);
         int height = int.parse(size.split("x")[1]);
         favicons.add(
-          Favicon(url: WebUri(urlIcon), rel: rel, width: width, height: height),
+          Favicon.fromTrusted(urlWire: WebUri(urlIcon), rel: rel, width: width, height: height),
         );
       }
     } else {
       favicons.add(
-        Favicon(url: WebUri(urlIcon), rel: rel, width: null, height: null),
+        Favicon.fromTrusted(urlWire: WebUri(urlIcon), rel: rel, width: null, height: null),
       );
     }
 
@@ -2302,7 +2268,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
 
       for (var metaTagAttr in metaTag["attrs"]) {
         attrs.add(
-          MetaTagAttribute(
+          MetaTagAttribute.fromTrusted(
             name: metaTagAttr["name"],
             value: metaTagAttr["value"],
           ),
@@ -2310,7 +2276,7 @@ class LinuxInAppWebViewController extends PlatformInAppWebViewController
       }
 
       metaTags.add(
-        MetaTag(
+        MetaTag.fromTrusted(
           name: metaTag["name"],
           content: metaTag["content"],
           attrs: attrs,

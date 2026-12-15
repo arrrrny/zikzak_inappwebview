@@ -33,7 +33,7 @@ Future main() async {
     );
 
     webViewEnvironment = await WebViewEnvironment.create(
-      settings: WebViewEnvironmentSettings(userDataFolder: 'custom_path'),
+      settings: WebViewEnvironmentSettings.fromTrusted(userDataFolder: 'custom_path'),
     );
   }
 

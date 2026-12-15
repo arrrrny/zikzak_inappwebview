@@ -114,7 +114,7 @@ class AndroidFindInteractionController extends PlatformFindInteractionController
       'getActiveFindSession',
       args,
     ))?.cast<String, dynamic>();
-    return result == null ? null : FindSession.fromJson(result);
+    return result == null ? null : FindSession.fromJson(result).valueOrNull;
   }
 
   ///{@macro zikzak_inappwebview_platform_interface.PlatformFindInteractionController.dispose}

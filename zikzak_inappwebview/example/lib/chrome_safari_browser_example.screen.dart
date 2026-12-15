@@ -57,7 +57,7 @@ class _ChromeSafariBrowserExampleScreenState
       ChromeSafariBrowserMenuItem(
         id: 2,
         label: 'Custom item menu 1',
-        image: UIImage(systemName: "sun.max"),
+        image: UIImage.fromTrusted(systemName: "sun.max"),
         onClick: (url, title) {
           debugPrint('Custom item menu 1 clicked!');
           debugPrint(url.toString());
@@ -69,7 +69,7 @@ class _ChromeSafariBrowserExampleScreenState
       ChromeSafariBrowserMenuItem(
         id: 3,
         label: 'Custom item menu 2',
-        image: UIImage(systemName: "pencil"),
+        image: UIImage.fromTrusted(systemName: "pencil"),
         onClick: (url, title) {
           debugPrint('Custom item menu 2 clicked!');
           debugPrint(url.toString());
@@ -90,37 +90,37 @@ class _ChromeSafariBrowserExampleScreenState
           onPressed: () async {
             await widget.browser.open(
               url: WebUri("https://flutter.dev/"),
-              settings: ChromeSafariBrowserSettings(
-                shareState: CustomTabsShareState.SHARE_STATE_OFF,
+              settings: ChromeSafariBrowserSettings.fromTrusted(
+                shareStateWire: CustomTabsShareState.SHARE_STATE_OFF,
                 isSingleInstance: false,
                 isTrustedWebActivity: false,
                 keepAliveEnabled: true,
-                startAnimations: [
-                  AndroidResource(
+                startAnimationsWire: [
+                  AndroidResource.fromTrusted(
                     name: "slide_in_left",
                     defType: "anim",
                     defPackage: "android",
                   ),
-                  AndroidResource(
+                  AndroidResource.fromTrusted(
                     name: "slide_out_right",
                     defType: "anim",
                     defPackage: "android",
                   ),
                 ],
-                exitAnimations: [
-                  AndroidResource(
+                exitAnimationsWire: [
+                  AndroidResource.fromTrusted(
                     name: "abc_slide_in_top",
                     defType: "anim",
                     defPackage: "wtf.zikzak.zikzak_inappwebviewexample",
                   ),
-                  AndroidResource(
+                  AndroidResource.fromTrusted(
                     name: "abc_slide_out_top",
                     defType: "anim",
                     defPackage: "wtf.zikzak.zikzak_inappwebviewexample",
                   ),
                 ],
-                dismissButtonStyle: DismissButtonStyle.CLOSE,
-                presentationStyle: ModalPresentationStyle.OVER_FULL_SCREEN,
+                dismissButtonStyleWire: DismissButtonStyle.CLOSE,
+                presentationStyleWire: ModalPresentationStyle.OVER_FULL_SCREEN,
               ),
             );
           },

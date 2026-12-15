@@ -32,10 +32,10 @@ void main() {
     NavigationType? navigationType,
     bool isForMainFrame = true,
   }) {
-    return NavigationAction(
-      request: URLRequest(url: WebUri(url)),
+    return NavigationAction.fromTrusted(
+      requestWire: URLRequest.fromTrusted(urlWire: WebUri(url)),
       isForMainFrame: isForMainFrame,
-      navigationType: navigationType,
+      navigationTypeWire: navigationType,
     );
   }
 
@@ -115,10 +115,10 @@ void main() {
       );
       final policy = await keepNavigationInWebView(
         controller,
-        NavigationAction(
-          request: URLRequest(url: WebUri('about:blank')),
+        NavigationAction.fromTrusted(
+          requestWire: URLRequest.fromTrusted(urlWire: WebUri('about:blank')),
           isForMainFrame: true,
-          navigationType: NavigationType.LINK_ACTIVATED,
+          navigationTypeWire: NavigationType.LINK_ACTIVATED,
         ),
       );
       expect(policy, NavigationActionPolicy.ALLOW);

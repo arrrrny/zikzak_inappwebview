@@ -73,8 +73,8 @@ void main() {
           VirtualHostMapping.fromTrusted(
             hostNameWire:  'app.localhost',
             folderPathWire:  'C:/assets/web',
-            accessKindWire: HostResourceAccessKind.allowCors,
-          ),
+            accessKindWire: HostResourceAccessKind.allowCors.index,
+          ).toJson(),
         ],
       );
       final map = settings.toJson();
@@ -90,8 +90,8 @@ void main() {
           VirtualHostMapping.fromTrusted(
             hostNameWire:  'app.localhost',
             folderPathWire:  'C:/assets/web',
-            accessKindWire: HostResourceAccessKind.allowCors,
-          ),
+            accessKindWire: HostResourceAccessKind.allowCors.index,
+          ).toJson(),
         ],
       );
       final restored = WebViewEnvironmentSettings.fromWire(settings.toJson()).getOrThrow();

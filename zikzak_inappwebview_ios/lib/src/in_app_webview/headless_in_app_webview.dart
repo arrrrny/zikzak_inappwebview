@@ -300,7 +300,7 @@ class IOSHeadlessInAppWebView extends PlatformHeadlessInAppWebView
     _started = true;
     _init();
 
-    var initialSettings = params.initialSettings ?? InAppWebViewSettings();
+    var initialSettings = params.initialSettings ?? InAppWebViewSettings.fromTrusted();
     initialSettings = _inferInitialSettings(initialSettings);
 
     Map<String, dynamic> settingsMap =
@@ -309,7 +309,7 @@ class IOSHeadlessInAppWebView extends PlatformHeadlessInAppWebView
 
     Map<String, dynamic> pullToRefreshSettings =
         _iosParams.pullToRefreshController?.settings?.toJson() ??
-        PullToRefreshSettings(enabled: false).toJson();
+        PullToRefreshSettings.fromTrusted(enabled: false).toJson();
 
     Map<String, dynamic> findInteractionSettings =
         _iosParams.findInteractionController?.onFindResultReceived != null

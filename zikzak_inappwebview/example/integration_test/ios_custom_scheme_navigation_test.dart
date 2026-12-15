@@ -20,7 +20,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: InAppWebView(
-            initialSettings: InAppWebViewSettings(
+            initialSettings: InAppWebViewSettings.fromTrusted(
               useShouldOverrideUrlLoading: true,
             ),
             onWebViewCreated: (controller) {
@@ -69,7 +69,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: InAppWebView(
-            initialSettings: InAppWebViewSettings(
+            initialSettings: InAppWebViewSettings.fromTrusted(
               useShouldOverrideUrlLoading: false,
             ),
             onWebViewCreated: (controller) {
@@ -114,7 +114,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: InAppWebView(
-            initialSettings: InAppWebViewSettings(
+            initialSettings: InAppWebViewSettings.fromTrusted(
               useShouldOverrideUrlLoading: true,
             ),
             onWebViewCreated: (controller) {

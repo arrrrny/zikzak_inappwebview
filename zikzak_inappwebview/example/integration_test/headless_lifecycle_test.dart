@@ -30,7 +30,7 @@ void main() {
 
   HeadlessInAppWebView build() => HeadlessInAppWebView(
     initialSize: const Size(320, 240),
-    initialData: InAppWebViewInitialData(data: page),
+    initialData: InAppWebViewInitialData.fromTrusted(data: page),
   );
 
   testWidgets('two headless instances: dispose one, then hit the cap', (

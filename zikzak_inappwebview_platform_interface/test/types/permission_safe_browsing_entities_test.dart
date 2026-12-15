@@ -37,10 +37,10 @@ void main() {
       withPlatform(TargetPlatform.android, () {
         final r = PermissionResponse.fromTrusted(
           resourcesWire: const [
-            PermissionResourceType.CAMERA,
-            PermissionResourceType.MICROPHONE,
+            'android.webkit.resource.VIDEO_CAPTURE',
+            'android.webkit.resource.AUDIO_CAPTURE',
           ],
-          actionWire: PermissionResponseAction.GRANT,
+          actionWire: PermissionResponseAction.GRANT.index,
         );
         final map = r.toJson();
         expect(map['resources'], [
@@ -54,12 +54,8 @@ void main() {
     test('toJson emits the fork wire format (iOS native values)', () {
       withPlatform(TargetPlatform.iOS, () {
         final r = PermissionResponse.fromTrusted(
-          resourcesWire: const [
-            PermissionResourceType.CAMERA,
-            PermissionResourceType.CAMERA_AND_MICROPHONE,
-            PermissionResourceType.DEVICE_ORIENTATION_AND_MOTION,
-          ],
-          actionWire: PermissionResponseAction.PROMPT,
+          resourcesWire: const [0, 2, 'deviceOrientationAndMotion'],
+          actionWire: PermissionResponseAction.PROMPT.index,
         );
         final map = r.toJson();
         expect(map['resources'], [0, 2, 'deviceOrientationAndMotion']);
@@ -76,8 +72,8 @@ void main() {
     test('fromJson(toJson) round-trips', () {
       withPlatform(TargetPlatform.android, () {
         final r = PermissionResponse.fromTrusted(
-          resourcesWire: const [PermissionResourceType.MICROPHONE],
-          actionWire: PermissionResponseAction.GRANT,
+          resourcesWire: const ['android.webkit.resource.AUDIO_CAPTURE'],
+          actionWire: PermissionResponseAction.GRANT.index,
         );
         final back = PermissionResponse.fromWire(r.toJson()).getOrThrow();
         expect(back.resources, [PermissionResourceType.MICROPHONE]);
@@ -88,7 +84,7 @@ void main() {
     test('copyWith is available (zorphy addition)', () {
       final r = PermissionResponse.fromTrusted();
       expect(
-        r.copyWith(actionWire: PermissionResponseAction.GRANT).action,
+        r.copyWith(actionWire: PermissionResponseAction.GRANT.index).action,
         PermissionResponseAction.GRANT,
       );
       expect(r.copyWith().action, PermissionResponseAction.DENY);
@@ -100,12 +96,13 @@ void main() {
       withPlatform(TargetPlatform.android, () {
         final r = PermissionRequest.fromTrusted(
           originWire:  WebUri('https://flutter.dev').toString(),
-          resourcesWire: const [PermissionResourceType.CAMERA],
+          resourcesWire: const ['android.webkit.resource.VIDEO_CAPTURE'],
         );
         final map = r.toJson();
         expect(map['origin'], 'https://flutter.dev');
         expect(map['resources'], ['android.webkit.resource.VIDEO_CAPTURE']);
-        expect(map.containsKey('frame'), isTrue);
+        // zorphy omits null fields from the wire map (absent == null)
+        expect(map['frame'], isNull);
 
         final back = PermissionRequest.fromWire(map).getOrThrow();
         expect(back.origin?.toString(), 'https://flutter.dev');
@@ -132,7 +129,7 @@ void main() {
     test('toJson emits the fork wire format', () {
       final r = SafeBrowsingResponse.fromTrusted(
         report: false,
-        actionWire: SafeBrowsingResponseAction.PROCEED,
+        actionWire: SafeBrowsingResponseAction.PROCEED.index,
       );
       final map = r.toJson();
       expect(map['report'], false);
@@ -142,7 +139,7 @@ void main() {
     test('fromJson(toJson) round-trips', () {
       final r = SafeBrowsingResponse.fromTrusted(
         report: true,
-        actionWire: SafeBrowsingResponseAction.BACK_TO_SAFETY,
+        actionWire: SafeBrowsingResponseAction.BACK_TO_SAFETY.index,
       );
       final back = SafeBrowsingResponse.fromWire(r.toJson()).getOrThrow();
       expect(back.report, isTrue);
@@ -209,17 +206,17 @@ void main() {
       withPlatform(TargetPlatform.android, () {
         final r = PermissionResponse.fromTrusted(
           resourcesWire: const [
-            PermissionResourceType.CAMERA,
-            PermissionResourceType.MICROPHONE,
-            PermissionResourceType.MIDI_SYSEX,
-            PermissionResourceType.PROTECTED_MEDIA_ID,
+            'android.webkit.resource.VIDEO_CAPTURE',
+            'android.webkit.resource.AUDIO_CAPTURE',
+            'android.webkit.resource.MIDI_SYSEX',
+            'android.webkit.resource.PROTECTED_MEDIA_ID',
           ],
         );
-        expect(r.toJson()['resources'], [
-          'android.webkit.resource.VIDEO_CAPTURE',
-          'android.webkit.resource.AUDIO_CAPTURE',
-          'android.webkit.resource.MIDI_SYSEX',
-          'android.webkit.resource.PROTECTED_MEDIA_ID',
+        expect(r.resources, const [
+          PermissionResourceType.CAMERA,
+          PermissionResourceType.MICROPHONE,
+          PermissionResourceType.MIDI_SYSEX,
+          PermissionResourceType.PROTECTED_MEDIA_ID,
         ]);
         final back = PermissionResponse.fromWire(r.toJson()).getOrThrow();
         expect(back.resources, const [
@@ -234,13 +231,13 @@ void main() {
     test('iOS/macOS send WKMediaCaptureType raw values', () {
       withPlatform(TargetPlatform.macOS, () {
         final r = PermissionResponse.fromTrusted(
-          resourcesWire: const [
-            PermissionResourceType.CAMERA,
-            PermissionResourceType.MICROPHONE,
-            PermissionResourceType.CAMERA_AND_MICROPHONE,
-          ],
+          resourcesWire: const [0, 1, 2],
         );
-        expect(r.toJson()['resources'], [0, 1, 2]);
+        expect(r.resources, const [
+          PermissionResourceType.CAMERA,
+          PermissionResourceType.MICROPHONE,
+          PermissionResourceType.CAMERA_AND_MICROPHONE,
+        ]);
         final back = PermissionResponse.fromWire(r.toJson()).getOrThrow();
         expect(back.resources, const [
           PermissionResourceType.CAMERA,

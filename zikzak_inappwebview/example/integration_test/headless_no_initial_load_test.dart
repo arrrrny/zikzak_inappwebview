@@ -39,7 +39,7 @@ void main() {
     // and callbacks only, which is what the bug report describes.
     final headless = HeadlessInAppWebView(
       initialSize: const Size(320, 240),
-      initialSettings: InAppWebViewSettings(javaScriptEnabled: true),
+      initialSettings: InAppWebViewSettings.fromTrusted(javaScriptEnabled: true),
     );
     addTearDown(headless.dispose);
 
@@ -87,7 +87,7 @@ void main() {
     const page = '<html><body><h1 id="title">initial</h1></body></html>';
     final headless = HeadlessInAppWebView(
       initialSize: const Size(320, 240),
-      initialData: InAppWebViewInitialData(data: page),
+      initialData: InAppWebViewInitialData.fromTrusted(data: page),
     );
     addTearDown(headless.dispose);
 

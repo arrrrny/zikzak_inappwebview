@@ -232,7 +232,6 @@ void main() {
         'mimeType': 'application/zip',
         'contentLength': 100,
         'suggestedFilename': 'file.zip',
-        'textEncodingName': null,
       });
       final back = DownloadStartRequest.fromWire(d.toJson()).getOrThrow();
       expect(back.url.toString(), 'https://a.dev/file.zip');
@@ -258,12 +257,12 @@ void main() {
         'contentEncoding': 'utf-8',
       }).getOrThrow();
       expect(viaList.data, Uint8List.fromList([4, 5]));
-      // data is required
+      // data is required (v3 enforces it lazily in the getter)
       expect(
         () => CustomSchemeResponse.fromWire({
           'contentType': 'x',
           'contentEncoding': 'y',
-        }).getOrThrow(),
+        }).getOrThrow().data,
         throwsA(anything),
       );
     });

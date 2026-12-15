@@ -127,8 +127,8 @@ class WebViewPool implements WebViewSessionFactory {
   static Future<HeadlessInAppWebView> _defaultInstanceFactory(
       InAppWebViewSettings? settings) async {
     final webview = HeadlessInAppWebView(
-      initialUrlRequest: URLRequest(url: WebUri('about:blank')),
-      initialSettings: settings ?? InAppWebViewSettings(),
+      initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('about:blank').toString()),
+      initialSettings: settings ?? InAppWebViewSettings.fromTrusted(),
     );
     await webview.run();
     return webview;
@@ -329,7 +329,7 @@ class WebViewPool implements WebViewSessionFactory {
       domainHint: domainHint,
       etldPlusOne: etld,
       webview: webview,
-      settings: settings ?? InAppWebViewSettings(),
+      settings: settings ?? InAppWebViewSettings.fromTrusted(),
     );
   }
 

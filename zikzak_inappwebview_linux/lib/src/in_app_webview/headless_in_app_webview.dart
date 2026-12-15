@@ -267,7 +267,7 @@ class LinuxHeadlessInAppWebView extends PlatformHeadlessInAppWebView
     _init();
 
     final initialSettings = _inferInitialSettings(
-      params.initialSettings ?? InAppWebViewSettings(),
+      params.initialSettings ?? InAppWebViewSettings.fromTrusted(),
     );
     Map<String, dynamic> settingsMap = withAjaxEventFlags(
       inAppWebViewSettingsToWire(initialSettings),

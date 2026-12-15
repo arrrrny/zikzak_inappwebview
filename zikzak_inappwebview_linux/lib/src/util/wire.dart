@@ -131,7 +131,7 @@ InAppWebViewSettings? inAppWebViewSettingsFromWire(Object? value) {
   final map = wireMap(value);
   if (map == null) return null;
   map.removeWhere((k, _) => _settingsKeysNotOnLinux.contains(k));
-  return InAppWebViewSettings.fromJson(map);
+  return InAppWebViewSettings.fromJson(map).getOrThrow();
 }
 
 /// Decodes the browser's `getSettings`, ignoring the keys of
@@ -162,9 +162,9 @@ PermissionRequest? permissionRequestFromWire(Object? value) {
   if (map == null) return null;
   final origin = map['origin'];
   final resources = map['resources'];
-  return PermissionRequest(
-    origin: origin is String ? WebUri(origin) : null,
-    resources: [
+  return PermissionRequest.fromTrusted(
+    originWire: origin is String ? origin : null,
+    resourcesWire: [
       if (resources is List)
         for (final r in resources) ?_nativePermissionResourceTypes[r],
     ],
@@ -178,7 +178,7 @@ FindSession? findSessionFromWire(Object? value) {
   final map = wireMap(value);
   if (map == null) return null;
   final style = map['searchResultDisplayStyle'];
-  return FindSession(
+  return FindSession.fromTrusted(
     resultCount: (map['resultCount'] as num?)?.toInt() ?? 0,
     highlightedResultIndex:
         (map['highlightedResultIndex'] as num?)?.toInt() ?? 0,
@@ -229,11 +229,12 @@ WebResourceError? webResourceErrorFromWire(Object? value) {
   final map = wireMap(value);
   if (map == null) return null;
   final type = map['type'];
-  return WebResourceError(
+  return WebResourceError.fromTrusted(
     description: map['description'] as String?,
-    type: type is String
-        ? WebResourceErrorType.values.where((e) => e.name == type).firstOrNull
-        : _nativeWebResourceErrorTypes[type] ?? WebResourceErrorType.UNKNOWN,
+    typeWire: type is String
+        ? type
+        : (_nativeWebResourceErrorTypes[type] ?? WebResourceErrorType.UNKNOWN)
+              .name,
   );
 }
 
@@ -244,10 +245,10 @@ WebMessage? webMessageFromWire(Object? value) {
   final map = wireMap(value);
   if (map == null) return null;
   final type = map['type'];
-  return WebMessage(
-    data: map['data'],
-    type: type is int && type >= 0 && type < WebMessageType.values.length
-        ? WebMessageType.values[type]
-        : WebMessageType.STRING,
+  return WebMessage.fromTrusted(
+    dataWire: map['data'],
+    typeWire: type is int && type >= 0 && type < WebMessageType.values.length
+        ? type
+        : WebMessageType.STRING.index,
   );
 }

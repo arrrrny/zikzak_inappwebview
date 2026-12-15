@@ -35,7 +35,7 @@ class PoolSession {
     this.etldPlusOne,
     required this.webview,
     InAppWebViewSettings? settings,
-  })  : settings = settings ?? InAppWebViewSettings(),
+  })  : settings = settings ?? InAppWebViewSettings.fromTrusted(),
         acquiredAt = DateTime.now();
 
   /// Whether this session is currently active (not released).

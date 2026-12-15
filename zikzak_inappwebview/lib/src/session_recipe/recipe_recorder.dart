@@ -143,10 +143,10 @@ class RecipeRecorder {
 
   ///Builds the tap-listener script to add to the initial user scripts.
   UserScript buildTapListenerUserScript() {
-    return UserScript(
+    return UserScript.fromTrusted(
       groupName: 'zikzakRecipeTap',
       source: buildRecipeTapListenerJs(),
-      injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
       forMainFrameOnly: false,
     );
   }

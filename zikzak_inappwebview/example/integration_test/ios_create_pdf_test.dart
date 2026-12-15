@@ -67,7 +67,7 @@ void main() {
     final controller = await pumpWebView(tester, pageLoaded: Completer());
 
     final Uint8List? pdf = await controller
-        .createPdf(pdfConfiguration: PDFConfiguration())
+        .createPdf(pdfConfiguration: PDFConfiguration.fromTrusted())
         .timeout(const Duration(seconds: 120));
 
     expect(

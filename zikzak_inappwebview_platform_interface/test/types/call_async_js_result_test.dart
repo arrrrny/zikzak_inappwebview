@@ -18,7 +18,9 @@ void main() {
 
     test('toJson passes value + error through', () {
       final r = CallAsyncJavaScriptResult.fromTrusted(valueWire: 42, error: null);
-      expect(r.toJson(), {'value': 42, 'error': null});
+      // zorphy omits null wire fields; absent == null on decode
+      expect(r.toJson(), {'value': 42});
+      expect(r.error, isNull);
 
       final r2 = CallAsyncJavaScriptResult.fromTrusted(
         valueWire: {

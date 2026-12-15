@@ -55,7 +55,7 @@ void main() {
     test(
       'injectCSSFileFromUrl forwards the url and the link attributes',
       () async {
-        final attributes = CSSLinkHtmlTagAttributes(id: 'theme');
+        final attributes = CSSLinkHtmlTagAttributes.fromTrusted(id: 'theme');
         await controller.injectCSSFileFromUrl(
           urlFile: WebUri('https://example.com/style.css'),
           cssLinkHtmlTagAttributes: attributes,

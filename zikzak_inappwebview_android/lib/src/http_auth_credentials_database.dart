@@ -78,7 +78,7 @@ class AndroidHttpAuthCredentialDatabase
     for (Map<dynamic, dynamic> map in allCredentials) {
       var element = URLProtectionSpaceHttpAuthCredentials.fromJson(
         map.cast<String, dynamic>(),
-      );
+      ).getOrThrow();
       result.add(element);
     }
     return result;
@@ -97,7 +97,8 @@ class AndroidHttpAuthCredentialDatabase
         await channel?.invokeMethod<List>('getHttpAuthCredentials', args) ?? [];
     List<URLCredential> credentials = [];
     for (Map<dynamic, dynamic> map in credentialList) {
-      var credential = URLCredential.fromJson(map.cast<String, dynamic>());
+      var credential =
+          URLCredential.fromJson(map.cast<String, dynamic>()).getOrThrow();
       credentials.add(credential);
     }
     return credentials;

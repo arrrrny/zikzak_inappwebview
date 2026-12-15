@@ -78,7 +78,7 @@ class AndroidWebStorageManager extends PlatformWebStorageManager
 
     for (var origin in origins) {
       originsList.add(
-        WebStorageOrigin(
+        WebStorageOrigin.fromTrusted(
           origin: origin["origin"],
           quota: origin["quota"],
           usage: origin["usage"],

@@ -81,7 +81,7 @@ void main() {
 
     IOSHeadlessInAppWebView buildHeadless() => IOSHeadlessInAppWebView(
       PlatformHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest(url: WebUri('https://example.com')),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com').toString()),
       ),
     );
 

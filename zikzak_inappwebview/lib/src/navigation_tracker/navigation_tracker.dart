@@ -71,10 +71,10 @@ class NavigationTracker {
 
   ///Builds the tracker script to add to the initial user scripts.
   UserScript buildUserScript() {
-    return UserScript(
+    return UserScript.fromTrusted(
       groupName: 'zikzakNavigationTracker',
       source: buildNavigationTrackerJs(),
-      injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
       forMainFrameOnly: false,
     );
   }

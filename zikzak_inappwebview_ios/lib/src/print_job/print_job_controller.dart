@@ -77,7 +77,7 @@ class IOSPrintJobController extends PlatformPrintJobController
       'getInfo',
       args,
     ))?.cast<String, dynamic>();
-    return infoMap == null ? null : PrintJobInfo.fromJson(infoMap);
+    return infoMap == null ? null : PrintJobInfo.fromJson(infoMap).valueOrNull;
   }
 
   @override

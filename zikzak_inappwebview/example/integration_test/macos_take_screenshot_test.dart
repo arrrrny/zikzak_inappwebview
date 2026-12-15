@@ -101,7 +101,7 @@ void main() {
 
       final Uint8List? bytes = await controller
           .takeScreenshot(
-            screenshotConfiguration: ScreenshotConfiguration(
+            screenshotConfiguration: ScreenshotConfiguration.fromTrusted(
               compressFormat: CompressFormat.JPEG,
               quality: 80,
             ),
@@ -156,8 +156,8 @@ void main() {
       // Crop the left-half / top-half of the 400x600 view: rect = 200x300 CSS px.
       final Uint8List? cropped = await controller
           .takeScreenshot(
-            screenshotConfiguration: ScreenshotConfiguration(
-              rect: InAppWebViewRect(x: 0, y: 0, width: 200, height: 300),
+            screenshotConfiguration: ScreenshotConfiguration.fromTrusted(
+              rect: InAppWebViewRect.fromTrusted(x: 0, y: 0, width: 200, height: 300),
             ),
           )
           .timeout(const Duration(seconds: 120));

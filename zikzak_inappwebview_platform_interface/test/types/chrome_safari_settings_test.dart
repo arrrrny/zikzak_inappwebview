@@ -29,10 +29,10 @@ void main() {
       final settings = ChromeSafariBrowserSettings.fromTrusted(
         toolbarBackgroundColorWire:  Color_(0xFF112233).toHex(),
         navigationBarColorWire:  Color_(0xFF445566).toHex(),
-        shareStateWire: CustomTabsShareState.SHARE_STATE_ON,
-        dismissButtonStyleWire: DismissButtonStyle.CLOSE,
-        presentationStyleWire: ModalPresentationStyle.PAGE_SHEET,
-        transitionStyleWire: ModalTransitionStyle.FLIP_HORIZONTAL,
+        shareStateWire: CustomTabsShareState.SHARE_STATE_ON.index,
+        dismissButtonStyleWire: DismissButtonStyle.CLOSE.index,
+        presentationStyleWire: ModalPresentationStyle.PAGE_SHEET.index,
+        transitionStyleWire: ModalTransitionStyle.FLIP_HORIZONTAL.index,
       );
       final map = settings.toJson();
       expect(map['toolbarBackgroundColor'], '#ff112233');
@@ -50,7 +50,7 @@ void main() {
 
     test('displayMode polymorphic type-key round-trip', () {
       final settings = ChromeSafariBrowserSettings.fromTrusted(
-        displayModeWire: TrustedWebActivityDefaultDisplayMode(),
+        displayModeWire: TrustedWebActivityDefaultDisplayMode().toMap(),
       );
       final map = settings.toJson();
       expect(map['displayMode'], isNotNull);

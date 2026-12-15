@@ -33,9 +33,9 @@ class MyInAppBrowser extends InAppBrowser {
   Future<PermissionResponse> onPermissionRequest(
     PermissionRequest permissionRequest,
   ) async {
-    return PermissionResponse(
-      resources: permissionRequest.resources,
-      action: PermissionResponseAction.GRANT,
+    return PermissionResponse.fromTrusted(
+      resourcesWire: permissionRequest.resources,
+      actionWire: PermissionResponseAction.GRANT,
     );
   }
 
@@ -93,16 +93,16 @@ class _InAppBrowserExampleScreenState extends State<InAppBrowserExampleScreen> {
             ].contains(defaultTargetPlatform)
         ? null
         : PullToRefreshController(
-            settings: PullToRefreshSettings(
-              color: Color_(Colors.black.toARGB32()),
+            settings: PullToRefreshSettings.fromTrusted(
+              colorWire: Color_(Colors.black.toARGB32()),
             ),
             onRefresh: () async {
               if (Platform.isAndroid) {
                 browser.webViewController?.reload();
               } else if (Platform.isIOS) {
                 browser.webViewController?.loadUrl(
-                  urlRequest: URLRequest(
-                    url: await browser.webViewController?.getUrl(),
+                  urlRequest: URLRequest.fromTrusted(
+                    urlWire: await browser.webViewController?.getUrl(),
                   ),
                 );
               }
@@ -124,13 +124,13 @@ class _InAppBrowserExampleScreenState extends State<InAppBrowserExampleScreen> {
             ElevatedButton(
               onPressed: () async {
                 await browser.openUrlRequest(
-                  urlRequest: URLRequest(url: WebUri("https://flutter.dev")),
+                  urlRequest: URLRequest.fromTrusted(urlWire: WebUri("https://flutter.dev")),
                   settings: InAppBrowserClassSettings(
-                    browserSettings: InAppBrowserSettings(
-                      toolbarTopBackgroundColor: Color_(Colors.blue.value),
-                      presentationStyle: ModalPresentationStyle.POPOVER,
+                    browserSettings: InAppBrowserSettings.fromTrusted(
+                      toolbarTopBackgroundColorWire: Color_(Colors.blue.value),
+                      presentationStyleWire: ModalPresentationStyle.POPOVER,
                     ),
-                    webViewSettings: InAppWebViewSettings(
+                    webViewSettings: InAppWebViewSettings.fromTrusted(
                       isInspectable: kDebugMode,
                       useShouldOverrideUrlLoading: true,
                       useOnLoadResource: true,

@@ -86,7 +86,7 @@ class _FirstLoadRaceScreenState extends State<FirstLoadRaceScreen> {
     final completer = Completer<String?>();
     _visibleLoadStopCompleters.add(completer);
     try {
-      await controller.loadUrl(urlRequest: URLRequest(url: WebUri(targetUrl)));
+      await controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: WebUri(targetUrl)));
       final stopUrl = await completer.future.timeout(
         const Duration(seconds: 15),
         onTimeout: () => throw TimeoutException('onLoadStop never fired'),
@@ -177,8 +177,8 @@ class _FirstLoadRaceScreenState extends State<FirstLoadRaceScreen> {
                 height: 260,
                 child: InAppWebView(
                   key: ValueKey('visible-run-$_visibleRun'),
-                  initialUrlRequest: URLRequest(url: WebUri('about:blank')),
-                  initialSettings: InAppWebViewSettings(
+                  initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('about:blank')),
+                  initialSettings: InAppWebViewSettings.fromTrusted(
                     isInspectable: kDebugMode,
                   ),
                   onWebViewCreated: _onVisibleWebViewCreated,
@@ -251,8 +251,8 @@ Future<String> runHeadlessStressAttempts({
       //    is constructor-only, so wire the completer before run().
       final loadStop = Completer<String?>();
       webview = HeadlessInAppWebView(
-        initialUrlRequest: URLRequest(url: WebUri('about:blank')),
-        initialSettings: InAppWebViewSettings(isInspectable: kDebugMode),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('about:blank')),
+        initialSettings: InAppWebViewSettings.fromTrusted(isInspectable: kDebugMode),
         onLoadStop: (c, url) {
           // Ignore the INITIAL about:blank loadStop (the same event the
           // readiness gate waits on) — we only care about the first REAL
@@ -275,7 +275,7 @@ Future<String> runHeadlessStressAttempts({
       final controller = webview.webViewController!;
 
       // 3. IMMEDIATELY issue the first real navigation.
-      await controller.loadUrl(urlRequest: URLRequest(url: WebUri(targetUrl)));
+      await controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: WebUri(targetUrl)));
       final stopUrl = await loadStop.future.timeout(
         const Duration(seconds: 15),
         onTimeout: () => throw TimeoutException('onLoadStop never fired'),

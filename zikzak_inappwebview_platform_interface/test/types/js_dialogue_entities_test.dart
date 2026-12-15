@@ -12,7 +12,7 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 void main() {
   group('JsAlertResponse', () {
     test('default constructor keeps the fork defaults', () {
-      final r = JsAlertResponse.fromTrusted(confirmButtonTitle: '', handledByClient: false, message: '', );
+      final r = JsAlertResponse.fromTrusted();
       expect(r.message, '');
       expect(r.confirmButtonTitle, '');
       expect(r.handledByClient, false);
@@ -20,7 +20,7 @@ void main() {
     });
 
     test('toJson emits the fork wire format (int action)', () {
-      final r = JsAlertResponse.fromTrusted(confirmButtonTitle: '', message: 'hello', handledByClient: true);
+      final r = JsAlertResponse.fromTrusted(confirmButtonTitleWire: '', messageWire: 'hello', handledByClientWire: true, actionWire: 0);
       expect(r.toJson(), {
         'message': 'hello',
         'confirmButtonTitle': '',
@@ -44,17 +44,17 @@ void main() {
 
     test('fromJson(toJson) round-trips', () {
       final r = JsAlertResponse.fromTrusted(
-        message: 'm',
-        confirmButtonTitle: 'OK',
-        handledByClient: true,
-        actionWire: JsAlertResponseAction.CONFIRM,
+        messageWire: 'm',
+        confirmButtonTitleWire: 'OK',
+        handledByClientWire: true,
+        actionWire: JsAlertResponseAction.CONFIRM.index,
       );
       expect(JsAlertResponse.fromWire(r.toJson()).getOrThrow(), r);
     });
 
     test('copyWith is available (zorphy addition)', () {
-      final r = JsAlertResponse.fromTrusted(confirmButtonTitle: '', handledByClient: false, message: 'a');
-      expect(r.copyWith(message: 'b').message, 'b');
+      final r = JsAlertResponse.fromTrusted(confirmButtonTitleWire: '', handledByClientWire: false, messageWire: 'a');
+      expect(r.copyWith(messageWire: 'b').message, 'b');
       expect(r.copyWith().message, 'a');
     });
   });
@@ -97,7 +97,7 @@ void main() {
     test('action enums serialize as ints on the wire', () {
       expect(JsConfirmResponseAction.CONFIRM.index, 0);
       expect(JsConfirmResponseAction.CANCEL.index, 1);
-      final r = JsConfirmResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', handledByClient: false, message: '', actionWire: JsConfirmResponseAction.CANCEL);
+      final r = JsConfirmResponse.fromTrusted(cancelButtonTitle: '', confirmButtonTitle: '', handledByClient: false, message: '', actionWire: JsConfirmResponseAction.CANCEL.index);
       expect(r.toJson()['action'], 1);
       expect(
         JsConfirmResponse.fromWire({'action': 1}).getOrThrow().action,

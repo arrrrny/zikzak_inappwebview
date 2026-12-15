@@ -64,7 +64,7 @@ void main() {
     test('strikethroughStyle uses the wire-int helper', () {
       final a = AttributedString.fromTrusted(
         string: 's',
-        strikethroughStyleWire: UnderlineStyle.DOUBLE,
+        strikethroughStyleWire: 9, // UnderlineStyle.DOUBLE
       );
       // wire [0,1,2,9,256,...].index of 9 == DOUBLE == 3
       expect(a.toJson()['strikethroughStyle'], 9);

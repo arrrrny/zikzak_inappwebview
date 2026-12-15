@@ -176,7 +176,7 @@ class LinuxInAppBrowser extends PlatformInAppBrowser with ChannelController {
 
     Map<String, dynamic> pullToRefreshSettings =
         pullToRefreshController?.settings?.toJson() ??
-        PullToRefreshSettings(enabled: false).toJson();
+        PullToRefreshSettings.fromTrusted(enabled: false).toJson();
 
     List<Map<String, dynamic>> menuItemList = [];
     _menuItems.forEach((key, value) {

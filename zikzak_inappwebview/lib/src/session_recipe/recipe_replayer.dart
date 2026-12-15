@@ -65,7 +65,7 @@ class InAppWebViewReplayDriver implements ReplayDriver {
 
   @override
   Future<void> loadUrl(String url) =>
-      controller.loadUrl(urlRequest: URLRequest(url: WebUri(url)));
+      controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: WebUri(url)));
 
   @override
   Future<void> waitForLoad(Duration timeout) async {

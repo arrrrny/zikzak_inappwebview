@@ -57,7 +57,7 @@ void main() {
       final fake = _FakePlatformProxyController();
       final controller = ProxyController.fromPlatform(fake);
       final settings = ProxySettings(
-        androidProxySettings: AndroidProxySettings(
+        androidProxySettings: AndroidProxySettings.fromTrusted(
           bypassRules: ['*example.com'],
           bypassSimpleHostnames: true,
         ),
@@ -86,7 +86,7 @@ void main() {
     });
 
     test('AndroidProxySettings + IOSProxySettings wire', () {
-      final android = AndroidProxySettings(
+      final android = AndroidProxySettings.fromTrusted(
         bypassRules: ['*example.com'],
         bypassSimpleHostnames: true,
       );
@@ -118,12 +118,12 @@ void main() {
     test('start forwards the settings; stop forwards the file path', () async {
       final fake = _FakePlatformTracingController();
       final controller = TracingController.fromPlatform(fake);
-      final settings = TracingSettings(
-        categories: [
+      final settings = TracingSettings.fromTrusted(
+        categoriesWire: [
           TracingCategory.CATEGORIES_ANDROID_WEBVIEW,
           TracingCategory.CATEGORIES_RENDERING,
         ],
-        tracingMode: TracingMode.RECORD_CONTINUOUSLY,
+        tracingModeWire: TracingMode.RECORD_CONTINUOUSLY,
       );
       await controller.start(settings: settings);
       expect(fake.lastSettings, same(settings));

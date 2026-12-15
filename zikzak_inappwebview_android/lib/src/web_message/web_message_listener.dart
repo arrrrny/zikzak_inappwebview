@@ -84,7 +84,7 @@ class AndroidWebMessageListener extends PlatformWebMessageListener
           WebMessage? message = call.arguments["message"] != null
               ? WebMessage.fromJson(
                   call.arguments["message"].cast<String, dynamic>(),
-                )
+                ).valueOrNull
               : null;
           WebUri? sourceOrigin = call.arguments["sourceOrigin"] != null
               ? WebUri(call.arguments["sourceOrigin"])

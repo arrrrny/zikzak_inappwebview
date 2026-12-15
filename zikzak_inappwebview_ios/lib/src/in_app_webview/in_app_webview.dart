@@ -209,7 +209,7 @@ class IOSInAppWebViewWidget extends PlatformInAppWebViewWidget {
 
   @override
   Widget build(BuildContext context) {
-    var initialSettings = params.initialSettings ?? InAppWebViewSettings();
+    var initialSettings = params.initialSettings ?? InAppWebViewSettings.fromTrusted();
     initialSettings = _inferInitialSettings(initialSettings);
 
     Map<String, dynamic> settingsMap =
@@ -218,7 +218,7 @@ class IOSInAppWebViewWidget extends PlatformInAppWebViewWidget {
 
     Map<String, dynamic> pullToRefreshSettings =
         params.pullToRefreshController?.params.settings?.toJson() ??
-        PullToRefreshSettings(enabled: false).toJson();
+        PullToRefreshSettings.fromTrusted(enabled: false).toJson();
 
     if ((params.headlessWebView?.isRunning() ?? false) &&
         params.keepAlive != null) {

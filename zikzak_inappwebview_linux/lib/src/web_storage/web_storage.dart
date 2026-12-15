@@ -171,7 +171,7 @@ abstract mixin class LinuxStorage implements PlatformStorage {
 
     for (var item in items) {
       webStorageItems.add(
-        WebStorageItem(key: item["key"], value: item["value"]),
+        WebStorageItem.fromTrusted(key: item["key"], valueWire: item["value"]),
       );
     }
 

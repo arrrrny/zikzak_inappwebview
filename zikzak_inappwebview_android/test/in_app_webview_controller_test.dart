@@ -41,9 +41,9 @@ void main() {
   group('channel-arg serialization', () {
     test('loadUrl serializes urlRequest + allowingReadAccessTo', () async {
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://a.dev/page'),
-          headers: {'x-a': 'b'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://a.dev/page').toString(),
+          headersWire: {'x-a': 'b'},
         ),
       );
       expect(calls.single.method, 'loadUrl');

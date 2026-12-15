@@ -26,14 +26,14 @@ class _HeadlessInAppWebViewExampleScreenState
       webViewEnvironment: webViewEnvironment,
       initialUrlRequest: kIsWeb
           ? null
-          : URLRequest(url: WebUri("https://flutter.dev")),
+          : URLRequest.fromTrusted(urlWire: WebUri("https://flutter.dev")),
       initialData: kIsWeb
-          ? InAppWebViewInitialData(
+          ? InAppWebViewInitialData.fromTrusted(
               data:
                   '<html><head><title>Test</title></head><body><h1>Hello from getHtml test</h1></body></html>',
             )
           : null,
-      initialSettings: InAppWebViewSettings(isInspectable: kDebugMode),
+      initialSettings: InAppWebViewSettings.fromTrusted(isInspectable: kDebugMode),
       onWebViewCreated: (controller) {
         debugPrint('HeadlessInAppWebView created!');
       },

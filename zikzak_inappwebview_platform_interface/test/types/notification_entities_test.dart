@@ -34,8 +34,8 @@ void main() {
     test('Android maps to the notifications resource name', () {
       withPlatform(TargetPlatform.android, () {
         final r = PermissionResponse.fromTrusted(
-          resourcesWire: const [PermissionResourceType.NOTIFICATIONS],
-          actionWire: PermissionResponseAction.GRANT,
+          resourcesWire: const ['android.webkit.resource.NOTIFICATIONS'],
+          actionWire: PermissionResponseAction.GRANT.index,
         );
         expect(r.toJson()['resources'], ['android.webkit.resource.NOTIFICATIONS']);
         final back = PermissionResponse.fromWire(r.toJson()).getOrThrow();
@@ -46,8 +46,8 @@ void main() {
     test('iOS/macOS map to the "notifications" native string', () {
       withPlatform(TargetPlatform.macOS, () {
         final r = PermissionResponse.fromTrusted(
-          resourcesWire: const [PermissionResourceType.NOTIFICATIONS],
-          actionWire: PermissionResponseAction.GRANT,
+          resourcesWire: const ['notifications'],
+          actionWire: PermissionResponseAction.GRANT.index,
         );
         expect(r.toJson()['resources'], ['notifications']);
         final back = PermissionResponse.fromWire(r.toJson()).getOrThrow();

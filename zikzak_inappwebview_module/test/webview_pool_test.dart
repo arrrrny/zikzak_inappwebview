@@ -295,7 +295,7 @@ void main() {
 
     test('A16: acquire settings are passed to the issued instance only',
         () async {
-      final captureFilters = InAppWebViewSettings(javaScriptEnabled: false);
+      final captureFilters = InAppWebViewSettings.fromTrusted(javaScriptEnabled: false);
 
       final first = await pool.acquire(
         sessionId: 'mission-1',
@@ -321,8 +321,8 @@ void main() {
         'A16b: a warm reuse carries the new acquisition\'s settings into the '
         'handle while the native instance keeps its initial settings',
         () async {
-      final filtersA = InAppWebViewSettings(javaScriptEnabled: false);
-      final filtersB = InAppWebViewSettings(javaScriptEnabled: true);
+      final filtersA = InAppWebViewSettings.fromTrusted(javaScriptEnabled: false);
+      final filtersB = InAppWebViewSettings.fromTrusted(javaScriptEnabled: true);
 
       final first = await pool.acquire(
         sessionId: 'mission-1',
@@ -350,8 +350,8 @@ void main() {
     test(
         'A17: two sessions with different settings each retain only their '
         'own configuration', () async {
-      final filtersA = InAppWebViewSettings(javaScriptEnabled: false);
-      final filtersB = InAppWebViewSettings(javaScriptEnabled: true);
+      final filtersA = InAppWebViewSettings.fromTrusted(javaScriptEnabled: false);
+      final filtersB = InAppWebViewSettings.fromTrusted(javaScriptEnabled: true);
 
       final a = await pool.acquire(
         sessionId: 'mission-1',

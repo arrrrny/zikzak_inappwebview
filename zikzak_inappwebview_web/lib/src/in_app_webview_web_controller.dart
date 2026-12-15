@@ -59,9 +59,9 @@ class InAppWebViewWebController extends PlatformInAppWebViewController {
           if (params.webviewParams?.onConsoleMessage != null) {
             params.webviewParams!.onConsoleMessage!(
               this,
-              ConsoleMessage(
-                message: message?.toString() ?? '',
-                messageLevel: consoleLevel,
+              ConsoleMessage.fromTrusted(
+                messageWire: message?.toString() ?? '',
+                messageLevelWire: consoleLevel.index,
               ),
             );
           }

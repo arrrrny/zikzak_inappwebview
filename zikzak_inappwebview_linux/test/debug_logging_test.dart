@@ -70,7 +70,7 @@ void main() {
 
         final browser = LinuxInAppBrowser(PlatformInAppBrowserCreationParams());
         await browser.openUrlRequest(
-          urlRequest: URLRequest(url: WebUri('https://example.com/')),
+          urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/').toString()),
         );
 
         final open = calls.singleWhere((c) => c.method == 'open');

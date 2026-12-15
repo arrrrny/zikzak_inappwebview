@@ -215,7 +215,7 @@ class AndroidChromeSafariBrowser extends PlatformChromeSafariBrowser
     var initialSettings =
         settings?.toJson() ??
         options?.toJson() ??
-        ChromeSafariBrowserSettings().toJson();
+        ChromeSafariBrowserSettings.fromTrusted().toJson();
 
     Map<String, dynamic> args = <String, dynamic>{};
     args.putIfAbsent('id', () => id);

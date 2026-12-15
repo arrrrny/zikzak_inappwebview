@@ -36,12 +36,12 @@ class _InAppWebViewEdgeToEdgeExampleScreenState
     AndroidWebViewInsets.ime,
   ];
 
-  InAppWebViewSettings get _settings => InAppWebViewSettings(
+  InAppWebViewSettings get _settings => InAppWebViewSettings.fromTrusted(
     javaScriptEnabled: true,
     domStorageEnabled: true,
     // Tell the WebView to render behind the status bar, navigation bar,
     // cutout and IME instead of being inset by them.
-    insetsForWebContentToIgnore: _edgeToEdge ? _ignoredInsets : const [],
+    insetsForWebContentToIgnoreWire: _edgeToEdge ? _ignoredInsets : const [],
   );
 
   Future<void> _toggleEdgeToEdge(bool value) async {
@@ -76,7 +76,7 @@ class _InAppWebViewEdgeToEdgeExampleScreenState
           Expanded(
             child: InAppWebView(
               key: _webViewKey,
-              initialUrlRequest: URLRequest(url: WebUri('https://flutter.dev')),
+              initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://flutter.dev')),
               initialSettings: _settings,
               onWebViewCreated: (controller) {
                 _webViewController = controller;

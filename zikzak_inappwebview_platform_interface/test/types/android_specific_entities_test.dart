@@ -20,7 +20,6 @@ void main() {
       expect(r.toJson(), {
         'name': 'ic_launcher',
         'defType': 'drawable',
-        'defPackage': null,
       });
       final back = AndroidResource.fromWire(r.toJson()).getOrThrow();
       expect(back.name, 'ic_launcher');
@@ -39,8 +38,6 @@ void main() {
       expect(b.toJson(), {
         'templateImage': {
           'name': 'share.png',
-          'systemName': null,
-          'data': null,
         },
         'extensionIdentifier': 'com.app.share',
       });
@@ -76,7 +73,7 @@ void main() {
     test('wire: priority as int index', () {
       final d = RenderProcessGoneDetail.fromTrusted(
         didCrash: true,
-        rendererPriorityAtExitWire: RendererPriority.RENDERER_PRIORITY_IMPORTANT,
+        rendererPriorityAtExitWire: 2, // RendererPriority.RENDERER_PRIORITY_IMPORTANT
       );
       expect(d.toJson(), {'didCrash': true, 'rendererPriorityAtExit': 2});
       final back = RenderProcessGoneDetail.fromWire(d.toJson()).getOrThrow();
@@ -93,7 +90,7 @@ void main() {
   group('RendererPriorityPolicy', () {
     test('wire + defaults', () {
       final p = RendererPriorityPolicy.fromTrusted(
-        rendererRequestedPriorityWire: RendererPriority.RENDERER_PRIORITY_BOUND,
+        rendererRequestedPriorityWire: 1, // RendererPriority.RENDERER_PRIORITY_BOUND
         waivedWhenNotVisible: true,
       );
       expect(p.toJson(), {

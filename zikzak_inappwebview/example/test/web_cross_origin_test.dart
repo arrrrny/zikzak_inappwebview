@@ -25,7 +25,7 @@ void main() {
     // 3. Load pub.dev
     // Note: pub.dev might block iframing via X-Frame-Options, but we are testing getHtml behavior
     final url = WebUri('https://pub.dev');
-    await controller.loadUrl(urlRequest: URLRequest(url: url));
+    await controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: url));
 
     // Wait for some time to allow potential loading
     await Future.delayed(const Duration(seconds: 3));
@@ -65,7 +65,7 @@ void main() {
 
     // 3. Load example.com (usually allows iframing)
     final url = WebUri('https://example.com');
-    await controller.loadUrl(urlRequest: URLRequest(url: url));
+    await controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: url));
 
     // Wait for some time
     await Future.delayed(const Duration(seconds: 3));

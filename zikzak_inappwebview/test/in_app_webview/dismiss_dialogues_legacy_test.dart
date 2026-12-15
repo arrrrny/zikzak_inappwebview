@@ -97,13 +97,13 @@ void main() {
       'shouldDismissDialogues is false unless dismissDialogues is explicitly true',
       () {
         expect(shouldDismissDialogues(null), isFalse);
-        expect(shouldDismissDialogues(InAppWebViewSettings()), isFalse);
+        expect(shouldDismissDialogues(InAppWebViewSettings.fromTrusted()), isFalse);
         expect(
-          shouldDismissDialogues(InAppWebViewSettings(dismissDialogues: false)),
+          shouldDismissDialogues(InAppWebViewSettings.fromTrusted(dismissDialogues: false)),
           isFalse,
         );
         expect(
-          shouldDismissDialogues(InAppWebViewSettings(dismissDialogues: true)),
+          shouldDismissDialogues(InAppWebViewSettings.fromTrusted(dismissDialogues: true)),
           isTrue,
         );
       },

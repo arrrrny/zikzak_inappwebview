@@ -139,9 +139,9 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
 
           params.webviewParams!.onReceivedError!(
             controller,
-            WebResourceRequest(url: url != null ? WebUri(url) : WebUri('')),
-            WebResourceError(
-              type: WebResourceErrorType.values.firstWhere(
+            WebResourceRequest.fromTrusted(urlWire: url != null ? WebUri(url) : WebUri('')),
+            WebResourceError.fromTrusted(
+              typeWire: WebResourceErrorType.values.firstWhere(
                 (t) => t.name == code,
                 orElse: () => WebResourceErrorType.UNKNOWN,
               ),
@@ -179,7 +179,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
               .cast<String, dynamic>();
           var navigationAction = NavigationAction.fromJson(
             arguments['navigationAction'].cast<String, dynamic>(),
-          );
+          ).getOrThrow();
           var policy = await params.webviewParams!.shouldOverrideUrlLoading!(
             controller,
             navigationAction,
@@ -191,7 +191,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
         if (params.webviewParams?.onCreateWindow != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          final createWindowAction = CreateWindowAction.fromJson(arguments);
+          final createWindowAction = CreateWindowAction.fromJson(arguments).getOrThrow();
           return await params.webviewParams!.onCreateWindow!(
             controller,
             createWindowAction,
@@ -209,12 +209,12 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
               (call.arguments as Map<dynamic, dynamic>?)
                   ?.cast<String, dynamic>() ??
               {};
-          var consoleMessage = ConsoleMessage(
-            message: map['message'] as String? ?? '',
-            messageLevel: ConsoleMessageLevel.values.firstWhere(
+          var consoleMessage = ConsoleMessage.fromTrusted(
+            messageWire: map['message'] as String? ?? '',
+            messageLevelWire: ConsoleMessageLevel.values.firstWhere(
               (level) => level.index == map['messageLevel'],
               orElse: () => ConsoleMessageLevel.LOG,
-            ),
+            ).index,
           );
           params.webviewParams!.onConsoleMessage!(controller, consoleMessage);
         }
@@ -222,12 +222,12 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
       case 'onReceivedHttpError':
         if (params.webviewParams?.onReceivedHttpError != null) {
           String? url = call.arguments['request']['url'];
-          var request = WebResourceRequest(
-            url: url != null ? WebUri(url) : WebUri(''),
+          var request = WebResourceRequest.fromTrusted(
+            urlWire: url != null ? WebUri(url) : WebUri(''),
           );
           var errorResponse = WebResourceResponse.fromJson(
             call.arguments['errorResponse'].cast<String, dynamic>(),
-          );
+          ).getOrThrow();
           params.webviewParams!.onReceivedHttpError!(
             controller,
             request,
@@ -254,7 +254,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
             try {
               downloadStartRequest = DownloadStartRequest.fromJson(
                 raw.cast<String, dynamic>(),
-              );
+              ).getOrThrow();
             } on Object catch (_) {
               // A url-shaped payload can still carry a type-mismatched sibling
               // field (a String `contentLength`, a non-String
@@ -279,7 +279,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
         if (params.webviewParams?.onJsAlert != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          var request = JsAlertRequest.fromJson(arguments);
+          var request = JsAlertRequest.fromJson(arguments).getOrThrow();
           var response = await params.webviewParams!.onJsAlert!(
             controller,
             request,
@@ -291,7 +291,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
         if (params.webviewParams?.onJsConfirm != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          var request = JsConfirmRequest.fromJson(arguments);
+          var request = JsConfirmRequest.fromJson(arguments).getOrThrow();
           var response = await params.webviewParams!.onJsConfirm!(
             controller,
             request,
@@ -303,7 +303,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
         if (params.webviewParams?.onJsPrompt != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          var request = JsPromptRequest.fromJson(arguments);
+          var request = JsPromptRequest.fromJson(arguments).getOrThrow();
           var response = await params.webviewParams!.onJsPrompt!(
             controller,
             request,
@@ -355,7 +355,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
           Map<String, dynamic> arguments =
               (call.arguments as Map<dynamic, dynamic>).cast<String, dynamic>();
           InAppWebViewHitTestResult hitTestResult =
-              InAppWebViewHitTestResult.fromJson(arguments);
+              InAppWebViewHitTestResult.fromJson(arguments).getOrThrow();
           contextMenu.onCreateContextMenu!(hitTestResult);
         }
         break;
@@ -551,7 +551,7 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
       'getSettings',
     );
     if (settings != null) {
-      return InAppWebViewSettings.fromJson(settings.cast<String, dynamic>());
+      return InAppWebViewSettings.fromJson(settings.cast<String, dynamic>()).valueOrNull;
     }
     return null;
   }
@@ -670,8 +670,8 @@ class MacOSInAppWebViewController extends PlatformInAppWebViewController {
     if (data == null) {
       return null;
     }
-    return CallAsyncJavaScriptResult(
-      value: data["value"],
+    return CallAsyncJavaScriptResult.fromTrusted(
+      valueWire: data["value"],
       error: data["error"],
     );
   }

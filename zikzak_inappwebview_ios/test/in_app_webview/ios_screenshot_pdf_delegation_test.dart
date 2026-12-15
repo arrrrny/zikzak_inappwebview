@@ -65,7 +65,7 @@ void main() {
         );
 
         await expectLater(
-          () => controller.createPdf(pdfConfiguration: PDFConfiguration()),
+          () => controller.createPdf(pdfConfiguration: PDFConfiguration.fromTrusted()),
           throwsA(
             isA<PlatformException>()
                 .having((e) => e.code, 'code', 'UNSUPPORTED_IOS_VERSION')

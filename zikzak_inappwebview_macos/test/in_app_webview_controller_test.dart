@@ -639,9 +639,9 @@ void main() {
       String source = 'console.log(1);',
       UserScriptInjectionTime injectionTime = UserScriptInjectionTime.AT_DOCUMENT_START,
       String? groupName,
-    }) => UserScript(
+    }) => UserScript.fromTrusted(
       source: source,
-      injectionTime: injectionTime,
+      injectionTimeWire: injectionTime,
       groupName: groupName,
     );
 

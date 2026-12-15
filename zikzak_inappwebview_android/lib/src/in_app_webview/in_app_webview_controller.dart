@@ -302,10 +302,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           WebResourceRequest request = WebResourceRequest.fromJson(
             call.arguments["request"].cast<String, dynamic>(),
-          );
+          ).getOrThrow();
           WebResourceError error = WebResourceError.fromJson(
             call.arguments["error"].cast<String, dynamic>(),
-          );
+          ).getOrThrow();
 
           if (webviewParams != null) {
             if (webviewParams!.onReceivedError != null)
@@ -325,10 +325,10 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           WebResourceRequest request = WebResourceRequest.fromJson(
             call.arguments["request"].cast<String, dynamic>(),
-          );
+          ).getOrThrow();
           WebResourceResponse errorResponse = WebResourceResponse.fromJson(
             call.arguments["errorResponse"].cast<String, dynamic>(),
-          );
+          ).getOrThrow();
 
           if (webviewParams != null) {
             if (webviewParams!.onReceivedHttpError != null)
@@ -367,7 +367,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           NavigationAction navigationAction = NavigationAction.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null &&
               webviewParams!.shouldOverrideUrlLoading != null)
@@ -386,7 +386,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          ConsoleMessage consoleMessage = ConsoleMessage.fromJson(arguments);
+          ConsoleMessage consoleMessage = ConsoleMessage.fromJson(arguments).getOrThrow();
           if (webviewParams != null && webviewParams!.onConsoleMessage != null)
             webviewParams!.onConsoleMessage!(
               _controllerFromPlatform,
@@ -414,7 +414,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           DownloadStartRequest downloadStartRequest =
-              DownloadStartRequest.fromJson(arguments);
+              DownloadStartRequest.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null) {
             webviewParams!.onDownloadStartRequest!(
@@ -434,7 +434,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           Map<String, dynamic> requestMap = call.arguments["request"]
               .cast<String, dynamic>();
-          WebResourceRequest request = WebResourceRequest.fromJson(requestMap);
+          WebResourceRequest request = WebResourceRequest.fromJson(requestMap).getOrThrow();
 
           if (webviewParams != null) {
             return (await webviewParams!.onLoadResourceWithCustomScheme!(
@@ -455,7 +455,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           CreateWindowAction createWindowAction = CreateWindowAction.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null && webviewParams!.onCreateWindow != null)
             return await webviewParams!.onCreateWindow!(
@@ -518,7 +518,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          WebResourceRequest request = WebResourceRequest.fromJson(arguments);
+          WebResourceRequest request = WebResourceRequest.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null) {
             return (await webviewParams!.shouldInterceptRequest!(
@@ -582,7 +582,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           RenderProcessGoneDetail detail = RenderProcessGoneDetail.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null &&
               webviewParams!.onRenderProcessGone != null)
@@ -671,7 +671,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          JsAlertRequest jsAlertRequest = JsAlertRequest.fromJson(arguments);
+          JsAlertRequest jsAlertRequest = JsAlertRequest.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null && webviewParams!.onJsAlert != null)
             return (await webviewParams!.onJsAlert!(
@@ -690,7 +690,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           JsConfirmRequest jsConfirmRequest = JsConfirmRequest.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null && webviewParams!.onJsConfirm != null)
             return (await webviewParams!.onJsConfirm!(
@@ -708,7 +708,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          JsPromptRequest jsPromptRequest = JsPromptRequest.fromJson(arguments);
+          JsPromptRequest jsPromptRequest = JsPromptRequest.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null && webviewParams!.onJsPrompt != null)
             return (await webviewParams!.onJsPrompt!(
@@ -728,7 +728,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           JsBeforeUnloadRequest jsBeforeUnloadRequest =
-              JsBeforeUnloadRequest.fromJson(arguments);
+              JsBeforeUnloadRequest.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null) {
             return (await webviewParams!.onJsBeforeUnload!(
@@ -776,7 +776,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
             _inAppBrowserEventHandler != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          LoginRequest loginRequest = LoginRequest.fromJson(arguments);
+          LoginRequest loginRequest = LoginRequest.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null) {
             webviewParams!.onReceivedLoginRequest!(
@@ -796,7 +796,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           PermissionRequest permissionRequest = PermissionRequest.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null &&
               webviewParams!.onPermissionRequestCanceled != null)
@@ -927,7 +927,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           PermissionRequest permissionRequest = PermissionRequest.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null) {
             return (await webviewParams!.onPermissionRequest!(
@@ -1002,7 +1002,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
               .cast<String, dynamic>();
           NavigationResponse navigationResponse = NavigationResponse.fromJson(
             arguments,
-          );
+          ).getOrThrow();
 
           if (webviewParams != null) {
             return (await webviewParams!.onNavigationResponse!(
@@ -1044,7 +1044,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           InAppWebViewHitTestResult hitTestResult =
-              InAppWebViewHitTestResult.fromJson(arguments);
+              InAppWebViewHitTestResult.fromJson(arguments).getOrThrow();
 
           if (webviewParams != null &&
               webviewParams!.onLongPressHitTestResult != null)
@@ -1069,7 +1069,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
           InAppWebViewHitTestResult hitTestResult =
-              InAppWebViewHitTestResult.fromJson(arguments);
+              InAppWebViewHitTestResult.fromJson(arguments).getOrThrow();
 
           contextMenu.onCreateContextMenu!(hitTestResult);
         }
@@ -1294,7 +1294,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                   ? arguments["duration"].toDouble()
                   : arguments["duration"];
 
-              var response = LoadedResource.fromJson(arguments);
+              var response = LoadedResource.fromJson(arguments).getOrThrow();
 
               if (webviewParams != null &&
                   webviewParams!.onLoadResource != null)
@@ -1311,7 +1311,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                     webviewParams!.shouldInterceptAjaxRequest != null) ||
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = args[0].cast<String, dynamic>();
-              AjaxRequest request = AjaxRequest.fromJson(arguments);
+              AjaxRequest request = AjaxRequest.fromJson(arguments).getOrThrow();
 
               if (webviewParams != null &&
                   webviewParams!.shouldInterceptAjaxRequest != null)
@@ -1334,7 +1334,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                     webviewParams!.onAjaxReadyStateChange != null) ||
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = args[0].cast<String, dynamic>();
-              AjaxRequest request = AjaxRequest.fromJson(arguments);
+              AjaxRequest request = AjaxRequest.fromJson(arguments).getOrThrow();
 
               if (webviewParams != null &&
                   webviewParams!.onAjaxReadyStateChange != null)
@@ -1353,7 +1353,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                     webviewParams!.onAjaxProgress != null) ||
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = args[0].cast<String, dynamic>();
-              AjaxRequest request = AjaxRequest.fromJson(arguments);
+              AjaxRequest request = AjaxRequest.fromJson(arguments).getOrThrow();
 
               if (webviewParams != null &&
                   webviewParams!.onAjaxProgress != null)
@@ -1372,7 +1372,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
                     webviewParams!.shouldInterceptFetchRequest != null) ||
                 _inAppBrowserEventHandler != null) {
               Map<String, dynamic> arguments = args[0].cast<String, dynamic>();
-              FetchRequest request = FetchRequest.fromJson(arguments);
+              FetchRequest request = FetchRequest.fromJson(arguments).getOrThrow();
 
               if (webviewParams != null &&
                   webviewParams!.shouldInterceptFetchRequest != null)
@@ -1590,7 +1590,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       var headRequest = await client.headUrl(faviconUri);
       var headResponse = await headRequest.close();
       if (headResponse.statusCode == 200) {
-        favicons.add(Favicon(url: faviconUri, rel: "shortcut icon"));
+        favicons.add(Favicon.fromTrusted(urlWire: faviconUri, rel: "shortcut icon"));
       }
     } catch (e) {
       developer.log(
@@ -1692,12 +1692,12 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
         int width = int.parse(size.split("x")[0]);
         int height = int.parse(size.split("x")[1]);
         favicons.add(
-          Favicon(url: WebUri(urlIcon), rel: rel, width: width, height: height),
+          Favicon.fromTrusted(urlWire: WebUri(urlIcon), rel: rel, width: width, height: height),
         );
       }
     } else {
       favicons.add(
-        Favicon(url: WebUri(urlIcon), rel: rel, width: null, height: null),
+        Favicon.fromTrusted(urlWire: WebUri(urlIcon), rel: rel, width: null, height: null),
       );
     }
 
@@ -1985,7 +1985,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     );
     if (settings != null) {
       settings = settings.cast<String, dynamic>();
-      return InAppWebViewSettings.fromJson(settings as Map<String, dynamic>);
+      return InAppWebViewSettings.fromJson(settings as Map<String, dynamic>).valueOrNull;
     }
 
     return null;
@@ -1998,7 +1998,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       'getCopyBackForwardList',
       args,
     ))?.cast<String, dynamic>();
-    return result == null ? null : WebHistory.fromJson(result);
+    return result == null ? null : WebHistory.fromJson(result).valueOrNull;
   }
 
   @override
@@ -2145,7 +2145,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       hitTestResultMap["type"]?.toInt(),
     );
     String? extra = hitTestResultMap["extra"];
-    return InAppWebViewHitTestResult(type: type, extra: extra);
+    return InAppWebViewHitTestResult.fromTrusted(typeWire: type, extra: extra);
   }
 
   @override
@@ -2170,8 +2170,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       args,
     );
     return result != null
-        ? RequestFocusNodeHrefResult(
-            url: result['url'] != null ? WebUri(result['url']) : null,
+        ? RequestFocusNodeHrefResult.fromTrusted(
+            urlWire: result['url'] != null ? WebUri(result['url']) : null,
             title: result['title'],
             src: result['src'],
           )
@@ -2186,8 +2186,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       args,
     );
     return result != null
-        ? RequestImageRefResult(
-            url: result['url'] != null ? WebUri(result['url']) : null,
+        ? RequestImageRefResult.fromTrusted(
+            urlWire: result['url'] != null ? WebUri(result['url']) : null,
           )
         : null;
   }
@@ -2243,7 +2243,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
 
       for (var metaTagAttr in metaTag["attrs"]) {
         attrs.add(
-          MetaTagAttribute(
+          MetaTagAttribute.fromTrusted(
             name: metaTagAttr["name"],
             value: metaTagAttr["value"],
           ),
@@ -2251,7 +2251,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       }
 
       metaTags.add(
-        MetaTag(
+        MetaTag.fromTrusted(
           name: metaTag["name"],
           content: metaTag["content"],
           attrs: attrs,
@@ -2420,8 +2420,8 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
       return null;
     }
     data = json.decode(data);
-    return CallAsyncJavaScriptResult(
-      value: data["value"],
+    return CallAsyncJavaScriptResult.fromTrusted(
+      valueWire: data["value"],
       error: data["error"],
     );
   }
@@ -2650,7 +2650,7 @@ class AndroidInAppWebViewController extends PlatformInAppWebViewController
     ))?.cast<String, dynamic>();
     return packageInfo == null
         ? null
-        : WebViewPackageInfo.fromJson(packageInfo);
+        : WebViewPackageInfo.fromJson(packageInfo).valueOrNull;
   }
 
   @override

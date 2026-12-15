@@ -152,7 +152,7 @@ void main() {
 
     test('getCookies returns the platform list', () async {
       final fake = _FakePlatformCookieManager();
-      fake.cookies = [Cookie(name: 'a', value: '1')];
+      fake.cookies = [Cookie.fromTrusted(name: 'a', valueWire: '1')];
       final manager = CookieManager.fromPlatform(fake);
       final result = await manager.getCookies(url: WebUri('https://a.dev/'));
       expect(result, hasLength(1));
@@ -162,7 +162,7 @@ void main() {
 
     test('getCookie returns the platform cookie', () async {
       final fake = _FakePlatformCookieManager();
-      fake.cookie = Cookie(name: 'n', value: 'v');
+      fake.cookie = Cookie.fromTrusted(name: 'n', valueWire: 'v');
       final manager = CookieManager.fromPlatform(fake);
       final result = await manager.getCookie(
         url: WebUri('https://a.dev/'),

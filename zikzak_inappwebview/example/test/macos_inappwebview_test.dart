@@ -10,15 +10,18 @@ import 'package:zikzak_inappwebview_platform_interface/zikzak_inappwebview_platf
 /// Full integration tests for addJavaScriptHandler require a macOS
 /// device and are covered by unit tests in the zikzak_inappwebview_macos
 /// package.
+ConsoleMessage decodeConsoleMessage(Map<String, dynamic> json) =>
+    ConsoleMessage.fromWire(json).getOrThrow();
+
 void main() {
   group('MacOS ConsoleMessage.fromJson null safety', () {
     test('handles null message without crashing', () {
-      final msg = ConsoleMessage.fromJson({'message': null, 'messageLevel': 1});
+      final msg = decodeConsoleMessage({'message': null, 'messageLevel': 1});
       expect(msg.message, '');
     });
 
     test('handles null messageLevel without crashing', () {
-      final msg = ConsoleMessage.fromJson({
+      final msg = decodeConsoleMessage({
         'message': 'test',
         'messageLevel': null,
       });
@@ -27,7 +30,7 @@ void main() {
     });
 
     test('handles both null without crashing', () {
-      final msg = ConsoleMessage.fromJson({
+      final msg = decodeConsoleMessage({
         'message': null,
         'messageLevel': null,
       });
@@ -36,7 +39,7 @@ void main() {
     });
 
     test('empty map returns safe defaults', () {
-      final msg = ConsoleMessage.fromJson(<String, dynamic>{});
+      final msg = decodeConsoleMessage(<String, dynamic>{});
       expect(msg.message, '');
       expect(msg.messageLevel, ConsoleMessageLevel.LOG);
     });

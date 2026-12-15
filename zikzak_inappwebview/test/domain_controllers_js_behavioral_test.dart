@@ -16,9 +16,9 @@ JavaScriptHandlerCallback _echo = (args) => args;
 InAppWebViewController _controller(FakePlatformInAppWebViewController fake) =>
     InAppWebViewController.fromPlatform(platform: fake);
 
-final _userScript = UserScript(
+final _userScript = UserScript.fromTrusted(
   source: 'console.log("hi");',
-  injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+  injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
 );
 
 void main() {
@@ -46,7 +46,7 @@ void main() {
     test(
       'U30 callAsyncJavaScript delegates with identical args and result',
       () async {
-        final result = CallAsyncJavaScriptResult(value: 'ok');
+        final result = CallAsyncJavaScriptResult.fromTrusted(valueWire: 'ok');
         final fake = FakePlatformInAppWebViewController()
           ..nextAsyncResult = result;
         final controller = _controller(fake);

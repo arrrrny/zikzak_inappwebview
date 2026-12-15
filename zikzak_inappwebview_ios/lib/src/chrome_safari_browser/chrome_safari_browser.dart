@@ -141,7 +141,7 @@ class IOSChromeSafariBrowser extends PlatformChromeSafariBrowser
     });
 
     var initialSettings =
-        settings?.toJson() ?? ChromeSafariBrowserSettings().toJson();
+        settings?.toJson() ?? ChromeSafariBrowserSettings.fromTrusted().toJson();
 
     Map<String, dynamic> args = <String, dynamic>{};
     args.putIfAbsent('id', () => id);
@@ -196,7 +196,7 @@ class IOSChromeSafariBrowser extends PlatformChromeSafariBrowser
       "prewarmConnections",
       args,
     ))?.cast<String, dynamic>();
-    return result == null ? null : PrewarmingToken.fromJson(result);
+    return result == null ? null : PrewarmingToken.fromJson(result).valueOrNull;
   }
 
   @override

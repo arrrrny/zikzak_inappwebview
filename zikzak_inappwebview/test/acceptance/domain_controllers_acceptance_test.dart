@@ -56,7 +56,7 @@ void main() {
       // A consumer calls the grouped methods directly on the monolith, exactly
       // as before the split.
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/a1')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/a1')),
       );
       await controller.evaluateJavascript(source: '1+1');
       await controller.reload();
@@ -92,7 +92,7 @@ void main() {
         'monolithic method', () async {
       final fake = FakePlatformInAppWebViewController();
       final controller = _controller(fake);
-      final urlRequest = URLRequest(url: WebUri('https://example.com/a2'));
+      final urlRequest = URLRequest.fromTrusted(urlWire: WebUri('https://example.com/a2'));
 
       // Facade path.
       await controller.navigation.loadUrl(urlRequest: urlRequest);
@@ -133,7 +133,7 @@ void main() {
         final fake = FakePlatformInAppWebViewController()
           ..nextUrl = WebUri('https://example.com/a4');
         final controller = _controller(fake);
-        cookieFake.nextCookies = [Cookie(name: 'a', value: '1')];
+        cookieFake.nextCookies = [Cookie.fromTrusted(name: 'a', valueWire: '1')];
 
         final result = await controller.cookies.getCookies();
 
@@ -151,9 +151,9 @@ void main() {
     test('A5 controller.settings.* produces identical platform calls as the '
         'monolithic method', () async {
       final fake = FakePlatformInAppWebViewController()
-        ..nextSettings = InAppWebViewSettings();
+        ..nextSettings = InAppWebViewSettings.fromTrusted();
       final controller = _controller(fake);
-      final settings = InAppWebViewSettings(useOnLoadResource: true);
+      final settings = InAppWebViewSettings.fromTrusted(useOnLoadResource: true);
 
       // Facade read/write.
       await controller.settings.setSettings(settings: settings);

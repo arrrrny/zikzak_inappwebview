@@ -132,9 +132,9 @@ class LinuxWebStorageManager extends PlatformWebStorageManager {
             .toSet();
       }
 
-      return WebsiteDataRecord(
+      return WebsiteDataRecord.fromTrusted(
         displayName: displayName,
-        dataTypes: dataTypesSet,
+        dataTypesWire: dataTypesSet,
       );
     }).toList();
   }

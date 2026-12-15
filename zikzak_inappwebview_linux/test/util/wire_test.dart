@@ -26,36 +26,36 @@ void main() {
 
   test('fromWire decodes through fromJson', () {
     final raw = <Object?, Object?>{'url': 'https://a.b/', 'method': 'GET'};
-    final r = fromWire(raw, URLRequest.fromJson)!;
+    final r = fromWire(raw, (m) => URLRequest.fromJson(m).getOrThrow())!;
     expect(r.url.toString(), 'https://a.b/');
     expect(r.method, 'GET');
-    expect(fromWire<URLRequest>(null, URLRequest.fromJson), isNull);
+    expect(fromWire<URLRequest>(null, (m) => URLRequest.fromJson(m).getOrThrow()), isNull);
   });
 
   group('encode: Dart -> native', () {
     test('userScriptToWire defaults contentWorld to the page world', () {
-      final m = userScriptToWire(UserScript(source: 's', injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START));
+      final m = userScriptToWire(UserScript.fromTrusted(source: 's', injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index));
       expect(m['contentWorld'], {'name': 'page'});
       expect(m['source'], 's');
       expect(m['injectionTime'], 0);
     });
 
     test('userScriptToWire keeps an explicit content world', () {
-      final m = userScriptToWire(UserScript(
+      final m = userScriptToWire(UserScript.fromTrusted(
         source: 's',
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
-        contentWorld: ContentWorld.world(name: 'w'),
+        injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END.index,
+        contentWorldWire: ContentWorld.world(name: 'w').toMap(),
       ));
       expect(m['contentWorld'], {'name': 'w'});
       expect(m['injectionTime'], 1);
     });
 
     test('clientCertResponseToWire adds the native default selectedCertificate', () {
-      final m = clientCertResponseToWire(ClientCertResponse(
+      final m = clientCertResponseToWire(ClientCertResponse.fromTrusted(
         certificatePath: '/c.p12',
         certificatePassword: 'pw',
         keyStoreType: 'JKS',
-        action: ClientCertResponseAction.PROCEED,
+        actionWire: ClientCertResponseAction.PROCEED.index,
       ));
       // Shape upstream's linux/types/client_cert_response.cc reads.
       expect(m, {
@@ -68,7 +68,7 @@ void main() {
     });
 
     test('screenshotConfigurationToWire drops compressFormat', () {
-      final m = screenshotConfigurationToWire(ScreenshotConfiguration(
+      final m = screenshotConfigurationToWire(ScreenshotConfiguration.fromTrusted(
         compressFormat: CompressFormat.JPEG,
         quality: 80,
         snapshotWidth: 50,
@@ -81,7 +81,7 @@ void main() {
     });
 
     test('inAppWebViewSettingsToWire drops the iOS/web-only enum keys', () {
-      final m = inAppWebViewSettingsToWire(InAppWebViewSettings(
+      final m = inAppWebViewSettingsToWire(InAppWebViewSettings.fromTrusted(
         contentInsetAdjustmentBehavior: ScrollViewContentInsetAdjustmentBehavior.ALWAYS,
         selectionGranularity: SelectionGranularity.CHARACTER,
         iframeReferrerPolicy: ReferrerPolicy.NO_REFERRER,
@@ -97,8 +97,8 @@ void main() {
 
     test('inAppBrowserClassSettingsToWire merges both settings without the iOS/web-only keys', () {
       final m = inAppBrowserClassSettingsToWire(InAppBrowserClassSettings(
-        browserSettings: InAppBrowserSettings(hidden: true, windowType: WindowType.CHILD),
-        webViewSettings: InAppWebViewSettings(
+        browserSettings: InAppBrowserSettings.fromTrusted(hidden: true, windowTypeWire: WindowType.CHILD.name),
+        webViewSettings: InAppWebViewSettings.fromTrusted(
           userAgent: 'ua',
           selectionGranularity: SelectionGranularity.DYNAMIC,
         ),
@@ -126,11 +126,11 @@ void main() {
 
     test('proxySettingsToWire maps rule-based settings to bypassRules/proxyRules', () {
       final m = proxySettingsToWire(ProxySettings(
-        androidProxySettings: AndroidProxySettings(
+        androidProxySettings: AndroidProxySettings.fromTrusted(
           bypassRules: ['*.local'],
           proxyRules: [
-            ProxyRule(url: WebUri('http://p:8080'), schemeFilter: ProxySchemeFilter.MATCH_HTTPS),
-            ProxyRule(url: WebUri('http://q:3128')),
+            ProxyRule.fromTrusted(urlWire: WebUri('http://p:8080').toString(), schemeFilterWire: proxySchemeFilterToWire(ProxySchemeFilter.MATCH_HTTPS)),
+            ProxyRule.fromTrusted(urlWire: WebUri('http://q:3128').toString()),
           ],
         ),
       ));

@@ -133,8 +133,7 @@ void main() {
           port: 443,
           protocol: 'https',
           realm: 'r',
-          authenticationMethodWire: URLProtectionSpaceAuthenticationMethod
-              .NSURL_AUTHENTICATION_METHOD_SERVER_TRUST,
+          authenticationMethodWire: 'NSURLAuthenticationMethodServerTrust',
         ).toWire(),
         credentialsWire:  [
           URLCredential.fromTrusted(

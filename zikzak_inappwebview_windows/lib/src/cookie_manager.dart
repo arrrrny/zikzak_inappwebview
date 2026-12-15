@@ -27,9 +27,9 @@ class WindowsCookieManager extends PlatformCookieManager {
 
   static Cookie _decode(Map<dynamic, dynamic> cookie) {
     final expires = cookie['expires'] as num?;
-    return Cookie(
+    return Cookie.fromTrusted(
       name: cookie['name'] as String,
-      value: cookie['value'] as String,
+      valueWire: cookie['value'] as String,
       domain: cookie['domain'] as String?,
       path: cookie['path'] as String?,
       isSecure: cookie['secure'] as bool?,
@@ -38,7 +38,7 @@ class WindowsCookieManager extends PlatformCookieManager {
       expiresDate: expires != null && expires >= 0
           ? (expires * 1000).round()
           : null,
-      sameSite: switch (cookie['sameSite']) {
+      sameSiteWire: switch (cookie['sameSite']) {
         'Strict' => HTTPCookieSameSitePolicy.STRICT,
         'Lax' => HTTPCookieSameSitePolicy.LAX,
         'None' => HTTPCookieSameSitePolicy.NONE,

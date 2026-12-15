@@ -343,8 +343,8 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
       final mainFrameId = await _resolveMainFrameId();
       final policy = await navigationCallback(
         callbackController,
-        NavigationAction(
-          request: URLRequest(url: WebUri(url)),
+        NavigationAction.fromTrusted(
+          requestWire: URLRequest.fromTrusted(urlWire: WebUri(url).toString()),
           isForMainFrame: _isMainFrame(mainFrameId, data['frameId']),
         ),
       );
@@ -691,7 +691,7 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
         mimeType: mimeType,
         encoding: Encoding.getByName(encoding),
       ).toString();
-      await loadUrl(urlRequest: URLRequest(url: WebUri(dataUri)));
+      await loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: WebUri(dataUri).toString()));
       return;
     }
     final url = baseUrl.toString();
@@ -874,7 +874,7 @@ class InAppWebViewWindowsController extends PlatformInAppWebViewController {
 
     // Windows file uri
     final fileUri = Uri.file(filePath).toString();
-    await loadUrl(urlRequest: URLRequest(url: WebUri(fileUri)));
+    await loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: WebUri(fileUri).toString()));
   }
 
   @override

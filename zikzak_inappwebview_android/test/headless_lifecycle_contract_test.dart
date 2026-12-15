@@ -63,7 +63,7 @@ void main() {
 
     AndroidHeadlessInAppWebView buildHeadless() => AndroidHeadlessInAppWebView(
       PlatformHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest(url: WebUri('https://example.com')),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com').toString()),
       ),
     );
 

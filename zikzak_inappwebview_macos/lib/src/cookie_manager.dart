@@ -68,13 +68,13 @@ class MacOSCookieManager extends PlatformCookieManager {
 
     cookieListMap.forEach((cookieMap) {
       cookies.add(
-        Cookie(
+        Cookie.fromTrusted(
           name: cookieMap["name"],
-          value: cookieMap["value"],
+          valueWire: cookieMap["value"],
           expiresDate: cookieMap["expiresDate"],
           isSessionOnly: cookieMap["isSessionOnly"],
           domain: cookieMap["domain"],
-          sameSite: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
+          sameSiteWire: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
           isSecure: cookieMap["isSecure"],
           isHttpOnly: cookieMap["isHttpOnly"],
           path: cookieMap["path"],
@@ -103,13 +103,13 @@ class MacOSCookieManager extends PlatformCookieManager {
     for (var i = 0; i < cookies.length; i++) {
       cookies[i] = cookies[i].cast<String, dynamic>();
       if (cookies[i]["name"] == name)
-        return Cookie(
+        return Cookie.fromTrusted(
           name: cookies[i]["name"],
-          value: cookies[i]["value"],
+          valueWire: cookies[i]["value"],
           expiresDate: cookies[i]["expiresDate"],
           isSessionOnly: cookies[i]["isSessionOnly"],
           domain: cookies[i]["domain"],
-          sameSite: httpCookieSameSitePolicyFromWire(cookies[i]["sameSite"]),
+          sameSiteWire: httpCookieSameSitePolicyFromWire(cookies[i]["sameSite"]),
           isSecure: cookies[i]["isSecure"],
           isHttpOnly: cookies[i]["isHttpOnly"],
           path: cookies[i]["path"],
@@ -175,13 +175,13 @@ class MacOSCookieManager extends PlatformCookieManager {
 
     cookieListMap.forEach((cookieMap) {
       cookies.add(
-        Cookie(
+        Cookie.fromTrusted(
           name: cookieMap["name"],
-          value: cookieMap["value"],
+          valueWire: cookieMap["value"],
           expiresDate: cookieMap["expiresDate"],
           isSessionOnly: cookieMap["isSessionOnly"],
           domain: cookieMap["domain"],
-          sameSite: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
+          sameSiteWire: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
           isSecure: cookieMap["isSecure"],
           isHttpOnly: cookieMap["isHttpOnly"],
           path: cookieMap["path"],

@@ -89,7 +89,7 @@ void main() {
         home: Scaffold(
           body: SizedBox.expand(
             child: InAppWebView(
-              initialSettings: InAppWebViewSettings(
+              initialSettings: InAppWebViewSettings.fromTrusted(
                 dismissDialogues: dismissDialogues,
               ),
               onWebViewCreated: (c) {
@@ -140,7 +140,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: InAppWebView(
-            initialSettings: InAppWebViewSettings(
+            initialSettings: InAppWebViewSettings.fromTrusted(
               dismissDialogues: dismissDialogues,
             ),
             onWebViewCreated: (c) {
@@ -413,7 +413,7 @@ void main() {
           MaterialApp(
             home: Scaffold(
               body: InAppWebView(
-                initialSettings: InAppWebViewSettings(dismissDialogues: true),
+                initialSettings: InAppWebViewSettings.fromTrusted(dismissDialogues: true),
                 onWebViewCreated: (c) {
                   if (!created.isCompleted) created.complete(c);
                 },

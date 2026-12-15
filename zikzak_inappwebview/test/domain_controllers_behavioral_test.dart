@@ -102,7 +102,7 @@ void main() {
     test('U10 loadUrl delegates to parent with identical arguments', () async {
       final fake = FakePlatformInAppWebViewController();
       final controller = _controller(fake);
-      final urlRequest = URLRequest(url: WebUri('https://example.com'));
+      final urlRequest = URLRequest.fromTrusted(urlWire: WebUri('https://example.com'));
       final access = WebUri('https://assets.example.com');
 
       await controller.navigation.loadUrl(
@@ -169,10 +169,10 @@ void main() {
     test('U14 loadSimulatedRequest delegates to parent identically', () async {
       final fake = FakePlatformInAppWebViewController();
       final controller = _controller(fake);
-      final urlRequest = URLRequest(url: WebUri('https://example.com'));
+      final urlRequest = URLRequest.fromTrusted(urlWire: WebUri('https://example.com'));
       final data = Uint8List.fromList([9, 9]);
-      final response = URLResponse(
-        url: WebUri('https://example.com'),
+      final response = URLResponse.fromTrusted(
+        urlWire: WebUri('https://example.com'),
         expectedContentLength: 0,
       );
 
@@ -294,7 +294,7 @@ void main() {
     test('U25 goTo delegates to parent with same history item', () async {
       final fake = FakePlatformInAppWebViewController();
       final controller = _controller(fake);
-      final item = WebHistoryItem(url: WebUri('https://example.com'));
+      final item = WebHistoryItem.fromTrusted(urlWire: WebUri('https://example.com'));
 
       await controller.navigation.goTo(historyItem: item);
 
@@ -341,7 +341,7 @@ void main() {
       'U66 getSettings delegates to parent and returns same value',
       () async {
         final fake = FakePlatformInAppWebViewController()
-          ..nextSettings = InAppWebViewSettings();
+          ..nextSettings = InAppWebViewSettings.fromTrusted();
         final controller = _controller(fake);
 
         expect(
@@ -357,7 +357,7 @@ void main() {
       () async {
         final fake = FakePlatformInAppWebViewController();
         final controller = _controller(fake);
-        final settings = InAppWebViewSettings(useOnLoadResource: true);
+        final settings = InAppWebViewSettings.fromTrusted(useOnLoadResource: true);
 
         await controller.settings.setSettings(settings: settings);
 
@@ -372,7 +372,7 @@ void main() {
     test('U5 navigation methods hop through the navigation facade', () async {
       final fake = FakePlatformInAppWebViewController();
       final controller = _SpyMonolith(fake);
-      final urlRequest = URLRequest(url: WebUri('https://example.com'));
+      final urlRequest = URLRequest.fromTrusted(urlWire: WebUri('https://example.com'));
 
       await controller.loadUrl(urlRequest: urlRequest);
       await controller.getUrl();

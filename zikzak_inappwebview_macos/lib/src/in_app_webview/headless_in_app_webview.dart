@@ -279,12 +279,12 @@ class MacOSHeadlessInAppWebView extends PlatformHeadlessInAppWebView
       _started = true;
       _init();
 
-      var initialSettings = params.initialSettings ?? InAppWebViewSettings();
+      var initialSettings = params.initialSettings ?? InAppWebViewSettings.fromTrusted();
       initialSettings = _inferInitialSettings(initialSettings);
 
       Map<String, dynamic> settingsMap = initialSettings.toJson();
 
-      Map<String, dynamic> pullToRefreshSettings = PullToRefreshSettings(
+      Map<String, dynamic> pullToRefreshSettings = PullToRefreshSettings.fromTrusted(
         enabled: false,
       ).toJson();
 

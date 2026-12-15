@@ -58,7 +58,7 @@ void main() {
       'U25 createPdf delegates to channel with pdfConfiguration.toJson()',
       () async {
         final controller = newController();
-        final config = PDFConfiguration();
+        final config = PDFConfiguration.fromTrusted();
 
         await controller.createPdf(pdfConfiguration: config);
 
@@ -84,7 +84,7 @@ void main() {
       'U26 takeScreenshot delegates to channel with the screenshotConfiguration wire map',
       () async {
         final controller = newController();
-        final config = ScreenshotConfiguration();
+        final config = ScreenshotConfiguration.fromTrusted();
 
         await controller.takeScreenshot(screenshotConfiguration: config);
 
@@ -132,7 +132,7 @@ void main() {
       final bytes = Uint8List.fromList([10, 20, 30]);
       nextResult = bytes;
       final pdfResult = await controller.createPdf(
-        pdfConfiguration: PDFConfiguration(),
+        pdfConfiguration: PDFConfiguration.fromTrusted(),
       );
       expect(
         pdfResult,
@@ -141,7 +141,7 @@ void main() {
       );
 
       final shotResult = await controller.takeScreenshot(
-        screenshotConfiguration: ScreenshotConfiguration(),
+        screenshotConfiguration: ScreenshotConfiguration.fromTrusted(),
       );
       expect(
         shotResult,
@@ -151,7 +151,7 @@ void main() {
 
       nextResult = null;
       final nullPdf = await controller.createPdf(
-        pdfConfiguration: PDFConfiguration(),
+        pdfConfiguration: PDFConfiguration.fromTrusted(),
       );
       expect(
         nullPdf,
@@ -159,7 +159,7 @@ void main() {
         reason: 'a null channel result must pass through as null',
       );
       final nullShot = await controller.takeScreenshot(
-        screenshotConfiguration: ScreenshotConfiguration(),
+        screenshotConfiguration: ScreenshotConfiguration.fromTrusted(),
       );
       expect(
         nullShot,

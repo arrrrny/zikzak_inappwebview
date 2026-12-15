@@ -9,8 +9,8 @@ void main() {
   test('headless run() sends valid args without throwing', () async {
     final headless = MacOSHeadlessInAppWebView(
       PlatformHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest(url: WebUri('https://flutter.dev')),
-        initialSettings: InAppWebViewSettings(isInspectable: true),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://flutter.dev')),
+        initialSettings: InAppWebViewSettings.fromTrusted(isInspectable: true),
         onWebViewCreated: (controller) {
           print('HEADLESS onWebViewCreated FIRED');
         },

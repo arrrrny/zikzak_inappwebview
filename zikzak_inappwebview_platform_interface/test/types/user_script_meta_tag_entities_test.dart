@@ -21,7 +21,7 @@ void main() {
       expect(s.forMainFrameOnly, true);
       expect(s.groupName, isNull);
       expect(s.injectionTime, UserScriptInjectionTime.AT_DOCUMENT_START);
-      expect(s.contentWorld, isNull);
+      expect(s.contentWorld, ContentWorld.PAGE); // legacy default
     });
 
     test('toJson emits the wire format', () {
@@ -51,14 +51,15 @@ void main() {
       expect(s.contentWorld, ContentWorld.PAGE); // default on missing
       expect(s.groupName, isNull);
 
-      // source is required.
+      // source is a required non-nullable wire field: a missing source is a
+      // boundary violation under zorphy v3 (the v2 decoder returned null).
       expect(
         () => UserScript.fromWire({'injectionTime': 0}).getOrThrow(),
         throwsA(anything),
       );
-      // injectionTime requires an int.
+      // injectionTime requires an int (v3 enforces it lazily in the getter).
       expect(
-        () => UserScript.fromWire({'source': 'x', 'injectionTime': 'end'}).getOrThrow(),
+        () => UserScript.fromWire({'source': 'x', 'injectionTime': 'end'}).getOrThrow().injectionTime,
         throwsA(anything),
       );
     });

@@ -58,9 +58,9 @@ void main() {
   group('channel-arg serialization', () {
     test('loadUrl serializes urlRequest + allowingReadAccessTo', () async {
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://a.dev/page?x=1'),
-          headers: {'x-a': 'b'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://a.dev/page?x=1').toString(),
+          headersWire: {'x-a': 'b'},
         ),
         allowingReadAccessTo: WebUri('https://b.dev/'),
       );
@@ -96,7 +96,7 @@ void main() {
 
     test('loadUrl with null urlRequest fields', () async {
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://a.dev/')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://a.dev/').toString()),
       );
       final args = calls.single.arguments as Map;
       final urlRequest = args['urlRequest'] as Map;
@@ -106,9 +106,9 @@ void main() {
 
     test('addUserScript sends the page content world by default', () async {
       await controller.addUserScript(
-        userScript: UserScript(
+        userScript: UserScript.fromTrusted(
           source: 's',
-          injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END.index,
         ),
       );
       expect(calls.single.method, 'addUserScript');
@@ -127,7 +127,7 @@ void main() {
         ),
       );
       await controller.setSettings(
-        settings: InAppWebViewSettings(useShouldInterceptAjaxRequest: true),
+        settings: InAppWebViewSettings.fromTrusted(useShouldInterceptAjaxRequest: true),
       );
       final settings = (calls.single.arguments as Map)['settings'] as Map;
       expect(settings['useOnAjaxReadyStateChange'], true);
@@ -135,7 +135,7 @@ void main() {
     });
 
     test('sends no Ajax event keys without the callbacks', () async {
-      await controller.setSettings(settings: InAppWebViewSettings());
+      await controller.setSettings(settings: InAppWebViewSettings.fromTrusted());
       final settings = (calls.single.arguments as Map)['settings'] as Map;
       expect(settings.containsKey('useOnAjaxReadyStateChange'), isFalse);
       expect(settings.containsKey('useOnAjaxProgress'), isFalse);
@@ -238,9 +238,9 @@ void main() {
       controller = build(
         widgetParams: () => PlatformInAppWebViewWidgetCreationParams(
           onReceivedClientCertRequest: (c, challenge) async =>
-              ClientCertResponse(
+              ClientCertResponse.fromTrusted(
                 certificatePath: '/c.p12',
-                action: ClientCertResponseAction.PROCEED,
+                actionWire: ClientCertResponseAction.PROCEED.index,
               ),
         ),
       );
@@ -263,7 +263,7 @@ void main() {
         widgetParams: () => PlatformInAppWebViewWidgetCreationParams(
           onPermissionRequest: (c, request) async {
             requests.add(request);
-            return PermissionResponse(action: PermissionResponseAction.GRANT);
+            return PermissionResponse.fromTrusted(actionWire: PermissionResponseAction.GRANT.index);
           },
         ),
       );

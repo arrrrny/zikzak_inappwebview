@@ -99,7 +99,7 @@ class IOSWebMessageChannel extends PlatformWebMessageChannel
           WebMessage? message = call.arguments["message"] != null
               ? WebMessage.fromJson(
                   call.arguments["message"].cast<String, dynamic>(),
-                )
+                ).valueOrNull
               : null;
           port.onMessage!(message);
         }

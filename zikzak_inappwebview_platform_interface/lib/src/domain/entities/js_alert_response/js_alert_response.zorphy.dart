@@ -18,27 +18,27 @@ final class JsAlertResponse
         ZorphyBoundedWireEncodable,
         _$JsAlertResponseRich {
   const JsAlertResponse.fromTrusted({
-    this.message = '',
-    this.confirmButtonTitle = '',
-    this.handledByClient = false,
+    this.messageWire,
+    this.confirmButtonTitleWire,
+    this.handledByClientWire,
     this.actionWire,
   });
 
-  final String message;
+  final Object? messageWire;
 
-  final String confirmButtonTitle;
+  final Object? confirmButtonTitleWire;
 
-  final bool handledByClient;
+  final Object? handledByClientWire;
 
   final Object? actionWire;
 
   static const JsAlertResponseLenses lenses = JsAlertResponseLenses();
 
-  static const String messagePointer = '/message';
+  static const String messageWirePointer = '/message';
 
-  static const String confirmButtonTitlePointer = '/confirmButtonTitle';
+  static const String confirmButtonTitleWirePointer = '/confirmButtonTitle';
 
-  static const String handledByClientPointer = '/handledByClient';
+  static const String handledByClientWirePointer = '/handledByClient';
 
   static const String actionWirePointer = '/action';
 
@@ -48,23 +48,29 @@ final class JsAlertResponse
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is JsAlertResponse &&
-        this.message == other.message &&
-        this.confirmButtonTitle == other.confirmButtonTitle &&
-        this.handledByClient == other.handledByClient &&
+        this.messageWire == other.messageWire &&
+        this.confirmButtonTitleWire == other.confirmButtonTitleWire &&
+        this.handledByClientWire == other.handledByClientWire &&
         this.actionWire == other.actionWire;
   }
 
   @override
   int get hashCode => Object.hashAll([
-    message,
-    confirmButtonTitle,
-    handledByClient,
+    messageWire,
+    confirmButtonTitleWire,
+    handledByClientWire,
     actionWire,
   ]);
 
   @override
   String toString() =>
-      'JsAlertResponse(message: ${message}, confirmButtonTitle: ${confirmButtonTitle}, handledByClient: ${handledByClient}, actionWire: ${actionWire})';
+      'JsAlertResponse(messageWire: ${messageWire}, confirmButtonTitleWire: ${confirmButtonTitleWire}, handledByClientWire: ${handledByClientWire}, actionWire: ${actionWire})';
+
+  String get message => messageWire as String? ?? '';
+
+  String get confirmButtonTitle => confirmButtonTitleWire as String? ?? '';
+
+  bool get handledByClient => handledByClientWire as bool? ?? false;
 
   JsAlertResponseAction? get action => actionWire == null
       ? JsAlertResponseAction.CONFIRM
@@ -133,26 +139,30 @@ final class JsAlertResponse
         }
       }
     }
-    final Object? raw_message = rawMap['message'];
-    String? _message;
-    if (rawMap.containsKey('message')) {
-      _message = _boundaryAs<String>(raw_message, messagePointer, violations);
-    }
-    final Object? raw_confirmButtonTitle = rawMap['confirmButtonTitle'];
-    String? _confirmButtonTitle;
-    if (rawMap.containsKey('confirmButtonTitle')) {
-      _confirmButtonTitle = _boundaryAs<String>(
-        raw_confirmButtonTitle,
-        confirmButtonTitlePointer,
+    final Object? raw_messageWire = rawMap['message'];
+    Object? _messageWire;
+    if (raw_messageWire != null) {
+      _messageWire = _boundaryAs<Object>(
+        raw_messageWire,
+        messageWirePointer,
         violations,
       );
     }
-    final Object? raw_handledByClient = rawMap['handledByClient'];
-    bool? _handledByClient;
-    if (rawMap.containsKey('handledByClient')) {
-      _handledByClient = _boundaryAs<bool>(
-        raw_handledByClient,
-        handledByClientPointer,
+    final Object? raw_confirmButtonTitleWire = rawMap['confirmButtonTitle'];
+    Object? _confirmButtonTitleWire;
+    if (raw_confirmButtonTitleWire != null) {
+      _confirmButtonTitleWire = _boundaryAs<Object>(
+        raw_confirmButtonTitleWire,
+        confirmButtonTitleWirePointer,
+        violations,
+      );
+    }
+    final Object? raw_handledByClientWire = rawMap['handledByClient'];
+    Object? _handledByClientWire;
+    if (raw_handledByClientWire != null) {
+      _handledByClientWire = _boundaryAs<Object>(
+        raw_handledByClientWire,
+        handledByClientWirePointer,
         violations,
       );
     }
@@ -173,15 +183,9 @@ final class JsAlertResponse
     }
     return BoundaryOk<JsAlertResponse>(
       JsAlertResponse.fromTrusted(
-        message: rawMap.containsKey('message')
-            ? _message!
-            : _zorphyDefault_message(),
-        confirmButtonTitle: rawMap.containsKey('confirmButtonTitle')
-            ? _confirmButtonTitle!
-            : _zorphyDefault_confirmButtonTitle(),
-        handledByClient: rawMap.containsKey('handledByClient')
-            ? _handledByClient!
-            : _zorphyDefault_handledByClient(),
+        messageWire: _messageWire,
+        confirmButtonTitleWire: _confirmButtonTitleWire,
+        handledByClientWire: _handledByClientWire,
         actionWire: _actionWire,
       ),
     );
@@ -194,26 +198,23 @@ final class JsAlertResponse
       );
     }
     final map = <String, Object?>{};
-    map['message'] = this.message;
-    map['confirmButtonTitle'] = this.confirmButtonTitle;
-    map['handledByClient'] = this.handledByClient;
+    final _messageWire = this.messageWire;
+    if (_messageWire != null) {
+      map['message'] = _messageWire;
+    }
+    final _confirmButtonTitleWire = this.confirmButtonTitleWire;
+    if (_confirmButtonTitleWire != null) {
+      map['confirmButtonTitle'] = _confirmButtonTitleWire;
+    }
+    final _handledByClientWire = this.handledByClientWire;
+    if (_handledByClientWire != null) {
+      map['handledByClient'] = _handledByClientWire;
+    }
     final _actionWire = this.actionWire;
     if (_actionWire != null) {
       map['action'] = _actionWire;
     }
     return map;
-  }
-
-  static String _zorphyDefault_message() {
-    return '';
-  }
-
-  static String _zorphyDefault_confirmButtonTitle() {
-    return '';
-  }
-
-  static bool _zorphyDefault_handledByClient() {
-    return false;
   }
 
   static ZorphyBoundaryResult<JsAlertResponse> fromJson(
@@ -234,21 +235,22 @@ final class JsAlertResponse
   /// A pointer this node does not carry answers `null`.
   static ZorphyLens<JsAlertResponse, Object?>? resolvePath(String pointer) {
     return switch (pointer) {
-      messagePointer => ZorphyLens<JsAlertResponse, Object?>(
-        path: messagePointer,
-        get: (root) => root.message,
-        set: (root, value) => root.copyWith(message: value as String),
+      messageWirePointer => ZorphyLens<JsAlertResponse, Object?>(
+        path: messageWirePointer,
+        get: (root) => root.messageWire,
+        set: (root, value) => root.copyWith(messageWire: value as Object?),
       ),
-      confirmButtonTitlePointer => ZorphyLens<JsAlertResponse, Object?>(
-        path: confirmButtonTitlePointer,
-        get: (root) => root.confirmButtonTitle,
+      confirmButtonTitleWirePointer => ZorphyLens<JsAlertResponse, Object?>(
+        path: confirmButtonTitleWirePointer,
+        get: (root) => root.confirmButtonTitleWire,
         set: (root, value) =>
-            root.copyWith(confirmButtonTitle: value as String),
+            root.copyWith(confirmButtonTitleWire: value as Object?),
       ),
-      handledByClientPointer => ZorphyLens<JsAlertResponse, Object?>(
-        path: handledByClientPointer,
-        get: (root) => root.handledByClient,
-        set: (root, value) => root.copyWith(handledByClient: value as bool),
+      handledByClientWirePointer => ZorphyLens<JsAlertResponse, Object?>(
+        path: handledByClientWirePointer,
+        get: (root) => root.handledByClientWire,
+        set: (root, value) =>
+            root.copyWith(handledByClientWire: value as Object?),
       ),
       actionWirePointer => ZorphyLens<JsAlertResponse, Object?>(
         path: actionWirePointer,
@@ -262,9 +264,9 @@ final class JsAlertResponse
 
 abstract interface class JsAlertResponseCopyWith {
   JsAlertResponse call({
-    String? message,
-    String? confirmButtonTitle,
-    bool? handledByClient,
+    Object? messageWire,
+    Object? confirmButtonTitleWire,
+    Object? handledByClientWire,
     Object? actionWire,
   });
 }
@@ -276,20 +278,24 @@ final class _JsAlertResponseCopyWith implements JsAlertResponseCopyWith {
 
   @override
   JsAlertResponse call({
-    Object? message,
-    Object? confirmButtonTitle,
-    Object? handledByClient,
+    Object? messageWire = _sentinel,
+    Object? confirmButtonTitleWire = _sentinel,
+    Object? handledByClientWire = _sentinel,
     Object? actionWire = _sentinel,
   }) {
     _value;
     return JsAlertResponse.fromTrusted(
-      message: message == null ? _value.message : message as String,
-      confirmButtonTitle: confirmButtonTitle == null
-          ? _value.confirmButtonTitle
-          : confirmButtonTitle as String,
-      handledByClient: handledByClient == null
-          ? _value.handledByClient
-          : handledByClient as bool,
+      messageWire: _zorphyCopyWithIdentical(messageWire, _sentinel)
+          ? _value.messageWire
+          : messageWire as Object?,
+      confirmButtonTitleWire:
+          _zorphyCopyWithIdentical(confirmButtonTitleWire, _sentinel)
+          ? _value.confirmButtonTitleWire
+          : confirmButtonTitleWire as Object?,
+      handledByClientWire:
+          _zorphyCopyWithIdentical(handledByClientWire, _sentinel)
+          ? _value.handledByClientWire
+          : handledByClientWire as Object?,
       actionWire: _zorphyCopyWithIdentical(actionWire, _sentinel)
           ? _value.actionWire
           : actionWire as Object?,
@@ -301,11 +307,7 @@ class JsAlertResponseMockData {
   JsAlertResponseMockData._();
 
   static JsAlertResponse single({int seed = 0, int depth = 0}) {
-    return JsAlertResponse.fromTrusted(
-      message: 'message-${seed}',
-      confirmButtonTitle: 'confirmbuttontitle-${seed}',
-      handledByClient: seed.isEven,
-    );
+    return JsAlertResponse.fromTrusted();
   }
 
   static JsAlertResponse? maybeSingle({int seed = 0, int depth = 0}) {
@@ -350,46 +352,47 @@ T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
 final class JsAlertResponseLenses {
   const JsAlertResponseLenses();
 
-  ZorphyLens<JsAlertResponse, String> get message =>
-      const ZorphyLens<JsAlertResponse, String>(
-        path: JsAlertResponse.messagePointer,
-        get: _getMessage,
-        set: _setMessage,
+  ZorphyLens<JsAlertResponse, Object?> get messageWire =>
+      const ZorphyLens<JsAlertResponse, Object?>(
+        path: JsAlertResponse.messageWirePointer,
+        get: _getMessageWire,
+        set: _setMessageWire,
       );
 
-  static String _getMessage(JsAlertResponse root) => root.message;
+  static Object? _getMessageWire(JsAlertResponse root) => root.messageWire;
 
-  static JsAlertResponse _setMessage(JsAlertResponse root, String value) =>
-      root.copyWith(message: value);
+  static JsAlertResponse _setMessageWire(JsAlertResponse root, Object? value) =>
+      root.copyWith(messageWire: value);
 
-  ZorphyLens<JsAlertResponse, String> get confirmButtonTitle =>
-      const ZorphyLens<JsAlertResponse, String>(
-        path: JsAlertResponse.confirmButtonTitlePointer,
-        get: _getConfirmButtonTitle,
-        set: _setConfirmButtonTitle,
+  ZorphyLens<JsAlertResponse, Object?> get confirmButtonTitleWire =>
+      const ZorphyLens<JsAlertResponse, Object?>(
+        path: JsAlertResponse.confirmButtonTitleWirePointer,
+        get: _getConfirmButtonTitleWire,
+        set: _setConfirmButtonTitleWire,
       );
 
-  static String _getConfirmButtonTitle(JsAlertResponse root) =>
-      root.confirmButtonTitle;
+  static Object? _getConfirmButtonTitleWire(JsAlertResponse root) =>
+      root.confirmButtonTitleWire;
 
-  static JsAlertResponse _setConfirmButtonTitle(
+  static JsAlertResponse _setConfirmButtonTitleWire(
     JsAlertResponse root,
-    String value,
-  ) => root.copyWith(confirmButtonTitle: value);
+    Object? value,
+  ) => root.copyWith(confirmButtonTitleWire: value);
 
-  ZorphyLens<JsAlertResponse, bool> get handledByClient =>
-      const ZorphyLens<JsAlertResponse, bool>(
-        path: JsAlertResponse.handledByClientPointer,
-        get: _getHandledByClient,
-        set: _setHandledByClient,
+  ZorphyLens<JsAlertResponse, Object?> get handledByClientWire =>
+      const ZorphyLens<JsAlertResponse, Object?>(
+        path: JsAlertResponse.handledByClientWirePointer,
+        get: _getHandledByClientWire,
+        set: _setHandledByClientWire,
       );
 
-  static bool _getHandledByClient(JsAlertResponse root) => root.handledByClient;
+  static Object? _getHandledByClientWire(JsAlertResponse root) =>
+      root.handledByClientWire;
 
-  static JsAlertResponse _setHandledByClient(
+  static JsAlertResponse _setHandledByClientWire(
     JsAlertResponse root,
-    bool value,
-  ) => root.copyWith(handledByClient: value);
+    Object? value,
+  ) => root.copyWith(handledByClientWire: value);
 
   ZorphyLens<JsAlertResponse, Object?> get actionWire =>
       const ZorphyLens<JsAlertResponse, Object?>(
@@ -412,31 +415,34 @@ final class JsAlertResponseLenses {
 /// `desc`, resolve wire pointers through
 /// `JsAlertResponseFields.all`.
 abstract final class JsAlertResponseFields {
-  static const ZorphyField<JsAlertResponse, String> message =
-      ZorphyField<JsAlertResponse, String>(
-        name: 'message',
+  static const ZorphyField<JsAlertResponse, Object?> messageWire =
+      ZorphyField<JsAlertResponse, Object?>(
+        name: 'messageWire',
         jsonKey: 'message',
-        pointer: JsAlertResponse.messagePointer,
-        get: _getMessage,
-        set: _setMessage,
+        pointer: JsAlertResponse.messageWirePointer,
+        wireName: 'message',
+        get: _getMessageWire,
+        set: _setMessageWire,
       );
 
-  static const ZorphyField<JsAlertResponse, String> confirmButtonTitle =
-      ZorphyField<JsAlertResponse, String>(
-        name: 'confirmButtonTitle',
+  static const ZorphyField<JsAlertResponse, Object?> confirmButtonTitleWire =
+      ZorphyField<JsAlertResponse, Object?>(
+        name: 'confirmButtonTitleWire',
         jsonKey: 'confirmButtonTitle',
-        pointer: JsAlertResponse.confirmButtonTitlePointer,
-        get: _getConfirmButtonTitle,
-        set: _setConfirmButtonTitle,
+        pointer: JsAlertResponse.confirmButtonTitleWirePointer,
+        wireName: 'confirmButtonTitle',
+        get: _getConfirmButtonTitleWire,
+        set: _setConfirmButtonTitleWire,
       );
 
-  static const ZorphyField<JsAlertResponse, bool> handledByClient =
-      ZorphyField<JsAlertResponse, bool>(
-        name: 'handledByClient',
+  static const ZorphyField<JsAlertResponse, Object?> handledByClientWire =
+      ZorphyField<JsAlertResponse, Object?>(
+        name: 'handledByClientWire',
         jsonKey: 'handledByClient',
-        pointer: JsAlertResponse.handledByClientPointer,
-        get: _getHandledByClient,
-        set: _setHandledByClient,
+        pointer: JsAlertResponse.handledByClientWirePointer,
+        wireName: 'handledByClient',
+        get: _getHandledByClientWire,
+        set: _setHandledByClientWire,
       );
 
   static const ZorphyField<JsAlertResponse, Object?> actionWire =
@@ -451,31 +457,32 @@ abstract final class JsAlertResponseFields {
 
   static final List<ZorphyField<JsAlertResponse, Object?>> all =
       List.unmodifiable([
-        message.asObject,
-        confirmButtonTitle.asObject,
-        handledByClient.asObject,
+        messageWire.asObject,
+        confirmButtonTitleWire.asObject,
+        handledByClientWire.asObject,
         actionWire.asObject,
       ]);
 
-  static String _getMessage(JsAlertResponse root) => root.message;
+  static Object? _getMessageWire(JsAlertResponse root) => root.messageWire;
 
-  static JsAlertResponse _setMessage(JsAlertResponse root, String value) =>
-      root.copyWith(message: value);
+  static JsAlertResponse _setMessageWire(JsAlertResponse root, Object? value) =>
+      root.copyWith(messageWire: value);
 
-  static String _getConfirmButtonTitle(JsAlertResponse root) =>
-      root.confirmButtonTitle;
+  static Object? _getConfirmButtonTitleWire(JsAlertResponse root) =>
+      root.confirmButtonTitleWire;
 
-  static JsAlertResponse _setConfirmButtonTitle(
+  static JsAlertResponse _setConfirmButtonTitleWire(
     JsAlertResponse root,
-    String value,
-  ) => root.copyWith(confirmButtonTitle: value);
+    Object? value,
+  ) => root.copyWith(confirmButtonTitleWire: value);
 
-  static bool _getHandledByClient(JsAlertResponse root) => root.handledByClient;
+  static Object? _getHandledByClientWire(JsAlertResponse root) =>
+      root.handledByClientWire;
 
-  static JsAlertResponse _setHandledByClient(
+  static JsAlertResponse _setHandledByClientWire(
     JsAlertResponse root,
-    bool value,
-  ) => root.copyWith(handledByClient: value);
+    Object? value,
+  ) => root.copyWith(handledByClientWire: value);
 
   static Object? _getActionWire(JsAlertResponse root) => root.actionWire;
 

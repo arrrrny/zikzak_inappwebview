@@ -37,7 +37,7 @@ void main() {
         displayModeWire: TrustedWebActivityImmersiveDisplayMode(
           isSticky: false,
           displayCutoutMode: LayoutInDisplayCutoutMode.SHORT_EDGES,
-        ),
+        ).toMap(),
       );
       final map = settings.toJson();
       expect(map['displayMode'], {

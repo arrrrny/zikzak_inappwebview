@@ -26,7 +26,7 @@ void main() {
     test('apply delegates to the platform implementation', () async {
       final fake = _FakeProcessGlobalConfig();
       final config = ProcessGlobalConfig.fromPlatform(fake);
-      final settings = ProcessGlobalConfigSettings(
+      final settings = ProcessGlobalConfigSettings.fromTrusted(
         dataDirectorySuffix: 'my-suffix',
       );
       await config.apply(settings: settings);

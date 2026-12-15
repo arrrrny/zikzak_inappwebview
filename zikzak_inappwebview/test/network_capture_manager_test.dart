@@ -68,7 +68,7 @@ void main() {
       expect(NetworkCaptureManager.maybeCreate(settings: null), isNull);
       expect(
         NetworkCaptureManager.maybeCreate(
-          settings: InAppWebViewSettings(useNetworkCapture: false),
+          settings: InAppWebViewSettings.fromTrusted(useNetworkCapture: false),
         ),
         isNull,
       );
@@ -76,7 +76,7 @@ void main() {
 
     test('useNetworkCapture true -> manager', () {
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(useNetworkCapture: true),
+        settings: InAppWebViewSettings.fromTrusted(useNetworkCapture: true),
       );
       expect(m, isNotNull);
       expect(m!.collector, isA<NetworkCaptureController>());
@@ -84,7 +84,7 @@ void main() {
 
     test('null setting + callbacks -> manager (auto-enabled)', () {
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(),
+        settings: InAppWebViewSettings.fromTrusted(),
         onNetworkRequest: (c, r) {},
       );
       expect(m, isNotNull);
@@ -93,7 +93,7 @@ void main() {
     test('user-provided networkCapture collector is reused', () {
       final collector = NetworkCaptureController();
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(networkCapture: collector),
+        settings: InAppWebViewSettings.fromTrusted(networkCapture: collector),
       );
       expect(identical(m!.collector, collector), isTrue);
     });
@@ -102,13 +102,13 @@ void main() {
   group('NetworkCaptureManager.buildUserScript + mergeUserScripts', () {
     test('interceptor script carries the settings config', () {
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(
+        settings: InAppWebViewSettings.fromTrusted(
           useNetworkCapture: true,
           networkCaptureMaxBodySize: 1234,
           networkCaptureBodies: false,
           networkCaptureUrlPatterns: ['/api'],
-          networkCaptureUrlPatternType: UrlPatternType.regex,
-          networkCaptureResourceTypes: [ResourceType.xhr],
+          networkCaptureUrlPatternTypeWire: UrlPatternType.regex,
+          networkCaptureResourceTypesWire: [ResourceType.xhr],
         ),
       )!;
       final script = m.buildUserScript();
@@ -124,13 +124,13 @@ void main() {
     });
 
     test('mergeUserScripts prepends the interceptor or passes through', () {
-      final existing = UserScript(
+      final existing = UserScript.fromTrusted(
         source: 'console.log(1)',
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+        injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
       );
       final list = [existing];
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(useNetworkCapture: true),
+        settings: InAppWebViewSettings.fromTrusted(useNetworkCapture: true),
       )!;
       final merged = NetworkCaptureManager.mergeUserScripts(
         UnmodifiableListView<UserScript>(list),
@@ -156,7 +156,7 @@ void main() {
       final fake = _FakePlatformController();
       final controller = _controller(fake);
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(useNetworkCapture: true),
+        settings: InAppWebViewSettings.fromTrusted(useNetworkCapture: true),
       )!;
       m.attach(controller);
       expect(fake.handlers.containsKey('__zikzakNetworkCapture__'), isTrue);
@@ -173,7 +173,7 @@ void main() {
       final fake = _FakePlatformController();
       final controller = _controller(fake);
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(useNetworkCapture: true),
+        settings: InAppWebViewSettings.fromTrusted(useNetworkCapture: true),
       )!;
       m.attach(controller);
       m.detach(controller);
@@ -190,7 +190,7 @@ void main() {
       final collector = NetworkCaptureController();
       final requests = <NetworkRequest>[];
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(networkCapture: collector),
+        settings: InAppWebViewSettings.fromTrusted(networkCapture: collector),
         onNetworkRequest: (c, r) => requests.add(r),
       )!;
       m.attach(controller);
@@ -215,7 +215,7 @@ void main() {
       final controller = _controller(fake);
       final collector = NetworkCaptureController();
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(networkCapture: collector),
+        settings: InAppWebViewSettings.fromTrusted(networkCapture: collector),
       )!;
       m.attach(controller);
       final handler = fake.handlers['__zikzakNetworkCapture__']!;
@@ -282,7 +282,7 @@ void main() {
       final collector = NetworkCaptureController();
       final requests = <NetworkRequest>[];
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(networkCapture: collector),
+        settings: InAppWebViewSettings.fromTrusted(networkCapture: collector),
         onNetworkRequest: (c, r) => requests.add(r),
       )!;
       m.attach(controller);
@@ -305,7 +305,7 @@ void main() {
       final controller = _controller(fake);
       final collector = NetworkCaptureController();
       final m = NetworkCaptureManager.maybeCreate(
-        settings: InAppWebViewSettings(networkCapture: collector),
+        settings: InAppWebViewSettings.fromTrusted(networkCapture: collector),
       )!;
       m.attach(controller);
       final handler = fake.handlers['__zikzakNetworkCapture__']!;

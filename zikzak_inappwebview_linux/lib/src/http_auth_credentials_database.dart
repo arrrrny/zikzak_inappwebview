@@ -92,9 +92,7 @@ class LinuxHttpAuthCredentialDatabase
 
     for (final Map<dynamic, dynamic> map in allCredentials) {
       final element = fromWire(
-        map,
-        URLProtectionSpaceHttpAuthCredentials.fromJson,
-      );
+        map, (m) => URLProtectionSpaceHttpAuthCredentials.fromJson(m).getOrThrow(),);
       if (element != null) {
         result.add(element);
       }
@@ -118,7 +116,7 @@ class LinuxHttpAuthCredentialDatabase
 
     List<URLCredential> credentials = [];
     for (final Map<dynamic, dynamic> map in credentialList) {
-      final credential = fromWire(map, URLCredential.fromJson);
+      final credential = fromWire(map, (m) => URLCredential.fromJson(m).getOrThrow());
       if (credential != null) {
         credentials.add(credential);
       }

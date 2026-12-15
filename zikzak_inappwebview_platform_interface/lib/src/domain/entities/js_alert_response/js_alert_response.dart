@@ -10,20 +10,35 @@ part 'js_alert_response.zorphy.dart';
 ///Class that represents the response used by the [PlatformWebViewCreationParams.onJsAlert] event to control a JavaScript alert dialog.
 abstract interface class _$JsAlertResponseRich {
   JsAlertResponseAction? get action;
+  String get message;
+  String get confirmButtonTitle;
+  bool get handledByClient;
 }
 
 @ZorphyValue()
 abstract class $JsAlertResponse implements _$JsAlertResponseRich {
-  const $JsAlertResponse({this.message = '', this.confirmButtonTitle = '', this.handledByClient = false});
+  const $JsAlertResponse();
 
   ///Message to be displayed in the window.
-  final String message;
+  @ZorphyField(wireName: 'message')
+  Object? get messageWire;
+
+  @override
+  String get message => messageWire as String? ?? '';
 
   ///Title of the confirm button.
-  final String confirmButtonTitle;
+  @ZorphyField(wireName: 'confirmButtonTitle')
+  Object? get confirmButtonTitleWire;
+
+  @override
+  String get confirmButtonTitle => confirmButtonTitleWire as String? ?? '';
 
   ///Whether the client will handle the alert dialog.
-  final bool handledByClient;
+  @ZorphyField(wireName: 'handledByClient')
+  Object? get handledByClientWire;
+
+  @override
+  bool get handledByClient => handledByClientWire as bool? ?? false;
 
   ///Action used to confirm that the user hit confirm button.
   @ZorphyField(wireName: 'action')

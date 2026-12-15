@@ -101,7 +101,7 @@ class WebViewSessions {
     final storage = await harvestLocalStorage(evaluate);
 
     await port.save(
-      PortableSession(
+      PortableSession.fromTrusted(
         id: sessionId,
         name: name,
         origin: _originOf(url),
@@ -110,7 +110,7 @@ class WebViewSessions {
         cookies: cookies.map(toCookieEntry).toList(growable: false),
         storage: storage
             .map(
-              (entry) => StorageEntry(
+              (entry) => StorageEntry.fromTrusted(
                 key: entry.key,
                 value: entry.value,
                 area: 'localStorage',
@@ -190,7 +190,7 @@ class WebViewSessions {
   /// The plugin's cookie value is `dynamic`; anything non-String is
   /// stringified so the portable format stays plain JSON. Null optionals fall
   /// back to safe defaults (empty domain, `/` path, secure/httpOnly false).
-  static CookieEntry toCookieEntry(Cookie cookie) => CookieEntry(
+  static CookieEntry toCookieEntry(Cookie cookie) => CookieEntry.fromTrusted(
     name: cookie.name,
     value: cookie.value?.toString() ?? '',
     domain: cookie.domain ?? '',

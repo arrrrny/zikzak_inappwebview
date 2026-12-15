@@ -38,9 +38,9 @@ void main() {
     int? expiresDate,
     bool secure = true,
     bool httpOnly = false,
-  }) => Cookie(
+  }) => Cookie.fromTrusted(
     name: name,
-    value: value,
+    valueWire: value,
     domain: domain,
     path: path,
     expiresDate: expiresDate,
@@ -65,7 +65,7 @@ void main() {
 
     test('null optionals fall back to safe defaults', () {
       final entry = WebViewSessions.toCookieEntry(
-        Cookie(name: 'bare', value: 42, domain: null, path: null),
+        Cookie.fromTrusted(name: 'bare', valueWire: 42, domain: null, path: null),
       );
 
       expect(entry.value, '42', reason: 'dynamic values are stringified');
@@ -119,13 +119,13 @@ void main() {
             return null;
           },
           [
-            StorageEntry(
+            StorageEntry.fromTrusted(
               key: 'auth',
               value: 'a"b',
               area: 'localStorage',
               origin: 'https://x.test',
             ),
-            StorageEntry(
+            StorageEntry.fromTrusted(
               key: 'count',
               value: '3',
               area: 'localStorage',
@@ -148,14 +148,14 @@ void main() {
       () async {
         final now = DateTime.now().millisecondsSinceEpoch;
         await store.save(
-          PortableSession(
+          PortableSession.fromTrusted(
             id: 'browser-a',
             name: 'Account A',
             origin: 'https://app.example.com',
             createdAt: now,
             updatedAt: now,
             cookies: [
-              CookieEntry(
+              CookieEntry.fromTrusted(
                 name: 'sid',
                 value: 'v1',
                 domain: '.example.com',
@@ -165,7 +165,7 @@ void main() {
               ),
             ],
             storage: [
-              StorageEntry(
+              StorageEntry.fromTrusted(
                 key: 'auth',
                 value: 'token-1',
                 area: 'localStorage',
@@ -187,7 +187,7 @@ void main() {
     test('delete frees the session (FR-001)', () async {
       final now = DateTime.now().millisecondsSinceEpoch;
       await store.save(
-        PortableSession(
+        PortableSession.fromTrusted(
           id: 'gone',
           name: 'Gone',
           origin: 'https://gone.test',
@@ -207,7 +207,7 @@ void main() {
       final now = DateTime.now().millisecondsSinceEpoch;
       Future<void> add(String id, String origin, String cookieValue) =>
           store.save(
-            PortableSession(
+            PortableSession.fromTrusted(
               id: id,
               name: id,
               origin: origin,
@@ -215,7 +215,7 @@ void main() {
               updatedAt: now,
               storage: const [],
               cookies: [
-                CookieEntry(
+                CookieEntry.fromTrusted(
                   name: 'sid',
                   value: cookieValue,
                   domain: origin,
@@ -303,14 +303,14 @@ void main() {
       );
 
       await store.save(
-        PortableSession(
+        PortableSession.fromTrusted(
           id: 'browser-a',
           name: 'Account A',
           origin: 'https://app.example.com',
           createdAt: now,
           updatedAt: now,
           cookies: [
-            CookieEntry(
+            CookieEntry.fromTrusted(
               name: 'sid',
               value: 'v1',
               domain: '.example.com',
@@ -320,7 +320,7 @@ void main() {
             ),
           ],
           storage: [
-            StorageEntry(
+            StorageEntry.fromTrusted(
               key: 'auth',
               value: 'token-1',
               area: 'localStorage',
@@ -407,9 +407,9 @@ void main() {
       'cookie mapping accepts a platform_interface Cookie with all fields',
       () {
         final entry = WebViewSessions.toCookieEntry(
-          Cookie(
+          Cookie.fromTrusted(
             name: 'sid',
-            value: 'v2',
+            valueWire: 'v2',
             domain: 'app.test',
             path: '/a',
             expiresDate: 1893456000000,
@@ -433,14 +433,14 @@ void main() {
     test('saving the same id overwrites rather than duplicates', () async {
       final now = DateTime.now().millisecondsSinceEpoch;
       await store.save(
-        PortableSession(
+        PortableSession.fromTrusted(
           id: 'dup',
           name: 'First',
           origin: 'https://d.test',
           createdAt: now,
           updatedAt: now,
           cookies: [
-            CookieEntry(
+            CookieEntry.fromTrusted(
               name: 'a',
               value: '1',
               domain: 'd.test',
@@ -485,7 +485,7 @@ void main() {
       () async {
         final now = DateTime.now().millisecondsSinceEpoch;
         await store.save(
-          PortableSession(
+          PortableSession.fromTrusted(
             id: 'empty',
             name: 'Empty',
             origin: 'https://e.test',
@@ -525,14 +525,14 @@ void main() {
 
       // Save session A with unique keys.
       await store.save(
-        PortableSession(
+        PortableSession.fromTrusted(
           id: 'profile-a',
           name: 'Account A',
           origin: 'https://app.example.com',
           createdAt: now,
           updatedAt: now,
           cookies: [
-            CookieEntry(
+            CookieEntry.fromTrusted(
               name: 'a_cookie',
               value: 'a-value',
               domain: '.example.com',
@@ -542,7 +542,7 @@ void main() {
             ),
           ],
           storage: [
-            StorageEntry(
+            StorageEntry.fromTrusted(
               key: 'a_key',
               value: 'a-secret',
               area: 'localStorage',
@@ -554,14 +554,14 @@ void main() {
 
       // Save session B with different keys.
       await store.save(
-        PortableSession(
+        PortableSession.fromTrusted(
           id: 'profile-b',
           name: 'Account B',
           origin: 'https://app.example.com',
           createdAt: now,
           updatedAt: now,
           cookies: [
-            CookieEntry(
+            CookieEntry.fromTrusted(
               name: 'b_cookie',
               value: 'b-value',
               domain: '.example.com',
@@ -571,7 +571,7 @@ void main() {
             ),
           ],
           storage: [
-            StorageEntry(
+            StorageEntry.fromTrusted(
               key: 'b_key',
               value: 'b-secret',
               area: 'localStorage',
@@ -633,14 +633,14 @@ void main() {
     test('rejects a session whose origin differs from the URL', () async {
       final now = DateTime.now().millisecondsSinceEpoch;
       await store.save(
-        PortableSession(
+        PortableSession.fromTrusted(
           id: 'alpha-session',
           name: 'Alpha',
           origin: 'https://alpha.test',
           createdAt: now,
           updatedAt: now,
           cookies: [
-            CookieEntry(
+            CookieEntry.fromTrusted(
               name: 'sid',
               value: 'alpha-token',
               domain: 'alpha.test',
@@ -650,7 +650,7 @@ void main() {
             ),
           ],
           storage: [
-            StorageEntry(
+            StorageEntry.fromTrusted(
               key: 'user',
               value: 'alpha-user',
               area: 'localStorage',

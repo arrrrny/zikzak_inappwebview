@@ -305,14 +305,14 @@ class AndroidHeadlessInAppWebView extends PlatformHeadlessInAppWebView
     _started = true;
     _init();
 
-    var initialSettings = params.initialSettings ?? InAppWebViewSettings();
+    var initialSettings = params.initialSettings ?? InAppWebViewSettings.fromTrusted();
     initialSettings = _inferInitialSettings(initialSettings);
 
     Map<String, dynamic> settingsMap = initialSettings.toJson();
 
     Map<String, dynamic> pullToRefreshSettings =
         _androidParams.pullToRefreshController?.params.settings?.toJson() ??
-        PullToRefreshSettings(enabled: false).toJson();
+        PullToRefreshSettings.fromTrusted(enabled: false).toJson();
 
     Map<String, dynamic> args = <String, dynamic>{};
     args.putIfAbsent('id', () => id);

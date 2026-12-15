@@ -62,7 +62,7 @@ void main() {
 
     MacOSHeadlessInAppWebView buildHeadless() => MacOSHeadlessInAppWebView(
       PlatformHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest(url: WebUri('https://example.com')),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com')),
       ),
     );
 

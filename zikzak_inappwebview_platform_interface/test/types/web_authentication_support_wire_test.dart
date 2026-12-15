@@ -59,13 +59,13 @@ void main() {
 
     test('settings toJson carries webAuthenticationSupport as index int', () {
       final settings = InAppWebViewSettings.fromTrusted(
-        webAuthenticationSupportWire: WebAuthenticationSupport.FOR_APP,
+        webAuthenticationSupportWire: 1,
       );
       final wire = settings.toJson();
       expect(wire['webAuthenticationSupport'], 1);
 
       final noneSettings = InAppWebViewSettings.fromTrusted(
-        webAuthenticationSupportWire: WebAuthenticationSupport.NONE,
+        webAuthenticationSupportWire: 0,
       );
       expect(noneSettings.toJson()['webAuthenticationSupport'], 0);
     });

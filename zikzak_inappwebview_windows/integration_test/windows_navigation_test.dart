@@ -32,7 +32,7 @@ void main() {
     ZikzakInAppWebViewWindows.registerWith();
     final environment = await tester.runAsync(
       () => PlatformWebViewEnvironment.static().create(
-        settings: WebViewEnvironmentSettings(
+        settings: WebViewEnvironmentSettings.fromTrusted(
           userDataFolder: Platform.environment['WEBVIEW2_USER_DATA_FOLDER']!,
         ),
       ),
@@ -64,9 +64,9 @@ void main() {
         (url) => url == '$origin/first',
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('$origin/first'),
-          headers: {'X-Native-Probe': 'headers'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('$origin/first').toString(),
+          headersWire: {'X-Native-Probe': 'headers'},
         ),
       );
       expect(
@@ -121,7 +121,7 @@ void main() {
         (url) => url == '$origin/last',
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('$origin/last')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('$origin/last').toString()),
       );
       await last.timeout(const Duration(seconds: 20));
       await lastLoaded.timeout(const Duration(seconds: 20));

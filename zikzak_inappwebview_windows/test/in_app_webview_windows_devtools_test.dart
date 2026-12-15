@@ -170,9 +170,9 @@ void main() {
         // Dart keeps the raw "https://example.com"; Chromium reports
         // "https://example.com/". The map must still match.
         await controller.loadUrl(
-          urlRequest: URLRequest(
-            url: WebUri('https://example.com'),
-            headers: const {'X-Custom': 'yes'},
+          urlRequest: URLRequest.fromTrusted(
+            urlWire: WebUri('https://example.com').toString(),
+            headersWire: const {'X-Custom': 'yes'},
           ),
         );
         expect(web.calls, contains('Fetch.enable'));
@@ -211,9 +211,9 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://example.com:443/path'),
-          headers: const {'X-Port': '443'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://example.com:443/path').toString(),
+          headersWire: const {'X-Port': '443'},
         ),
       );
 
@@ -238,9 +238,9 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://example.com/'),
-          headers: const {'authorization': 'Bearer new'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://example.com/').toString(),
+          headersWire: const {'authorization': 'Bearer new'},
         ),
       );
 
@@ -358,23 +358,23 @@ void main() {
         addTearDown(controller.dispose);
         addTearDown(web.close);
         await controller.loadUrl(
-          urlRequest: URLRequest(
-            url: WebUri('https://example.com/'),
-            headers: const {'X-One': '1'},
+          urlRequest: URLRequest.fromTrusted(
+            urlWire: WebUri('https://example.com/').toString(),
+            headersWire: const {'X-One': '1'},
           ),
         );
         web.results['Fetch.disable'] = () =>
             Future<dynamic>.error(StateError('disable failed'));
         await expectLater(
           controller.loadUrl(
-            urlRequest: URLRequest(url: WebUri('https://example.com/plain')),
+            urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/plain').toString()),
           ),
           throwsStateError,
         );
         expect(web.loadedUrls, ['https://example.com/']);
         web.results.remove('Fetch.disable');
         await controller.loadUrl(
-          urlRequest: URLRequest(url: WebUri('https://example.com/plain')),
+          urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/plain').toString()),
         );
         expect(web.calls, ['Fetch.enable', 'Fetch.disable', 'Fetch.disable']);
         expect(web.loadedUrls.last, 'https://example.com/plain');
@@ -389,9 +389,9 @@ void main() {
         addTearDown(controller.dispose);
         addTearDown(web.close);
         await controller.loadUrl(
-          urlRequest: URLRequest(
-            url: WebUri('https://example.com/'),
-            headers: const {'X-One': '1'},
+          urlRequest: URLRequest.fromTrusted(
+            urlWire: WebUri('https://example.com/').toString(),
+            headersWire: const {'X-One': '1'},
           ),
         );
         final disable = Completer<dynamic>();
@@ -406,9 +406,9 @@ void main() {
         });
         await disabling;
         final next = controller.loadUrl(
-          urlRequest: URLRequest(
-            url: WebUri('https://example.com/next'),
-            headers: const {'X-Two': '2'},
+          urlRequest: URLRequest.fromTrusted(
+            urlWire: WebUri('https://example.com/next').toString(),
+            headersWire: const {'X-Two': '2'},
           ),
         );
         expect(web.loadedUrls, ['https://example.com/']);
@@ -432,13 +432,13 @@ void main() {
         addTearDown(controller.dispose);
         addTearDown(web.close);
         await controller.loadUrl(
-          urlRequest: URLRequest(
-            url: WebUri('https://example.com/old'),
-            headers: const {'Authorization': 'Bearer old'},
+          urlRequest: URLRequest.fromTrusted(
+            urlWire: WebUri('https://example.com/old').toString(),
+            headersWire: const {'Authorization': 'Bearer old'},
           ),
         );
         await controller.loadUrl(
-          urlRequest: URLRequest(url: WebUri('https://example.com/new')),
+          urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/new').toString()),
         );
         final continued = web.nextCall('Fetch.continueRequest');
         web.emit({
@@ -460,7 +460,7 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com').toString()),
       );
 
       expect(web.calls, isNot(contains('Fetch.enable')));
@@ -474,9 +474,9 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://example.com/'),
-          headers: const {'X-One': '1'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://example.com/').toString(),
+          headersWire: const {'X-One': '1'},
         ),
       );
 
@@ -512,9 +512,9 @@ void main() {
 
         await expectLater(
           controller.loadUrl(
-            urlRequest: URLRequest(
-              url: WebUri('https://example.com/'),
-              headers: const {'X-Lost': '1'},
+            urlRequest: URLRequest.fromTrusted(
+              urlWire: WebUri('https://example.com/').toString(),
+              headersWire: const {'X-Lost': '1'},
             ),
           ),
           throwsStateError,
@@ -620,10 +620,10 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/one')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/one').toString()),
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/two')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/two').toString()),
       );
 
       // The native side refuses a duplicate registration, so a second add is a
@@ -639,7 +639,7 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/one')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/one').toString()),
       );
       final first = web.nextCall('Fetch.continueRequest');
       web.emit({
@@ -654,7 +654,7 @@ void main() {
       // Before the registration guard this threw PlatformException(method_failed)
       // and the navigation never reached loadUrl.
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/two')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/two').toString()),
       );
       expect(web.loadedUrls, <String>[
         'https://example.com/one',
@@ -695,9 +695,9 @@ void main() {
         callback: (_) {},
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://example.com/'),
-          headers: const {'X-One': '1'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://example.com/').toString(),
+          headersWire: const {'X-One': '1'},
         ),
       );
 
@@ -716,7 +716,7 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/').toString()),
       );
       final settled = web.nextCall('Fetch.continueRequest');
       web.emit({
@@ -742,7 +742,7 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/').toString()),
       );
       final settled = web.nextCall('Fetch.failRequest');
       web.emit({
@@ -772,9 +772,9 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(
-          url: WebUri('https://example.com/'),
-          headers: const {'Authorization': 'Bearer cancelled'},
+        urlRequest: URLRequest.fromTrusted(
+          urlWire: WebUri('https://example.com/').toString(),
+          headersWire: const {'Authorization': 'Bearer cancelled'},
         ),
       );
       final cancelled = web.nextCall('Fetch.failRequest').timeout(
@@ -825,7 +825,7 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/').toString()),
       );
       final settled = web.nextCall('Fetch.continueRequest');
       web.emit({
@@ -857,7 +857,7 @@ void main() {
       addTearDown(web.close);
 
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://example.com/')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://example.com/').toString()),
       );
       final settled = web.nextCall('Fetch.continueRequest');
       web.emit({
@@ -886,7 +886,7 @@ void main() {
         baseUrl: WebUri('https://a.dev/stale'),
       );
       await controller.loadUrl(
-        urlRequest: URLRequest(url: WebUri('https://a.dev/fresh')),
+        urlRequest: URLRequest.fromTrusted(urlWire: WebUri('https://a.dev/fresh').toString()),
       );
 
       final settled = web.nextCall('Fetch.continueRequest');
@@ -912,8 +912,8 @@ void main() {
       addTearDown(controller.dispose);
       addTearDown(web.close);
 
-      final script = UserScript(
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+      final script = UserScript.fromTrusted(
+        injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
         source: 'window.__marked = true;',
         forMainFrameOnly: false,
       );
@@ -935,8 +935,8 @@ void main() {
 
       await expectLater(
         controller.addUserScript(
-          userScript: UserScript(
-            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+          userScript: UserScript.fromTrusted(
+            injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END.index,
             source: 'window.__late = true;',
             forMainFrameOnly: false,
           ),
@@ -955,13 +955,13 @@ void main() {
       await expectLater(
         controller.addUserScripts(
           userScripts: [
-            UserScript(
-              injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+            UserScript.fromTrusted(
+              injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
               source: 'window.__first = true;',
               forMainFrameOnly: false,
             ),
-            UserScript(
-              injectionTime: UserScriptInjectionTime.AT_DOCUMENT_END,
+            UserScript.fromTrusted(
+              injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_END.index,
               source: 'window.__second = true;',
               forMainFrameOnly: false,
             ),
@@ -981,13 +981,13 @@ void main() {
 
       await controller.addUserScripts(
         userScripts: [
-          UserScript(
-            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+          UserScript.fromTrusted(
+            injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
             source: 'window.__a = true;',
             forMainFrameOnly: false,
           ),
-          UserScript(
-            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+          UserScript.fromTrusted(
+            injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
             source: 'window.__b = true;',
             forMainFrameOnly: false,
           ),
@@ -998,8 +998,8 @@ void main() {
       expect(web.removedScriptIds, <String>['script-0', 'script-1']);
       expect(
         await controller.removeUserScript(
-          userScript: UserScript(
-            injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+          userScript: UserScript.fromTrusted(
+            injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
             source: 'window.__a = true;',
             forMainFrameOnly: false,
           ),
@@ -1014,15 +1014,15 @@ void main() {
       addTearDown(controller.dispose);
       addTearDown(web.close);
 
-      final first = UserScript(
+      final first = UserScript.fromTrusted(
         groupName: 'capture',
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+        injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
         source: 'window.__a = true;',
         forMainFrameOnly: false,
       );
-      final second = UserScript(
+      final second = UserScript.fromTrusted(
         groupName: 'other',
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+        injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
         source: 'window.__b = true;',
         forMainFrameOnly: false,
       );
@@ -1040,8 +1040,8 @@ void main() {
       addTearDown(controller.dispose);
       addTearDown(web.close);
 
-      final script = UserScript(
-        injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+      final script = UserScript.fromTrusted(
+        injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
         source: 'window.__twice = true;',
         forMainFrameOnly: false,
       );
@@ -1060,8 +1060,8 @@ void main() {
       addTearDown(web.close);
 
       await controller.addUserScript(
-        userScript: UserScript(
-          injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+        userScript: UserScript.fromTrusted(
+          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
           source: 'window.__top = true;',
         ),
       );
@@ -1077,9 +1077,9 @@ void main() {
       addTearDown(web.close);
 
       await controller.addUserScript(
-        userScript: UserScript(
+        userScript: UserScript.fromTrusted(
           allowedOriginRules: {'https://a.dev/*'},
-          injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
           source: 'window.__scoped = true;',
           forMainFrameOnly: false,
         ),
@@ -1101,9 +1101,9 @@ void main() {
       addTearDown(web.close);
 
       await controller.addUserScript(
-        userScript: UserScript(
+        userScript: UserScript.fromTrusted(
           allowedOriginRules: {'*'},
-          injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+          injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START.index,
           source: 'window.__plain = true;',
           forMainFrameOnly: false,
         ),

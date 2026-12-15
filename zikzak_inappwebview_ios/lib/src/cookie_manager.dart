@@ -174,7 +174,7 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
     final setCookieCompleter = Completer<void>();
     final headlessWebView = IOSHeadlessInAppWebView(
       IOSHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest(url: url),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: url),
         onLoadStop: (controller, url) async {
           await controller.evaluateJavascript(
             source: 'document.cookie="$cookieValue"',
@@ -220,13 +220,13 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
 
     cookieListMap.forEach((cookieMap) {
       cookies.add(
-        Cookie(
+        Cookie.fromTrusted(
           name: cookieMap["name"],
-          value: cookieMap["value"],
+          valueWire: cookieMap["value"],
           expiresDate: cookieMap["expiresDate"],
           isSessionOnly: cookieMap["isSessionOnly"],
           domain: cookieMap["domain"],
-          sameSite: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
+          sameSiteWire: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
           isSecure: cookieMap["isSecure"],
           isHttpOnly: cookieMap["isHttpOnly"],
           path: cookieMap["path"],
@@ -258,7 +258,7 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
         documentCookies.forEach((documentCookie) {
           List<String> cookie = documentCookie.split('=');
           if (cookie.length > 1) {
-            cookies.add(Cookie(name: cookie[0], value: cookie[1]));
+            cookies.add(Cookie.fromTrusted(name: cookie[0], valueWire: cookie[1]));
           }
         });
         return cookies;
@@ -268,7 +268,7 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
     final pageLoaded = Completer<void>();
     final headlessWebView = IOSHeadlessInAppWebView(
       IOSHeadlessInAppWebViewCreationParams(
-        initialUrlRequest: URLRequest(url: url),
+        initialUrlRequest: URLRequest.fromTrusted(urlWire: url),
         onLoadStop: (controller, url) async {
           pageLoaded.complete();
         },
@@ -287,7 +287,7 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
     documentCookies.forEach((documentCookie) {
       List<String> cookie = documentCookie.split('=');
       if (cookie.length > 1) {
-        cookies.add(Cookie(name: cookie[0], value: cookie[1]));
+        cookies.add(Cookie.fromTrusted(name: cookie[0], valueWire: cookie[1]));
       }
     });
     await headlessWebView.dispose();
@@ -330,13 +330,13 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
     for (var i = 0; i < cookies.length; i++) {
       cookies[i] = cookies[i].cast<String, dynamic>();
       if (cookies[i]["name"] == name)
-        return Cookie(
+        return Cookie.fromTrusted(
           name: cookies[i]["name"],
-          value: cookies[i]["value"],
+          valueWire: cookies[i]["value"],
           expiresDate: cookies[i]["expiresDate"],
           isSessionOnly: cookies[i]["isSessionOnly"],
           domain: cookies[i]["domain"],
-          sameSite: httpCookieSameSitePolicyFromWire(cookies[i]["sameSite"]),
+          sameSiteWire: httpCookieSameSitePolicyFromWire(cookies[i]["sameSite"]),
           isSecure: cookies[i]["isSecure"],
           isHttpOnly: cookies[i]["isHttpOnly"],
           path: cookies[i]["path"],
@@ -445,13 +445,13 @@ class IOSCookieManager extends PlatformCookieManager with ChannelController {
 
     cookieListMap.forEach((cookieMap) {
       cookies.add(
-        Cookie(
+        Cookie.fromTrusted(
           name: cookieMap["name"],
-          value: cookieMap["value"],
+          valueWire: cookieMap["value"],
           expiresDate: cookieMap["expiresDate"],
           isSessionOnly: cookieMap["isSessionOnly"],
           domain: cookieMap["domain"],
-          sameSite: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
+          sameSiteWire: httpCookieSameSitePolicyFromWire(cookieMap["sameSite"]),
           isSecure: cookieMap["isSecure"],
           isHttpOnly: cookieMap["isHttpOnly"],
           path: cookieMap["path"],

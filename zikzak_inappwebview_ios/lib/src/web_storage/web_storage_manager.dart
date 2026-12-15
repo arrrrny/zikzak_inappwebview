@@ -94,9 +94,9 @@ class IOSWebStorageManager extends PlatformWebStorageManager
         }
       }
       recordList.add(
-        WebsiteDataRecord(
+        WebsiteDataRecord.fromTrusted(
           displayName: record["displayName"],
-          dataTypes: dataTypes,
+          dataTypesWire: dataTypes,
         ),
       );
     }

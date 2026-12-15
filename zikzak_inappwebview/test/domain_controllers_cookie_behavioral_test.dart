@@ -57,7 +57,7 @@ void main() {
           ..nextUrl = WebUri(_currentUrl);
         final controller = _controller(fake);
         final cookieFake = FakePlatformCookieManager()
-          ..nextCookies = [Cookie(name: 'a', value: '1')];
+          ..nextCookies = [Cookie.fromTrusted(name: 'a', valueWire: '1')];
         final cookies = _cookies(controller, cookieFake);
 
         final result = await cookies.getCookies();
@@ -110,7 +110,7 @@ void main() {
         ..nextUrl = WebUri(_currentUrl);
       final controller = _controller(fake);
       final cookieFake = FakePlatformCookieManager()
-        ..nextCookie = Cookie(name: 'sid', value: 'v');
+        ..nextCookie = Cookie.fromTrusted(name: 'sid', valueWire: 'v');
       final cookies = _cookies(controller, cookieFake);
 
       final got = await cookies.getCookie(name: 'sid');
@@ -314,8 +314,8 @@ void main() {
         final controller = _controller(fake);
         final cookieFake = FakePlatformCookieManager()
           ..nextCookies = [
-            Cookie(name: 'a', value: '1'),
-            Cookie(name: 'b', value: '2'),
+            Cookie.fromTrusted(name: 'a', valueWire: '1'),
+            Cookie.fromTrusted(name: 'b', valueWire: '2'),
           ];
         final cookies = _cookies(controller, cookieFake);
 

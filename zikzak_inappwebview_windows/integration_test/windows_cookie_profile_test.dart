@@ -26,7 +26,7 @@ void main() {
       ZikzakInAppWebViewWindows.registerWith();
       final environment = await tester.runAsync(
         () => PlatformWebViewEnvironment.static().create(
-          settings: WebViewEnvironmentSettings(
+          settings: WebViewEnvironmentSettings.fromTrusted(
             userDataFolder: Platform.environment['WEBVIEW2_USER_DATA_FOLDER']!,
           ),
         ),
@@ -66,7 +66,7 @@ void main() {
         final request = requests.stream.firstWhere(
           (request) => request.uri.path == '/',
         );
-        await controller.loadUrl(urlRequest: URLRequest(url: url));
+        await controller.loadUrl(urlRequest: URLRequest.fromTrusted(urlWire: url));
         expect(
           (await request.timeout(const Duration(seconds: 20))).headers
               .value('cookie'),

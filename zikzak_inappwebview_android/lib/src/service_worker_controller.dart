@@ -88,7 +88,7 @@ class AndroidServiceWorkerController extends PlatformServiceWorkerController
             serviceWorkerClient!.shouldInterceptRequest != null) {
           Map<String, dynamic> arguments = call.arguments
               .cast<String, dynamic>();
-          WebResourceRequest request = WebResourceRequest.fromJson(arguments);
+          WebResourceRequest request = WebResourceRequest.fromJson(arguments).getOrThrow();
 
           return (await serviceWorkerClient!.shouldInterceptRequest!(request))
               ?.toJson();

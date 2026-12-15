@@ -97,8 +97,8 @@ void main() {
         detailedErrorReporting: true,
         faxNumber: '123',
         jobDispositionWire:  PrintJobDisposition.SAVE.index,
-        horizontalPaginationWire: PrintJobPaginationMode.FIT,
-        verticalPaginationWire: PrintJobPaginationMode.AUTOMATIC,
+        horizontalPaginationWire: PrintJobPaginationMode.FIT.index,
+        verticalPaginationWire: PrintJobPaginationMode.AUTOMATIC.index,
       );
       final map = a.toJson();
       expect(map['colorMode'], 2);

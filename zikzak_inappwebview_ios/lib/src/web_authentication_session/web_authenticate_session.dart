@@ -78,7 +78,7 @@ class IOSWebAuthenticationSession extends PlatformWebAuthenticationSession
       initialSettings: initialSettings,
     );
     initialSettings =
-        session.initialSettings ?? WebAuthenticationSessionSettings();
+        session.initialSettings ?? WebAuthenticationSessionSettings.fromTrusted();
     Map<String, dynamic> args = <String, dynamic>{};
     args.putIfAbsent("id", () => session.id);
     args.putIfAbsent("url", () => session.url.toString());
@@ -101,7 +101,7 @@ class IOSWebAuthenticationSession extends PlatformWebAuthenticationSession
     );
 
     this.initialSettings =
-        initialSettings ?? WebAuthenticationSessionSettings();
+        initialSettings ?? WebAuthenticationSessionSettings.fromTrusted();
     channel = MethodChannel('wtf.zikzak/flutter_webauthenticationsession_$id');
     handler = _handleMethod;
     initMethodCallHandler();

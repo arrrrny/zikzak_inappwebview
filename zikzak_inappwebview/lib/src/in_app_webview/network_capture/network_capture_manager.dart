@@ -85,7 +85,7 @@ class NetworkCaptureManager {
     NetworkResponseCallback? onNetworkResponse,
     NetworkResponseBodyCallback? onNetworkLoadingFinished,
   }) {
-    final effectiveSettings = settings ?? InAppWebViewSettings();
+    final effectiveSettings = settings ?? InAppWebViewSettings.fromTrusted();
     final enabled =
         effectiveSettings.useNetworkCapture == true ||
         (effectiveSettings.useNetworkCapture == null &&
@@ -142,10 +142,10 @@ class NetworkCaptureManager {
               .toList(),
       'mimeTypes': _settings.networkCaptureMimeTypes ?? const <String>[],
     };
-    return UserScript(
+    return UserScript.fromTrusted(
       groupName: 'zikzakNetworkCapture',
       source: buildNetworkCaptureInterceptorJs(config),
-      injectionTime: UserScriptInjectionTime.AT_DOCUMENT_START,
+      injectionTimeWire: UserScriptInjectionTime.AT_DOCUMENT_START,
       forMainFrameOnly: false,
     );
   }

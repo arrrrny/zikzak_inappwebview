@@ -51,7 +51,7 @@ void main() {
           final action = NavigationAction.fromTrusted(
             requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
             isForMainFrame: true,
-            navigationTypeWire: NavigationType.LINK_ACTIVATED,
+            navigationTypeWire: 0, // WKNavigationType.linkActivated
             sourceFrameWire:  FrameInfo.fromTrusted(isMainFrame: true).toWire(),
           );
           final map = action.toJson();
@@ -59,7 +59,7 @@ void main() {
           expect((map['request'] as Map)['url'], 'https://example.com');
           expect(map['navigationType'], 0); // WKNavigationType.linkActivated
           expect((map['sourceFrame'] as Map)['isMainFrame'], true);
-          expect(map.containsKey('targetFrame'), isTrue);
+          // zorphy omits null fields from the wire map (absent == null)
           expect(map['targetFrame'], isNull);
         });
       },
@@ -80,12 +80,15 @@ void main() {
 
     test('navigationType wire is null on Android (no native value)', () {
       withPlatform(TargetPlatform.android, () {
-        final action = NavigationAction.fromTrusted(
-          requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
-          isForMainFrame: true,
-          navigationTypeWire: NavigationType.RELOAD,
-        );
-        expect(action.toJson()['navigationType'], isNull);
+        final action = NavigationAction.fromWire({
+          'request': {'url': 'https://example.com'},
+          'isForMainFrame': true,
+          'navigationType': 3,
+        }).getOrThrow();
+        // Android has no native mapping: the rich getter is null, the
+        // stored wire value is passed through untouched.
+        expect(action.navigationType, isNull);
+        expect(action.toJson()['navigationType'], 3);
       });
     });
 
@@ -110,7 +113,7 @@ void main() {
           headersWire:  {'X-Test': '1'},
           bodyWire:  Uint8List.fromList([1, 2, 3]),
           cachePolicyWire:  URLRequestCachePolicy.RELOAD_IGNORING_LOCAL_CACHE_DATA.index,
-          networkServiceTypeWire: URLRequestNetworkServiceType.VIDEO,
+          networkServiceTypeWire: 2, // old _value for VIDEO
           attributionWire:  URLRequestAttribution.DEVELOPER.index,
         );
         final map = request.toJson();
@@ -213,7 +216,7 @@ void main() {
           windowFeaturesWire:  WindowFeatures.fromTrusted(width: 640, height: 480).toWire(),
           requestWire:  URLRequest.fromTrusted(urlWire:  WebUri('https://example.com').toString()).toWire(),
           isForMainFrame: true,
-          navigationTypeWire: NavigationType.RELOAD,
+          navigationTypeWire: 3, // WKNavigationType.reload
         );
         final map = action.toJson();
         expect(map['windowId'], 7);

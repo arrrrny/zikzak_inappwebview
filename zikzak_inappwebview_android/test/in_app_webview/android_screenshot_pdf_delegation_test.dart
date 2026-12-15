@@ -55,7 +55,7 @@ void main() {
         () async {
       final fake = _FakeChannel();
       final controller = _newController(fake);
-      final config = PDFConfiguration();
+      final config = PDFConfiguration.fromTrusted();
 
       await controller.createPdf(pdfConfiguration: config);
 
@@ -76,13 +76,13 @@ void main() {
 
       final bytes = Uint8List.fromList([10, 20, 30]);
       fake.nextResult = bytes;
-      final result = await controller.createPdf(pdfConfiguration: PDFConfiguration());
+      final result = await controller.createPdf(pdfConfiguration: PDFConfiguration.fromTrusted());
       expect(result, equals(bytes),
           reason: 'the Uint8List the channel returns must be propagated as-is');
 
       fake.nextResult = null;
       final nullResult =
-          await controller.createPdf(pdfConfiguration: PDFConfiguration());
+          await controller.createPdf(pdfConfiguration: PDFConfiguration.fromTrusted());
       expect(nullResult, isNull,
           reason: 'a null channel result must pass through as null');
     });
@@ -92,7 +92,7 @@ void main() {
         () async {
       final fake = _FakeChannel();
       final controller = _newController(fake);
-      final config = ScreenshotConfiguration();
+      final config = ScreenshotConfiguration.fromTrusted();
 
       await controller.takeScreenshot(screenshotConfiguration: config);
 
@@ -109,13 +109,13 @@ void main() {
       final bytes = Uint8List.fromList([7, 8, 9]);
       fake.nextResult = bytes;
       final result =
-          await controller.takeScreenshot(screenshotConfiguration: ScreenshotConfiguration());
+          await controller.takeScreenshot(screenshotConfiguration: ScreenshotConfiguration.fromTrusted());
       expect(result, equals(bytes),
           reason: 'the Uint8List the channel returns must be propagated as-is');
 
       fake.nextResult = null;
       final nullResult = await controller
-          .takeScreenshot(screenshotConfiguration: ScreenshotConfiguration());
+          .takeScreenshot(screenshotConfiguration: ScreenshotConfiguration.fromTrusted());
       expect(nullResult, isNull,
           reason: 'a null channel result must pass through as null');
     });

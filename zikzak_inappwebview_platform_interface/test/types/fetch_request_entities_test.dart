@@ -45,7 +45,7 @@ void main() {
         referrerPolicyWire: 'no-referrer',
         integrity: 'sha256-x',
         keepalive: true,
-        actionWire: FetchRequestAction.ABORT,
+        actionWire: FetchRequestAction.ABORT.index,
       );
       final map = r.toJson();
       expect(map['url'], 'https://flutter.dev/api');
@@ -77,7 +77,7 @@ void main() {
       final r = FetchRequest.fromTrusted(bodyWire: null, 
         urlWire:  WebUri('https://flutter.dev').toString(),
         referrerPolicyWire: 'strict-origin',
-        actionWire: FetchRequestAction.PROCEED,
+        actionWire: FetchRequestAction.PROCEED.index,
         keepalive: true,
         headersWire:  {'a': '1'},
       );
