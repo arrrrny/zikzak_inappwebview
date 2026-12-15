@@ -362,15 +362,15 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "6.7.1"
+    version: "6.8.0"
   zikzak_inappwebview_platform_interface:
     dependency: "direct main"
     description:
       name: zikzak_inappwebview_platform_interface
-      sha256: e67c01680acc3fab7d739e016c4486bdfee297bd78c3ceb80d5f7ee7a747b6a4
+      sha256: "9b58933787551385c21370602854974b1895efd8c17dfebe5d32a8e75fb10aed"
       url: "https://pub.dev"
     source: hosted
-    version: "6.7.1"
+    version: "6.8.0"
   zorphy_annotation:
     dependency: transitive
     description:
