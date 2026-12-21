@@ -94,6 +94,19 @@ public class HeadlessInAppWebView: Disposable {
         channelDelegate?.dispose()
         channelDelegate = nil
         plugin?.headlessInAppWebViewManager?.webViews[id] = nil
+        // Issue #515: detach the view from the container before tearing the
+        // WebView down, so a disposed view cannot stay in pendingViews and be
+        // re-attached to the scene once it activates.
+        if let view = flutterWebView?.view() {
+            HeadlessWebViewContainer.shared.detach(view)
+            if disposeWebView {
+                // Backstop: teardown removes the web view from its host, so the
+                // container's subview lookup can no longer see that it was
+                // disposed. Never recorded on the `disposeAndGetFlutterWebView`
+                // hand-off (disposeWebView == false), which keeps it alive.
+                HeadlessWebViewContainer.shared.markDisposed(view)
+            }
+        }
         if disposeWebView {
             flutterWebView?.dispose(removeFromSuperview: true)
         }

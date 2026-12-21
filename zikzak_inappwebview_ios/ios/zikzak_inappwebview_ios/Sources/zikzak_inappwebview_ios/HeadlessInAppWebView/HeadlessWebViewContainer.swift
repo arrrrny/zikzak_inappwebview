@@ -26,6 +26,16 @@ public final class HeadlessWebViewContainer {
     private var pendingViews: [WeakView] = []
     private var sceneObserver: NSObjectProtocol?
 
+    /// Views whose web view was torn down while they were still queued.
+    ///
+    /// Teardown (`FlutterWebViewController.dispose(removeFromSuperview: true)`)
+    /// removes the `InAppWebView` from its host's subviews before the scene
+    /// activates, so [hostViewIsDisposed]'s subview lookup can no longer see the
+    /// disposed web view. This weak set is the backstop for exactly that state:
+    /// a future teardown path that skips the `detach` still cannot get a zombie
+    /// re-attached (issue #516 review). Held weakly, like [pendingViews].
+    private var disposedViews = NSHashTable<UIView>.weakObjects()
+
     private init() {}
 
     /// Ensures [view] is hosted by the container.
@@ -53,10 +63,20 @@ public final class HeadlessWebViewContainer {
         }
     }
 
+    /// Records that [view]'s web view was torn down, so [hostViewIsDisposed]
+    /// still recognizes it once teardown has removed the `InAppWebView` from
+    /// the view hierarchy. Called from `HeadlessInAppWebView.dispose` only when
+    /// the web view is actually disposed (never on `disposeAndGetFlutterWebView`
+    /// hand-off, which keeps it alive).
+    func markDisposed(_ view: UIView) {
+        disposedViews.add(view)
+    }
+
     /// Tears the container window down. Called when the plugin detaches.
     public func dispose() {
         removeSceneObserver()
         pendingViews.removeAll()
+        disposedViews.removeAllObjects()
         hostView?.subviews.forEach { $0.removeFromSuperview() }
         window?.isHidden = true
         window = nil
@@ -94,13 +114,32 @@ public final class HeadlessWebViewContainer {
         let views = pendingViews.compactMap { $0.view }
         pendingViews.removeAll()
         guard let host = ensureHostView(scene: nil) else {
-            pendingViews = views.map { WeakView($0) }
+            pendingViews = views.filter { !hostViewIsDisposed($0) }
+                .map { WeakView($0) }
             return
         }
         for view in views where view.superview !== host {
+            // Issue #515: a view disposed while it was still pending (before
+            // any scene existed) must never be re-attached — WebKit/ScreenTime
+            // KVO setup on an invalidated view throws
+            // NSInternalInconsistencyException on teardown.
+            if hostViewIsDisposed(view) {
+                continue
+            }
             host.addSubview(view)
         }
         removeSceneObserver()
+    }
+
+    /// True when the hosted view's web view has already been disposed.
+    ///
+    /// The subview lookup answers while the web view is still in the hierarchy;
+    /// once teardown removed it, [disposedViews] answers instead.
+    private func hostViewIsDisposed(_ view: UIView) -> Bool {
+        if let webView = view.subviews.compactMap({ $0 as? InAppWebView }).first {
+            return webView.isDisposed
+        }
+        return disposedViews.contains(view)
     }
 
     private func ensureHostView(scene: UIWindowScene?) -> UIView? {
