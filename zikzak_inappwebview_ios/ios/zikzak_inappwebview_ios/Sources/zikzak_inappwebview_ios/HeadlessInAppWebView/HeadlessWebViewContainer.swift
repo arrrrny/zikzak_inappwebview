@@ -94,13 +94,29 @@ public final class HeadlessWebViewContainer {
         let views = pendingViews.compactMap { $0.view }
         pendingViews.removeAll()
         guard let host = ensureHostView(scene: nil) else {
-            pendingViews = views.map { WeakView($0) }
+            pendingViews = views.filter { !hostViewIsDisposed($0) }
+                .map { WeakView($0) }
             return
         }
         for view in views where view.superview !== host {
+            // Issue #515: a view disposed while it was still pending (before
+            // any scene existed) must never be re-attached — WebKit/ScreenTime
+            // KVO setup on an invalidated view throws
+            // NSInternalInconsistencyException on teardown.
+            if hostViewIsDisposed(view) {
+                continue
+            }
             host.addSubview(view)
         }
         removeSceneObserver()
+    }
+
+    /// True when the hosted view's web view has already been disposed.
+    private func hostViewIsDisposed(_ view: UIView) -> Bool {
+        guard let webView = view.subviews.first(where: { $0 is InAppWebView })
+            as? InAppWebView
+        else { return false }
+        return webView.isDisposed
     }
 
     private func ensureHostView(scene: UIWindowScene?) -> UIView? {

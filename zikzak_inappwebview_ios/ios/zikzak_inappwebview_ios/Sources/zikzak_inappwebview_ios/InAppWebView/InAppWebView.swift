@@ -105,7 +105,9 @@ public class InAppWebView: WKWebView, UIScrollViewDelegate, WKUIDelegate,
     var inFullscreen = false
     weak var fullscreenWindow: UIWindow? // Track the window that entered fullscreen
     var preventGestureDelay = false
-    private var isDisposed = false
+    /// Readable disposed state so host containers can skip an invalidated
+    /// web view instead of re-attaching it (issue #515).
+    var isDisposed = false
     /// KVO keypaths THIS instance has registered (via [observe] in
     /// `prepare`). `dispose` removes only registered ones: a teardown that
     /// skips `prepare` (a platform view disposed before its channel ever
