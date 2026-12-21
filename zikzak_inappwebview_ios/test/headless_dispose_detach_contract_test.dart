@@ -92,17 +92,59 @@ void main() {
             '#515 R2: attachPendingViews must check the disposed state '
             'before re-attaching',
       );
+      // Slice the attach loop out of attachPendingViews first: the no-host
+      // fallback filter also calls hostViewIsDisposed, and it precedes
+      // host.addSubview no matter where the loop check sits, so asserting over
+      // the whole function stays green even if the loop re-attaches before
+      // checking (issue #516 review).
+      final loopStart = attach.indexOf('for view in views');
+      expect(loopStart, isNot(lessThan(0)), reason: 'attach loop not found');
+      final loop = attach.substring(loopStart);
       expect(
-        attach.indexOf(disposedCheck.firstMatch(attach)!.group(0)!),
-        lessThan(attach.indexOf('host.addSubview(view)')),
+        loop.indexOf(disposedCheck.firstMatch(loop)!.group(0)!),
+        lessThan(loop.indexOf('host.addSubview(view)')),
         reason:
             '#515 R2: a disposed web view must be skipped before the '
             'pending view is re-attached to the host',
       );
       expect(
-        attach,
+        loop,
         contains('continue'),
         reason: '#515 R2: the disposed branch skips the attach',
+      );
+    });
+
+    test('a view torn down before the scene activates stays disposed', () {
+      final sources = swiftSources();
+      final containerPath = sources.keys.firstWhere(
+        (p) => p.endsWith('HeadlessWebViewContainer.swift'),
+      );
+      final container = sources[containerPath]!;
+      final helper = sliceFunction(
+        container,
+        'private func hostViewIsDisposed(',
+      );
+      expect(
+        helper,
+        contains('disposedViews.contains(view)'),
+        reason:
+            '#515 R2: teardown removes the web view from its host, so the '
+            'subview lookup is empty and the weak disposed set must answer',
+      );
+
+      final headlessPath = sources.keys.firstWhere(
+        (p) => p.endsWith('HeadlessInAppWebView/HeadlessInAppWebView.swift'),
+      );
+      final dispose = sliceFunction(
+        sources[headlessPath]!,
+        'public func dispose(disposeWebView: Bool)',
+      );
+      expect(
+        dispose,
+        contains('markDisposed('),
+        reason:
+            '#515 R2: disposal must record the view so the container still '
+            'recognizes it after teardown',
       );
     });
 
