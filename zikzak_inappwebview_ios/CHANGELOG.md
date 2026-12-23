@@ -1,3 +1,9 @@
+## 6.8.1 - 2026-12-23
+
+
+### Bug Fixes
+
+- [iOS] Disposing a headless web view while it is still waiting for a scene no longer lets it be re-attached afterwards (#515, #516): `HeadlessInAppWebView.dispose` detaches the view from `HeadlessWebViewContainer` before teardown, the container now skips any queued view whose web view is already disposed when the scene activates, and a weak `disposedViews` backstop recognizes a view whose web view teardown already removed it from the hierarchy. Re-attaching an invalidated `WKWebView` threw `NSInternalInconsistencyException` from its WebKit/ScreenTime KVO teardown.
 ## 6.8.0 - 2026-12-15
 
 
