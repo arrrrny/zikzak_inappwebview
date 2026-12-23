@@ -1,3 +1,7 @@
+## 6.8.1
+
+- Version-aligned with the 6.8.1 lockstep release of the `zikzak_inappwebview` monorepo. No code changes.
+
 ## 6.8.0
 
 - Version-aligned with the 6.8.0 lockstep release of the `zikzak_inappwebview` monorepo. No code changes.
