@@ -159,6 +159,23 @@ public class InAppWebViewClient extends WebViewClient {
 
         // Validate URL for security (prevent javascript: scheme attacks)
         String url = request.getUrl().toString();
+        if (urlValidator.isCustomScheme(url)) {
+            if (webView.customSettings.useShouldOverrideUrlLoading) {
+                onShouldOverrideUrlLoading(
+                    webView,
+                    url,
+                    request.getMethod(),
+                    request.getRequestHeaders(),
+                    request.isForMainFrame(),
+                    request.hasGesture(),
+                    false
+                );
+            } else if (request.isForMainFrame()) {
+                reportUnhandledCustomScheme(webView, url);
+            }
+            return true;
+        }
+
         URLValidationManager.ValidationResult validationResult = urlValidator.validateURL(url);
         if (!validationResult.allowed) {
             Log.w(LOG_TAG, "Blocked navigation to unsafe URL: " + url +
@@ -235,6 +252,23 @@ public class InAppWebViewClient extends WebViewClient {
     public boolean shouldOverrideUrlLoading(WebView webView, String url) {
         InAppWebView inAppWebView = (InAppWebView) webView;
 
+        if (urlValidator.isCustomScheme(url)) {
+            if (inAppWebView.customSettings.useShouldOverrideUrlLoading) {
+                onShouldOverrideUrlLoading(
+                    inAppWebView,
+                    url,
+                    "GET",
+                    null,
+                    true,
+                    false,
+                    false
+                );
+            } else {
+                reportUnhandledCustomScheme(inAppWebView, url);
+            }
+            return true;
+        }
+
         // Validate URL for security (prevent javascript: scheme attacks)
         URLValidationManager.ValidationResult validationResult = urlValidator.validateURL(url);
         if (!validationResult.allowed) {
@@ -281,6 +315,25 @@ public class InAppWebViewClient extends WebViewClient {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Tells the host app about a blocked app-specific scheme navigation, with
+     * the same events as a load the WebView cannot handle.
+     */
+    private void reportUnhandledCustomScheme(InAppWebView webView, String url) {
+        if (webView.channelDelegate == null) {
+            return;
+        }
+
+        webView.channelDelegate.onLoadStart(url);
+        webView.channelDelegate.onReceivedError(
+            new WebResourceRequestExt(url, null, false, false, true, "GET"),
+            new WebResourceErrorExt(
+                WebViewClient.ERROR_UNSUPPORTED_SCHEME,
+                "net::ERR_UNKNOWN_URL_SCHEME"
+            )
+        );
     }
 
     private void allowShouldOverrideUrlLoading(
@@ -342,12 +395,17 @@ public class InAppWebViewClient extends WebViewClient {
                 public void defaultBehaviour(
                     @Nullable NavigationActionPolicy result
                 ) {
-                    allowShouldOverrideUrlLoading(
-                        webView,
-                        url,
-                        headers,
-                        isForMainFrame
-                    );
+                    // No host policy: an app-specific scheme stays blocked
+                    if (!urlValidator.isCustomScheme(url)) {
+                        allowShouldOverrideUrlLoading(
+                            webView,
+                            url,
+                            headers,
+                            isForMainFrame
+                        );
+                    } else if (isForMainFrame) {
+                        reportUnhandledCustomScheme(webView, url);
+                    }
                 }
 
                 @Override

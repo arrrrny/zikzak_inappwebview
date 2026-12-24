@@ -2715,6 +2715,11 @@ public class InAppWebView: WKWebView, UIScrollViewDelegate, WKUIDelegate,
                 // through so the host can inspect them, so a navigation that no
                 // host policy handled is still cancelled.
                 decisionHandler(preDelegateDecision == .allow ? .allow : .cancel)
+                if preDelegateDecision == .deferToHost,
+                    navigationAction.targetFrame?.isMainFrame ?? true
+                {
+                    self.reportUnhandledCustomScheme(navigationAction.request)
+                }
             }
         }
         callback.error = { [weak callback] (code: String, message: String?, details: Any?) in
@@ -2738,6 +2743,17 @@ public class InAppWebView: WKWebView, UIScrollViewDelegate, WKUIDelegate,
         } else {
             runCallback()
         }
+    }
+
+    /// Tells the host app about a blocked app-specific scheme navigation, with
+    /// the same events as a load the web view cannot handle.
+    private func reportUnhandledCustomScheme(_ request: URLRequest) {
+        channelDelegate?.onLoadStart(url: request.url?.absoluteString)
+        channelDelegate?.onReceivedError(
+            request: WebResourceRequest.init(fromURLRequest: request),
+            error: WebResourceError(
+                type: URLError.unsupportedURL.rawValue,
+                errorDescription: "unsupported URL"))
     }
 
     public func webView(
