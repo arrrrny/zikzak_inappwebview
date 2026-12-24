@@ -139,6 +139,25 @@ public class URLValidationManager {
     }
 
     /**
+     * Whether the URL uses an app-specific scheme (deep link, OAuth callback),
+     * neither known safe nor explicitly blocked. The WebView must not load it,
+     * but the host app has to be told about the navigation.
+     */
+    public boolean isCustomScheme(@NonNull String url) {
+        if (customValidator != null && !customValidator.apply(url).allowed) {
+            return false;
+        }
+
+        String scheme = Uri.parse(url).getScheme();
+        if (scheme == null || scheme.isEmpty()) {
+            return false;
+        }
+
+        scheme = scheme.toLowerCase();
+        return !safeSchemes.contains(scheme) && !blockedSchemes.contains(scheme);
+    }
+
+    /**
      * Perform scheme-specific validation
      * @param url Original URL string
      * @param uri Parsed URI

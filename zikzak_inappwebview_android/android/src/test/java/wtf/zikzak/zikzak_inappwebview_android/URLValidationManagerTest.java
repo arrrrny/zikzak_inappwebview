@@ -1,0 +1,33 @@
+package wtf.zikzak.zikzak_inappwebview_android;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+
+import wtf.zikzak.zikzak_inappwebview_android.security.URLValidationManager;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = {24, 34})
+public class URLValidationManagerTest {
+  private final URLValidationManager validator = new URLValidationManager();
+
+  @Test
+  public void appSpecificSchemesAreCustomButStillNotSafeToLoad() {
+    String url = "myapp://auth/callback?code=abc";
+
+    assertTrue(validator.isCustomScheme(url));
+    assertFalse(validator.validateURL(url).allowed);
+  }
+
+  @Test
+  public void safeBlockedAndSchemelessUrlsAreNotCustom() {
+    assertFalse(validator.isCustomScheme("https://example.com"));
+    assertFalse(validator.isCustomScheme("about:blank"));
+    assertFalse(validator.isCustomScheme("JavaScript:alert(1)"));
+    assertFalse(validator.isCustomScheme("/relative/path"));
+  }
+}
