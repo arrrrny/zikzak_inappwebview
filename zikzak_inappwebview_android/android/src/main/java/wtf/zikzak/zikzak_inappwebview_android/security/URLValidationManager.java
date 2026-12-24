@@ -144,7 +144,12 @@ public class URLValidationManager {
      * but the host app has to be told about the navigation.
      */
     public boolean isCustomScheme(@NonNull String url) {
-        if (customValidator != null && !customValidator.apply(url).allowed) {
+        if (customValidator != null) {
+            // A host-installed custom validator owns scheme classification: a
+            // custom scheme it allows must not be re-reported as an unhandled
+            // custom scheme (that would fire ERR_UNKNOWN_URL_SCHEME despite the
+            // allow), and one it disallows is blocked by validateURL. Defer
+            // both decisions to validateURL instead of classifying here.
             return false;
         }
 

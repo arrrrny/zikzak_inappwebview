@@ -30,4 +30,19 @@ public class URLValidationManagerTest {
     assertFalse(validator.isCustomScheme("JavaScript:alert(1)"));
     assertFalse(validator.isCustomScheme("/relative/path"));
   }
+
+  @Test
+  public void customValidatorAllowingACustomSchemeIsNotReportedAsUnhandled() {
+    // A host-installed validator that allows a custom scheme must not be
+    // re-reported as an unhandled custom scheme (ERR_UNKNOWN_URL_SCHEME).
+    validator.setCustomValidator(url -> new URLValidationManager.ValidationResult(true, null));
+    assertFalse(validator.isCustomScheme("myapp://auth/callback?code=abc"));
+  }
+
+  @Test
+  public void customValidatorDisallowingACustomSchemeStillBlocksIt() {
+    validator.setCustomValidator(url -> new URLValidationManager.ValidationResult(false, "blocked"));
+    assertFalse(validator.isCustomScheme("myapp://auth/callback?code=abc"));
+    assertFalse(validator.validateURL("myapp://auth/callback?code=abc").allowed);
+  }
 }
