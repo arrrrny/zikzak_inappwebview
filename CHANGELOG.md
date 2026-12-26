@@ -1,3 +1,9 @@
+## 6.8.2 - 2026-12-26
+
+### Bug Fixes
+
+- [Android/iOS] Blocked custom-scheme navigations (deep links, OAuth callbacks) now reach the host app: when no host policy handles the URL the plugin fires `onLoadStart` followed by `onReceivedError` for the main frame, and Android additionally consults `shouldOverrideUrlLoading` for these URLs, matching iOS (#519).
+
 ## 6.8.1 - 2026-12-23
 
 ### Bug Fixes

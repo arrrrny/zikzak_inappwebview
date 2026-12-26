@@ -219,6 +219,25 @@ publish_package() {
     return 0
 }
 
+# Release gate (fleet HARD RULE): prove the release commit on a pristine clone
+# BEFORE any upload or tag push; any failure aborts the release.
+run_release_gate() {
+    local gate_dir release_sha
+    gate_dir=$(mktemp -d /tmp/release-gate.XXXXXX) || return 1
+    release_sha=$(git -C "$PROJECT_DIR" rev-parse HEAD)
+    echo -e "${BLUE}=== Release gate: pristine clone of release commit ($release_sha) ===${NC}"
+    if ! git clone --quiet "$PROJECT_DIR" "$gate_dir/repo"; then
+        echo -e "${RED}gate: could not clone $PROJECT_DIR${NC}"; rm -rf "$gate_dir"; return 1
+    fi
+    git -C "$gate_dir/repo" checkout --quiet "$release_sha" || { rm -rf "$gate_dir"; return 1; }
+    if ! bash "$gate_dir/repo/scripts/release_gate.sh" "$gate_dir/repo"; then
+        echo -e "${RED}RELEASE GATE FAILED — aborting before any upload or tag push.${NC}"
+        rm -rf "$gate_dir"; return 1
+    fi
+    rm -rf "$gate_dir"
+    return 0
+}
+
 # Main script execution
 echo -e "${BLUE}Starting publication process in the correct order${NC}"
 echo -e "${YELLOW}Packages will be published in this order:${NC}"
@@ -226,6 +245,9 @@ for package in "${PACKAGES[@]}"; do
     echo -e "- $package"
 done
 echo
+
+# Prove the release commit on a pristine clone before any upload or tag push.
+run_release_gate
 
 # Non-interactive mode: proceed with publishing all packages
 

@@ -1,3 +1,9 @@
+## 6.8.2 - 2026-12-26
+
+
+### Bug Fixes
+
+- [Android/iOS] Blocked custom-scheme navigations (deep links, OAuth callbacks) no longer vanish without an event: when no host policy handles the URL the plugin now fires `onLoadStart` followed by `onReceivedError` for the main frame so the host app learns the navigation was blocked, and Android additionally consults `shouldOverrideUrlLoading` for these URLs, matching iOS (#519).
 ## 6.8.1 - 2026-12-23
 
 

@@ -4,11 +4,10 @@ set -e
 # Publish the zikzak_webview_windows fork — the native WebView2 implementation
 # that zikzak_inappwebview_windows compiles against.
 #
-# It is deliberately NOT part of the lockstep 6.x publish (scripts/publish.sh
-# only walks the 8 platform packages): this package mirrors upstream
-# webview_windows' version line and carries its own delta, so its version is
-# 0.5.0 while everything else is 6.x. It must be on pub.dev BEFORE
-# scripts/publish.sh runs, or zikzak_inappwebview_windows cannot resolve it.
+# It IS part of the lockstep release (PUBLISH.md HARD RULE): it carries the
+# same X.Y.Z as every other published package. It must be on pub.dev BEFORE
+# scripts/publish.sh reaches zikzak_inappwebview_windows (which depends on it
+# with a matching ^X.Y.Z constraint), so publish it first.
 
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
