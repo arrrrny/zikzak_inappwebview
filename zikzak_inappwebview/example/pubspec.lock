@@ -791,70 +791,71 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_inappwebview_android:
     dependency: transitive
     description:
       name: zikzak_inappwebview_android
-      sha256: baab15238ff15c4dbdb7c8f63501247c502abffb2d50f3a9da9083dd96e73812
+      sha256: "6004fc5646c1c9771aa05405c8c7aceab291988a267012382f75fe9efd237713"
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_inappwebview_ios:
     dependency: transitive
     description:
       name: zikzak_inappwebview_ios
-      sha256: e4d7e99a38865521c9cdbfca1c50e24d1641bd3e2e9579ef9bd9f503d7883fc1
+      sha256: f4107c9d1e68687ba5eadc3d59e7d1f9e42e51e68179eeb8de280b53a0af4121
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_inappwebview_linux:
     dependency: transitive
     description:
       name: zikzak_inappwebview_linux
-      sha256: "5cdf81ace484667ac16744a1009a39dabc2d2e7ad9387724eaaf8e4b6ae750e2"
+      sha256: "7581a11bc17143cb6e93d592e8706d6a41f3197f3bc2794645dba4409124f5b5"
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_inappwebview_macos:
     dependency: transitive
     description:
       name: zikzak_inappwebview_macos
-      sha256: "8cd10c5bd9411c6e91d57dde3c6fa43f8044ea13ca22f550d67637f7eb6847ec"
+      sha256: "357273257ef67c265f08303ac199e6ab08d339dab9943664b845406fb0ef8fb1"
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_inappwebview_platform_interface:
     dependency: "direct main"
     description:
-      path: "../../zikzak_inappwebview_platform_interface"
-      relative: true
-    source: path
-    version: "6.8.1"
+      name: zikzak_inappwebview_platform_interface
+      sha256: "72dd3e09e193c067ff4ae867222623e9cc3d8568928d3584c12eedc3c0bc02b1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.8.2"
   zikzak_inappwebview_web:
     dependency: "direct main"
     description:
       name: zikzak_inappwebview_web
-      sha256: "9e459a68e89bf2129ce3705265abb3463ed35afcef2eba9dfbb775ef82d15086"
+      sha256: "1931d05595bd2fa7ab481a4007ddf12b8aae1b7068289bbe129ace1da4ee4798"
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_inappwebview_windows:
     dependency: transitive
     description:
       name: zikzak_inappwebview_windows
-      sha256: "1f78174908e96cb5dc3b48d862e245cb7c3fbd9220ba646b6e69c0411c747e53"
+      sha256: "0204633be18438d692df7997d1b7a111088d54e2122a2aac34c2144df99a46a6"
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zikzak_webview_windows:
     dependency: transitive
     description:
       name: zikzak_webview_windows
-      sha256: "69ca56a9c3fe9cd8158295d3ea491abf2d86a430bb3d773e51d45d72bdf4b29d"
+      sha256: "8edb97754d77293abee9d8f2f4aa59c1de00a7baf695f29722e57a9053b26c9f"
       url: "https://pub.dev"
     source: hosted
-    version: "6.8.1"
+    version: "6.8.2"
   zorphy:
     dependency: transitive
     description:
