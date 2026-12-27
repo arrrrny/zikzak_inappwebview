@@ -1,1 +1,0 @@
-../../../.specify/extensions/bug/.specify-dev/agent-commands/claude/speckit-bug-fix/SKILL.md

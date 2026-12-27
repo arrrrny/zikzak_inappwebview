@@ -1,1 +1,0 @@
-../../../.specify/extensions/chore/.specify-dev/agent-commands/claude/speckit-chore-implement/SKILL.md

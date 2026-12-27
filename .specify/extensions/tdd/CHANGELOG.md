@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.0.2] (2026-12-27)
+
+### Features
+
+* **verify:** run `zfa tdd verify` deterministically on Dart/Flutter repos when `zfa` is available (fail closed unless waived via `.zfa/tdd-waiver.txt`). `setup`, `plan`, `run`, and `templates/*` remain pure upstream `d0whc3r/spec-kit-tdd` v2.0.1.
+
+## [2.0.1](https://github.com/d0whc3r/spec-kit-tdd/compare/v2.0.0...v2.0.1) (2026-10-24)
+
+
+### Bug Fixes
+
+* **plan:** reuse an open behavior for a converge task and document converge ([546dcf5](https://github.com/d0whc3r/spec-kit-tdd/commit/546dcf5bde964cd9de918870717faab8a91bd0b6)), closes [#15](https://github.com/d0whc3r/spec-kit-tdd/issues/15)
+
+# [2.0.0](https://github.com/d0whc3r/spec-kit-tdd/compare/v1.1.2...v2.0.0) (2026-10-24)
+
+
+### Features
+
+* require Spec Kit 0.12.17, add an after_converge hook and per-agent command names ([e0fc5ae](https://github.com/d0whc3r/spec-kit-tdd/commit/e0fc5ae35c7edbc4b2b710d773ebf720fb697b88))
+
+
+### BREAKING CHANGES
+
+* the extension now requires Spec Kit 0.12.17 or later.
+
 ## [1.1.2](https://github.com/d0whc3r/spec-kit-tdd/compare/v1.1.1...v1.1.2) (2026-08-03)
 
 

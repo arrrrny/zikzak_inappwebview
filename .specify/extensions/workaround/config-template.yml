@@ -1,0 +1,24 @@
+# Workaround Tracking & Revert Extension Configuration
+# Copied to .specify/extensions/workaround/workaround-config.yml on install
+
+# Git-tracked root directory for workaround records (never gitignored).
+workarounds_dir: ".workarounds"
+
+# Branch prefix used by `speckit.workaround.revert --branch` / `--worktree`.
+# The revert branch is named `<branch_prefix>/<slug>` (e.g. `workaround/zorphy-enum-codec`).
+branch_prefix: "workaround"
+
+# Default Git host used when inspecting issues and creating PRs.
+default_host: github
+
+# Drive workaround revert & proper implementation through the TDD extension's
+# red-green-refactor loop (`tdd.setup` -> `tdd.plan` -> `tdd.run` -> `implement`
+# -> `tdd.verify`). Requires the `tdd` extension to be installed.
+tdd_enabled: true
+
+# Enforce inline `WORKAROUND(<slug>): <issue-url> — .workarounds/<slug>/workaround.md`
+# comments at every code site touched by a workaround.
+require_inline_marker: true
+
+# Require an opened GitHub issue URL when recording a workaround.
+require_issue_url: true

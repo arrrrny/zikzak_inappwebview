@@ -3,8 +3,9 @@ name: speckit-bug-assess
 description: Assess a bug report (pasted text or URL) against the codebase and produce an assessment with possible remediation
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: bug:commands/speckit.bug.assess.md
+  version: 1.1.0
 ---
 
 # Assess Bug

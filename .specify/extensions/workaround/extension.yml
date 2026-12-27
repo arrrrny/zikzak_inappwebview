@@ -1,0 +1,64 @@
+schema_version: "1.0"
+
+extension:
+  id: workaround
+  name: "Workaround Tracking & Revert Workflow"
+  version: "1.0.0"
+  description: "Rigidly track misfire workarounds in git-tracked .workarounds/<slug>/workaround.md (why, what, issue link, proper implementation plan, exit criteria), surface workarounds ready to revert, and drive their removal + proper implementation through the TDD red-green-refactor loop."
+  author: arrrrny
+  repository: https://github.com/arrrrny/speckit-extensions
+  homepage: https://github.com/arrrrny/speckit-extensions/tree/master/workaround
+  license: MIT
+  category: workflow
+  effect: read-write
+
+requires:
+  speckit_version: ">=0.12.17"
+  tools:
+    - name: gh
+      required: false
+  commands:
+    - speckit.tdd.setup
+    - speckit.tdd.plan
+    - speckit.tdd.run
+    - speckit.tdd.verify
+
+provides:
+  commands:
+    - name: speckit.workaround.record
+      file: commands/speckit.workaround.record.md
+      description: "Rigidly record an applied workaround in .workarounds/<slug>/workaround.md with why, what, files/markers, opened GitHub issue link, proper implementation plan, and exit criteria"
+    - name: speckit.workaround.list
+      file: commands/speckit.workaround.list.md
+      description: "List tracked workarounds under .workarounds/, check upstream issue state to surface READY TO REVERT items, and audit code for untracked or stale WORKAROUND(...) markers"
+    - name: speckit.workaround.assess
+      file: commands/speckit.workaround.assess.md
+      description: "Assess whether a tracked workaround is ready to be removed and replaced with proper implementation, writing .workarounds/<slug>/assessment.md"
+    - name: speckit.workaround.revert
+      file: commands/speckit.workaround.revert.md
+      description: "Remove a tracked workaround and land the proper implementation (TDD-driven when tdd_enabled is true), optionally on an isolated workaround/<slug> branch"
+    - name: speckit.workaround.verify
+      file: commands/speckit.workaround.verify.md
+      description: "Cold-context verification that zero WORKAROUND(<slug>) markers remain, every exit criterion is met, and (in TDD mode) speckit.tdd.verify passes"
+    - name: speckit.workaround.pr
+      file: commands/speckit.workaround.pr.md
+      description: "Open a pull request for a reverted workaround, linking the same-repo or cross-repo tracking issue"
+
+  config:
+    - name: "workaround-config.yml"
+      template: "config-template.yml"
+      description: "Workaround tracking and revert workflow configuration"
+      required: false
+
+  templates:
+    - name: "workaround-template"
+      file: "templates/workaround-template.md"
+      description: "Canonical schema for .workarounds/<slug>/workaround.md"
+
+tags:
+  - "workaround"
+  - "misfire"
+  - "tech-debt"
+  - "revert"
+  - "workflow"
+  - "tdd"

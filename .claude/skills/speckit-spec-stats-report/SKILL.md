@@ -1,1 +1,0 @@
-../../../.specify/extensions/spec-stats/.specify-dev/agent-commands/claude/speckit-spec-stats-report/SKILL.md

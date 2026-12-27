@@ -3,8 +3,9 @@ name: speckit-tdd-verify
 description: 'Audit the feature''s TDD discipline and test strength from cold context: test-first evidence in git history, red-phase evidence, test-smell rubric, mutation testing on the changed files, and acceptance-criteria coverage, then write specs/<feature>/tdd/verification.md with a verdict and remediation tasks'
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: d0whc3r
   source: tdd:commands/speckit.tdd.verify.md
+  version: 2.0.2
 ---
 
 # TDD Verify
@@ -98,6 +99,21 @@ compared to the standard that produced it.
 
 ### Phase 0: Preflight
 
+- **Deterministic gate (`zfa tdd verify` — Dart/Flutter repos)**: if `pubspec.yaml`
+  exists at the repository root AND either `.specify/extensions/tdd/scripts/tdd_verify_ci.sh` exists or
+  `zfa` is on `PATH`, run the deterministic test-first evidence auditor:
+  - When the `branch` modifier is given:
+    `zfa tdd verify --branch` (forward `--no-tasks` if given; pass `--base` when
+    specified by the user).
+  - Otherwise: check `zfa tdd verify --help` — if the installed CLI accepts a
+    feature directory argument, run `zfa tdd verify "$FEATURE_DIR"` (forwarding
+    `--no-tasks` if given); otherwise run `zfa tdd verify --branch` (matching the
+    fleet CI gate `.specify/extensions/tdd/scripts/tdd_verify_ci.sh`).
+  - Record the exact command, exit code, and stdout/stderr verbatim for the
+    `## Deterministic Gate (zfa tdd verify)` section of `verification.md`.
+  - If `pubspec.yaml` is absent or `zfa` is not installed, record
+    `zfa tdd verify: not applicable` and proceed with the pure upstream LLM-guided
+    audit below.
 - Read `.specify/memory/tdd-profile.md` for the suite, coverage, and mutation
   commands and the test layout. Read its conventions section, the exemplar
   recorded for each test kind, and the paths under `helpers` as well: four items
@@ -110,7 +126,11 @@ compared to the standard that produced it.
   from its JSON. It is an absolute path and it is **not** always under `specs/`,
   so build every path below from `FEATURE_DIR` rather than from a `specs/<feature>`
   guess. spec-kit resolves the feature from `SPECIFY_FEATURE_DIRECTORY`, then
-  `.specify/feature.json`, and errors when neither is set. If the script is absent
+  `.specify/feature.json`, and errors when neither is set. If the input names a
+  feature directory (usually `specs/<name>`), resolve it against the repo root, use
+  it as `FEATURE_DIR`, and skip the script. Do not set `SPECIFY_FEATURE_DIRECTORY`
+  for this: spec-kit writes that variable into `.specify/feature.json`, which
+  changes the active feature for every later command. If the script is absent
   or errors, ask which feature to audit. Never infer the feature from the branch
   name or from file timestamps: auditing the wrong feature produces a confident
   verdict about work nobody asked about.
@@ -159,7 +179,7 @@ Then check `tasks.md` against the test list, because the checkboxes are what the
 rest of the lifecycle trusts. A task ticked `[X]` whose behavior id is not `DONE`
 on the list is a completion claim with no evidence behind it, and a `HIGH` finding.
 A behavioral task still unticked with its behavior `DONE` is the milder inverse:
-report it, since `/speckit.implement` would write that behavior a second time.
+report it, since `/skill:speckit-implement` would write that behavior a second time.
 
 ### Phase 3: The smell pass
 
@@ -230,8 +250,14 @@ Build the mapping from `spec.md` to tests, per the rubric's "Traceability" secti
 Assign one verdict from the rubric's table: `PASS`, `PASS_WITH_GAPS`, `FAIL`, or
 `BLOCKED`. State the single most decisive reason on the same line as the verdict.
 
+Fail closed on the deterministic gate: if `zfa tdd verify` ran in Phase 0 and
+exited non-zero without a recorded waiver (`.zfa/tdd-waiver.txt` or an explicit
+`test-after waiver:` line), the overall verdict MUST be `FAIL`.
+
 Write `FEATURE_DIR/tdd/verification.md` in the rubric's report format:
-frontmatter with the countable facts, the verdict paragraph, the test-first evidence
+frontmatter with the countable facts, the verdict paragraph, a
+`## Deterministic Gate (zfa tdd verify)` section (verbatim output + exit code,
+or `not applicable`), the test-first evidence
 table, findings ordered by severity with evidence, mutation results with judgments,
 the traceability table, and an explicit "What was not audited" section. Overwrite
 the previous report; git history keeps the old ones.

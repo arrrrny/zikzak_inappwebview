@@ -3,8 +3,9 @@ name: speckit-chore-implement
 description: Implement the scoped chore (the actual maintenance work) and record what changed
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: chore:commands/speckit.chore.implement.md
+  version: 1.0.0
 ---
 
 # Implement Chore
