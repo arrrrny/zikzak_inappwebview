@@ -3,8 +3,9 @@ name: speckit-bug-fix
 description: Apply the remediation from a bug assessment and record what was changed
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: bug:commands/speckit.bug.fix.md
+  version: 1.1.0
 ---
 
 # Fix Bug

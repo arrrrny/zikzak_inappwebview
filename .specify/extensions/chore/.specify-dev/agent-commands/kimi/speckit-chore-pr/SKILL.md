@@ -3,8 +3,9 @@ name: speckit-chore-pr
 description: Open a pull request for the implemented chore, linking the tracked issue
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: chore:commands/speckit.chore.pr.md
+  version: 1.0.0
 ---
 
 # Open Chore Pull Request

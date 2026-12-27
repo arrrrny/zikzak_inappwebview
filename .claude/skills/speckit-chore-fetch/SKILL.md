@@ -1,1 +1,0 @@
-../../../.specify/extensions/chore/.specify-dev/agent-commands/claude/speckit-chore-fetch/SKILL.md

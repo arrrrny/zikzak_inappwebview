@@ -1,1 +1,0 @@
-../../../.specify/extensions/bug/.specify-dev/agent-commands/zed/speckit-bug-fetch/SKILL.md

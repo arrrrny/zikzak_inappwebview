@@ -3,8 +3,9 @@ name: speckit-bug-issue
 description: File a GitHub issue from a bug assessment (the 'report' phase) and record the issue link
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: bug:commands/speckit.bug.issue.md
+  version: 1.1.0
 ---
 
 # Report Bug (Create Issue)

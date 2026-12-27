@@ -3,8 +3,9 @@ name: speckit-chore-assess
 description: Scope a maintenance chore against the codebase and the project constitution, and write an assessment
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: chore:commands/speckit.chore.assess.md
+  version: 1.0.0
 ---
 
 # Assess Chore

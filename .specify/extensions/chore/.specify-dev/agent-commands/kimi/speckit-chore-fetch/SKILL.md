@@ -3,8 +3,9 @@ name: speckit-chore-fetch
 description: Load an existing GitHub issue into the chore workflow and seed a triage draft
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: chore:commands/speckit.chore.fetch.md
+  version: 1.0.0
 ---
 
 # Fetch Chore (Load Existing Issue)

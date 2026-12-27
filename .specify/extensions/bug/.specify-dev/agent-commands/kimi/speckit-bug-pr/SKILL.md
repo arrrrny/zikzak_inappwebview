@@ -3,8 +3,9 @@ name: speckit-bug-pr
 description: Open a pull request for the applied bug fix, linking the tracked issue
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: bug:commands/speckit.bug.pr.md
+  version: 1.1.0
 ---
 
 # Open Fix Pull Request

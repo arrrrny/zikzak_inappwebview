@@ -1,1 +1,0 @@
-../../../.specify/extensions/spec-stats/.specify-dev/agent-commands/zed/speckit-spec-stats-open/SKILL.md

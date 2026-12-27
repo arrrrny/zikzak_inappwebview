@@ -3,8 +3,9 @@ name: speckit-chore-issue
 description: File a GitHub issue from a chore assessment (the 'report' phase) and record the issue link
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: chore:commands/speckit.chore.issue.md
+  version: 1.0.0
 ---
 
 # Report Chore (Create Issue)

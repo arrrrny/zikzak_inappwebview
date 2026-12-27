@@ -1,0 +1,1 @@
+../../../.specify/extensions/workaround/.specify-dev/agent-commands/kimi/speckit-workaround-list/SKILL.md

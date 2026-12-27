@@ -3,8 +3,9 @@ name: speckit-bug-test
 description: Validate that a previously fixed bug is resolved and record the verification report
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: github-spec-kit
+  author: arrrrny
   source: bug:commands/speckit.bug.test.md
+  version: 1.1.0
 ---
 
 # Test Bug Fix
