@@ -18,6 +18,7 @@ on:
       - "scripts/check_docs_relative_links.py"
       - ".github/workflows/docs-build.yml"
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     branches: [master]
     paths:
       - ".zread/wiki/**"
@@ -29,11 +30,12 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: docs-${{ github.ref }}
+  group: docs-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event.action != 'closed'
     name: Build Starlight site
     runs-on: ubuntu-latest
     steps:

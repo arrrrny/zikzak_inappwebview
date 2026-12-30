@@ -2,18 +2,20 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     branches: [master]
   push:
     branches: [master]
 
 # Cancel in-progress runs for the same branch/PR.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   # Dart tests cannot compile the Linux plugin or exercise WPE's network/bridge.
   build-linux:
+    if: github.event.action != 'closed'
     name: "build and integration: zikzak_inappwebview_linux (WPE, ${{ matrix.runner }})"
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -91,6 +93,7 @@ jobs:
           if-no-files-found: error
 
   analyze:
+    if: github.event.action != 'closed'
     name: "analyze: ${{ matrix.package }}"
     runs-on: ubuntu-latest
     strategy:
@@ -121,6 +124,7 @@ jobs:
         run: flutter analyze --no-fatal-infos
 
   test:
+    if: github.event.action != 'closed'
     name: "test: ${{ matrix.package }}"
     runs-on: ubuntu-latest
     strategy:
@@ -148,6 +152,7 @@ jobs:
         run: flutter test
 
   test-web:
+    if: github.event.action != 'closed'
     name: "test: zikzak_inappwebview_web"
     runs-on: ubuntu-latest
     steps:
@@ -182,6 +187,7 @@ jobs:
   # impossible — the umbrella depends on the iOS package and pub resolves it
   # regardless of target platform).
   resolve-floor:
+    if: github.event.action != 'closed'
     name: "resolve: minimal consumer on Flutter 3.47.0 (declared floor)"
     runs-on: ubuntu-latest
     steps:
@@ -310,6 +316,7 @@ jobs:
   # self-hosted or pinned pre-Swift-6 toolchain — add the runner back here, the
   # toolchain assertion below already covers the `#else` branch.
   build-ios:
+    if: github.event.action != 'closed'
     name: "build: zikzak_inappwebview_ios (iOS, ${{ matrix.runner }})"
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -387,6 +394,7 @@ jobs:
   # macOS 14 image on 2026-11-02 (#412), and nothing here needs a pre-Swift-6
   # toolchain.
   build-macos:
+    if: github.event.action != 'closed'
     name: "build: zikzak_inappwebview_macos (macOS)"
     runs-on: macos-15
     steps:
